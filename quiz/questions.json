@@ -1,0 +1,3951 @@
+[
+  {
+    "id": "cloud-foundations-q01",
+    "topic": "cloud-foundations",
+    "lesson": "cloud-computing-essentials",
+    "type": "single-choice",
+    "prompt": "Which best describes cloud computing?",
+    "explanation": "Cloud computing is the on-demand delivery of compute, storage, databases, and networking over the internet, billed pay-as-you-go — not a single product or owned hardware.",
+    "options": [
+      {
+        "id": "a",
+        "text": "On-demand delivery of IT resources over the internet with pay-as-you-go pricing"
+      },
+      {
+        "id": "b",
+        "text": "A single piece of software you install on one laptop"
+      },
+      {
+        "id": "c",
+        "text": "Buying and owning servers for your own data center"
+      },
+      {
+        "id": "d",
+        "text": "A programming language for building websites"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "cloud-foundations-q02",
+    "topic": "cloud-foundations",
+    "lesson": "iaas-paas-saas",
+    "type": "match-pair",
+    "prompt": "Match each service model to what it provides.",
+    "explanation": "IaaS gives building blocks you manage, PaaS manages the servers/OS for you, and SaaS is complete software you simply use.",
+    "pairs": [
+      {
+        "left": "IaaS",
+        "right": "Raw infrastructure like virtual servers; you manage the OS (e.g., Amazon EC2)"
+      },
+      {
+        "left": "PaaS",
+        "right": "A managed platform so you focus on your code (e.g., Elastic Beanstalk)"
+      },
+      {
+        "left": "SaaS",
+        "right": "Finished software you just use in a browser"
+      }
+    ]
+  },
+  {
+    "id": "cloud-foundations-q03",
+    "topic": "cloud-foundations",
+    "lesson": "iaas-paas-saas",
+    "type": "ordering",
+    "prompt": "Order the service models from the one where YOU manage the MOST to the one where you manage the LEAST.",
+    "explanation": "With IaaS you manage the most (OS and up); PaaS hands the servers/OS to the provider; with SaaS you manage the least — you just use the app.",
+    "items": [
+      {
+        "id": "iaas",
+        "text": "IaaS (infrastructure)"
+      },
+      {
+        "id": "paas",
+        "text": "PaaS (platform)"
+      },
+      {
+        "id": "saas",
+        "text": "SaaS (software)"
+      }
+    ],
+    "answer": [
+      "iaas",
+      "paas",
+      "saas"
+    ]
+  },
+  {
+    "id": "cloud-foundations-q04",
+    "topic": "cloud-foundations",
+    "lesson": "cloud-computing-essentials",
+    "type": "multiple-choice",
+    "prompt": "Which of these are genuine benefits of the cloud model as described in the lesson? Select all that apply.",
+    "explanation": "The cloud trades CapEx for OpEx, removes the capacity guess through elasticity, and provisions in minutes. It is NOT automatically cheaper — savings require right-sizing and turning off idle resources.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trade capital expense (CapEx) for variable expense (OpEx)"
+      },
+      {
+        "id": "b",
+        "text": "Stop guessing capacity by scaling up and down with demand"
+      },
+      {
+        "id": "c",
+        "text": "It is always cheaper than on-premises no matter how you use it"
+      },
+      {
+        "id": "d",
+        "text": "Provision resources on demand in minutes rather than buying hardware"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ]
+  },
+  {
+    "id": "cloud-foundations-q05",
+    "topic": "cloud-foundations",
+    "lesson": "iaas-paas-saas",
+    "type": "fill-blank",
+    "prompt": "The service model that gives you virtual servers where you control the operating system is abbreviated ____ (four letters).",
+    "explanation": "IaaS (Infrastructure as a Service) provides raw infrastructure such as Amazon EC2 virtual servers, where you manage the OS and everything above it.",
+    "answer": [
+      "IaaS",
+      "iaas"
+    ]
+  },
+  {
+    "id": "cloud-foundations-q06",
+    "topic": "cloud-foundations",
+    "lesson": "capex-to-opex",
+    "type": "single-choice",
+    "prompt": "Why is moving a workload to AWS not automatically cheaper?",
+    "explanation": "Pay-as-you-go rewards efficiency. If you move an oversized server and never turn it off, you carry the same waste — cost savings depend on right-sizing and shutting down idle resources.",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS charges a fixed monthly fee regardless of usage"
+      },
+      {
+        "id": "b",
+        "text": "Savings come from elasticity and right-sizing; an oversized, always-on resource just relocates the waste"
+      },
+      {
+        "id": "c",
+        "text": "The cloud can only run small workloads"
+      },
+      {
+        "id": "d",
+        "text": "You must buy hardware up front on AWS too"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "cloud-foundations-q07",
+    "topic": "cloud-foundations",
+    "lesson": "regions-and-availability-zones",
+    "type": "single-choice",
+    "prompt": "How do Regions and Availability Zones relate?",
+    "explanation": "A Region is an isolated geographic area that contains multiple Availability Zones; each AZ is one or more isolated data centers within that Region.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Region contains multiple Availability Zones"
+      },
+      {
+        "id": "b",
+        "text": "An Availability Zone contains multiple Regions"
+      },
+      {
+        "id": "c",
+        "text": "They are two words for the same thing"
+      },
+      {
+        "id": "d",
+        "text": "A Region is a single data center inside an AZ"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "cloud-foundations-q08",
+    "topic": "cloud-foundations",
+    "lesson": "regions-and-availability-zones",
+    "type": "single-choice",
+    "prompt": "Why should a production workload run in more than one Availability Zone?",
+    "explanation": "Availability Zones are isolated and fail independently, so spreading a workload across two or more keeps it available even if one AZ has an outage.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It makes the app run a different programming language"
+      },
+      {
+        "id": "b",
+        "text": "AZs fail independently, so multiple AZs remove the single point of failure"
+      },
+      {
+        "id": "c",
+        "text": "AWS charges less for using more AZs"
+      },
+      {
+        "id": "d",
+        "text": "A single AZ cannot run more than one server"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "cloud-foundations-q09",
+    "topic": "cloud-foundations",
+    "lesson": "global-vs-regional-services",
+    "type": "multiple-choice",
+    "prompt": "Which services are GLOBAL rather than Regional? Select all that apply.",
+    "explanation": "IAM, Route 53, and CloudFront are global. EC2 is Regional — an instance lives in one Region and AZ.",
+    "options": [
+      {
+        "id": "a",
+        "text": "IAM"
+      },
+      {
+        "id": "b",
+        "text": "Amazon Route 53"
+      },
+      {
+        "id": "c",
+        "text": "Amazon EC2"
+      },
+      {
+        "id": "d",
+        "text": "Amazon CloudFront"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ]
+  },
+  {
+    "id": "cloud-foundations-q10",
+    "topic": "cloud-foundations",
+    "lesson": "edge-locations-and-points-of-presence",
+    "type": "fill-blank",
+    "prompt": "AWS sites that cache content close to users for CloudFront (rather than running your servers) are called ____ locations.",
+    "explanation": "Edge locations cache and deliver content near users for CloudFront and answer DNS for Route 53; they do not host your compute.",
+    "answer": [
+      "edge",
+      "Edge"
+    ]
+  },
+  {
+    "id": "cloud-foundations-q11",
+    "topic": "cloud-foundations",
+    "lesson": "choosing-an-aws-region",
+    "type": "multiple-choice",
+    "prompt": "Which factors should drive your choice of Region? Select all that apply.",
+    "explanation": "All four matter: pick a Region near your users, mind that prices differ by Region, respect data-residency law, and confirm the service exists there.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Latency to your users"
+      },
+      {
+        "id": "b",
+        "text": "Cost, which varies by Region"
+      },
+      {
+        "id": "c",
+        "text": "Compliance / data-residency requirements"
+      },
+      {
+        "id": "d",
+        "text": "Whether the service is available in that Region"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  {
+    "id": "cloud-foundations-q12",
+    "topic": "cloud-foundations",
+    "lesson": "regions-and-availability-zones",
+    "type": "single-choice",
+    "prompt": "You store backups only in us-east-1. Are they automatically copied to another Region for safety?",
+    "explanation": "Regions are isolated and data stays put by default. Any cross-Region copy for disaster recovery is something you must set up yourself.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, AWS mirrors all data across Regions by default"
+      },
+      {
+        "id": "b",
+        "text": "No — Regions are isolated; cross-Region replication must be configured on purpose"
+      },
+      {
+        "id": "c",
+        "text": "Yes, but only for S3"
+      },
+      {
+        "id": "d",
+        "text": "Only if the backup is larger than 5 TB"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "cloud-foundations-q13",
+    "topic": "cloud-foundations",
+    "lesson": "aws-account-and-root-user",
+    "type": "single-choice",
+    "prompt": "Which statement about the root user is correct?",
+    "explanation": "The root user has full, unrestricted access. Because it can't be scoped down, you enable MFA, avoid daily use, and don't give it access keys.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It has complete, unrestricted access and should be protected with MFA and rarely used"
+      },
+      {
+        "id": "b",
+        "text": "It has only read-only access to the account"
+      },
+      {
+        "id": "c",
+        "text": "It is the best identity to use for daily work"
+      },
+      {
+        "id": "d",
+        "text": "It cannot change billing settings"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "cloud-foundations-q14",
+    "topic": "cloud-foundations",
+    "lesson": "aws-account-and-root-user",
+    "type": "multiple-choice",
+    "prompt": "Which are recommended steps for a brand-new AWS account? Select all that apply.",
+    "explanation": "Enable MFA, use a separate daily identity, and set a budget. You should NOT create root access keys — that's explicitly discouraged.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enable MFA on the root user"
+      },
+      {
+        "id": "b",
+        "text": "Create a separate identity for daily work"
+      },
+      {
+        "id": "c",
+        "text": "Create access keys for the root user for convenience"
+      },
+      {
+        "id": "d",
+        "text": "Set an AWS Budget alert"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ]
+  },
+  {
+    "id": "cloud-foundations-q15",
+    "topic": "cloud-foundations",
+    "lesson": "aws-free-tier",
+    "type": "single-choice",
+    "prompt": "Does 'Free Tier' mean everything on AWS is free?",
+    "explanation": "The Free Tier covers specific services up to specific limits (12-month, always-free, and trial offers). Exceeding a limit or using another service incurs charges.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, all services are free for the first 12 months"
+      },
+      {
+        "id": "b",
+        "text": "No — only specific services up to specific limits are free; overages and non-Free-Tier services cost money"
+      },
+      {
+        "id": "c",
+        "text": "Yes, forever"
+      },
+      {
+        "id": "d",
+        "text": "Only storage is ever charged"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "cloud-foundations-q16",
+    "topic": "cloud-foundations",
+    "lesson": "aws-budgets-and-billing-alarms",
+    "type": "fill-blank",
+    "prompt": "To be alerted when your spending is forecast to exceed a threshold, you create an AWS ____.",
+    "explanation": "AWS Budgets lets you set a cost or usage threshold and receive an email alert when you're forecast to exceed it.",
+    "answer": [
+      "Budget",
+      "budget",
+      "Budgets",
+      "budgets"
+    ]
+  },
+  {
+    "id": "cloud-foundations-q17",
+    "topic": "cloud-foundations",
+    "lesson": "aws-budgets-and-billing-alarms",
+    "type": "match-pair",
+    "prompt": "Match each billing tool to what it does.",
+    "explanation": "Budgets alert, Cost Explorer visualizes, tags group spend by label, and Organizations consolidates billing across accounts.",
+    "pairs": [
+      {
+        "left": "AWS Budgets",
+        "right": "Alerts you when spend/usage crosses a threshold"
+      },
+      {
+        "left": "Cost Explorer",
+        "right": "Charts and breaks down past and forecast spending"
+      },
+      {
+        "left": "Cost allocation tags",
+        "right": "Label resources so spend can be grouped by project"
+      },
+      {
+        "left": "AWS Organizations",
+        "right": "Consolidated billing across multiple accounts"
+      }
+    ]
+  },
+  {
+    "id": "cloud-foundations-q18",
+    "topic": "cloud-foundations",
+    "lesson": "aws-account-and-root-user",
+    "type": "single-choice",
+    "prompt": "What uniquely identifies an AWS account?",
+    "explanation": "Every AWS account has a unique 12-digit account ID (for example, 123456789012); all its resources and charges roll up to that account.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A 12-digit account ID"
+      },
+      {
+        "id": "b",
+        "text": "The Region it was created in"
+      },
+      {
+        "id": "c",
+        "text": "The name of the first EC2 instance"
+      },
+      {
+        "id": "d",
+        "text": "Its IP address"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "security-and-iam-q01",
+    "topic": "security-and-iam",
+    "lesson": "shared-responsibility-model",
+    "type": "single-choice",
+    "prompt": "In the shared responsibility model, what is AWS responsible for?",
+    "explanation": "AWS secures the cloud itself: physical data centers, hardware, networking, and the software of managed services. The customer secures what they put in the cloud.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Security OF the cloud — the infrastructure, hardware, and managed-service software"
+      },
+      {
+        "id": "b",
+        "text": "Security IN the cloud — your data and access configuration"
+      },
+      {
+        "id": "c",
+        "text": "Everything, including your data"
+      },
+      {
+        "id": "d",
+        "text": "Only your application code"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "security-and-iam-q02",
+    "topic": "security-and-iam",
+    "lesson": "shared-responsibility-model",
+    "type": "match-pair",
+    "prompt": "Match each task to who is responsible.",
+    "explanation": "The customer owns the guest OS and access configuration; AWS owns the physical facilities and the virtualization/host layer.",
+    "pairs": [
+      {
+        "left": "Patching the EC2 guest OS",
+        "right": "Customer responsibility (IaaS guest management)"
+      },
+      {
+        "left": "Physical data-center security",
+        "right": "AWS responsibility (physical facilities)"
+      },
+      {
+        "left": "Setting an S3 bucket policy",
+        "right": "Customer responsibility (resource access policies)"
+      },
+      {
+        "left": "Patching the hypervisor/host",
+        "right": "AWS responsibility (virtualization & host hardware)"
+      }
+    ]
+  },
+  {
+    "id": "security-and-iam-q03",
+    "topic": "security-and-iam",
+    "lesson": "shared-responsibility-model",
+    "type": "single-choice",
+    "prompt": "An S3 bucket is misconfigured as public and data leaks. Whose responsibility is that?",
+    "explanation": "Even though AWS runs S3 securely, the bucket's access configuration and the data are the customer's responsibility. Misconfiguration is the leading cause of cloud exposure.",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS, because it runs S3"
+      },
+      {
+        "id": "b",
+        "text": "The customer, because access configuration and data are theirs to secure"
+      },
+      {
+        "id": "c",
+        "text": "Nobody — it's an accident"
+      },
+      {
+        "id": "d",
+        "text": "The internet service provider"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "security-and-iam-q04",
+    "topic": "security-and-iam",
+    "lesson": "shared-responsibility-model",
+    "type": "multiple-choice",
+    "prompt": "Which items are always the CUSTOMER's responsibility, regardless of service? Select all that apply.",
+    "explanation": "Data, access configuration, and encryption choices are always the customer's. Physical data-center security is always AWS's.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Their data"
+      },
+      {
+        "id": "b",
+        "text": "Their IAM users, roles, and policies (access configuration)"
+      },
+      {
+        "id": "c",
+        "text": "The physical security of the data centers"
+      },
+      {
+        "id": "d",
+        "text": "Choosing their encryption settings"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ]
+  },
+  {
+    "id": "security-and-iam-q05",
+    "topic": "security-and-iam",
+    "lesson": "shared-responsibility-by-service",
+    "type": "fill-blank",
+    "prompt": "Compared with EC2, a fully managed service like S3 or Lambda leaves the customer the ____ amount of infrastructure work (one word: least or most).",
+    "explanation": "Serverless/fully managed services leave the customer the least infrastructure work, because AWS runs and patches all of it — though data and access are still the customer's.",
+    "answer": [
+      "least",
+      "Least"
+    ]
+  },
+  {
+    "id": "security-and-iam-q06",
+    "topic": "security-and-iam",
+    "lesson": "shared-controls-and-compliance",
+    "type": "single-choice",
+    "prompt": "What is a 'shared control' in the model?",
+    "explanation": "Shared controls are split by layer: AWS patches the infrastructure while the customer patches the guest OS and apps; configuration management and training are similar.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A control only AWS performs"
+      },
+      {
+        "id": "b",
+        "text": "A duty both parties handle at different layers, such as patch management"
+      },
+      {
+        "id": "c",
+        "text": "A control that is never needed"
+      },
+      {
+        "id": "d",
+        "text": "A billing feature"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "security-and-iam-q07",
+    "topic": "security-and-iam",
+    "lesson": "iam-roles-and-sts",
+    "type": "single-choice",
+    "prompt": "What is the key difference between an IAM user and an IAM role?",
+    "explanation": "IAM users hold long-term credentials (passwords/access keys). Roles have no long-term credentials; a trusted principal assumes the role to get temporary credentials via STS.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A user has long-term credentials; a role has no long-term credentials and is assumed for temporary ones"
+      },
+      {
+        "id": "b",
+        "text": "A role can only be used by the root user"
+      },
+      {
+        "id": "c",
+        "text": "A user is global and a role is Regional"
+      },
+      {
+        "id": "d",
+        "text": "There is no difference"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "security-and-iam-q08",
+    "topic": "security-and-iam",
+    "lesson": "iam-policies-and-json",
+    "type": "single-choice",
+    "prompt": "In IAM's evaluation logic, what happens when one policy allows an action and another explicitly denies it?",
+    "explanation": "Access is denied by default; an explicit Allow grants it, but an explicit Deny anywhere overrides any Allow — deny always wins.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The allow wins"
+      },
+      {
+        "id": "b",
+        "text": "The explicit deny wins"
+      },
+      {
+        "id": "c",
+        "text": "It depends on which was created first"
+      },
+      {
+        "id": "d",
+        "text": "The action is allowed only on weekends"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "security-and-iam-q09",
+    "topic": "security-and-iam",
+    "lesson": "iam-policies-and-json",
+    "type": "multiple-choice",
+    "prompt": "Which are elements of an IAM policy statement? Select all that apply.",
+    "explanation": "A statement has Effect, Action, and Resource (plus optional Condition). IAM is global, so a policy statement has no Region element.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Effect (Allow or Deny)"
+      },
+      {
+        "id": "b",
+        "text": "Action (which API operations)"
+      },
+      {
+        "id": "c",
+        "text": "Resource (which things)"
+      },
+      {
+        "id": "d",
+        "text": "Region (which Region it runs in)"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "security-and-iam-q10",
+    "topic": "security-and-iam",
+    "lesson": "iam-roles-and-sts",
+    "type": "single-choice",
+    "prompt": "How should an application running on an EC2 instance be given permission to read an S3 bucket?",
+    "explanation": "Attaching an IAM role to the instance gives the app temporary, automatically-rotated credentials, with no long-term secret to leak.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hardcode long-term access keys in the application"
+      },
+      {
+        "id": "b",
+        "text": "Attach an IAM role (instance profile) so it gets temporary credentials"
+      },
+      {
+        "id": "c",
+        "text": "Use the root user's credentials"
+      },
+      {
+        "id": "d",
+        "text": "Make the bucket public"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "security-and-iam-q11",
+    "topic": "security-and-iam",
+    "lesson": "iam-least-privilege",
+    "type": "fill-blank",
+    "prompt": "Granting only the permissions actually needed and nothing more is the principle of least ____.",
+    "explanation": "Least privilege means granting the minimum permissions required, limiting the blast radius if credentials are misused.",
+    "answer": [
+      "privilege",
+      "Privilege"
+    ]
+  },
+  {
+    "id": "security-and-iam-q12",
+    "topic": "security-and-iam",
+    "lesson": "iam-identities",
+    "type": "match-pair",
+    "prompt": "Match each IAM concept to its description.",
+    "explanation": "Users hold long-term credentials, groups bundle users for shared permissions, roles are assumed for temporary credentials, and policies are the JSON rules.",
+    "pairs": [
+      {
+        "left": "IAM user",
+        "right": "An identity with long-term credentials for a person or app"
+      },
+      {
+        "left": "IAM group",
+        "right": "A collection of users that share attached policies"
+      },
+      {
+        "left": "IAM role",
+        "right": "An identity assumed for temporary credentials"
+      },
+      {
+        "left": "Policy",
+        "right": "A JSON document defining allowed or denied actions"
+      }
+    ]
+  },
+  {
+    "id": "cloud-foundations-q19",
+    "topic": "cloud-foundations",
+    "lesson": "aws-management-console-and-cloudshell",
+    "type": "single-choice",
+    "prompt": "What do the Console, CLI, and SDKs have in common?",
+    "explanation": "All three are front doors to the same AWS APIs. Requests are signed with credentials and then authorized by IAM regardless of which tool you use.",
+    "options": [
+      {
+        "id": "a",
+        "text": "They all make the same signed AWS service API calls, which IAM authorizes"
+      },
+      {
+        "id": "b",
+        "text": "They each use a completely different backend"
+      },
+      {
+        "id": "c",
+        "text": "Only the Console can create resources"
+      },
+      {
+        "id": "d",
+        "text": "They bypass IAM permission checks"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "cloud-foundations-q20",
+    "topic": "cloud-foundations",
+    "lesson": "aws-cli-fundamentals",
+    "type": "single-choice",
+    "prompt": "You have a task you'll repeat several times a week. Which tool best fits?",
+    "explanation": "The CLI is scriptable and repeatable, which suits recurring tasks. The Console is better for exploring and one-offs.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Console, clicking through each time"
+      },
+      {
+        "id": "b",
+        "text": "The AWS CLI, so it's scriptable and repeatable"
+      },
+      {
+        "id": "c",
+        "text": "Emailing AWS support"
+      },
+      {
+        "id": "d",
+        "text": "Nothing — repeated tasks aren't possible on AWS"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "cloud-foundations-q21",
+    "topic": "cloud-foundations",
+    "lesson": "aws-sdks-and-programmatic-access",
+    "type": "fill-blank",
+    "prompt": "The Python SDK for AWS is called ____.",
+    "explanation": "boto3 is the AWS SDK for Python; other languages have their own SDKs (JavaScript, Java, Go, .NET, and more).",
+    "answer": [
+      "boto3",
+      "Boto3",
+      "boto"
+    ]
+  },
+  {
+    "id": "cloud-foundations-q22",
+    "topic": "cloud-foundations",
+    "lesson": "aws-management-console-and-cloudshell",
+    "type": "match-pair",
+    "prompt": "Match each tool to the situation it fits best.",
+    "explanation": "Console for exploring, CLI for repeatable commands, SDKs for code, and IaC for consistent, version-controlled environments.",
+    "pairs": [
+      {
+        "left": "Management Console",
+        "right": "Exploring a new service visually"
+      },
+      {
+        "left": "AWS CLI",
+        "right": "A scriptable, repeatable command-line task"
+      },
+      {
+        "left": "SDK",
+        "right": "Calling AWS from inside your application code"
+      },
+      {
+        "left": "Infrastructure as Code",
+        "right": "Re-creating a whole environment consistently"
+      }
+    ]
+  },
+  {
+    "id": "cloud-foundations-q23",
+    "topic": "cloud-foundations",
+    "lesson": "aws-sdks-and-programmatic-access",
+    "type": "single-choice",
+    "prompt": "Why should you never commit AWS access keys to a repository?",
+    "explanation": "Long-term keys are powerful secrets. Committing them exposes the account; keep them in ~/.aws/ or use temporary role/SSO credentials.",
+    "options": [
+      {
+        "id": "a",
+        "text": "They expire immediately anyway"
+      },
+      {
+        "id": "b",
+        "text": "They are powerful, long-lived secrets — anyone with the repo gains access to the account"
+      },
+      {
+        "id": "c",
+        "text": "Git cannot store them"
+      },
+      {
+        "id": "d",
+        "text": "It slows down the repository"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "cloud-foundations-q24",
+    "topic": "cloud-foundations",
+    "lesson": "aws-cli-fundamentals",
+    "type": "single-choice",
+    "prompt": "Which command starts the one-time AWS CLI credential/setup process?",
+    "explanation": "`aws configure` prompts for an access key, secret key, default Region, and output format, storing them as a profile under ~/.aws/.",
+    "options": [
+      {
+        "id": "a",
+        "text": "aws configure"
+      },
+      {
+        "id": "b",
+        "text": "aws install"
+      },
+      {
+        "id": "c",
+        "text": "aws login --root"
+      },
+      {
+        "id": "d",
+        "text": "aws setup keys"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "compute-ec2-q01",
+    "topic": "compute-ec2",
+    "lesson": "amis-and-bootstrapping",
+    "type": "single-choice",
+    "prompt": "What is an AMI in Amazon EC2?",
+    "explanation": "An Amazon Machine Image is the launch template — an OS plus any preinstalled software. The hardware profile is the instance type, and the firewall is the security group.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The template (operating system plus software) an instance boots from"
+      },
+      {
+        "id": "b",
+        "text": "The hardware profile (vCPU and memory) of the instance"
+      },
+      {
+        "id": "c",
+        "text": "The firewall attached to the instance"
+      },
+      {
+        "id": "d",
+        "text": "The private SSH key"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "compute-ec2-q02",
+    "topic": "compute-ec2",
+    "lesson": "ec2-virtual-servers",
+    "type": "single-choice",
+    "prompt": "What is the difference between stopping and terminating an instance?",
+    "explanation": "Stop shuts down the OS but keeps the EBS volume and lets you start again; terminate permanently deletes the instance (and, by default, its root volume).",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are the same"
+      },
+      {
+        "id": "b",
+        "text": "Stopping keeps the EBS data and pauses compute charges; terminating permanently deletes the instance"
+      },
+      {
+        "id": "c",
+        "text": "Terminating pauses charges but keeps the instance"
+      },
+      {
+        "id": "d",
+        "text": "Stopping deletes the instance permanently"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "compute-ec2-q03",
+    "topic": "compute-ec2",
+    "lesson": "ec2-virtual-servers",
+    "type": "ordering",
+    "prompt": "Order the main choices you make when launching an EC2 instance.",
+    "explanation": "The launch flows image → hardware → login → firewall → storage (with optional user data before launching).",
+    "items": [
+      {
+        "id": "ami",
+        "text": "Choose an AMI (image)"
+      },
+      {
+        "id": "type",
+        "text": "Pick an instance type (hardware)"
+      },
+      {
+        "id": "key",
+        "text": "Select a key pair (login)"
+      },
+      {
+        "id": "sg",
+        "text": "Set the security group (firewall)"
+      },
+      {
+        "id": "storage",
+        "text": "Size the storage"
+      }
+    ],
+    "answer": [
+      "ami",
+      "type",
+      "key",
+      "sg",
+      "storage"
+    ]
+  },
+  {
+    "id": "compute-ec2-q04",
+    "topic": "compute-ec2",
+    "lesson": "ec2-key-pairs-and-connecting",
+    "type": "single-choice",
+    "prompt": "Who keeps the private key of an EC2 key pair?",
+    "explanation": "AWS stores the public key; you download and safeguard the private key (.pem). Lose it and you can't SSH in the normal way.",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS keeps it on the instance"
+      },
+      {
+        "id": "b",
+        "text": "You do — AWS keeps the public key; you download and store the private key"
+      },
+      {
+        "id": "c",
+        "text": "It is posted publicly"
+      },
+      {
+        "id": "d",
+        "text": "The security group stores it"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "compute-ec2-q05",
+    "topic": "compute-ec2",
+    "lesson": "ec2-virtual-servers",
+    "type": "fill-blank",
+    "prompt": "The stateful, allow-only virtual firewall attached to an EC2 instance is called a security ____.",
+    "explanation": "A security group is a stateful, allow-only virtual firewall controlling inbound and outbound traffic for the instance.",
+    "answer": [
+      "group",
+      "Group"
+    ]
+  },
+  {
+    "id": "compute-ec2-q06",
+    "topic": "compute-ec2",
+    "lesson": "ec2-virtual-servers",
+    "type": "single-choice",
+    "prompt": "On EC2 (IaaS), who is responsible for patching the guest operating system?",
+    "explanation": "EC2 is IaaS, so under the shared responsibility model the customer patches the guest OS and applications; AWS secures the physical host underneath.",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS patches it automatically"
+      },
+      {
+        "id": "b",
+        "text": "You do — the guest OS is the customer's responsibility"
+      },
+      {
+        "id": "c",
+        "text": "Nobody needs to patch EC2"
+      },
+      {
+        "id": "d",
+        "text": "The security group patches it"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "storage-s3-q01",
+    "topic": "storage-s3",
+    "lesson": "s3-buckets-and-objects",
+    "type": "single-choice",
+    "prompt": "What kind of storage is Amazon S3?",
+    "explanation": "S3 is object storage: you store whole objects addressed by key over HTTP(S), and its namespace is flat (prefixes only look like folders).",
+    "options": [
+      {
+        "id": "a",
+        "text": "Object storage — whole objects retrieved by key, with a flat namespace"
+      },
+      {
+        "id": "b",
+        "text": "A network filesystem with folders and partial edits"
+      },
+      {
+        "id": "c",
+        "text": "Block storage you attach to one server as a raw disk"
+      },
+      {
+        "id": "d",
+        "text": "A relational database"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "storage-s3-q02",
+    "topic": "storage-s3",
+    "lesson": "s3-durability-and-consistency",
+    "type": "single-choice",
+    "prompt": "What is the difference between durability and availability in S3?",
+    "explanation": "Durability is about not losing data (S3 Standard is designed for eleven nines); availability is about being able to reach it (S3 Standard targets about 99.99%).",
+    "options": [
+      {
+        "id": "a",
+        "text": "They mean the same thing"
+      },
+      {
+        "id": "b",
+        "text": "Durability is the likelihood data survives (isn't lost); availability is the likelihood you can access it now"
+      },
+      {
+        "id": "c",
+        "text": "Durability is about speed; availability is about cost"
+      },
+      {
+        "id": "d",
+        "text": "Availability is always higher than durability"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "storage-s3-q03",
+    "topic": "storage-s3",
+    "lesson": "s3-security-and-block-public-access",
+    "type": "multiple-choice",
+    "prompt": "Which statements about S3 defaults and limits are correct? Select all that apply.",
+    "explanation": "Buckets are private by default with Block Public Access on, objects are encrypted at rest by default, and objects can be up to 5 TB. Bucket names must be globally unique across all AWS accounts.",
+    "options": [
+      {
+        "id": "a",
+        "text": "New buckets are private and Block Public Access is on by default"
+      },
+      {
+        "id": "b",
+        "text": "New objects are encrypted at rest by default"
+      },
+      {
+        "id": "c",
+        "text": "A single object can be up to 5 TB"
+      },
+      {
+        "id": "d",
+        "text": "Bucket names only need to be unique within your account"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "storage-s3-q04",
+    "topic": "storage-s3",
+    "lesson": "s3-buckets-and-objects",
+    "type": "fill-blank",
+    "prompt": "An object's full name within its bucket is called its ____.",
+    "explanation": "The key is the object's full name (e.g., reports/2026/q1.csv); bucket + key uniquely identifies an object.",
+    "answer": [
+      "key",
+      "Key"
+    ]
+  },
+  {
+    "id": "storage-s3-q05",
+    "topic": "storage-s3",
+    "lesson": "s3-security-and-block-public-access",
+    "type": "single-choice",
+    "prompt": "What is the safest way to let a web app read specific files without exposing the whole bucket?",
+    "explanation": "Keep the bucket private and grant narrow access with a bucket policy, a time-limited presigned URL, or CloudFront — never open the whole bucket to the internet.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn off Block Public Access for the entire bucket"
+      },
+      {
+        "id": "b",
+        "text": "Use a scoped bucket policy, a presigned URL, or serve via CloudFront"
+      },
+      {
+        "id": "c",
+        "text": "Email the files instead"
+      },
+      {
+        "id": "d",
+        "text": "Make every object public individually"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "storage-s3-q06",
+    "topic": "storage-s3",
+    "lesson": "s3-buckets-and-objects",
+    "type": "single-choice",
+    "prompt": "How unique must an S3 bucket name be?",
+    "explanation": "Bucket names are globally unique across all AWS accounts and must be DNS-compliant, though the bucket's data lives in the Region you chose.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Unique globally across all AWS accounts"
+      },
+      {
+        "id": "b",
+        "text": "Unique only within your account"
+      },
+      {
+        "id": "c",
+        "text": "Unique only within the Region"
+      },
+      {
+        "id": "d",
+        "text": "It does not need to be unique"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "networking-vpc-q01",
+    "topic": "networking-vpc",
+    "lesson": "subnets-public-and-private",
+    "type": "single-choice",
+    "prompt": "What makes a subnet public rather than private?",
+    "explanation": "A subnet is public when its route table points 0.0.0.0/0 at an internet gateway. Without that route it's private — 'public' is about routing, not a checkbox.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its route table sends internet-bound traffic to an internet gateway"
+      },
+      {
+        "id": "b",
+        "text": "It has more IP addresses"
+      },
+      {
+        "id": "c",
+        "text": "It is in a different Region"
+      },
+      {
+        "id": "d",
+        "text": "It uses a network ACL"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "networking-vpc-q02",
+    "topic": "networking-vpc",
+    "lesson": "security-groups-vs-nacls",
+    "type": "single-choice",
+    "prompt": "Which correctly contrasts security groups and network ACLs?",
+    "explanation": "Security groups are stateful, instance-level, and allow-only; network ACLs are stateless, subnet-level, and support allow and deny rules evaluated in order.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Security groups are stateful and allow-only; network ACLs are stateless and support allow and deny"
+      },
+      {
+        "id": "b",
+        "text": "Security groups are stateless; network ACLs are stateful"
+      },
+      {
+        "id": "c",
+        "text": "Both are stateful and identical"
+      },
+      {
+        "id": "d",
+        "text": "Network ACLs work at the instance level; security groups at the subnet level"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "networking-vpc-q03",
+    "topic": "networking-vpc",
+    "lesson": "internet-and-nat-gateways",
+    "type": "single-choice",
+    "prompt": "How do instances in a private subnet make outbound connections to the internet (e.g., for updates) without being reachable inbound?",
+    "explanation": "A NAT gateway (sitting in a public subnet) lets private-subnet resources initiate outbound connections while staying unreachable from the internet inbound.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Through a NAT gateway"
+      },
+      {
+        "id": "b",
+        "text": "By giving each a public IP"
+      },
+      {
+        "id": "c",
+        "text": "They cannot reach the internet at all"
+      },
+      {
+        "id": "d",
+        "text": "Through a network ACL"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "networking-vpc-q04",
+    "topic": "networking-vpc",
+    "lesson": "subnets-public-and-private",
+    "type": "fill-blank",
+    "prompt": "A subnet lives in exactly ____ Availability Zone(s).",
+    "explanation": "Each subnet exists in a single Availability Zone, so you create subnets across multiple AZs for high availability.",
+    "answer": [
+      "one",
+      "1",
+      "One"
+    ]
+  },
+  {
+    "id": "networking-vpc-q05",
+    "topic": "networking-vpc",
+    "lesson": "security-groups-vs-nacls",
+    "type": "single-choice",
+    "prompt": "Why might a connection hang after you add a network ACL that allows the inbound request?",
+    "explanation": "Network ACLs are stateless: each direction is judged independently, so the response must be explicitly allowed. Security groups, being stateful, auto-allow returns.",
+    "options": [
+      {
+        "id": "a",
+        "text": "NACLs are stateless, so you must also allow the return (outbound) traffic"
+      },
+      {
+        "id": "b",
+        "text": "NACLs block all traffic permanently"
+      },
+      {
+        "id": "c",
+        "text": "Security groups override NACLs entirely"
+      },
+      {
+        "id": "d",
+        "text": "The subnet ran out of IP addresses"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "networking-vpc-q06",
+    "topic": "networking-vpc",
+    "lesson": "vpc-architecture-and-cidrs",
+    "type": "match-pair",
+    "prompt": "Match each networking component to its role.",
+    "explanation": "The IGW connects to the internet, the NAT gateway provides outbound-only access for private subnets, route tables direct traffic, and security groups filter at the instance level.",
+    "pairs": [
+      {
+        "left": "Internet gateway",
+        "right": "Connects the VPC to the internet"
+      },
+      {
+        "left": "NAT gateway",
+        "right": "Outbound-only internet for private subnets"
+      },
+      {
+        "left": "Route table",
+        "right": "Maps destination ranges to targets"
+      },
+      {
+        "left": "Security group",
+        "right": "Stateful firewall at the instance level"
+      }
+    ]
+  },
+  {
+    "id": "compute-ec2-q07",
+    "topic": "compute-ec2",
+    "lesson": "ebs-vs-instance-store",
+    "type": "single-choice",
+    "prompt": "You stop an EC2 instance. What happens to data on its EBS volume versus its instance store?",
+    "explanation": "EBS is persistent network storage that survives a stop; instance store is ephemeral and its data is lost when the instance stops or terminates.",
+    "options": [
+      {
+        "id": "a",
+        "text": "EBS data survives; instance-store data is lost"
+      },
+      {
+        "id": "b",
+        "text": "Both are lost"
+      },
+      {
+        "id": "c",
+        "text": "Both survive"
+      },
+      {
+        "id": "d",
+        "text": "Instance-store data survives; EBS data is lost"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "compute-ec2-q08",
+    "topic": "compute-ec2",
+    "lesson": "ec2-pricing-models",
+    "type": "single-choice",
+    "prompt": "Which workload is the BEST fit for Spot instances?",
+    "explanation": "Spot offers deep discounts but can be interrupted with a two-minute warning, so it suits fault-tolerant, stateless, retry-able work — not must-stay-up stateful services.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A primary production database"
+      },
+      {
+        "id": "b",
+        "text": "A fault-tolerant batch job that can retry if interrupted"
+      },
+      {
+        "id": "c",
+        "text": "A stateful session server that must never restart"
+      },
+      {
+        "id": "d",
+        "text": "The account's only web server"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "compute-ec2-q09",
+    "topic": "compute-ec2",
+    "lesson": "ec2-pricing-models",
+    "type": "match-pair",
+    "prompt": "Match each EC2 pricing model to what it's best for.",
+    "explanation": "On-Demand is flexible, Savings Plans/Reserved reward steady usage with a discount, Spot is cheap but interruptible, and Dedicated Hosts provide physical isolation.",
+    "pairs": [
+      {
+        "left": "On-Demand",
+        "right": "Short, spiky, or unpredictable workloads"
+      },
+      {
+        "left": "Savings Plan / Reserved",
+        "right": "Steady, always-on baseline load"
+      },
+      {
+        "left": "Spot",
+        "right": "Interruptible, flexible batch work"
+      },
+      {
+        "left": "Dedicated Host",
+        "right": "Licensing or compliance needing isolated hardware"
+      }
+    ]
+  },
+  {
+    "id": "compute-ec2-q10",
+    "topic": "compute-ec2",
+    "lesson": "ebs-volume-types-and-snapshots",
+    "type": "single-choice",
+    "prompt": "What is a custom AMI's scope?",
+    "explanation": "AMIs are Region-scoped. To launch from an AMI in another Region you copy the AMI there first.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Global — usable in every Region automatically"
+      },
+      {
+        "id": "b",
+        "text": "Region-scoped — you copy it to other Regions to use it there"
+      },
+      {
+        "id": "c",
+        "text": "Tied to a single instance forever"
+      },
+      {
+        "id": "d",
+        "text": "Only usable in the AZ it was created in"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "compute-ec2-q11",
+    "topic": "compute-ec2",
+    "lesson": "ec2-instance-profiles-and-metadata",
+    "type": "fill-blank",
+    "prompt": "An application on EC2 obtains temporary AWS credentials from an attached IAM role by querying the instance ____ service.",
+    "explanation": "The instance metadata service (IMDS, at 169.254.169.254) exposes instance facts and the temporary credentials of the attached IAM role; use IMDSv2 for better security.",
+    "answer": [
+      "metadata",
+      "Metadata",
+      "IMDS",
+      "imds"
+    ]
+  },
+  {
+    "id": "compute-ec2-q12",
+    "topic": "compute-ec2",
+    "lesson": "ebs-volume-types-and-snapshots",
+    "type": "single-choice",
+    "prompt": "What is an EBS snapshot?",
+    "explanation": "A snapshot is a point-in-time backup of an EBS volume kept in S3; after the first full snapshot, later ones store only changed blocks.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A physical copy of the instance's CPU"
+      },
+      {
+        "id": "b",
+        "text": "An incremental point-in-time backup of a volume, stored in S3"
+      },
+      {
+        "id": "c",
+        "text": "A live mirror that replaces the volume"
+      },
+      {
+        "id": "d",
+        "text": "A pricing model"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "scaling-and-resilience-q01",
+    "topic": "scaling-and-resilience",
+    "lesson": "target-groups-and-health-checks",
+    "type": "single-choice",
+    "prompt": "What does an Elastic Load Balancer's health check accomplish?",
+    "explanation": "Health checks let the load balancer send requests only to healthy targets, so a failed server is automatically bypassed and users stay served.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It routes traffic only to healthy targets, taking failed servers out of rotation"
+      },
+      {
+        "id": "b",
+        "text": "It doubles the size of each server"
+      },
+      {
+        "id": "c",
+        "text": "It encrypts the database"
+      },
+      {
+        "id": "d",
+        "text": "It creates new AWS accounts"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "scaling-and-resilience-q02",
+    "topic": "scaling-and-resilience",
+    "lesson": "elastic-load-balancing",
+    "type": "single-choice",
+    "prompt": "Which load balancer works at Layer 7 and can route by URL path or host?",
+    "explanation": "The Application Load Balancer operates at Layer 7 (HTTP/HTTPS) and supports content-based routing by path or host. The NLB is a Layer 4 (TCP/UDP) balancer.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Network Load Balancer (NLB)"
+      },
+      {
+        "id": "b",
+        "text": "Application Load Balancer (ALB)"
+      },
+      {
+        "id": "c",
+        "text": "Gateway Load Balancer (GWLB)"
+      },
+      {
+        "id": "d",
+        "text": "None can route by path"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "scaling-and-resilience-q03",
+    "topic": "scaling-and-resilience",
+    "lesson": "auto-scaling-groups",
+    "type": "single-choice",
+    "prompt": "What does an Auto Scaling group do when an instance fails its health check?",
+    "explanation": "An ASG self-heals: it terminates unhealthy instances and launches replacements to keep the desired count across the chosen AZs.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing — you must fix it manually"
+      },
+      {
+        "id": "b",
+        "text": "It automatically replaces the unhealthy instance to maintain the desired capacity"
+      },
+      {
+        "id": "c",
+        "text": "It deletes the whole group"
+      },
+      {
+        "id": "d",
+        "text": "It emails AWS support"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "scaling-and-resilience-q04",
+    "topic": "scaling-and-resilience",
+    "lesson": "asg-scaling-policies",
+    "type": "single-choice",
+    "prompt": "Why must servers be stateless to scale horizontally?",
+    "explanation": "Horizontal scaling assumes any instance can handle any request. If session state lives on one instance, scaling out or replacing a failed instance loses it — so state belongs in a shared store.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stateless servers run faster CPUs"
+      },
+      {
+        "id": "b",
+        "text": "Any instance may serve any request and instances can be added or replaced, so local session state would be lost"
+      },
+      {
+        "id": "c",
+        "text": "AWS forbids storing any data"
+      },
+      {
+        "id": "d",
+        "text": "It has no effect on scaling"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "scaling-and-resilience-q05",
+    "topic": "scaling-and-resilience",
+    "lesson": "auto-scaling-groups",
+    "type": "fill-blank",
+    "prompt": "Adding or removing whole instances to handle load is called ____ scaling (as opposed to vertical).",
+    "explanation": "Horizontal scaling (scale out/in) adds or removes instances; vertical scaling (scale up/down) moves to a bigger or smaller instance type.",
+    "answer": [
+      "horizontal",
+      "Horizontal"
+    ]
+  },
+  {
+    "id": "scaling-and-resilience-q06",
+    "topic": "scaling-and-resilience",
+    "lesson": "asg-scaling-policies",
+    "type": "match-pair",
+    "prompt": "Match each scaling policy or term to its meaning.",
+    "explanation": "Target tracking holds a metric at a target, scheduled scaling changes capacity by time, desired capacity is the maintained count, and the launch template defines each instance.",
+    "pairs": [
+      {
+        "left": "Target tracking",
+        "right": "Keep a metric like CPU at a set value"
+      },
+      {
+        "left": "Scheduled scaling",
+        "right": "Change capacity at known times"
+      },
+      {
+        "left": "Desired capacity",
+        "right": "The instance count the ASG maintains"
+      },
+      {
+        "left": "Launch template",
+        "right": "How each instance in the group is built"
+      }
+    ]
+  },
+  {
+    "id": "storage-s3-q07",
+    "topic": "storage-s3",
+    "lesson": "s3-storage-classes",
+    "type": "single-choice",
+    "prompt": "What is the general trade-off across S3 storage classes?",
+    "explanation": "All classes share eleven-nines durability, but the cheaper the storage tier, the higher or slower the retrieval — so you match the class to access frequency and needed speed.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cheaper storage generally means higher or slower retrieval"
+      },
+      {
+        "id": "b",
+        "text": "Cheaper storage always means faster retrieval"
+      },
+      {
+        "id": "c",
+        "text": "They differ only in durability"
+      },
+      {
+        "id": "d",
+        "text": "The classes are identical in every way"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "storage-s3-q08",
+    "topic": "storage-s3",
+    "lesson": "s3-storage-classes",
+    "type": "single-choice",
+    "prompt": "Which storage class is best when access patterns are unknown or changing?",
+    "explanation": "Intelligent-Tiering automatically moves objects between access tiers based on usage, which fits unpredictable or changing access patterns.",
+    "options": [
+      {
+        "id": "a",
+        "text": "S3 Glacier Deep Archive"
+      },
+      {
+        "id": "b",
+        "text": "S3 Intelligent-Tiering"
+      },
+      {
+        "id": "c",
+        "text": "S3 One Zone-IA"
+      },
+      {
+        "id": "d",
+        "text": "S3 Standard-IA"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "storage-s3-q09",
+    "topic": "storage-s3",
+    "lesson": "s3-versioning-and-object-lock",
+    "type": "single-choice",
+    "prompt": "How does S3 versioning protect against an accidental overwrite?",
+    "explanation": "With versioning on, an overwrite creates a new version while retaining the old one, and a delete adds a delete marker — so accidental changes are recoverable.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It blocks all writes"
+      },
+      {
+        "id": "b",
+        "text": "It keeps the previous version so you can restore it; deletes add a delete marker"
+      },
+      {
+        "id": "c",
+        "text": "It emails you before every change"
+      },
+      {
+        "id": "d",
+        "text": "It converts the object to Glacier"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "storage-s3-q10",
+    "topic": "storage-s3",
+    "lesson": "s3-bucket-policies-and-cors",
+    "type": "multiple-choice",
+    "prompt": "Which are good ways to keep S3 data secure? Select all that apply.",
+    "explanation": "Keep buckets private, share narrowly with presigned URLs, and use SSE-KMS for auditable key control. Making the bucket public is the classic leak.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Leave Block Public Access on and grant access with scoped policies"
+      },
+      {
+        "id": "b",
+        "text": "Share single objects via time-limited presigned URLs"
+      },
+      {
+        "id": "c",
+        "text": "Use SSE-KMS when you need audit and access control over the keys"
+      },
+      {
+        "id": "d",
+        "text": "Make the bucket public so anyone can read it"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "storage-s3-q11",
+    "topic": "storage-s3",
+    "lesson": "s3-lifecycle-management",
+    "type": "fill-blank",
+    "prompt": "A rule that automatically transitions objects to cheaper classes and deletes them after a set age is called a ____ rule.",
+    "explanation": "A lifecycle rule transitions and/or expires objects based on age, cutting cost without manual intervention.",
+    "answer": [
+      "lifecycle",
+      "Lifecycle",
+      "life cycle"
+    ]
+  },
+  {
+    "id": "storage-s3-q12",
+    "topic": "storage-s3",
+    "lesson": "s3-lifecycle-management",
+    "type": "single-choice",
+    "prompt": "Why should versioning be paired with a lifecycle rule that expires old versions?",
+    "explanation": "Versioning retains every overwrite, so noncurrent versions pile up. A lifecycle rule expires them to keep storage costs from growing unbounded.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Otherwise versioning stops working"
+      },
+      {
+        "id": "b",
+        "text": "Old (noncurrent) versions keep accumulating and cost storage, so expiring them controls the bill"
+      },
+      {
+        "id": "c",
+        "text": "Lifecycle rules disable versioning"
+      },
+      {
+        "id": "d",
+        "text": "It is required to make the bucket public"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "databases-q01",
+    "topic": "databases",
+    "lesson": "rds-multi-az-vs-read-replicas",
+    "type": "single-choice",
+    "prompt": "What is the difference between RDS Multi-AZ and a read replica?",
+    "explanation": "Multi-AZ keeps a synchronous standby in another AZ for automatic failover and is not readable. Read replicas are asynchronous copies used to scale read traffic (and can be cross-Region).",
+    "options": [
+      {
+        "id": "a",
+        "text": "Multi-AZ is a synchronous standby for automatic failover (availability); a read replica is asynchronous and used to scale reads"
+      },
+      {
+        "id": "b",
+        "text": "They are the same feature with different names"
+      },
+      {
+        "id": "c",
+        "text": "Multi-AZ scales reads; read replicas provide failover"
+      },
+      {
+        "id": "d",
+        "text": "Both are only for backups"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "databases-q02",
+    "topic": "databases",
+    "lesson": "amazon-dynamodb-essentials",
+    "type": "single-choice",
+    "prompt": "Which best describes Amazon DynamoDB?",
+    "explanation": "DynamoDB is a serverless NoSQL database (key-value and document) with single-digit-millisecond latency and automatic scaling; you model tables around access patterns and there are no joins.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A serverless NoSQL key-value/document store with single-digit-ms latency, designed around access patterns"
+      },
+      {
+        "id": "b",
+        "text": "A managed relational database with joins and SQL"
+      },
+      {
+        "id": "c",
+        "text": "A virtual server you patch yourself"
+      },
+      {
+        "id": "d",
+        "text": "An object storage service"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "databases-q03",
+    "topic": "databases",
+    "lesson": "choosing-rds-vs-dynamodb",
+    "type": "single-choice",
+    "prompt": "When should you choose a relational database (RDS) over DynamoDB?",
+    "explanation": "Relational engines fit structured, related data needing joins, flexible queries, and transactions. DynamoDB fits simple key-based access at large scale.",
+    "options": [
+      {
+        "id": "a",
+        "text": "When you need joins, ad-hoc queries, and ACID transactions across related tables"
+      },
+      {
+        "id": "b",
+        "text": "When you want to avoid managing capacity at massive scale"
+      },
+      {
+        "id": "c",
+        "text": "When you only ever look up items by a single key"
+      },
+      {
+        "id": "d",
+        "text": "Never — DynamoDB is always better"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "databases-q04",
+    "topic": "databases",
+    "lesson": "amazon-rds-architecture",
+    "type": "multiple-choice",
+    "prompt": "Which tasks does a managed database like RDS handle for you? Select all that apply.",
+    "explanation": "RDS manages patching, backups, and failover. You still design the data model and control access — that stays your responsibility.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Patching the database engine and OS"
+      },
+      {
+        "id": "b",
+        "text": "Automated backups"
+      },
+      {
+        "id": "c",
+        "text": "Automatic failover with Multi-AZ"
+      },
+      {
+        "id": "d",
+        "text": "Designing your data model and access rules"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "databases-q05",
+    "topic": "databases",
+    "lesson": "amazon-dynamodb-essentials",
+    "type": "fill-blank",
+    "prompt": "In DynamoDB, each item is identified by a primary key consisting of a ____ key (and an optional sort key).",
+    "explanation": "A DynamoDB primary key is a partition key, optionally combined with a sort key; you design tables around how you'll query by these keys.",
+    "answer": [
+      "partition",
+      "Partition"
+    ]
+  },
+  {
+    "id": "databases-q06",
+    "topic": "databases",
+    "lesson": "amazon-rds-architecture",
+    "type": "single-choice",
+    "prompt": "Do you get operating-system access to an Amazon RDS instance?",
+    "explanation": "RDS is a managed service: AWS runs the host and engine, so there's no OS access — a trade-off for AWS handling patching and maintenance.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, full SSH access like EC2"
+      },
+      {
+        "id": "b",
+        "text": "No — RDS is managed, so you interact through the database, not the OS"
+      },
+      {
+        "id": "c",
+        "text": "Only on weekends"
+      },
+      {
+        "id": "d",
+        "text": "Only for MySQL"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "serverless-q01",
+    "topic": "serverless",
+    "lesson": "serverless-computing-principles",
+    "type": "single-choice",
+    "prompt": "What does 'serverless' actually mean?",
+    "explanation": "Serverless means you don't provision, manage, or patch servers; AWS runs and scales them and bills you by use. Servers still exist — you just don't manage them.",
+    "options": [
+      {
+        "id": "a",
+        "text": "There are literally no servers involved"
+      },
+      {
+        "id": "b",
+        "text": "You don't provision or manage servers — the provider runs and scales them, billed by use"
+      },
+      {
+        "id": "c",
+        "text": "Your code runs on your own laptop"
+      },
+      {
+        "id": "d",
+        "text": "Servers are free of charge"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "serverless-q02",
+    "topic": "serverless",
+    "lesson": "lambda-configuration-and-limits",
+    "type": "single-choice",
+    "prompt": "What is AWS Lambda's maximum execution time for a single invocation?",
+    "explanation": "A Lambda invocation can run at most 15 minutes. Longer or heavy sustained work belongs on containers/EC2 or must be split into steps.",
+    "options": [
+      {
+        "id": "a",
+        "text": "60 seconds"
+      },
+      {
+        "id": "b",
+        "text": "15 minutes"
+      },
+      {
+        "id": "c",
+        "text": "1 hour"
+      },
+      {
+        "id": "d",
+        "text": "There is no limit"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "serverless-q03",
+    "topic": "serverless",
+    "lesson": "lambda-execution-and-lifecycle",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Lambda are correct? Select all that apply.",
+    "explanation": "Lambda is event-driven, stateless, and billed by requests + duration with nothing charged when idle. It does NOT reliably retain in-memory state between invocations.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is event-driven — invoked by triggers like S3 uploads or API Gateway requests"
+      },
+      {
+        "id": "b",
+        "text": "It is stateless, so state must live in external stores"
+      },
+      {
+        "id": "c",
+        "text": "You are billed by requests plus duration, and idle functions cost nothing"
+      },
+      {
+        "id": "d",
+        "text": "It keeps data in memory reliably between invocations"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "serverless-q04",
+    "topic": "serverless",
+    "lesson": "serverless-computing-principles",
+    "type": "single-choice",
+    "prompt": "Which workload is a POOR fit for Lambda?",
+    "explanation": "A 40-minute continuous job exceeds Lambda's 15-minute limit; it should run on containers/EC2 or be decomposed into steps. The others are short, event-driven tasks that fit Lambda.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Generating a thumbnail when an image is uploaded"
+      },
+      {
+        "id": "b",
+        "text": "A 40-minute continuous batch job in a single invocation"
+      },
+      {
+        "id": "c",
+        "text": "Handling an occasional API request"
+      },
+      {
+        "id": "d",
+        "text": "Reacting to a queue message"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "serverless-q05",
+    "topic": "serverless",
+    "lesson": "cold-starts-and-concurrency",
+    "type": "fill-blank",
+    "prompt": "The startup latency when a new Lambda execution environment must initialize is called a ____ start.",
+    "explanation": "A cold start is the extra latency to initialize a fresh execution environment after idle or when scaling; provisioned concurrency keeps environments warm to avoid it.",
+    "answer": [
+      "cold",
+      "Cold"
+    ]
+  },
+  {
+    "id": "serverless-q06",
+    "topic": "serverless",
+    "lesson": "lambda-triggers-and-invocations",
+    "type": "match-pair",
+    "prompt": "Match each service to its role in a serverless application.",
+    "explanation": "API Gateway is the HTTP front door, Lambda holds the logic, DynamoDB stores data, and the execution role gives the function least-privilege permissions.",
+    "pairs": [
+      {
+        "left": "API Gateway",
+        "right": "Exposes an HTTP API that invokes the backend"
+      },
+      {
+        "left": "Lambda",
+        "right": "Runs the application logic on demand"
+      },
+      {
+        "left": "DynamoDB",
+        "right": "Stores the data, serverless"
+      },
+      {
+        "left": "IAM execution role",
+        "right": "Grants the function its permissions"
+      }
+    ]
+  },
+  {
+    "id": "observability-and-iac-q01",
+    "topic": "observability-and-iac",
+    "lesson": "aws-cloudtrail-auditing",
+    "type": "single-choice",
+    "prompt": "What is the key difference between CloudWatch and CloudTrail?",
+    "explanation": "CloudWatch is monitoring (metrics, alarms, logs) answering 'what is happening?'; CloudTrail records API calls answering 'who did what, when?' for audit.",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudWatch tells you what is happening (metrics/health); CloudTrail records who did what (API audit)"
+      },
+      {
+        "id": "b",
+        "text": "They are the same service"
+      },
+      {
+        "id": "c",
+        "text": "CloudWatch is for audit; CloudTrail is for metrics"
+      },
+      {
+        "id": "d",
+        "text": "CloudWatch stores data in S3; CloudTrail does not store anything"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "observability-and-iac-q02",
+    "topic": "observability-and-iac",
+    "lesson": "cloudwatch-alarms-and-notifications",
+    "type": "single-choice",
+    "prompt": "What does a CloudWatch alarm do when a metric crosses its threshold?",
+    "explanation": "An alarm watches a metric against a threshold, moves between OK/ALARM/INSUFFICIENT_DATA, and can trigger actions such as SNS notifications or scaling.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing — it only stores the value"
+      },
+      {
+        "id": "b",
+        "text": "It changes state (e.g., to ALARM) and can trigger actions like an SNS notification or Auto Scaling"
+      },
+      {
+        "id": "c",
+        "text": "It deletes the resource"
+      },
+      {
+        "id": "d",
+        "text": "It creates a new AWS account"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "observability-and-iac-q03",
+    "topic": "observability-and-iac",
+    "lesson": "aws-cloudtrail-auditing",
+    "type": "single-choice",
+    "prompt": "Where would you look to find WHO deleted an AWS resource and when?",
+    "explanation": "CloudTrail records the API call, the IAM identity that made it, and the timestamp — the audit trail for who did what.",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudWatch metrics"
+      },
+      {
+        "id": "b",
+        "text": "CloudTrail"
+      },
+      {
+        "id": "c",
+        "text": "The EC2 dashboard"
+      },
+      {
+        "id": "d",
+        "text": "The billing console only"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "observability-and-iac-q04",
+    "topic": "observability-and-iac",
+    "lesson": "cloudwatch-metrics-and-dashboards",
+    "type": "multiple-choice",
+    "prompt": "Which are components of CloudWatch? Select all that apply.",
+    "explanation": "CloudWatch provides metrics, alarms, logs, and dashboards. The audit record of API calls is CloudTrail, a separate service.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Metrics"
+      },
+      {
+        "id": "b",
+        "text": "Alarms"
+      },
+      {
+        "id": "c",
+        "text": "Logs"
+      },
+      {
+        "id": "d",
+        "text": "A record of every API call for audit"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "observability-and-iac-q05",
+    "topic": "observability-and-iac",
+    "lesson": "cloudwatch-alarms-and-notifications",
+    "type": "fill-blank",
+    "prompt": "A CloudWatch alarm can be in the states OK, INSUFFICIENT_DATA, or ____.",
+    "explanation": "An alarm's states are OK, ALARM, and INSUFFICIENT_DATA; entering ALARM can trigger its configured actions.",
+    "answer": [
+      "ALARM",
+      "alarm",
+      "Alarm"
+    ]
+  },
+  {
+    "id": "observability-and-iac-q06",
+    "topic": "observability-and-iac",
+    "lesson": "cloudwatch-logs-and-insights",
+    "type": "match-pair",
+    "prompt": "Match each need to the right service.",
+    "explanation": "CloudWatch alarms alert on metrics, CloudTrail audits API calls, CloudWatch Logs stores/queries logs, and AWS Config tracks configuration and compliance.",
+    "pairs": [
+      {
+        "left": "Alert when latency is high",
+        "right": "CloudWatch alarm"
+      },
+      {
+        "left": "Audit who changed a policy",
+        "right": "CloudTrail"
+      },
+      {
+        "left": "Search application log lines",
+        "right": "CloudWatch Logs"
+      },
+      {
+        "left": "Track resource config over time",
+        "right": "AWS Config"
+      }
+    ]
+  },
+  {
+    "id": "observability-and-iac-q07",
+    "topic": "observability-and-iac",
+    "lesson": "cloudformation-stacks-and-changesets",
+    "type": "single-choice",
+    "prompt": "What is a CloudFormation stack?",
+    "explanation": "A stack is the collection of resources CloudFormation provisions from a template and manages together — create, update, and delete apply to the whole stack.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The deployed set of resources created from a template, managed as a single unit"
+      },
+      {
+        "id": "b",
+        "text": "A single EC2 instance"
+      },
+      {
+        "id": "c",
+        "text": "A billing report"
+      },
+      {
+        "id": "d",
+        "text": "A type of load balancer"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "observability-and-iac-q08",
+    "topic": "observability-and-iac",
+    "lesson": "iac-principles-and-benefits",
+    "type": "multiple-choice",
+    "prompt": "Which are benefits of Infrastructure as Code? Select all that apply.",
+    "explanation": "IaC gives repeatability, version control, and easy rebuilds. It does not remove permission requirements — deployments still act under IAM.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Repeatable, identical environments"
+      },
+      {
+        "id": "b",
+        "text": "Version-controlled, reviewable changes"
+      },
+      {
+        "id": "c",
+        "text": "Easier disaster recovery by rebuilding from the template"
+      },
+      {
+        "id": "d",
+        "text": "It removes the need for any AWS permissions"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "observability-and-iac-q09",
+    "topic": "observability-and-iac",
+    "lesson": "cloudformation-stacks-and-changesets",
+    "type": "single-choice",
+    "prompt": "What does a change set let you do?",
+    "explanation": "A change set previews the effects of an update — including risky replacements — so you can confirm before applying.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Preview exactly what a stack update will add, modify, or replace before applying it"
+      },
+      {
+        "id": "b",
+        "text": "Automatically delete the stack"
+      },
+      {
+        "id": "c",
+        "text": "Bypass IAM checks"
+      },
+      {
+        "id": "d",
+        "text": "Convert YAML to a database"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "observability-and-iac-q10",
+    "topic": "observability-and-iac",
+    "lesson": "cloudformation-templates",
+    "type": "fill-blank",
+    "prompt": "CloudFormation templates are written in YAML or ____ (the other supported format).",
+    "explanation": "CloudFormation templates can be authored in YAML or JSON; both declaratively describe the desired resources.",
+    "answer": [
+      "JSON",
+      "json"
+    ]
+  },
+  {
+    "id": "observability-and-iac-q11",
+    "topic": "observability-and-iac",
+    "lesson": "cloudformation-templates",
+    "type": "single-choice",
+    "prompt": "You deployed via CloudFormation, then someone edited a resource by hand in the Console. What is this called, and how do you detect it?",
+    "explanation": "Manual changes to IaC-managed resources cause drift; CloudFormation's drift detection reports where the real state differs from the template.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A change set; detected by rollback"
+      },
+      {
+        "id": "b",
+        "text": "Drift; detected by drift detection"
+      },
+      {
+        "id": "c",
+        "text": "A stack policy; detected by CloudTrail only"
+      },
+      {
+        "id": "d",
+        "text": "It is impossible to change resources by hand"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "observability-and-iac-q12",
+    "topic": "observability-and-iac",
+    "lesson": "comparing-iac-tools",
+    "type": "single-choice",
+    "prompt": "How does the AWS CDK relate to CloudFormation?",
+    "explanation": "The CDK lets you define infrastructure in languages like TypeScript or Python and generates CloudFormation templates, running on the same engine.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is unrelated to CloudFormation"
+      },
+      {
+        "id": "b",
+        "text": "You write infrastructure in a real programming language and it synthesizes CloudFormation underneath"
+      },
+      {
+        "id": "c",
+        "text": "It replaces CloudFormation with a database"
+      },
+      {
+        "id": "d",
+        "text": "It only works with Terraform"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "integration-and-edge-q01",
+    "topic": "integration-and-edge",
+    "lesson": "cloudfront-cdn-and-caching",
+    "type": "single-choice",
+    "prompt": "How does a CDN like Amazon CloudFront reduce latency?",
+    "explanation": "CloudFront caches content at edge locations worldwide, so requests are served from a location near the user, cutting latency and offloading the origin.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It caches content at edge locations near users, serving from a nearby site instead of the origin"
+      },
+      {
+        "id": "b",
+        "text": "It makes the origin server's CPU faster"
+      },
+      {
+        "id": "c",
+        "text": "It compresses the internet"
+      },
+      {
+        "id": "d",
+        "text": "It stores data only in one Region"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "integration-and-edge-q02",
+    "topic": "integration-and-edge",
+    "lesson": "route-53-hosted-zones-and-records",
+    "type": "single-choice",
+    "prompt": "You want the zone apex (example.com) to point at a CloudFront distribution. What do you use?",
+    "explanation": "CNAMEs can't sit at the zone apex; a Route 53 alias record points the apex directly at AWS resources like CloudFront or a load balancer, at no per-query cost.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A CNAME record"
+      },
+      {
+        "id": "b",
+        "text": "A Route 53 alias record"
+      },
+      {
+        "id": "c",
+        "text": "An MX record"
+      },
+      {
+        "id": "d",
+        "text": "A TXT record"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "integration-and-edge-q03",
+    "topic": "integration-and-edge",
+    "lesson": "route-53-routing-policies",
+    "type": "match-pair",
+    "prompt": "Match each Route 53 routing policy to its purpose.",
+    "explanation": "Latency routing optimizes speed, weighted splits traffic, failover provides HA/DR with health checks, and geolocation routes by where the user is.",
+    "pairs": [
+      {
+        "left": "Latency-based",
+        "right": "Send users to the lowest-latency Region"
+      },
+      {
+        "left": "Weighted",
+        "right": "Split traffic by percentage"
+      },
+      {
+        "left": "Failover",
+        "right": "Switch to a secondary when a health check fails"
+      },
+      {
+        "left": "Geolocation",
+        "right": "Route by the user's location"
+      }
+    ]
+  },
+  {
+    "id": "integration-and-edge-q04",
+    "topic": "integration-and-edge",
+    "lesson": "cloudfront-cdn-and-caching",
+    "type": "fill-blank",
+    "prompt": "CloudFront caches content at ____ locations around the world to serve users nearby.",
+    "explanation": "Edge locations are the globally distributed sites where CloudFront caches and serves content close to users.",
+    "answer": [
+      "edge",
+      "Edge"
+    ]
+  },
+  {
+    "id": "integration-and-edge-q05",
+    "topic": "integration-and-edge",
+    "lesson": "cloudfront-cdn-and-caching",
+    "type": "single-choice",
+    "prompt": "After a deploy, users still see old content through CloudFront. Why, and what fixes it?",
+    "explanation": "Caching is why a CDN is fast, but stale objects persist until TTL expires; an invalidation (or versioned asset names) forces the new content.",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudFront is broken; recreate the distribution"
+      },
+      {
+        "id": "b",
+        "text": "Cached objects are served until their TTL; create an invalidation or use versioned filenames"
+      },
+      {
+        "id": "c",
+        "text": "Route 53 caches the whole website permanently"
+      },
+      {
+        "id": "d",
+        "text": "You must switch Regions"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "integration-and-edge-q06",
+    "topic": "integration-and-edge",
+    "lesson": "cloudfront-security-and-certificates",
+    "type": "multiple-choice",
+    "prompt": "Which can serve as a CloudFront origin? Select all that apply.",
+    "explanation": "CloudFront can fetch from S3, an ALB/EC2, or any HTTP origin. A CloudWatch alarm is monitoring, not a content origin.",
+    "options": [
+      {
+        "id": "a",
+        "text": "An S3 bucket"
+      },
+      {
+        "id": "b",
+        "text": "An Application Load Balancer / EC2"
+      },
+      {
+        "id": "c",
+        "text": "Any HTTP server"
+      },
+      {
+        "id": "d",
+        "text": "A CloudWatch alarm"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "integration-and-edge-q07",
+    "topic": "integration-and-edge",
+    "lesson": "amazon-sqs-queues",
+    "type": "single-choice",
+    "prompt": "In Amazon SQS, how many consumers process each message?",
+    "explanation": "SQS is a point-to-point queue: each message is delivered to and processed by a single consumer, then deleted.",
+    "options": [
+      {
+        "id": "a",
+        "text": "One — SQS is point-to-point"
+      },
+      {
+        "id": "b",
+        "text": "Every subscriber gets a copy"
+      },
+      {
+        "id": "c",
+        "text": "Exactly three"
+      },
+      {
+        "id": "d",
+        "text": "None — messages are only stored"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "integration-and-edge-q08",
+    "topic": "integration-and-edge",
+    "lesson": "amazon-sns-pubsub",
+    "type": "single-choice",
+    "prompt": "You need one event to reach three independent services. Which service fits best?",
+    "explanation": "SNS publishes to a topic and pushes a copy to every subscriber (fan-out), commonly to a separate SQS queue per service. A single SQS queue would deliver the message to only one consumer.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A single SQS standard queue"
+      },
+      {
+        "id": "b",
+        "text": "Amazon SNS (pub/sub fan-out), often to a queue per service"
+      },
+      {
+        "id": "c",
+        "text": "A single EC2 instance"
+      },
+      {
+        "id": "d",
+        "text": "An EBS volume"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "integration-and-edge-q09",
+    "topic": "integration-and-edge",
+    "lesson": "amazon-sqs-queues",
+    "type": "single-choice",
+    "prompt": "What is the difference between an SQS standard queue and a FIFO queue?",
+    "explanation": "Standard queues maximize throughput with at-least-once delivery and best-effort ordering; FIFO queues guarantee ordering and exactly-once processing but with lower throughput.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Standard has strict ordering; FIFO is unordered"
+      },
+      {
+        "id": "b",
+        "text": "Standard offers high throughput with at-least-once/best-effort order; FIFO guarantees strict order and exactly-once at lower throughput"
+      },
+      {
+        "id": "c",
+        "text": "They are identical"
+      },
+      {
+        "id": "d",
+        "text": "FIFO cannot store messages"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "integration-and-edge-q10",
+    "topic": "integration-and-edge",
+    "lesson": "loosely-coupled-architectures",
+    "type": "multiple-choice",
+    "prompt": "Which are benefits of decoupling components with messaging? Select all that apply.",
+    "explanation": "Decoupling adds resilience (work waits), independent scaling, and buffering. It does not remove IAM requirements.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Work waits in the queue if a consumer is temporarily down"
+      },
+      {
+        "id": "b",
+        "text": "Producers and consumers can scale independently"
+      },
+      {
+        "id": "c",
+        "text": "Traffic spikes are buffered"
+      },
+      {
+        "id": "d",
+        "text": "It removes the need for any IAM permissions"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "integration-and-edge-q11",
+    "topic": "integration-and-edge",
+    "lesson": "amazon-sqs-queues",
+    "type": "fill-blank",
+    "prompt": "Messages that repeatedly fail processing can be automatically moved to a ____-letter queue for inspection.",
+    "explanation": "A dead-letter queue (DLQ) isolates messages that fail repeatedly so they can be examined instead of retrying forever or being lost.",
+    "answer": [
+      "dead",
+      "Dead",
+      "dead-letter",
+      "DLQ"
+    ]
+  },
+  {
+    "id": "integration-and-edge-q12",
+    "topic": "integration-and-edge",
+    "lesson": "amazon-eventbridge-event-bus",
+    "type": "match-pair",
+    "prompt": "Match each messaging service to what it's for.",
+    "explanation": "SQS buffers point-to-point, SNS fans out pub/sub, EventBridge routes events by rules, and a DLQ isolates failing messages.",
+    "pairs": [
+      {
+        "left": "SQS",
+        "right": "Buffer work for one consumer (point-to-point)"
+      },
+      {
+        "left": "SNS",
+        "right": "Broadcast one message to many subscribers"
+      },
+      {
+        "left": "EventBridge",
+        "right": "Route events to targets by content rules"
+      },
+      {
+        "left": "Dead-letter queue",
+        "right": "Hold messages that repeatedly fail"
+      }
+    ]
+  },
+  {
+    "id": "scaling-and-resilience-q07",
+    "topic": "scaling-and-resilience",
+    "lesson": "rto-and-rpo-metrics",
+    "type": "single-choice",
+    "prompt": "What is the difference between RTO and RPO?",
+    "explanation": "RTO (Recovery Time Objective) is how long recovery may take; RPO (Recovery Point Objective) is how much data loss is acceptable, measured as time since the last usable copy.",
+    "options": [
+      {
+        "id": "a",
+        "text": "RTO is the maximum acceptable downtime; RPO is the maximum acceptable data loss (in time)"
+      },
+      {
+        "id": "b",
+        "text": "RTO is data loss; RPO is downtime"
+      },
+      {
+        "id": "c",
+        "text": "They are the same measurement"
+      },
+      {
+        "id": "d",
+        "text": "Both measure cost"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "scaling-and-resilience-q08",
+    "topic": "scaling-and-resilience",
+    "lesson": "disaster-recovery-strategies",
+    "type": "ordering",
+    "prompt": "Order the four DR strategies from cheapest/slowest to costliest/fastest recovery.",
+    "explanation": "Cost and readiness rise from Backup & Restore (cheapest, slowest) through Pilot Light and Warm Standby to Multi-Site Active/Active (costliest, near-zero RTO/RPO).",
+    "items": [
+      {
+        "id": "backup",
+        "text": "Backup & Restore"
+      },
+      {
+        "id": "pilot",
+        "text": "Pilot Light"
+      },
+      {
+        "id": "warm",
+        "text": "Warm Standby"
+      },
+      {
+        "id": "active",
+        "text": "Multi-Site Active/Active"
+      }
+    ],
+    "answer": [
+      "backup",
+      "pilot",
+      "warm",
+      "active"
+    ]
+  },
+  {
+    "id": "scaling-and-resilience-q09",
+    "topic": "scaling-and-resilience",
+    "lesson": "ha-fault-tolerance-redundancy",
+    "type": "single-choice",
+    "prompt": "How is high availability usually achieved on AWS?",
+    "explanation": "HA removes single points of failure by spreading across multiple AZs behind a load balancer, with auto scaling and Multi-AZ databases and health checks.",
+    "options": [
+      {
+        "id": "a",
+        "text": "By running everything in a single Availability Zone"
+      },
+      {
+        "id": "b",
+        "text": "By spreading across multiple AZs with load balancing, auto scaling, and Multi-AZ databases"
+      },
+      {
+        "id": "c",
+        "text": "By using a larger single server"
+      },
+      {
+        "id": "d",
+        "text": "By disabling health checks"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "scaling-and-resilience-q10",
+    "topic": "scaling-and-resilience",
+    "lesson": "multi-az-resilience-patterns",
+    "type": "single-choice",
+    "prompt": "Why is Multi-AZ within one Region NOT enough to protect against a Region-wide outage?",
+    "explanation": "HA across AZs handles failures inside one Region. A Region-wide disaster requires disaster recovery that spans Regions (replication, failover).",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is enough — Multi-AZ covers Region failures too"
+      },
+      {
+        "id": "b",
+        "text": "Multi-AZ covers failures within a Region; a whole-Region event needs a cross-Region DR strategy"
+      },
+      {
+        "id": "c",
+        "text": "Regions never fail"
+      },
+      {
+        "id": "d",
+        "text": "Multi-AZ only works for storage"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "scaling-and-resilience-q11",
+    "topic": "scaling-and-resilience",
+    "lesson": "ha-fault-tolerance-redundancy",
+    "type": "fill-blank",
+    "prompt": "Having more than one of a component so the loss of one doesn't stop the system is called ____.",
+    "explanation": "Redundancy — multiple copies of a component — is the foundation of high availability and removing single points of failure.",
+    "answer": [
+      "redundancy",
+      "Redundancy"
+    ]
+  },
+  {
+    "id": "scaling-and-resilience-q12",
+    "topic": "scaling-and-resilience",
+    "lesson": "disaster-recovery-strategies",
+    "type": "single-choice",
+    "prompt": "A workload needs near-zero downtime and near-zero data loss across Regions, cost aside. Which DR strategy fits?",
+    "explanation": "Multi-Site Active/Active runs full production in multiple Regions simultaneously, giving near-zero RTO/RPO at the highest cost — appropriate when downtime and data loss must be minimal.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Backup & Restore"
+      },
+      {
+        "id": "b",
+        "text": "Pilot Light"
+      },
+      {
+        "id": "c",
+        "text": "Multi-Site Active/Active"
+      },
+      {
+        "id": "d",
+        "text": "No DR at all"
+      }
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "production-architecture-q01",
+    "topic": "production-architecture",
+    "lesson": "defense-in-depth-on-aws",
+    "type": "single-choice",
+    "prompt": "What is defense in depth?",
+    "explanation": "Defense in depth layers network, identity, data, and detection controls so a single failure isn't catastrophic.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Layering multiple independent controls so that if one fails, others still protect you"
+      },
+      {
+        "id": "b",
+        "text": "Relying on a single strong firewall"
+      },
+      {
+        "id": "c",
+        "text": "Encrypting data only once"
+      },
+      {
+        "id": "d",
+        "text": "Giving every user admin access"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "production-architecture-q02",
+    "topic": "production-architecture",
+    "lesson": "defense-in-depth-on-aws",
+    "type": "single-choice",
+    "prompt": "Why is encrypting data at rest not sufficient on its own?",
+    "explanation": "At-rest and in-transit encryption are separate protections. Data on disk can be encrypted while it's still exposed on the wire without TLS — you need both.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It also encrypts data in transit automatically"
+      },
+      {
+        "id": "b",
+        "text": "It protects stored data but not data moving over the network, which needs TLS/HTTPS"
+      },
+      {
+        "id": "c",
+        "text": "At-rest encryption is never useful"
+      },
+      {
+        "id": "d",
+        "text": "It makes the data public"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "production-architecture-q03",
+    "topic": "production-architecture",
+    "lesson": "aws-kms-and-envelope-encryption",
+    "type": "single-choice",
+    "prompt": "In AWS KMS envelope encryption, what happens to the plaintext key material?",
+    "explanation": "With envelope encryption, data is encrypted by a data key that KMS itself encrypts; the plaintext KMS key material never leaves KMS, and CloudTrail records every use.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is emailed to you"
+      },
+      {
+        "id": "b",
+        "text": "It never leaves KMS; KMS encrypts/decrypts data keys and logs every use"
+      },
+      {
+        "id": "c",
+        "text": "It is stored in the S3 object's metadata"
+      },
+      {
+        "id": "d",
+        "text": "It is printed in CloudWatch logs"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "production-architecture-q04",
+    "topic": "production-architecture",
+    "lesson": "secrets-manager-vs-parameter-store",
+    "type": "single-choice",
+    "prompt": "What is the advantage of AWS Secrets Manager over hardcoding a database password?",
+    "explanation": "Secrets Manager keeps the secret out of the repo, delivers it at runtime through IAM, and can rotate it on a schedule so a copied credential soon expires.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It stores the secret outside code, serves it at runtime via IAM, and can rotate it automatically"
+      },
+      {
+        "id": "b",
+        "text": "It makes the password public for convenience"
+      },
+      {
+        "id": "c",
+        "text": "It deletes the database"
+      },
+      {
+        "id": "d",
+        "text": "It has no benefit"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "production-architecture-q05",
+    "topic": "production-architecture",
+    "lesson": "security-services-guardduty-waf-shield",
+    "type": "match-pair",
+    "prompt": "Match each detection/protection service to its purpose.",
+    "explanation": "GuardDuty detects threats, WAF is a web application firewall, Shield defends against DDoS, and Macie finds sensitive data in S3.",
+    "pairs": [
+      {
+        "left": "Amazon GuardDuty",
+        "right": "Threat detection from analyzing logs"
+      },
+      {
+        "left": "AWS WAF",
+        "right": "Filter web requests (SQLi, XSS)"
+      },
+      {
+        "left": "AWS Shield",
+        "right": "DDoS protection"
+      },
+      {
+        "left": "Amazon Macie",
+        "right": "Discover sensitive data in S3"
+      }
+    ]
+  },
+  {
+    "id": "production-architecture-q06",
+    "topic": "production-architecture",
+    "lesson": "defense-in-depth-on-aws",
+    "type": "fill-blank",
+    "prompt": "Data moving over the network should be protected in transit using ____ (the common encryption protocol for the web).",
+    "explanation": "TLS (used by HTTPS) encrypts data in transit; pair it with encryption at rest for end-to-end protection.",
+    "answer": [
+      "TLS",
+      "tls",
+      "HTTPS",
+      "https",
+      "SSL"
+    ]
+  },
+  {
+    "id": "production-architecture-q07",
+    "topic": "production-architecture",
+    "lesson": "the-six-pillars-of-architecture",
+    "type": "single-choice",
+    "prompt": "How many pillars does the AWS Well-Architected Framework have?",
+    "explanation": "There are six pillars. Sustainability was added in 2021, bringing the count from five to six.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Four"
+      },
+      {
+        "id": "b",
+        "text": "Five"
+      },
+      {
+        "id": "c",
+        "text": "Six"
+      },
+      {
+        "id": "d",
+        "text": "Ten"
+      }
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "production-architecture-q08",
+    "topic": "production-architecture",
+    "lesson": "the-six-pillars-of-architecture",
+    "type": "multiple-choice",
+    "prompt": "Which of these are pillars of the Well-Architected Framework? Select all that apply.",
+    "explanation": "Security, Reliability, and Sustainability are three of the six pillars (with Operational Excellence, Performance Efficiency, and Cost Optimization). Marketing is not a pillar.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Security"
+      },
+      {
+        "id": "b",
+        "text": "Reliability"
+      },
+      {
+        "id": "c",
+        "text": "Sustainability"
+      },
+      {
+        "id": "d",
+        "text": "Marketing"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "production-architecture-q09",
+    "topic": "production-architecture",
+    "lesson": "the-six-pillars-of-architecture",
+    "type": "single-choice",
+    "prompt": "Which pillar was added most recently, and is often forgotten?",
+    "explanation": "Sustainability was added in 2021, taking the framework from five to six pillars, and is the one people most often overlook.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Security"
+      },
+      {
+        "id": "b",
+        "text": "Sustainability (added in 2021)"
+      },
+      {
+        "id": "c",
+        "text": "Reliability"
+      },
+      {
+        "id": "d",
+        "text": "Cost Optimization"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "production-architecture-q10",
+    "topic": "production-architecture",
+    "lesson": "architectural-trade-offs",
+    "type": "single-choice",
+    "prompt": "Does 'well-architected' mean maximizing every pillar?",
+    "explanation": "The pillars can pull against each other (e.g., reliability vs cost). Being well-architected means choosing deliberate trade-offs that fit business priorities, not maxing one.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes — always maximize all six"
+      },
+      {
+        "id": "b",
+        "text": "No — it means making deliberate trade-offs between pillars aligned to business priorities"
+      },
+      {
+        "id": "c",
+        "text": "Yes, but only Security"
+      },
+      {
+        "id": "d",
+        "text": "No — pillars never conflict"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "production-architecture-q11",
+    "topic": "production-architecture",
+    "lesson": "well-architected-framework-overview",
+    "type": "match-pair",
+    "prompt": "Match each pillar to a representative concern.",
+    "explanation": "Each pillar has a focus: operations/improvement, protecting assets, correct and resilient operation, and getting the most value per dollar.",
+    "pairs": [
+      {
+        "left": "Operational Excellence",
+        "right": "Monitoring and continuous improvement"
+      },
+      {
+        "left": "Security",
+        "right": "Least privilege and encryption"
+      },
+      {
+        "left": "Reliability",
+        "right": "Recovering from failure and scaling correctly"
+      },
+      {
+        "left": "Cost Optimization",
+        "right": "Right-sizing and avoiding unnecessary spend"
+      }
+    ]
+  },
+  {
+    "id": "production-architecture-q12",
+    "topic": "production-architecture",
+    "lesson": "well-architected-framework-overview",
+    "type": "fill-blank",
+    "prompt": "A general design principle of the framework is to stop guessing ____ and instead scale with demand.",
+    "explanation": "\"Stop guessing capacity\" is a core design principle — scale elastically with demand rather than over-provisioning fixed capacity.",
+    "answer": [
+      "capacity",
+      "Capacity"
+    ]
+  },
+  {
+    "id": "production-architecture-q13",
+    "topic": "production-architecture",
+    "lesson": "aws-pricing-fundamentals",
+    "type": "single-choice",
+    "prompt": "Which direction of data transfer usually costs money?",
+    "explanation": "Inbound data transfer is generally free, while outbound to the internet and cross-Region (and some cross-AZ) transfer cost money — a common surprise on bills.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inbound data transfer from the internet"
+      },
+      {
+        "id": "b",
+        "text": "Outbound data transfer to the internet and cross-Region transfer"
+      },
+      {
+        "id": "c",
+        "text": "No data transfer ever costs money"
+      },
+      {
+        "id": "d",
+        "text": "Only transfer within a single instance"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "production-architecture-q14",
+    "topic": "production-architecture",
+    "lesson": "cost-optimization-levers",
+    "type": "single-choice",
+    "prompt": "What is right-sizing?",
+    "explanation": "Right-sizing matches resources to real usage (guided by CloudWatch and Compute Optimizer). Oversized, under-utilized resources are the most common waste.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Always choosing the largest instance to be safe"
+      },
+      {
+        "id": "b",
+        "text": "Matching a resource's size to its actual usage to cut waste"
+      },
+      {
+        "id": "c",
+        "text": "Deleting all resources"
+      },
+      {
+        "id": "d",
+        "text": "Buying a 3-year commitment immediately"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "production-architecture-q15",
+    "topic": "production-architecture",
+    "lesson": "cost-optimization-levers",
+    "type": "multiple-choice",
+    "prompt": "Which are effective cost-optimization levers? Select all that apply.",
+    "explanation": "Turning off idle resources, using the right purchasing options, and optimizing storage all save money. Unattached EBS volumes and idle Elastic IPs still bill — clean them up.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn off idle non-production environments outside business hours"
+      },
+      {
+        "id": "b",
+        "text": "Use Savings Plans for steady load and Spot for interruptible work"
+      },
+      {
+        "id": "c",
+        "text": "Move cold data to cheaper S3 storage classes via lifecycle rules"
+      },
+      {
+        "id": "d",
+        "text": "Leave unattached EBS volumes and idle Elastic IPs in place"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "production-architecture-q16",
+    "topic": "production-architecture",
+    "lesson": "cost-optimization-levers",
+    "type": "single-choice",
+    "prompt": "Why should you commit to Savings Plans or Reserved Instances only after understanding your usage?",
+    "explanation": "Savings Plans/RIs discount steady usage in exchange for a 1- or 3-year commitment. If usage isn't yet stable, you risk paying for capacity that no longer fits.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Commitments are free to cancel anytime"
+      },
+      {
+        "id": "b",
+        "text": "Commitments save money only for stable, predictable usage; committing too early risks locking in spend you can't use"
+      },
+      {
+        "id": "c",
+        "text": "They make resources slower"
+      },
+      {
+        "id": "d",
+        "text": "There is no reason to wait"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "production-architecture-q17",
+    "topic": "production-architecture",
+    "lesson": "aws-cost-tools",
+    "type": "fill-blank",
+    "prompt": "To attribute spend to specific teams or projects, you apply cost allocation ____ to your resources.",
+    "explanation": "Cost allocation tags (like team, env, or project) let you group and attribute spend in Cost Explorer and billing reports.",
+    "answer": [
+      "tags",
+      "Tags",
+      "tag"
+    ]
+  },
+  {
+    "id": "production-architecture-q18",
+    "topic": "production-architecture",
+    "lesson": "aws-cost-tools",
+    "type": "match-pair",
+    "prompt": "Match each cost tool to what it does.",
+    "explanation": "Cost Explorer analyzes and forecasts, Budgets alerts, Compute Optimizer recommends right-sizing, and consolidated billing (via Organizations) pools usage for discounts.",
+    "pairs": [
+      {
+        "left": "Cost Explorer",
+        "right": "Visualize and forecast spend"
+      },
+      {
+        "left": "AWS Budgets",
+        "right": "Alert when cost/usage crosses a threshold"
+      },
+      {
+        "left": "Compute Optimizer",
+        "right": "Recommend right-sizing from utilization"
+      },
+      {
+        "left": "Consolidated billing",
+        "right": "Pool usage across accounts for volume discounts"
+      }
+    ]
+  },
+  {
+    "id": "production-architecture-q19",
+    "topic": "production-architecture",
+    "lesson": "containers-on-aws-and-ecr",
+    "type": "single-choice",
+    "prompt": "How does a container differ from a virtual machine?",
+    "explanation": "A VM virtualizes hardware and runs a full OS each; a container virtualizes the OS and shares the host kernel as an isolated process, making it lighter and faster to start.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A container shares the host OS kernel (lightweight); a VM runs its own full OS"
+      },
+      {
+        "id": "b",
+        "text": "A container runs its own full OS; a VM shares the host kernel"
+      },
+      {
+        "id": "c",
+        "text": "They are identical"
+      },
+      {
+        "id": "d",
+        "text": "A container cannot run applications"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "production-architecture-q20",
+    "topic": "production-architecture",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "single-choice",
+    "prompt": "What is AWS Fargate?",
+    "explanation": "Fargate runs containers serverlessly — no EC2 cluster to provision or patch — and works with both ECS and EKS.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A serverless compute engine that runs containers without you managing EC2 servers"
+      },
+      {
+        "id": "b",
+        "text": "A container image registry"
+      },
+      {
+        "id": "c",
+        "text": "A relational database"
+      },
+      {
+        "id": "d",
+        "text": "A DNS service"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "production-architecture-q21",
+    "topic": "production-architecture",
+    "lesson": "amazon-eks-kubernetes",
+    "type": "single-choice",
+    "prompt": "When should you choose Amazon EKS over Amazon ECS?",
+    "explanation": "ECS is simpler and AWS-native; EKS is managed Kubernetes with more complexity, chosen when you need the Kubernetes API, ecosystem, or cross-cloud portability.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Always — EKS is simpler"
+      },
+      {
+        "id": "b",
+        "text": "When you specifically need the Kubernetes standard, ecosystem, or portability"
+      },
+      {
+        "id": "c",
+        "text": "Only for storing images"
+      },
+      {
+        "id": "d",
+        "text": "Never — ECS can't run containers"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "production-architecture-q22",
+    "topic": "production-architecture",
+    "lesson": "containers-on-aws-and-ecr",
+    "type": "match-pair",
+    "prompt": "Match each AWS service to its role with containers.",
+    "explanation": "ECR stores images, ECS is the AWS-native orchestrator, EKS is managed Kubernetes, and Fargate provides serverless compute for containers.",
+    "pairs": [
+      {
+        "left": "Amazon ECR",
+        "right": "Store and version container images"
+      },
+      {
+        "left": "Amazon ECS",
+        "right": "AWS-native container orchestrator"
+      },
+      {
+        "left": "Amazon EKS",
+        "right": "Managed Kubernetes"
+      },
+      {
+        "left": "AWS Fargate",
+        "right": "Run containers without managing servers"
+      }
+    ]
+  },
+  {
+    "id": "production-architecture-q23",
+    "topic": "production-architecture",
+    "lesson": "containers-on-aws-and-ecr",
+    "type": "fill-blank",
+    "prompt": "Managing many containers across hosts — scheduling, scaling, and healing them — is called container ____.",
+    "explanation": "Orchestration handles scheduling, scaling, restarting, and networking many containers; ECS and EKS are orchestrators.",
+    "answer": [
+      "orchestration",
+      "Orchestration"
+    ]
+  },
+  {
+    "id": "production-architecture-q24",
+    "topic": "production-architecture",
+    "lesson": "compute-decision-matrix",
+    "type": "single-choice",
+    "prompt": "A small team needs a simple always-on microservice with minimal ops and no Kubernetes requirement. What's a sensible choice?",
+    "explanation": "ECS + Fargate runs the containerized service with no servers to manage and no Kubernetes complexity — the simplest fit when Kubernetes isn't required.",
+    "options": [
+      {
+        "id": "a",
+        "text": "ECS with the Fargate launch type"
+      },
+      {
+        "id": "b",
+        "text": "EKS with a self-managed cluster, because Kubernetes is popular"
+      },
+      {
+        "id": "c",
+        "text": "A single Lambda with a 40-minute timeout"
+      },
+      {
+        "id": "d",
+        "text": "Nothing — containers can't run services"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "production-architecture-q25",
+    "topic": "production-architecture",
+    "lesson": "three-tier-web-architecture",
+    "type": "ordering",
+    "prompt": "Order the components a dynamic web request passes through, from the user to the data.",
+    "explanation": "The request resolves DNS (Route 53), hits the CDN (CloudFront), reaches the load balancer (ALB), routes to a stateless app server (ASG), which reads/writes the private data tier.",
+    "items": [
+      {
+        "id": "route53",
+        "text": "Route 53 (DNS)"
+      },
+      {
+        "id": "cloudfront",
+        "text": "CloudFront (CDN/TLS/WAF)"
+      },
+      {
+        "id": "alb",
+        "text": "Application Load Balancer"
+      },
+      {
+        "id": "app",
+        "text": "App tier (Auto Scaling group)"
+      },
+      {
+        "id": "data",
+        "text": "Data tier (RDS/DynamoDB)"
+      }
+    ],
+    "answer": [
+      "route53",
+      "cloudfront",
+      "alb",
+      "app",
+      "data"
+    ]
+  },
+  {
+    "id": "production-architecture-q26",
+    "topic": "production-architecture",
+    "lesson": "three-tier-web-architecture",
+    "type": "single-choice",
+    "prompt": "Why must the application tier be stateless in this architecture?",
+    "explanation": "Stateless servers let the load balancer and Auto Scaling group route to, add, or replace any instance; session state lives in ElastiCache/DynamoDB instead of on a server.",
+    "options": [
+      {
+        "id": "a",
+        "text": "So any instance can serve any request and the Auto Scaling group can add or replace instances freely"
+      },
+      {
+        "id": "b",
+        "text": "Because AWS forbids storing any data"
+      },
+      {
+        "id": "c",
+        "text": "To make the servers run faster CPUs"
+      },
+      {
+        "id": "d",
+        "text": "It has no effect on the design"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "production-architecture-q27",
+    "topic": "production-architecture",
+    "lesson": "tracing-an-end-to-end-request",
+    "type": "single-choice",
+    "prompt": "How does the design survive an Availability Zone failure?",
+    "explanation": "Multi-AZ redundancy plus self-healing (ELB health checks, RDS Multi-AZ failover, ASG replacement) turns an AZ outage into a non-event.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It runs in a single AZ and simply restarts"
+      },
+      {
+        "id": "b",
+        "text": "It spans multiple AZs, so the ALB routes to healthy servers, RDS Multi-AZ fails over, and the ASG rebuilds capacity"
+      },
+      {
+        "id": "c",
+        "text": "It emails users to wait"
+      },
+      {
+        "id": "d",
+        "text": "It cannot survive an AZ failure"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "production-architecture-q28",
+    "topic": "production-architecture",
+    "lesson": "verifying-against-the-six-pillars",
+    "type": "match-pair",
+    "prompt": "Match each design choice to the Well-Architected pillar it best serves.",
+    "explanation": "IaC serves operational excellence, identity/encryption/secrets serve security, multi-AZ and self-healing serve reliability, and commitments/right-sizing serve cost optimization.",
+    "pairs": [
+      {
+        "left": "CloudFormation for all resources",
+        "right": "Operational Excellence"
+      },
+      {
+        "left": "IAM roles, KMS, Secrets Manager",
+        "right": "Security"
+      },
+      {
+        "left": "Multi-AZ, ELB + Auto Scaling",
+        "right": "Reliability"
+      },
+      {
+        "left": "Savings Plans and right-sizing",
+        "right": "Cost Optimization"
+      }
+    ]
+  },
+  {
+    "id": "production-architecture-q29",
+    "topic": "production-architecture",
+    "lesson": "tracing-an-end-to-end-request",
+    "type": "single-choice",
+    "prompt": "How is background work (like sending email) kept from slowing the user's request?",
+    "explanation": "Queuing async work to SQS/SNS and processing it with Lambda lets the request return immediately while the work happens in the background.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is decoupled onto SQS/SNS and processed asynchronously by Lambda"
+      },
+      {
+        "id": "b",
+        "text": "The user must wait for it to finish"
+      },
+      {
+        "id": "c",
+        "text": "It runs on the DNS server"
+      },
+      {
+        "id": "d",
+        "text": "It is skipped entirely"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "production-architecture-q30",
+    "topic": "production-architecture",
+    "lesson": "verifying-against-the-six-pillars",
+    "type": "multiple-choice",
+    "prompt": "What makes a design 'well-architected' rather than merely working? Select all that apply.",
+    "explanation": "Well-architected means deliberate choices across the pillars — reliability, security, operations, and cost. A single-AZ, hardcoded-secret, public-bucket design fails those pillars even if it runs.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Redundancy across multiple AZs for reliability"
+      },
+      {
+        "id": "b",
+        "text": "Security layers: least-privilege IAM, encryption, private subnets"
+      },
+      {
+        "id": "c",
+        "text": "Monitoring, IaC, and cost controls"
+      },
+      {
+        "id": "d",
+        "text": "A single instance with a hardcoded password and a public bucket"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "id": "networking-vpc-q07",
+    "topic": "networking-vpc",
+    "lesson": "vpc-peering-and-endpoints",
+    "type": "single-choice",
+    "prompt": "You peer VPC A with VPC B, and VPC B with VPC C. Can traffic flow directly between VPC A and VPC C across these peering connections?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No, VPC peering connections are not transitive; you must create a direct peering connection between VPC A and VPC C (or use AWS Transit Gateway)."
+      },
+      {
+        "id": "b",
+        "text": "Yes, VPC peering automatically routes traffic through intermediate VPCs."
+      },
+      {
+        "id": "c",
+        "text": "Yes, but only if both VPCs share the same CIDR block range."
+      },
+      {
+        "id": "d",
+        "text": "No, because VPC peering only works within the same AWS account."
+      }
+    ],
+    "answer": "a",
+    "explanation": "VPC peering connections are strictly point-to-point and non-transitive. If VPC A needs to talk to VPC C, you must either peer A and C directly or connect both to an AWS Transit Gateway hub."
+  },
+  {
+    "id": "networking-vpc-q08",
+    "topic": "networking-vpc",
+    "lesson": "vpc-peering-and-endpoints",
+    "type": "multiple-choice",
+    "prompt": "Which two AWS services support Gateway VPC Endpoints (configured via route tables without charging hourly gateway fees)? Select both.",
+    "options": [
+      {
+        "id": "s3",
+        "text": "Amazon S3"
+      },
+      {
+        "id": "dynamodb",
+        "text": "Amazon DynamoDB"
+      },
+      {
+        "id": "sqs",
+        "text": "Amazon SQS"
+      },
+      {
+        "id": "secretsmanager",
+        "text": "AWS Secrets Manager"
+      }
+    ],
+    "answer": [
+      "s3",
+      "dynamodb"
+    ],
+    "explanation": "Gateway VPC Endpoints are free route-table-based endpoints available exclusively for Amazon S3 and Amazon DynamoDB. Other services use Interface VPC Endpoints (AWS PrivateLink), which create Elastic Network Interfaces (ENIs) with private IP addresses and incur hourly plus data processing charges."
+  },
+  {
+    "id": "networking-vpc-q09",
+    "topic": "networking-vpc",
+    "lesson": "vpc-flow-logs-and-troubleshooting",
+    "type": "single-choice",
+    "prompt": "Which of the following does VPC Flow Logs NOT capture?",
+    "options": [
+      {
+        "id": "packet-content",
+        "text": "The application payload / packet content of network requests"
+      },
+      {
+        "id": "source-ip",
+        "text": "Source IP address and destination IP address"
+      },
+      {
+        "id": "action",
+        "text": "Accept or Reject action by security groups or NACLs"
+      },
+      {
+        "id": "bytes",
+        "text": "Number of packets and bytes transferred"
+      }
+    ],
+    "answer": "packet-content",
+    "explanation": "VPC Flow Logs records network flow metadata (5-tuple: source/dest IP, source/dest port, protocol, packets, bytes, action ACCEPT/REJECT, timestamps). It does not perform deep packet inspection or record packet contents."
+  },
+  {
+    "id": "networking-vpc-q10",
+    "topic": "networking-vpc",
+    "lesson": "vpc-architecture-and-cidrs",
+    "type": "fill-blank",
+    "prompt": "AWS reserves ____ IP addresses in every VPC subnet for network routing, DNS, and future reservation.",
+    "answer": [
+      "5",
+      "five"
+    ],
+    "explanation": "In every subnet, AWS reserves 5 IP addresses (e.g. .0 for network, .1 for VPC router, .2 for AWS DNS, .3 for future AWS reservation, and the last address .255 for network broadcast)."
+  },
+  {
+    "id": "databases-q07",
+    "topic": "databases",
+    "lesson": "amazon-aurora-storage",
+    "type": "single-choice",
+    "prompt": "How does Amazon Aurora replicate database storage across Availability Zones by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Aurora maintains 6 copies of data distributed across 3 Availability Zones."
+      },
+      {
+        "id": "b",
+        "text": "Aurora maintains 2 copies in 1 Availability Zone with nightly snapshots."
+      },
+      {
+        "id": "c",
+        "text": "Aurora replicates across 2 Availability Zones using standard EBS volume mirrors."
+      },
+      {
+        "id": "d",
+        "text": "Aurora relies on the customer to configure multi-region S3 bucket replication."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Amazon Aurora features a purpose-built distributed storage engine that writes 6 copies of data across 3 Availability Zones (2 copies per AZ), requiring a write quorum of 4 of 6 and a read quorum of 3 of 6 for extreme durability and availability."
+  },
+  {
+    "id": "databases-q08",
+    "topic": "databases",
+    "lesson": "amazon-dynamodb-essentials",
+    "type": "single-choice",
+    "prompt": "Why is Query generally preferred over Scan in Amazon DynamoDB production applications?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Query directly seeks partition key items with predictable low latency and consumes minimal RCUs, whereas Scan reads every single item in the entire table."
+      },
+      {
+        "id": "b",
+        "text": "Scan cannot return items that have sort keys."
+      },
+      {
+        "id": "c",
+        "text": "Query can only be executed by AWS administrators."
+      },
+      {
+        "id": "d",
+        "text": "Scan is restricted to reading a maximum of 10 items per day."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Query searches items using a partition key (and optional sort key condition) with predictable O(1) latency. Scan examines every single item across the whole table and filters afterward, which is slow, expensive, and quickly exhausts read capacity units (RCUs)."
+  },
+  {
+    "id": "databases-q09",
+    "topic": "databases",
+    "lesson": "rds-multi-az-vs-read-replicas",
+    "type": "single-choice",
+    "prompt": "Can an Amazon RDS Read Replica be promoted to an independent read/write standalone database?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, read replicas can be manually promoted to become standalone read/write databases."
+      },
+      {
+        "id": "b",
+        "text": "No, read replicas are strictly read-only and can never be modified or promoted."
+      },
+      {
+        "id": "c",
+        "text": "Yes, but only if the primary database has been completely terminated first."
+      },
+      {
+        "id": "d",
+        "text": "No, only Multi-AZ standby instances can become read/write instances."
+      }
+    ],
+    "answer": "a",
+    "explanation": "An RDS Read Replica can be promoted to an independent standalone read/write database at any time. This is useful for disaster recovery scenarios or for testing schema changes against realistic production data."
+  },
+  {
+    "id": "databases-q10",
+    "topic": "databases",
+    "lesson": "amazon-dynamodb-essentials",
+    "type": "multiple-choice",
+    "prompt": "Which statements accurately describe Global Secondary Indexes (GSIs) in DynamoDB? Select all that apply.",
+    "options": [
+      {
+        "id": "diff-pk",
+        "text": "A GSI can have a partition key and sort key different from the base table."
+      },
+      {
+        "id": "anytime",
+        "text": "A GSI can be created or deleted at any time after table creation."
+      },
+      {
+        "id": "same-pk-only",
+        "text": "A GSI must share the exact same partition key as the base table."
+      },
+      {
+        "id": "creation-only",
+        "text": "A GSI can only be defined when the table is first created."
+      }
+    ],
+    "answer": [
+      "diff-pk",
+      "anytime"
+    ],
+    "explanation": "Unlike Local Secondary Indexes (LSIs) which must share the base table partition key and can only be defined at table creation, Global Secondary Indexes (GSIs) can define a completely different partition and sort key, and can be added or removed anytime on an active table."
+  },
+  {
+    "id": "serverless-q07",
+    "topic": "serverless",
+    "lesson": "cold-starts-and-concurrency",
+    "type": "single-choice",
+    "prompt": "How can you virtually eliminate cold starts for latency-critical AWS Lambda functions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enable Provisioned Concurrency, which keeps initialized execution environments warm and ready to respond instantly."
+      },
+      {
+        "id": "b",
+        "text": "Increase function memory to the maximum 10,240 MB."
+      },
+      {
+        "id": "c",
+        "text": "Set reserved concurrency to zero."
+      },
+      {
+        "id": "d",
+        "text": "Schedule a CloudWatch ping rule every 5 minutes."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Provisioned Concurrency pre-warms a configured number of execution environments (loading runtime code and running initialization routines) so requests execute with double-digit millisecond latency without cold start delays."
+  },
+  {
+    "id": "serverless-q08",
+    "topic": "serverless",
+    "lesson": "lambda-permissions-and-execution-roles",
+    "type": "single-choice",
+    "prompt": "What IAM identity must be assigned to an AWS Lambda function so it has permission to write logs to CloudWatch and access other AWS services?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An IAM Execution Role assumed by the Lambda service on the function's behalf"
+      },
+      {
+        "id": "b",
+        "text": "An IAM User with hardcoded access keys stored in environment variables"
+      },
+      {
+        "id": "c",
+        "text": "An IAM Group with administrator permissions"
+      },
+      {
+        "id": "d",
+        "text": "A Root account credential token"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Every Lambda function requires an IAM Execution Role with an sts:AssumeRole trust policy for lambda.amazonaws.com. This role defines what AWS services (like CloudWatch Logs, DynamoDB, or S3) the code is authorized to access."
+  },
+  {
+    "id": "serverless-q09",
+    "topic": "serverless",
+    "lesson": "lambda-triggers-and-invocations",
+    "type": "multiple-choice",
+    "prompt": "For which stream- or queue-based AWS services does AWS Lambda use an Event Source Mapping to poll for records on your behalf? Select all that apply.",
+    "options": [
+      {
+        "id": "sqs",
+        "text": "Amazon SQS"
+      },
+      {
+        "id": "kinesis",
+        "text": "Amazon Kinesis Data Streams"
+      },
+      {
+        "id": "dynamodb-streams",
+        "text": "Amazon DynamoDB Streams"
+      },
+      {
+        "id": "s3",
+        "text": "Amazon S3 bucket notifications"
+      }
+    ],
+    "answer": [
+      "sqs",
+      "kinesis",
+      "dynamodb-streams"
+    ],
+    "explanation": "Lambda uses an internal Event Source Mapping to poll pull-based event sources like Amazon SQS, Amazon Kinesis, and DynamoDB Streams. S3 bucket notifications and SNS invoke Lambda asynchronously/push-based, not via event source mapping polling."
+  },
+  {
+    "id": "serverless-q10",
+    "topic": "serverless",
+    "lesson": "serverless-computing-principles",
+    "type": "single-choice",
+    "prompt": "Why should AWS Lambda functions be designed to be completely stateless between invocations?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because execution environments are ephemeral; subsequent invocations may run on different container instances or after existing ones are recycled."
+      },
+      {
+        "id": "b",
+        "text": "Because Lambda does not have any local temporary disk storage."
+      },
+      {
+        "id": "c",
+        "text": "Because Lambda only supports read-only programming languages."
+      },
+      {
+        "id": "d",
+        "text": "Because the AWS network prevents Lambda from communicating with external databases."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Lambda execution environments are ephemeral and auto-scaled across fleet servers. Any persistent state (user sessions, uploaded files, order records) must be saved in external persistent stores like DynamoDB, RDS, or S3."
+  }
+]

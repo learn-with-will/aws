@@ -1,0 +1,266 @@
+[
+  {
+    "id": "lesson-01",
+    "slug": "what-is-aws-and-cloud",
+    "title": "What Is AWS and Cloud Computing?",
+    "lessons": [
+      "cloud-computing-essentials",
+      "iaas-paas-saas",
+      "capex-to-opex",
+      "cloud-deployment-models"
+    ]
+  },
+  {
+    "id": "lesson-02",
+    "slug": "aws-global-infrastructure",
+    "title": "AWS Global Infrastructure",
+    "lessons": [
+      "regions-and-availability-zones",
+      "edge-locations-and-points-of-presence",
+      "global-vs-regional-services",
+      "choosing-an-aws-region"
+    ]
+  },
+  {
+    "id": "lesson-03",
+    "slug": "aws-accounts-and-free-tier",
+    "title": "AWS Accounts, Free Tier, and Billing",
+    "lessons": [
+      "aws-account-and-root-user",
+      "aws-free-tier",
+      "aws-budgets-and-billing-alarms"
+    ]
+  },
+  {
+    "id": "lesson-04",
+    "slug": "shared-responsibility-model",
+    "title": "The Shared Responsibility Model",
+    "lessons": [
+      "shared-responsibility-model",
+      "shared-responsibility-by-service",
+      "shared-controls-and-compliance"
+    ]
+  },
+  {
+    "id": "lesson-05",
+    "slug": "iam-fundamentals",
+    "title": "IAM Fundamentals",
+    "lessons": [
+      "iam-identities",
+      "iam-policies-and-json",
+      "iam-least-privilege",
+      "iam-roles-and-sts"
+    ]
+  },
+  {
+    "id": "lesson-06",
+    "slug": "interacting-with-aws",
+    "title": "Interacting with AWS: Console, CLI, and SDKs",
+    "lessons": [
+      "aws-management-console-and-cloudshell",
+      "aws-cli-fundamentals",
+      "aws-sdks-and-programmatic-access"
+    ]
+  },
+  {
+    "id": "lesson-07",
+    "slug": "ec2-fundamentals",
+    "title": "Amazon EC2 Fundamentals",
+    "lessons": [
+      "ec2-virtual-servers",
+      "ec2-instance-types",
+      "amis-and-bootstrapping",
+      "ec2-key-pairs-and-connecting"
+    ]
+  },
+  {
+    "id": "lesson-08",
+    "slug": "s3-fundamentals",
+    "title": "Amazon S3 Fundamentals",
+    "lessons": [
+      "s3-buckets-and-objects",
+      "s3-durability-and-consistency",
+      "s3-security-and-block-public-access",
+      "s3-basic-operations-cli"
+    ]
+  },
+  {
+    "id": "lesson-09",
+    "slug": "vpc-and-networking",
+    "title": "VPC and Networking Fundamentals",
+    "lessons": [
+      "vpc-architecture-and-cidrs",
+      "subnets-public-and-private",
+      "internet-and-nat-gateways",
+      "security-groups-vs-nacls",
+      "vpc-peering-and-endpoints",
+      "vpc-flow-logs-and-troubleshooting"
+    ]
+  },
+  {
+    "id": "lesson-10",
+    "slug": "ec2-in-depth",
+    "title": "EC2 in Depth: Storage, Images, and Pricing",
+    "lessons": [
+      "ebs-vs-instance-store",
+      "ebs-volume-types-and-snapshots",
+      "ec2-instance-profiles-and-metadata",
+      "ec2-pricing-models"
+    ]
+  },
+  {
+    "id": "lesson-11",
+    "slug": "load-balancing-and-auto-scaling",
+    "title": "Load Balancing and Auto Scaling",
+    "lessons": [
+      "elastic-load-balancing",
+      "target-groups-and-health-checks",
+      "auto-scaling-groups",
+      "asg-scaling-policies"
+    ]
+  },
+  {
+    "id": "lesson-12",
+    "slug": "s3-in-depth",
+    "title": "S3 in Depth: Storage Classes, Versioning, and Security",
+    "lessons": [
+      "s3-storage-classes",
+      "s3-lifecycle-management",
+      "s3-versioning-and-object-lock",
+      "s3-bucket-policies-and-cors"
+    ]
+  },
+  {
+    "id": "lesson-13",
+    "slug": "databases-on-aws",
+    "title": "Databases on AWS: RDS and DynamoDB",
+    "lessons": [
+      "managed-databases-overview",
+      "amazon-rds-architecture",
+      "rds-multi-az-vs-read-replicas",
+      "amazon-aurora-storage",
+      "amazon-dynamodb-essentials",
+      "choosing-rds-vs-dynamodb"
+    ]
+  },
+  {
+    "id": "lesson-14",
+    "slug": "lambda-and-serverless",
+    "title": "AWS Lambda and Serverless",
+    "lessons": [
+      "serverless-computing-principles",
+      "lambda-execution-and-lifecycle",
+      "lambda-configuration-and-limits",
+      "lambda-triggers-and-invocations",
+      "lambda-permissions-and-execution-roles",
+      "cold-starts-and-concurrency"
+    ]
+  },
+  {
+    "id": "lesson-15",
+    "slug": "monitoring-with-cloudwatch",
+    "title": "Monitoring with CloudWatch and CloudTrail",
+    "lessons": [
+      "cloudwatch-metrics-and-dashboards",
+      "cloudwatch-alarms-and-notifications",
+      "cloudwatch-logs-and-insights",
+      "aws-cloudtrail-auditing"
+    ]
+  },
+  {
+    "id": "lesson-16",
+    "slug": "infrastructure-as-code",
+    "title": "Infrastructure as Code with CloudFormation",
+    "lessons": [
+      "iac-principles-and-benefits",
+      "cloudformation-templates",
+      "cloudformation-stacks-and-changesets",
+      "comparing-iac-tools"
+    ]
+  },
+  {
+    "id": "lesson-17",
+    "slug": "dns-and-content-delivery",
+    "title": "DNS and Content Delivery: Route 53 and CloudFront",
+    "lessons": [
+      "route-53-hosted-zones-and-records",
+      "route-53-routing-policies",
+      "cloudfront-cdn-and-caching",
+      "cloudfront-security-and-certificates"
+    ]
+  },
+  {
+    "id": "lesson-18",
+    "slug": "decoupling-with-messaging",
+    "title": "Decoupling with SQS, SNS, and EventBridge",
+    "lessons": [
+      "loosely-coupled-architectures",
+      "amazon-sqs-queues",
+      "amazon-sns-pubsub",
+      "amazon-eventbridge-event-bus"
+    ]
+  },
+  {
+    "id": "lesson-19",
+    "slug": "high-availability-and-dr",
+    "title": "High Availability, Fault Tolerance, and DR",
+    "lessons": [
+      "ha-fault-tolerance-redundancy",
+      "multi-az-resilience-patterns",
+      "rto-and-rpo-metrics",
+      "disaster-recovery-strategies"
+    ]
+  },
+  {
+    "id": "lesson-20",
+    "slug": "security-in-depth",
+    "title": "Security in Depth: KMS, Secrets, and Encryption",
+    "lessons": [
+      "defense-in-depth-on-aws",
+      "aws-kms-and-envelope-encryption",
+      "secrets-manager-vs-parameter-store",
+      "security-services-guardduty-waf-shield"
+    ]
+  },
+  {
+    "id": "lesson-21",
+    "slug": "well-architected-framework",
+    "title": "The AWS Well-Architected Framework",
+    "lessons": [
+      "well-architected-framework-overview",
+      "the-six-pillars-of-architecture",
+      "architectural-trade-offs"
+    ]
+  },
+  {
+    "id": "lesson-22",
+    "slug": "cost-optimization",
+    "title": "Cost Optimization on AWS",
+    "lessons": [
+      "aws-pricing-fundamentals",
+      "cost-optimization-levers",
+      "aws-cost-tools"
+    ]
+  },
+  {
+    "id": "lesson-23",
+    "slug": "containers-on-aws",
+    "title": "Containers on AWS: ECS, EKS, and Fargate",
+    "lessons": [
+      "containers-on-aws-and-ecr",
+      "amazon-ecs-and-fargate",
+      "amazon-eks-kubernetes",
+      "compute-decision-matrix"
+    ]
+  },
+  {
+    "id": "lesson-24",
+    "slug": "capstone-well-architected-web-app",
+    "title": "Capstone: Architecting a Well-Architected Web Application",
+    "lessons": [
+      "three-tier-web-architecture",
+      "tracing-an-end-to-end-request",
+      "verifying-against-the-six-pillars"
+    ]
+  }
+]

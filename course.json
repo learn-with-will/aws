@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/learn-with-will/course-shell/main/course.schema.json",
+  "id": "aws",
+  "name": "AWS Learn",
+  "subject": "Amazon Web Services",
+  "description": "Learn Amazon Web Services in five-minute bites: cloud fundamentals, IAM, EC2, S3, VPC networking, databases, serverless, and production architecture.",
+  "brand": {
+    "color": "#b45f00",
+    "scale": {
+      "50": "#fff8ed",
+      "100": "#ffefd4",
+      "200": "#fed9a8",
+      "300": "#fdba74",
+      "400": "#ffa63d",
+      "500": "#ff9900",
+      "600": "#b45f00",
+      "700": "#8f4c07",
+      "800": "#743e0f",
+      "900": "#613514",
+      "950": "#371c06"
+    },
+    "gradient": [
+      "#8a4b08",
+      "#ff9900",
+      "#f5a623"
+    ],
+    "gradientDark": [
+      "#b45f00",
+      "#ff9900",
+      "#f5a623"
+    ]
+  },
+  "home": {
+    "badge": "AWS Core Services & Production Architecture",
+    "headline": [
+      "Master Amazon Web Services in ",
+      "five-minute bites",
+      "."
+    ],
+    "searchExamples": [
+      "EC2",
+      "S3",
+      "VPC"
+    ],
+    "featuredLesson": "cloud-computing-essentials",
+    "featuredCode": {
+      "lang": "bash",
+      "code": "# Launch a secured EC2 instance with user data\naws ec2 run-instances \\\n  --image-id ami-0c55b159cbfafe1f0 \\\n  --instance-type t4g.micro \\\n  --key-name prod-key \\\n  --security-group-ids sg-0123456789abcdef0 \\\n  --subnet-id subnet-0123456789abcdef0 \\\n  --user-data file://bootstrap.sh"
+    },
+    "quizPreview": {
+      "topic": "cloud-foundations",
+      "prompt": "Under the AWS Shared Responsibility Model, which security task is always the customer's responsibility?",
+      "options": [
+        "Patching the physical hypervisor hardware",
+        "Disposing of decommissioned storage drives",
+        "Configuring IAM policies and user access controls",
+        "Securing the physical perimeter of the data center"
+      ],
+      "selected": 2
+    }
+  },
+  "codeLanguages": [
+    "bash",
+    "json",
+    "yaml",
+    "python"
+  ]
+}

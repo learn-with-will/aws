@@ -1,0 +1,68 @@
+[
+  {
+    "id": "cloud-foundations",
+    "title": "Cloud Concepts & Infrastructure",
+    "blurb": "Understand on-demand cloud computing, CapEx versus OpEx, AWS Regions, Availability Zones, accounts, billing alarms, and the AWS CLI.",
+    "order": 1
+  },
+  {
+    "id": "security-and-iam",
+    "title": "Identity, Access & Shared Responsibility",
+    "blurb": "Master the Shared Responsibility Model, IAM identities, JSON policy evaluation, least privilege, and temporary credentials via STS.",
+    "order": 2
+  },
+  {
+    "id": "compute-ec2",
+    "title": "Amazon EC2 & Virtual Servers",
+    "blurb": "Launch and manage EC2 virtual instances, select instance families, bootstrap with user data, configure EBS volumes, and evaluate pricing models.",
+    "order": 3
+  },
+  {
+    "id": "storage-s3",
+    "title": "Amazon S3 & Object Storage",
+    "blurb": "Store unlimited data in Amazon S3, understand 11 nines durability, configure Block Public Access, tier storage classes, and enforce lifecycle rules.",
+    "order": 4
+  },
+  {
+    "id": "networking-vpc",
+    "title": "Amazon VPC & Cloud Networking",
+    "blurb": "Design isolated cloud networks with CIDR blocks, public and private subnets, route tables, internet gateways, NAT gateways, and security groups.",
+    "order": 5
+  },
+  {
+    "id": "scaling-and-resilience",
+    "title": "Elasticity, Load Balancing & High Availability",
+    "blurb": "Distribute incoming traffic with Application Load Balancers, scale dynamically with Auto Scaling groups, and design multi-AZ disaster recovery.",
+    "order": 6
+  },
+  {
+    "id": "databases",
+    "title": "Relational & NoSQL Databases",
+    "blurb": "Run managed databases on AWS: deploy Multi-AZ Amazon RDS and Aurora clusters, and build single-digit millisecond NoSQL apps with DynamoDB.",
+    "order": 7
+  },
+  {
+    "id": "serverless",
+    "title": "AWS Lambda & Serverless Compute",
+    "blurb": "Execute event-driven code without provisioning servers, configure execution timeouts and memory, handle event sources, and optimize cold starts.",
+    "order": 8
+  },
+  {
+    "id": "observability-and-iac",
+    "title": "Monitoring, Auditing & CloudFormation",
+    "blurb": "Collect operational metrics with CloudWatch, audit API activity with CloudTrail, and provision repeatable infrastructure with CloudFormation.",
+    "order": 9
+  },
+  {
+    "id": "integration-and-edge",
+    "title": "Messaging, Event Buses & Content Delivery",
+    "blurb": "Decouple microservices using SQS queues, SNS pub/sub topics, EventBridge event buses, Route 53 DNS routing, and CloudFront edge caching.",
+    "order": 10
+  },
+  {
+    "id": "production-architecture",
+    "title": "Well-Architected Systems, Containers & Cost",
+    "blurb": "Harden workloads with KMS envelope encryption, implement the six Well-Architected pillars, orchestrate containers on ECS and EKS, and optimize cost.",
+    "order": 11
+  }
+]
