@@ -13,9 +13,9 @@ _What the cloud is, the ways to use it, and why a small business would._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 1.1 | **Cloud computing** | `cloud-computing` | Concept | The café's back-office server and what goes wrong (it dies at lunch, the holiday rush, buying hardware up front); renting computing over the internet; on-demand, pay-as-you-go, elasticity; CapEx vs. OpEx; why the cloud isn't automatically cheaper. | `cloud-computing-essentials`, `capex-to-opex` | L1 | ⬜ |
-| 1.2 | **Cloud service models** | `cloud-service-models` | Concept | IaaS, PaaS and SaaS through one question: who looks after what? Serverless as the far end; where the café's ordering app could run. | `iaas-paas-saas` | L1 | ⬜ |
-| 1.3 | **Cloud deployment models** | `cloud-deployment-models` | Concept | Public, private, hybrid and multicloud; when each makes sense; which one the café is choosing. | `cloud-deployment-models` | L1 | ⬜ |
+| 1.1 | **Cloud computing** | `cloud-computing` | Concept | The café's back-office server and what goes wrong (it dies at lunch, the holiday rush, buying hardware up front); renting computing over the internet; on-demand, pay-as-you-go, elasticity; CapEx vs. OpEx; why the cloud isn't automatically cheaper. | `cloud-computing-essentials`, `capex-to-opex` | L1 | ✅ |
+| 1.2 | **Cloud service models** | `cloud-service-models` | Concept | IaaS, PaaS and SaaS through one question: who looks after what? Serverless as the far end; where the café's ordering app could run. | `iaas-paas-saas` | L1 | ✅ |
+| 1.3 | **Cloud deployment models** | `cloud-deployment-models` | Concept | Public, private, hybrid and multicloud; when each makes sense; which one the café is choosing. | `cloud-deployment-models` | L1 | ✅ |
 
 ### 2. AWS
 
@@ -23,11 +23,11 @@ _What AWS is, your own account, a safe everyday sign-in, the console and the CLI
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 2.1 | **Amazon Web Services** | `amazon-web-services` | Concept | What AWS is (Regions of data centers, a global network, many services behind one API); the main service groups; the six advantages of cloud computing from AWS's own overview; everything is an API call. | *(new)* | L1 | ⬜ |
-| 2.2 | **AWS accounts** | `aws-accounts` | How-to | Signing up; the account as the boundary for resources, bills and access; the root user and why it stays locked away (MFA, no access keys); the free plan vs. the paid plan (credits, six months, what the free plan blocks, upgrading) and the legacy Free Tier for older accounts. | `aws-account-and-root-user`, `aws-free-tier` | L3 | ⬜ |
-| 2.3 | **Administrative user** | `administrative-user` | How-to | An IAM user for yourself with console access, MFA and administrator rights through a group; signing in with the account's sign-in URL; why not root, and why not IAM Identity Center yet on a free-plan account (22.1). Only the steps here; chapter 4 explains users, groups and policies. | *(new)* | L3 | ⬜ |
-| 2.4 | **The AWS Management Console and CloudShell** | `aws-management-console` | How-to | A tour: the Region selector, search, Unified Settings, the service consoles, Billing and Cost Management; AWS CloudShell (a browser terminal that is already signed in); the mobile app in brief; when to click and when to script. | `aws-management-console-and-cloudshell` | L6 | ⬜ |
-| 2.5 | **The AWS CLI** | `aws-cli` | How-to | Install AWS CLI v2 (or use CloudShell); `aws login` with your console sign-in, no access keys; profiles; the shape of a command (service, operation, options); `--region`, `--output table`, `--query`, `help`; line breaks in Bash vs. PowerShell. | `aws-cli-fundamentals` | L6 | ⬜ |
+| 2.1 | **Amazon Web Services** | `amazon-web-services` | Concept | What AWS is (Regions of data centers, a global network, many services behind one API); the main service groups; the six advantages of cloud computing from AWS's own overview; everything is an API call. | *(new)* | L1 | ✅ |
+| 2.2 | **AWS accounts** | `aws-accounts` | How-to | Signing up; the account as the boundary for resources, bills and access; the root user and why it stays locked away (MFA, no access keys); the free plan vs. the paid plan (credits, six months, what the free plan blocks, upgrading) and the legacy Free Tier for older accounts. | `aws-account-and-root-user`, `aws-free-tier` | L3 | ✅ |
+| 2.3 | **Administrative user** | `administrative-user` | How-to | An IAM user for yourself with console access, MFA and administrator rights through a group; signing in with the account's sign-in URL; why not root, and why not IAM Identity Center yet on a free-plan account (22.1). Only the steps here; chapter 4 explains users, groups and policies. | *(new)* | L3 | ✅ |
+| 2.4 | **The AWS Management Console and CloudShell** | `aws-management-console` | How-to | A tour: the Region selector, search, Unified Settings, the service consoles, Billing and Cost Management; AWS CloudShell (a browser terminal that is already signed in); the mobile app in brief; when to click and when to script. | `aws-management-console-and-cloudshell` | L6 | ✅ |
+| 2.5 | **The AWS CLI** | `aws-cli` | How-to | Install AWS CLI v2 (or use CloudShell); `aws login` with your console sign-in, no access keys; profiles; the shape of a command (service, operation, options); `--region`, `--output table`, `--query`, `help`; line breaks in Bash vs. PowerShell. | `aws-cli-fundamentals` | L6 | ✅ |
 
 ### 3. Global infrastructure
 
@@ -35,9 +35,9 @@ _Regions, Availability Zones and edge locations: where your resources actually r
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 3.1 | **Regions** | `regions` | Concept | What a Region is; choosing one for the café (customers' distance, data rules, services offered, price); global vs. regional services (IAM, Route 53 and CloudFront vs. EC2, S3 data, RDS); Regions you must opt in to; the European Sovereign Cloud and GovCloud in brief. | `choosing-an-aws-region`, `global-vs-regional-services` | L2 | ⬜ |
-| 3.2 | **Availability Zones** | `availability-zones` | Concept | Separate data centers inside a Region; AZ names vs. AZ IDs; why the café runs in two zones; what happens when one zone fails (stepped diagram); data transfer between zones. | `regions-and-availability-zones` | L2 | ⬜ |
-| 3.3 | **Edge locations** | `edge-locations` | Concept | Points of presence for CloudFront and Route 53; Local Zones, Wavelength Zones and Outposts: AWS closer to users or inside your own building; which of them the café needs (one of them, later). | `edge-locations-and-points-of-presence` | L2 | ⬜ |
+| 3.1 | **Regions** | `regions` | Concept | What a Region is; choosing one for the café (customers' distance, data rules, services offered, price); global vs. regional services (IAM, Route 53 and CloudFront vs. EC2, S3 data, RDS); Regions you must opt in to; the European Sovereign Cloud and GovCloud in brief. | `choosing-an-aws-region`, `global-vs-regional-services` | L2 | ✅ |
+| 3.2 | **Availability Zones** | `availability-zones` | Concept | Separate data centers inside a Region; AZ names vs. AZ IDs; why the café runs in two zones; what happens when one zone fails (stepped diagram); data transfer between zones. | `regions-and-availability-zones` | L2 | ✅ |
+| 3.3 | **Edge locations** | `edge-locations` | Concept | Points of presence for CloudFront and Route 53; Local Zones, Wavelength Zones and Outposts: AWS closer to users or inside your own building; which of them the café needs (one of them, later). | `edge-locations-and-points-of-presence` | L2 | ✅ |
 
 ### 4. Identity and access
 
@@ -45,10 +45,10 @@ _Who looks after what, and how AWS decides who may do what: users, groups, polic
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 4.1 | **Shared responsibility model** | `shared-responsibility-model` | Concept | Security *of* the cloud vs. security *in* the cloud; how the line moves from EC2 to RDS to Lambda to S3; shared controls (patching, configuration, training); compliance reports in AWS Artifact. | `shared-responsibility-model`, `shared-responsibility-by-service`, `shared-controls-and-compliance` | L4 | ⬜ |
-| 4.2 | **IAM users and groups** | `iam-users-and-groups` | How-to | Principals; authentication vs. authorization; users, groups and the user from 2.3; a read-only group for the café's manager; why people should not get access keys; where IAM Identity Center fits. | `iam-identities` | L5 | ⬜ |
+| 4.1 | **Shared responsibility model** | `shared-responsibility-model` | Concept | Security *of* the cloud vs. security *in* the cloud; how the line moves from EC2 to RDS to Lambda to S3; shared controls (patching, configuration, training); compliance reports in AWS Artifact. | `shared-responsibility-model`, `shared-responsibility-by-service`, `shared-controls-and-compliance` | L4 | ✅ |
+| 4.2 | **IAM users and groups** | `iam-users-and-groups` | How-to | Principals; authentication vs. authorization; users, groups and the user from 2.3; a read-only group for the café's manager; why people should not get access keys; where IAM Identity Center fits. | `iam-identities` | L5 | ✅ |
 | 4.3 | **IAM policies** | `iam-policies` | Concept | A policy as JSON (Version, Statement, Effect, Action, Resource, Condition); AWS managed vs. customer managed vs. inline; identity-based vs. resource-based; how AWS decides: denied unless allowed, an explicit deny always wins. | `iam-policies-and-json` | L5 | ✅ |
-| 4.4 | **IAM roles** | `iam-roles` | Concept | Permissions without a person: a role, its trust policy and its permissions policy; temporary credentials from AWS STS; who assumes roles (EC2, Lambda, another account, GitHub); why roles replace stored keys. | `iam-roles-and-sts` | L5 | ⬜ |
+| 4.4 | **IAM roles** | `iam-roles` | Concept | Permissions without a person: a role, its trust policy and its permissions policy; temporary credentials from AWS STS; who assumes roles (EC2, Lambda, another account, GitHub); why roles replace stored keys. | `iam-roles-and-sts` | L5 | ✅ |
 
 ### 5. Costs
 
@@ -56,9 +56,9 @@ _What makes the bill, a budget that warns you, and the café's first page on AWS
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 5.1 | **AWS pricing** | `aws-pricing` | Concept | What decides the bill (time running, size, storage, requests, data leaving AWS, Region); free plan credits and always-free offers; estimating the café with the Pricing Calculator; AWS Support plans in brief (Developer and Business Support end on 1 January 2027). | `aws-pricing-fundamentals` | L22 | ⬜ |
-| 5.2 | **Budgets and billing alerts** | `budgets-and-billing-alerts` | How-to | Billing and Cost Management: Free Tier alerts, a monthly cost budget with e-mail alerts for the café, Cost Explorer by service and tag; a budget warns, it doesn't stop spending (budget actions in brief). | `aws-budgets-and-billing-alarms`, `aws-cost-tools` | L3, L22 | ⬜ |
-| 5.3 | **Project: the café's menu page on AWS** | `project-menu-page` | Project | A tagged S3 bucket in the course Region, static website hosting, a bucket policy for public reads, upload `index.html`, open the page, look at its cost, delete the bucket. (Chapter 20 makes the bucket private again behind CloudFront.) | *(new)* |  | ⬜ |
+| 5.1 | **AWS pricing** | `aws-pricing` | Concept | What decides the bill (time running, size, storage, requests, data leaving AWS, Region); free plan credits and always-free offers; estimating the café with the Pricing Calculator; AWS Support plans in brief (Developer and Business Support end on 1 January 2027). | `aws-pricing-fundamentals` | L22 | ✅ |
+| 5.2 | **Budgets and billing alerts** | `budgets-and-billing-alerts` | How-to | Billing and Cost Management: Free Tier alerts, a monthly cost budget with e-mail alerts for the café, Cost Explorer by service and tag; a budget warns, it doesn't stop spending (budget actions in brief). | `aws-budgets-and-billing-alarms`, `aws-cost-tools` | L3, L22 | ✅ |
+| 5.3 | **Project: the café's menu page on AWS** | `project-menu-page` | Project | A tagged S3 bucket in the course Region, static website hosting, a bucket policy for public reads, upload `index.html`, open the page, look at its cost, delete the bucket. (Chapter 20 makes the bucket private again behind CloudFront.) | *(new)* |  | ✅ |
 
 ## Track: Building on AWS (intermediate)
 
@@ -297,4 +297,4 @@ _The Well-Architected Framework, moving to the cloud, and the café in productio
 | L23 | `containers-on-aws` | containers-on-aws, amazon-ecr, amazon-ecs-and-fargate, amazon-eks, compute-options |
 | L24 | `capstone-well-architected-web-app` | project-cafe-in-production, aws-well-architected-framework, tracing |
 
-**24 chapters, 85 lessons**, 2 written.
+**24 chapters, 85 lessons**, 19 written.

@@ -8,9 +8,9 @@ account), and nothing invented.
 
 **Status: approved 2026-12-03 with every recommended decision in §7 (1b local lab, 2 IAM user +
 `aws login`, 3 EC2 + ALB + Auto Scaling and keep 8.5, 4 `eu-west-1`, 5 RDS for PostgreSQL, 6 85
-lessons, 7 CLF-C02 table, 8 Node.js + Bash, 9 Corner Café). Steps 0–2 done (see "Step 0
-results" below); outline approved; the two sample lessons (4.3 `iam-policies`, 6.2
-`ec2-instances`) wait for your review.** Work happens in
+lessons, 7 CLF-C02 table, 8 Node.js + Bash, 9 Corner Café). Steps 0–3 done (see "Step 0
+results" below): outline and samples approved, Track 1 (chapters 1–5, 18 lessons) written;
+waiting for the step-4 check-in.** Work happens in
 the worktree `aws-revamp` (branch `revamp/topics`); the live course and the local `aws/` checkout
 are untouched.
 
@@ -43,6 +43,11 @@ are untouched.
   On-Ramp too), Business Support+ from USD 29 a month; CLF-C02 domains 24/30/34/12 %; web functions
   launched in us-east-1, us-east-2, us-west-2, ap-northeast-1 and **eu-west-1** (AWS What's New
   post).
+- **Found while writing Track 1:** AWS now has **two sign-up paths**. "Sign up for AWS (new)"
+  (projects, Builder ID or social login, no root user, no console IAM users, no choice of Region,
+  spend limits) and "Sign up for AWS (advanced)" (the classic account). The course uses the
+  advanced path; 2.2 explains both. IAM user creation docs note the new experience can't create
+  IAM users with console access.
 - **Still to check, per chapter as it is written** (as in the Azure revamp): the rest of the list
   under "To check at step 0" in §5.
 

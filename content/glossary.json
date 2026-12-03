@@ -1,0 +1,935 @@
+[
+  {
+    "term": "abstracted service",
+    "aliases": [
+      "abstracted services"
+    ],
+    "definition": "A service such as Amazon S3 where AWS runs the infrastructure, operating system and platform, and you only use its endpoints.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "access key",
+    "aliases": [
+      "access keys"
+    ],
+    "definition": "A long-term credential, a key ID plus a secret, for the CLI and SDKs. This course never creates one for a person.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "account alias",
+    "aliases": [],
+    "definition": "A name that replaces the account ID in the IAM users' sign-in URL. It is public, not secret.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "account ID",
+    "aliases": [
+      "AWS account ID"
+    ],
+    "definition": "The 12-digit number that uniquely identifies an AWS account, as in 123456789012.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "AdministratorAccess",
+    "aliases": [],
+    "definition": "An AWS managed policy that allows every action on every resource.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "Amazon Web Services",
+    "aliases": [
+      "AWS"
+    ],
+    "definition": "Amazon's public cloud: many separate services for compute, storage, databases and more, rented on demand and paid for as you use them.",
+    "definedIn": "amazon-web-services"
+  },
+  {
+    "term": "API",
+    "aliases": [
+      "APIs"
+    ],
+    "definition": "Application programming interface: the operations a program can call. Every AWS service has one, and the console, CLI and SDKs all use it.",
+    "definedIn": "amazon-web-services"
+  },
+  {
+    "term": "ARN",
+    "aliases": [
+      "Amazon Resource Name"
+    ],
+    "definition": "Amazon Resource Name: the full name of an AWS resource, such as arn:aws:s3:::cafe-photos-7f3a.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "authentication",
+    "aliases": [],
+    "definition": "Checking who is making a request, by matching its credentials to a principal.",
+    "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "authorization",
+    "aliases": [],
+    "definition": "Deciding whether an authenticated principal may perform an action on a resource.",
+    "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "Availability Zone",
+    "aliases": [
+      "Availability Zones",
+      "AZ",
+      "AZs"
+    ],
+    "definition": "One or more data centers in a Region with independent power, cooling and networking, far enough from the other zones not to fail with them.",
+    "definedIn": "availability-zones"
+  },
+  {
+    "term": "AWS account",
+    "aliases": [
+      "account",
+      "accounts"
+    ],
+    "definition": "A container for AWS resources and their bill, and a security boundary around them. Each has a 12-digit account ID.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "AWS Artifact",
+    "aliases": [
+      "Artifact"
+    ],
+    "definition": "A console page for downloading AWS's security and compliance reports, such as ISO certifications and SOC reports.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "AWS Billing and Cost Management",
+    "aliases": [
+      "Billing console",
+      "Billing and Cost Management"
+    ],
+    "definition": "The console area for bills, payments, credits, budgets, Cost Explorer and cost allocation tags.",
+    "definedIn": "aws-management-console"
+  },
+  {
+    "term": "AWS Budgets",
+    "aliases": [],
+    "definition": "The service that tracks costs or usage against amounts you set and sends alerts by email or Amazon SNS.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "AWS CLI",
+    "aliases": [
+      "AWS Command Line Interface",
+      "CLI"
+    ],
+    "definition": "AWS's open-source command-line tool, run as aws, that calls the same APIs as the console.",
+    "definedIn": "aws-cli"
+  },
+  {
+    "term": "AWS CloudShell",
+    "aliases": [
+      "CloudShell"
+    ],
+    "definition": "A browser-based terminal opened from the console, already signed in, with the AWS CLI installed and 1 GB of persistent home directory per Region.",
+    "definedIn": "aws-management-console"
+  },
+  {
+    "term": "AWS Cost Explorer",
+    "aliases": [
+      "Cost Explorer"
+    ],
+    "definition": "A tool for viewing and analysing costs and usage by service, time or tag. The console is free; API requests are charged.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "AWS credits",
+    "aliases": [
+      "credits"
+    ],
+    "definition": "An amount AWS applies to your bill; new accounts receive USD 100 at sign-up and can earn up to USD 100 more.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "AWS European Sovereign Cloud",
+    "aliases": [
+      "European Sovereign Cloud"
+    ],
+    "definition": "A separate AWS cloud for the EU, in its own partition, generally available since January 2026.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "AWS GovCloud (US)",
+    "aliases": [
+      "GovCloud"
+    ],
+    "definition": "Isolated AWS Regions for U.S. government agencies and customers with strict regulatory requirements, in their own partition.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "aws login",
+    "aliases": [],
+    "definition": "The AWS CLI command (version 2.32.0 or later) that signs the CLI in through your browser with temporary credentials, no access keys.",
+    "definedIn": "aws-cli"
+  },
+  {
+    "term": "AWS managed policy",
+    "aliases": [
+      "AWS managed policies"
+    ],
+    "definition": "A reusable policy written and updated by AWS, such as AdministratorAccess.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "AWS Management Console",
+    "aliases": [
+      "console",
+      "the console"
+    ],
+    "definition": "AWS's website for using AWS services by clicking.",
+    "definedIn": "aws-management-console"
+  },
+  {
+    "term": "AWS Outposts",
+    "aliases": [
+      "Outposts",
+      "Outpost"
+    ],
+    "definition": "AWS compute and storage capacity installed at a customer's site and managed by AWS as part of a Region.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "AWS Pricing Calculator",
+    "aliases": [
+      "Pricing Calculator"
+    ],
+    "definition": "A free AWS website, calculator.aws, that estimates the monthly cost of services before you use them. Estimates exclude taxes.",
+    "definedIn": "aws-pricing"
+  },
+  {
+    "term": "AWS Region",
+    "aliases": [
+      "Region",
+      "Regions"
+    ],
+    "definition": "A physical location in the world where AWS has several Availability Zones; isolated from other Regions. Most resources belong to one Region.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "AWS SDK",
+    "aliases": [
+      "SDK",
+      "SDKs",
+      "AWS SDKs"
+    ],
+    "definition": "A library that lets code in a programming language, such as JavaScript, call AWS APIs.",
+    "definedIn": "amazon-web-services"
+  },
+  {
+    "term": "AWS service",
+    "aliases": [
+      "service"
+    ],
+    "definition": "One AWS product with its own name, console page and API, such as Amazon EC2 or Amazon S3.",
+    "definedIn": "amazon-web-services"
+  },
+  {
+    "term": "AWS STS",
+    "aliases": [
+      "STS",
+      "Security Token Service"
+    ],
+    "definition": "AWS Security Token Service, which issues temporary security credentials, for example when a role is assumed.",
+    "definedIn": "iam-roles"
+  },
+  {
+    "term": "AWS Support plan",
+    "aliases": [
+      "Support plan",
+      "Basic Support",
+      "Business Support+"
+    ],
+    "definition": "A level of help from AWS. Basic is free for everyone; Business Support+, Enterprise Support and Unified Operations are paid monthly.",
+    "definedIn": "aws-pricing"
+  },
+  {
+    "term": "AZ ID",
+    "aliases": [
+      "AZ IDs"
+    ],
+    "definition": "An identifier such as euw1-az1 that names the same physical Availability Zone in every account, unlike zone names such as eu-west-1a.",
+    "definedIn": "availability-zones"
+  },
+  {
+    "term": "Block Public Access",
+    "aliases": [
+      "S3 Block Public Access"
+    ],
+    "definition": "Four S3 settings, for buckets and accounts, that block or limit public access through ACLs and bucket policies. On by default.",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "bucket",
+    "aliases": [
+      "buckets",
+      "S3 bucket"
+    ],
+    "definition": "A container for objects in Amazon S3. Its name must be unique across the partition by default.",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "bucket policy",
+    "aliases": [
+      "bucket policies"
+    ],
+    "definition": "A resource-based policy attached to an S3 bucket that says who may do what with it and its objects.",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "budget action",
+    "aliases": [
+      "budget actions"
+    ],
+    "definition": "Something AWS Budgets does when a threshold is reached: apply an IAM policy or SCP, or stop chosen EC2 or RDS instances.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "capital expenditure",
+    "aliases": [
+      "CapEx"
+    ],
+    "definition": "Money spent up front on things you own, such as servers.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "cloud computing",
+    "aliases": [
+      "the cloud",
+      "cloud"
+    ],
+    "definition": "The on-demand delivery of IT resources, such as computing power, storage and databases, over the internet with pay-as-you-go pricing.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "cloud provider",
+    "aliases": [
+      "cloud service provider",
+      "CSP"
+    ],
+    "definition": "A company that owns and runs data centers and rents their resources as services, such as Amazon Web Services.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "content delivery network",
+    "aliases": [
+      "CDN"
+    ],
+    "definition": "A network of servers around the world that delivers copies of web content from near the user; CloudFront is AWS's.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "cost allocation tag",
+    "aliases": [
+      "cost allocation tags"
+    ],
+    "definition": "A tag key activated in Billing and Cost Management so that it appears in Cost Explorer and cost reports.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "cost budget",
+    "aliases": [
+      "cost budgets"
+    ],
+    "definition": "A budget that compares actual or forecasted costs with an amount for a period, such as a month.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "customer managed policy",
+    "aliases": [],
+    "definition": "A reusable policy you write and maintain in your own account.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "data center",
+    "aliases": [
+      "data centers",
+      "datacenter"
+    ],
+    "definition": "A building full of servers with its own power, cooling and network.",
+    "definedIn": "availability-zones"
+  },
+  {
+    "term": "deployment model",
+    "aliases": [
+      "deployment models"
+    ],
+    "definition": "Where a cloud runs and who owns it: public, private, hybrid or multicloud.",
+    "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "edge location",
+    "aliases": [
+      "edge locations"
+    ],
+    "definition": "A site near users where CloudFront keeps copies of content and Route 53 answers DNS questions; also called a point of presence.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "elasticity",
+    "aliases": [
+      "elastic"
+    ],
+    "definition": "Acquiring resources when you need them and releasing them when you don't; in the cloud this can happen automatically.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "explicit deny",
+    "aliases": [],
+    "definition": "A matching Deny statement; it overrides every Allow.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "free plan",
+    "aliases": [
+      "free account plan"
+    ],
+    "definition": "The AWS account plan with no charges: it ends after six months or when the credits run out, and offers a selection of services.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "free tier usage alert",
+    "aliases": [
+      "free tier usage alerts"
+    ],
+    "definition": "An automatic email AWS sends when you pass 85 percent of a service's free tier limit.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "global service",
+    "aliases": [
+      "global services"
+    ],
+    "definition": "An AWS service whose resources don't belong to one Region, such as IAM, CloudFront and Route 53.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "guest operating system",
+    "aliases": [
+      "guest OS"
+    ],
+    "definition": "The operating system running inside your EC2 instance. You keep it updated, not AWS.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "horizontal scaling",
+    "aliases": [
+      "scaling out"
+    ],
+    "definition": "Adding capacity by adding more computers that share the work.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "hybrid cloud",
+    "aliases": [
+      "hybrid deployment"
+    ],
+    "definition": "Your own on-premises systems connected to a public cloud and used together.",
+    "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "IAM",
+    "aliases": [
+      "AWS Identity and Access Management"
+    ],
+    "definition": "AWS Identity and Access Management: the service that controls who can sign in to an AWS account and what they may do.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "IAM Identity Center",
+    "aliases": [
+      "Identity Center"
+    ],
+    "definition": "AWS's recommended service for people's access to one or many accounts with temporary credentials; its recommended setup needs AWS Organizations.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "IAM role",
+    "aliases": [
+      "role",
+      "roles"
+    ],
+    "definition": "An identity with permissions and no long-term credentials; whoever may assume it gets temporary credentials.",
+    "definedIn": "iam-roles"
+  },
+  {
+    "term": "IAM user",
+    "aliases": [
+      "IAM users"
+    ],
+    "definition": "An identity in one AWS account with its own name and long-term credentials, such as a console password.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "IAM user group",
+    "aliases": [
+      "IAM group",
+      "user group",
+      "group"
+    ],
+    "definition": "A collection of IAM users whose attached policies apply to every member. Groups can't be nested.",
+    "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "identity-based policy",
+    "aliases": [],
+    "definition": "A policy attached to a user, group or role that says what that identity may do.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "implicit deny",
+    "aliases": [],
+    "definition": "The default result when no policy allows a request.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "infrastructure as a service",
+    "aliases": [
+      "IaaS"
+    ],
+    "definition": "A cloud service model that rents the basic building blocks (computers, storage and networks); you manage the operating system and up.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "inherited control",
+    "aliases": [
+      "inherited controls"
+    ],
+    "definition": "A security control the customer takes over fully from AWS, such as physical and environmental controls.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "inline policy",
+    "aliases": [],
+    "definition": "A policy written into one user, group or role, and deleted with it.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "JMESPath",
+    "aliases": [],
+    "definition": "The query language for JSON used by the AWS CLI's --query option.",
+    "definedIn": "aws-cli"
+  },
+  {
+    "term": "latency",
+    "aliases": [],
+    "definition": "The time a request takes to reach a server and for the answer to come back; distance adds to it.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "Local Zone",
+    "aliases": [
+      "Local Zones",
+      "AWS Local Zones"
+    ],
+    "definition": "An extension of an AWS Region placed near a large city, for apps that need very low latency.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "location constraint",
+    "aliases": [
+      "LocationConstraint"
+    ],
+    "definition": "The Region named when creating an S3 bucket; required outside us-east-1.",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "multi-factor authentication",
+    "aliases": [
+      "MFA"
+    ],
+    "definition": "Signing in with a password plus a second proof, such as an authenticator app code, a passkey or a security key.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "multicloud",
+    "aliases": [
+      "multi-cloud"
+    ],
+    "definition": "Using services from two or more cloud providers at the same time.",
+    "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "object",
+    "aliases": [
+      "objects",
+      "S3 object"
+    ],
+    "definition": "A file stored in an S3 bucket, with its data and metadata, found by its key (name).",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "on-premises",
+    "aliases": [
+      "on-prem",
+      "on premises"
+    ],
+    "definition": "Running your own servers in your own building, instead of in a cloud provider's data centers.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "operating system",
+    "aliases": [
+      "OS"
+    ],
+    "definition": "The software that runs a computer, such as Linux or Windows.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "operational expenditure",
+    "aliases": [
+      "OpEx"
+    ],
+    "definition": "Money spent over time on services you use, such as cloud resources.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "opt-in Region",
+    "aliases": [
+      "opt-in Regions"
+    ],
+    "definition": "A Region launched after 20 March 2019 that is disabled until you enable it for your account.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "origin",
+    "aliases": [],
+    "definition": "The place where CloudFront gets the real version of a file, such as an S3 bucket or a web server.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "outbound data transfer",
+    "aliases": [
+      "data transfer out"
+    ],
+    "definition": "Data sent from AWS to the internet, such as pages sent to visitors. It's charged; data coming in usually isn't.",
+    "definedIn": "aws-pricing"
+  },
+  {
+    "term": "paid plan",
+    "aliases": [
+      "paid account plan"
+    ],
+    "definition": "The AWS account plan with all services; credits are used first and anything beyond them is billed.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "partition",
+    "aliases": [
+      "partitions"
+    ],
+    "definition": "A group of AWS Regions with its own IAM: aws, aws-cn (China), aws-us-gov (GovCloud) and the European Sovereign Cloud. An account belongs to one.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "pay-as-you-go",
+    "aliases": [
+      "pay as you go"
+    ],
+    "definition": "Paying for the time and amount of resources you use, with nothing up front and nothing after you stop.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "platform as a service",
+    "aliases": [
+      "PaaS"
+    ],
+    "definition": "A cloud service model where the provider also runs the operating system and runtime; you deploy and manage your app and data.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "point of presence",
+    "aliases": [
+      "points of presence",
+      "POP",
+      "POPs"
+    ],
+    "definition": "Another name for a CloudFront edge location.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "policy",
+    "aliases": [
+      "IAM policy",
+      "policies",
+      "permissions policy"
+    ],
+    "definition": "A JSON document that allows or denies actions on resources; AWS evaluates it for every request.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "principal",
+    "aliases": [
+      "principals"
+    ],
+    "definition": "The person or application behind a request, acting through an IAM user, a role or another trusted identity.",
+    "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "private cloud",
+    "aliases": [
+      "corporate cloud"
+    ],
+    "definition": "Cloud-style infrastructure dedicated to one organization, on its own premises or run by a third party.",
+    "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "profile",
+    "aliases": [
+      "profiles",
+      "CLI profile"
+    ],
+    "definition": "A named set of AWS CLI settings, such as the sign-in session and Region, stored in ~/.aws/config.",
+    "definedIn": "aws-cli"
+  },
+  {
+    "term": "public cloud",
+    "aliases": [],
+    "definition": "Computing resources owned and run by a cloud provider and shared by many customers.",
+    "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "Region code",
+    "aliases": [],
+    "definition": "The short name of a Region used in commands and APIs, such as eu-west-1 for Europe (Ireland).",
+    "definedIn": "regions"
+  },
+  {
+    "term": "regional edge cache",
+    "aliases": [
+      "regional edge caches"
+    ],
+    "definition": "A larger CloudFront cache between edge locations and the origin, for files not popular enough to stay at an edge location.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "regional service",
+    "aliases": [
+      "regional services"
+    ],
+    "definition": "An AWS service whose resources belong to the Region where you create them, such as EC2, S3 and RDS.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "resource-based policy",
+    "aliases": [
+      "resource-based policies"
+    ],
+    "definition": "A policy attached to a resource, such as an S3 bucket policy, that names who may use it in its Principal element.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "root user",
+    "aliases": [
+      "root",
+      "AWS account root user"
+    ],
+    "definition": "The identity created with an AWS account, signed in with its email and password, with complete access to everything in the account.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "runtime",
+    "aliases": [],
+    "definition": "The software an app needs in order to run, such as Node.js.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "scalability",
+    "aliases": [
+      "scalable"
+    ],
+    "definition": "A system's ability to grow to handle more demand.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "security in the cloud",
+    "aliases": [],
+    "definition": "The customer's part: data, users and permissions, configuration, and, depending on the service, operating systems and apps.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "security of the cloud",
+    "aliases": [],
+    "definition": "AWS's part: protecting the hardware, software, networking and facilities that run AWS services.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "serverless",
+    "aliases": [],
+    "definition": "Running code or storing data without managing any servers, with automatic scaling and paying only while it runs.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "service model",
+    "aliases": [
+      "service models"
+    ],
+    "definition": "A way of using the cloud that decides which layers the provider manages: IaaS, PaaS or SaaS.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "service principal",
+    "aliases": [],
+    "definition": "The name AWS uses for a service in policies, such as ec2.amazonaws.com.",
+    "definedIn": "iam-roles"
+  },
+  {
+    "term": "service-linked role",
+    "aliases": [
+      "service-linked roles"
+    ],
+    "definition": "A role that an AWS service creates and owns; you can view but not edit its permissions.",
+    "definedIn": "iam-roles"
+  },
+  {
+    "term": "shared control",
+    "aliases": [
+      "shared controls"
+    ],
+    "definition": "A control both sides apply in their own layer, such as patching, configuration management and training.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "shared responsibility model",
+    "aliases": [],
+    "definition": "AWS's split of security work: AWS secures the cloud itself, the customer secures what they put in it.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "sign-in URL",
+    "aliases": [
+      "account sign-in URL"
+    ],
+    "definition": "The account's own console address for IAM users, with the account ID or an alias in it.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "single point of failure",
+    "aliases": [
+      "single points of failure"
+    ],
+    "definition": "One part whose failure stops the whole system, such as a single server or a single data center.",
+    "definedIn": "availability-zones"
+  },
+  {
+    "term": "software as a service",
+    "aliases": [
+      "SaaS"
+    ],
+    "definition": "A cloud service model where the provider runs a complete app; you only set it up and use it.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "spend limit",
+    "aliases": [],
+    "definition": "A monthly cap for a project in AWS's newer sign-up experience; reaching it pauses the project. Not available to advanced sign-up accounts.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "statement",
+    "aliases": [
+      "statements"
+    ],
+    "definition": "One rule inside a policy: Effect, Action, Resource and an optional Condition.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "static website hosting",
+    "aliases": [
+      "static website"
+    ],
+    "definition": "An S3 bucket setting that serves the bucket's objects as web pages over HTTP, with an index and an error document.",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "tag",
+    "aliases": [
+      "tags"
+    ],
+    "definition": "A key and value label, such as Project=cafe, attached to an AWS resource to organize it and track its cost.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "temporary security credentials",
+    "aliases": [
+      "temporary credentials"
+    ],
+    "definition": "Credentials that AWS generates on request and that expire, after minutes to hours.",
+    "definedIn": "iam-roles"
+  },
+  {
+    "term": "trust policy",
+    "aliases": [
+      "role trust policy"
+    ],
+    "definition": "The resource-based policy on a role that names who may assume it.",
+    "definedIn": "iam-roles"
+  },
+  {
+    "term": "Unified Settings",
+    "aliases": [],
+    "definition": "The console page for your settings, such as display, language and default Region.",
+    "definedIn": "aws-management-console"
+  },
+  {
+    "term": "vertical scaling",
+    "aliases": [
+      "scaling up"
+    ],
+    "definition": "Adding capacity by making one computer bigger.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "ViewOnlyAccess",
+    "aliases": [],
+    "definition": "An AWS managed policy that shows lists of resources and their basic metadata without reading their contents.",
+    "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "virtual server",
+    "aliases": [
+      "virtual machine",
+      "VM"
+    ],
+    "definition": "A computer that runs as software on a provider's physical hardware.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "virtualization",
+    "aliases": [],
+    "definition": "Software that splits one physical computer into several virtual ones.",
+    "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "Wavelength Zone",
+    "aliases": [
+      "Wavelength Zones",
+      "AWS Wavelength"
+    ],
+    "definition": "An AWS zone inside a telecommunication carrier's 5G network, tied to a Region, for low latency to mobile devices.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "website endpoint",
+    "aliases": [],
+    "definition": "The HTTP address of an S3 static website, such as BUCKET.s3-website-eu-west-1.amazonaws.com.",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "zero spend budget",
+    "aliases": [],
+    "definition": "A budget template that alerts you once spending goes beyond the free tier.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "zonal service",
+    "aliases": [],
+    "definition": "A service whose resources live in one Availability Zone, such as EC2 instances and EBS volumes.",
+    "definedIn": "availability-zones"
+  }
+]

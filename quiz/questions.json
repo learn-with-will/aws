@@ -1,0 +1,2007 @@
+[
+  {
+    "id": "cc-01",
+    "topic": "cloud-computing",
+    "lesson": "cloud-computing",
+    "type": "single-choice",
+    "prompt": "Which sentence best describes cloud computing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Buying faster servers for your own office"
+      },
+      {
+        "id": "b",
+        "text": "The on-demand delivery of IT resources over the internet with pay-as-you-go pricing"
+      },
+      {
+        "id": "c",
+        "text": "Storing files on a USB stick"
+      },
+      {
+        "id": "d",
+        "text": "Any website that uses a database"
+      }
+    ],
+    "answer": "b",
+    "explanation": "That is AWS's own definition: you use computing power, storage and databases when you need them, instead of buying and running data centers."
+  },
+  {
+    "id": "cc-02",
+    "topic": "cloud-computing",
+    "lesson": "cloud-computing",
+    "type": "match-pair",
+    "prompt": "Match each term to its meaning.",
+    "pairs": [
+      {
+        "left": "CapEx",
+        "right": "Money spent up front on things you own"
+      },
+      {
+        "left": "OpEx",
+        "right": "Money spent over time on services you use"
+      },
+      {
+        "left": "Scalability",
+        "right": "The ability to grow to handle more demand"
+      },
+      {
+        "left": "Elasticity",
+        "right": "Adding resources when needed and releasing them after"
+      }
+    ],
+    "explanation": "The cloud trades CapEx for OpEx. Scalability is about growing; elasticity is growing and shrinking with demand."
+  },
+  {
+    "id": "cc-03",
+    "topic": "cloud-computing",
+    "lesson": "cloud-computing",
+    "type": "multiple-choice",
+    "prompt": "Which of these are among the six advantages of cloud computing in AWS's overview? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trade fixed expense for variable expense"
+      },
+      {
+        "id": "b",
+        "text": "Stop guessing capacity"
+      },
+      {
+        "id": "c",
+        "text": "Never pay for idle servers, whatever you do"
+      },
+      {
+        "id": "d",
+        "text": "Go global in minutes"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "The six are: trade fixed for variable expense, economies of scale, stop guessing capacity, speed and agility, stop running data centers, go global in minutes. Idle servers still cost money."
+  },
+  {
+    "id": "cc-04",
+    "topic": "cloud-computing",
+    "lesson": "cloud-computing",
+    "type": "single-choice",
+    "prompt": "The café copies its server to AWS and leaves it running all day and night, sized for the holiday rush. What happens to its IT costs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They fall automatically, because the cloud is always cheaper"
+      },
+      {
+        "id": "b",
+        "text": "They may stay the same or grow: it pays for every hour the server runs"
+      },
+      {
+        "id": "c",
+        "text": "They drop to zero after the first month"
+      },
+      {
+        "id": "d",
+        "text": "AWS turns idle servers off for free"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Pay-as-you-go charges for what runs, not what's busy. Savings come from turning off and resizing what isn't needed."
+  },
+  {
+    "id": "cc-05",
+    "topic": "cloud-computing",
+    "lesson": "cloud-computing",
+    "type": "fill-blank",
+    "prompt": "Running your own servers in your own building is called ____.",
+    "answer": [
+      "on-premises",
+      "on premises",
+      "on-prem",
+      "on prem"
+    ],
+    "explanation": "On-premises means you own and run the hardware yourself, as the café does today."
+  },
+  {
+    "id": "cc-06",
+    "topic": "cloud-computing",
+    "lesson": "cloud-service-models",
+    "type": "ordering",
+    "prompt": "Order these from the MOST layers you look after yourself to the LEAST.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "IaaS"
+      },
+      {
+        "id": "s4",
+        "text": "SaaS"
+      },
+      {
+        "id": "s1",
+        "text": "On-premises"
+      },
+      {
+        "id": "s3",
+        "text": "PaaS"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "On-premises you run everything; IaaS hands over the hardware; PaaS also the OS and runtime; SaaS is a finished app you only set up and use."
+  },
+  {
+    "id": "cc-07",
+    "topic": "cloud-computing",
+    "lesson": "cloud-service-models",
+    "type": "match-pair",
+    "prompt": "Match each AWS service or product to its service model.",
+    "pairs": [
+      {
+        "left": "Amazon EC2",
+        "right": "IaaS"
+      },
+      {
+        "left": "AWS Elastic Beanstalk",
+        "right": "PaaS"
+      },
+      {
+        "left": "Web-based email",
+        "right": "SaaS"
+      },
+      {
+        "left": "AWS Lambda",
+        "right": "Serverless"
+      }
+    ],
+    "explanation": "EC2 rents virtual servers; Elastic Beanstalk runs your uploaded app; web-based email is a finished app; Lambda runs code without servers to manage."
+  },
+  {
+    "id": "cc-08",
+    "topic": "cloud-computing",
+    "lesson": "cloud-service-models",
+    "type": "single-choice",
+    "prompt": "With IaaS, who updates the operating system of the virtual server?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS"
+      },
+      {
+        "id": "b",
+        "text": "You"
+      },
+      {
+        "id": "c",
+        "text": "Nobody: it never needs updates"
+      },
+      {
+        "id": "d",
+        "text": "The software vendor"
+      }
+    ],
+    "answer": "b",
+    "explanation": "IaaS gives you the building blocks; you manage the OS, runtime, app and data on top of them."
+  },
+  {
+    "id": "cc-09",
+    "topic": "cloud-computing",
+    "lesson": "cloud-service-models",
+    "type": "single-choice",
+    "prompt": "What does \"serverless\" mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "There are no servers anywhere"
+      },
+      {
+        "id": "b",
+        "text": "AWS manages the servers, scaling and patching; you provide code and pay while it runs"
+      },
+      {
+        "id": "c",
+        "text": "The code runs on your own laptop"
+      },
+      {
+        "id": "d",
+        "text": "A server that is switched off"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The servers still exist. With Lambda, AWS handles server maintenance, capacity, scaling and patching."
+  },
+  {
+    "id": "cc-10",
+    "topic": "cloud-computing",
+    "lesson": "cloud-deployment-models",
+    "type": "match-pair",
+    "prompt": "Match each deployment model to its description.",
+    "pairs": [
+      {
+        "left": "Public cloud",
+        "right": "A provider's hardware, shared by many customers"
+      },
+      {
+        "left": "Private cloud",
+        "right": "Cloud-style infrastructure for one organization only"
+      },
+      {
+        "left": "Hybrid cloud",
+        "right": "Your own on-premises systems connected to a public cloud"
+      },
+      {
+        "left": "Multicloud",
+        "right": "Services from two or more cloud providers"
+      }
+    ],
+    "explanation": "Hybrid includes your own data center; multicloud means several providers."
+  },
+  {
+    "id": "cc-11",
+    "topic": "cloud-computing",
+    "lesson": "cloud-deployment-models",
+    "type": "single-choice",
+    "prompt": "The café keeps its back-office server taking orders while it tests the new version on AWS. Which model is that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Private cloud"
+      },
+      {
+        "id": "b",
+        "text": "Hybrid cloud"
+      },
+      {
+        "id": "c",
+        "text": "Multicloud"
+      },
+      {
+        "id": "d",
+        "text": "SaaS"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Connecting on-premises systems with a public cloud is hybrid. AWS lists moving in steps as a common reason for it."
+  },
+  {
+    "id": "cc-12",
+    "topic": "cloud-computing",
+    "lesson": "cloud-deployment-models",
+    "type": "multiple-choice",
+    "prompt": "Which are challenges of a multicloud setup, according to AWS? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Different tools, dashboards and APIs for each provider"
+      },
+      {
+        "id": "b",
+        "text": "Harder to keep security consistent"
+      },
+      {
+        "id": "c",
+        "text": "You can't use virtual servers"
+      },
+      {
+        "id": "d",
+        "text": "Harder to connect services across providers"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Each provider has its own tools and security controls, so management, security and connecting systems all get harder."
+  },
+  {
+    "id": "cc-13",
+    "topic": "cloud-computing",
+    "lesson": "cloud-deployment-models",
+    "type": "single-choice",
+    "prompt": "Which statement about an on-premises private cloud is true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It gives all the benefits of the public cloud"
+      },
+      {
+        "id": "b",
+        "text": "You still buy the hardware up front and keep it running"
+      },
+      {
+        "id": "c",
+        "text": "It is always required for sensitive data"
+      },
+      {
+        "id": "d",
+        "text": "It is run by AWS in its Regions"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS's whitepaper says on-premises deployment doesn't provide many of the benefits of cloud computing; you still own, run and plan the hardware."
+  },
+  {
+    "id": "aw-01",
+    "topic": "aws",
+    "lesson": "amazon-web-services",
+    "type": "single-choice",
+    "prompt": "The café's admin creates a bucket by clicking in the console. A developer creates another with the AWS CLI. What do both actually do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The console writes to a different system than the CLI"
+      },
+      {
+        "id": "b",
+        "text": "Both call the same AWS service API"
+      },
+      {
+        "id": "c",
+        "text": "Only the CLI is checked against permissions"
+      },
+      {
+        "id": "d",
+        "text": "Only the console is recorded"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The console, the CLI and the SDKs are different front doors to the same APIs, so requests are checked and recorded the same way."
+  },
+  {
+    "id": "aw-02",
+    "topic": "aws",
+    "lesson": "amazon-web-services",
+    "type": "multiple-choice",
+    "prompt": "Which are among the six advantages of cloud computing in AWS's overview whitepaper? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stop guessing capacity"
+      },
+      {
+        "id": "b",
+        "text": "Go global in minutes"
+      },
+      {
+        "id": "c",
+        "text": "Everything is free for the first year"
+      },
+      {
+        "id": "d",
+        "text": "Trade fixed expense for variable expense"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "The six are: trade fixed for variable expense, economies of scale, stop guessing capacity, speed and agility, stop running data centers, go global in minutes."
+  },
+  {
+    "id": "aw-03",
+    "topic": "aws",
+    "lesson": "amazon-web-services",
+    "type": "match-pair",
+    "prompt": "Match each service to its group.",
+    "pairs": [
+      {
+        "left": "Amazon EC2",
+        "right": "Compute"
+      },
+      {
+        "left": "Amazon S3",
+        "right": "Storage"
+      },
+      {
+        "left": "Amazon RDS",
+        "right": "Databases"
+      },
+      {
+        "left": "AWS Budgets",
+        "right": "Cloud Financial Management"
+      }
+    ],
+    "explanation": "AWS groups its services by job; the café needs a few services from a few groups."
+  },
+  {
+    "id": "aw-04",
+    "topic": "aws",
+    "lesson": "aws-accounts",
+    "type": "single-choice",
+    "prompt": "Which sign-up path does this course use, and why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sign up for AWS (new), because it has no root user"
+      },
+      {
+        "id": "b",
+        "text": "Sign up for AWS (advanced), because the course needs eu-west-1 and IAM users who sign in to the console"
+      },
+      {
+        "id": "c",
+        "text": "Either, they are identical"
+      },
+      {
+        "id": "d",
+        "text": "Neither; you need AWS Organizations first"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The new sign-up picks the Region from your contact address and doesn't allow IAM users with console access. The advanced sign-up gives complete control."
+  },
+  {
+    "id": "aw-05",
+    "topic": "aws",
+    "lesson": "aws-accounts",
+    "type": "multiple-choice",
+    "prompt": "Which are AWS's best practices for the root user? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn on MFA"
+      },
+      {
+        "id": "b",
+        "text": "Create access keys so scripts can use it"
+      },
+      {
+        "id": "c",
+        "text": "Use it only for tasks that require it"
+      },
+      {
+        "id": "d",
+        "text": "Use an email address the business controls"
+      }
+    ],
+    "answer": [
+      "a",
+      "c",
+      "d"
+    ],
+    "explanation": "AWS strongly recommends no access keys for the root user, MFA, an email the business controls, and using root only for root-only tasks."
+  },
+  {
+    "id": "aw-06",
+    "topic": "aws",
+    "lesson": "aws-accounts",
+    "type": "single-choice",
+    "prompt": "The café is on the free plan. Six months pass. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS starts charging the card for everything"
+      },
+      {
+        "id": "b",
+        "text": "The account closes; AWS keeps the content for 90 days, and upgrading within that time keeps it"
+      },
+      {
+        "id": "c",
+        "text": "Nothing; the free plan has no end"
+      },
+      {
+        "id": "d",
+        "text": "All resources are deleted the same day"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The free plan ends after six months or when the credits run out. The account then closes, and you can upgrade to the paid plan within 90 days."
+  },
+  {
+    "id": "aw-07",
+    "topic": "aws",
+    "lesson": "aws-accounts",
+    "type": "single-choice",
+    "prompt": "What does an AWS account ID look like?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An email address"
+      },
+      {
+        "id": "b",
+        "text": "A 12-digit number"
+      },
+      {
+        "id": "c",
+        "text": "The account name you typed at sign-up"
+      },
+      {
+        "id": "d",
+        "text": "A random word chosen by AWS"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Every account has a unique 12-digit ID, used in ARNs and in the IAM users' sign-in URL."
+  },
+  {
+    "id": "aw-08",
+    "topic": "aws",
+    "lesson": "administrative-user",
+    "type": "single-choice",
+    "prompt": "Why does the café's administrator get AdministratorAccess through an `admins` group, not attached to the user?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Policies can't be attached to users"
+      },
+      {
+        "id": "b",
+        "text": "So permissions live in one place, and the next administrator just joins the group"
+      },
+      {
+        "id": "c",
+        "text": "Groups are free and users are not"
+      },
+      {
+        "id": "d",
+        "text": "Groups can sign in"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS recommends managing people's permissions through groups. Groups can't sign in; users do."
+  },
+  {
+    "id": "aw-09",
+    "topic": "aws",
+    "lesson": "administrative-user",
+    "type": "single-choice",
+    "prompt": "Why doesn't this course start with IAM Identity Center?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It doesn't support MFA"
+      },
+      {
+        "id": "b",
+        "text": "Its recommended setup needs AWS Organizations, which upgrades a free-plan account to paid and ends the credits"
+      },
+      {
+        "id": "c",
+        "text": "It only works with the CLI"
+      },
+      {
+        "id": "d",
+        "text": "It is retired"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Creating an organization upgrades a free-plan account to the paid plan and the free credits expire immediately. Identity Center comes in lesson 22.1."
+  },
+  {
+    "id": "aw-10",
+    "topic": "aws",
+    "lesson": "administrative-user",
+    "type": "single-choice",
+    "prompt": "`cafe-admin` has AdministratorAccess but can't open the Billing and Cost Management console. What was missed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MFA on the root user"
+      },
+      {
+        "id": "b",
+        "text": "The root user activating IAM access to billing information"
+      },
+      {
+        "id": "c",
+        "text": "An account alias"
+      },
+      {
+        "id": "d",
+        "text": "The default Region"
+      }
+    ],
+    "answer": "b",
+    "explanation": "IAM users and roles can't use the billing console until the root user activates IAM access, even with permissions."
+  },
+  {
+    "id": "aw-11",
+    "topic": "aws",
+    "lesson": "administrative-user",
+    "type": "fill-blank",
+    "prompt": "IAM users sign in at a URL like https://____.signin.aws.amazon.com/console, using the account ID or an alias.",
+    "answer": [
+      "123456789012",
+      "account ID",
+      "account-id",
+      "alias"
+    ],
+    "explanation": "Each account has its own sign-in URL containing its ID, or an alias if you create one."
+  },
+  {
+    "id": "aw-12",
+    "topic": "aws",
+    "lesson": "aws-management-console",
+    "type": "single-choice",
+    "prompt": "You launched an instance yesterday and today the EC2 console shows none. What should you check first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whether AWS deleted it"
+      },
+      {
+        "id": "b",
+        "text": "The Region selector"
+      },
+      {
+        "id": "c",
+        "text": "Your MFA device"
+      },
+      {
+        "id": "d",
+        "text": "The CLI version"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Most consoles show resources from one Region at a time; the instance is probably in another Region."
+  },
+  {
+    "id": "aw-13",
+    "topic": "aws",
+    "lesson": "aws-management-console",
+    "type": "multiple-choice",
+    "prompt": "Which are true of AWS CloudShell? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's already signed in as the console user"
+      },
+      {
+        "id": "b",
+        "text": "It has AWS CLI version 2 installed"
+      },
+      {
+        "id": "c",
+        "text": "Your $HOME keeps 1 GB per Region between sessions"
+      },
+      {
+        "id": "d",
+        "text": "Sessions run for days without input"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "CloudShell is pre-authenticated, has the CLI, and keeps $HOME per Region. Sessions end after 20–30 minutes without input."
+  },
+  {
+    "id": "aw-14",
+    "topic": "aws",
+    "lesson": "aws-cli",
+    "type": "ordering",
+    "prompt": "Put the parts of an AWS CLI command in order.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "ec2 (the service)"
+      },
+      {
+        "id": "s4",
+        "text": "--output table (options)"
+      },
+      {
+        "id": "s1",
+        "text": "aws"
+      },
+      {
+        "id": "s3",
+        "text": "describe-regions (the operation)"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "The CLI expects aws, the command, the subcommand, then options in any order."
+  },
+  {
+    "id": "aw-15",
+    "topic": "aws",
+    "lesson": "aws-cli",
+    "type": "single-choice",
+    "prompt": "Which way of signing in the CLI does this course use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "aws configure with an access key"
+      },
+      {
+        "id": "b",
+        "text": "aws login with your console sign-in, giving temporary credentials"
+      },
+      {
+        "id": "c",
+        "text": "Root access keys"
+      },
+      {
+        "id": "d",
+        "text": "Copying the console password into a file"
+      }
+    ],
+    "answer": "b",
+    "explanation": "aws login (CLI 2.32.0 or later) gets temporary credentials through the browser and stores no long-term keys."
+  },
+  {
+    "id": "aw-16",
+    "topic": "aws",
+    "lesson": "aws-cli",
+    "type": "single-choice",
+    "prompt": "The profile says region = us-east-1, AWS_REGION is eu-west-1, and the command has no --region. Where does it go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "us-east-1"
+      },
+      {
+        "id": "b",
+        "text": "eu-west-1"
+      },
+      {
+        "id": "c",
+        "text": "Both Regions"
+      },
+      {
+        "id": "d",
+        "text": "It fails"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS_REGION overrides the profile's region; --region on the command would override both."
+  },
+  {
+    "id": "aw-17",
+    "topic": "aws",
+    "lesson": "aws-cli",
+    "type": "single-choice",
+    "prompt": "A command copied from this course fails in PowerShell right after its first line. What's the likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "PowerShell can't run aws"
+      },
+      {
+        "id": "b",
+        "text": "The Bash line break \\ must be a backtick in PowerShell"
+      },
+      {
+        "id": "c",
+        "text": "The Region is wrong"
+      },
+      {
+        "id": "d",
+        "text": "You need root"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Bash continues lines with a backslash; PowerShell uses a backtick."
+  },
+  {
+    "id": "gi-01",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "single-choice",
+    "prompt": "You created an EC2 instance yesterday, but today the console's instance list is empty. What should you check first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whether someone deleted it"
+      },
+      {
+        "id": "b",
+        "text": "The Region selected in the console"
+      },
+      {
+        "id": "c",
+        "text": "Whether your free plan has ended"
+      },
+      {
+        "id": "d",
+        "text": "Your IAM password"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The console shows only the resources of the selected Region, because Regions are isolated and AWS doesn't copy resources between them."
+  },
+  {
+    "id": "gi-02",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "multiple-choice",
+    "prompt": "Which factors does AWS's guidance name for choosing a Region? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Where the data is allowed to live"
+      },
+      {
+        "id": "b",
+        "text": "How close the Region is to most users"
+      },
+      {
+        "id": "c",
+        "text": "Whether the services you need are offered there"
+      },
+      {
+        "id": "d",
+        "text": "The Region's alphabetical order"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Data rules, distance to users, services offered and price are the four factors. Prices differ by Region because of local costs such as land, electricity and taxes."
+  },
+  {
+    "id": "gi-03",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "match-pair",
+    "prompt": "Match each service to its scope.",
+    "pairs": [
+      {
+        "left": "IAM",
+        "right": "Global: the same users in every Region"
+      },
+      {
+        "left": "EC2 instance",
+        "right": "One zone of one Region"
+      },
+      {
+        "left": "S3 bucket",
+        "right": "One Region, data spread over its zones"
+      },
+      {
+        "left": "CloudFront",
+        "right": "Global: answered from edge locations"
+      }
+    ],
+    "explanation": "IAM, CloudFront and Route 53 are global. An EC2 instance runs in one zone of one Region; an S3 bucket is created in one Region."
+  },
+  {
+    "id": "gi-04",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "single-choice",
+    "prompt": "Which Regions must you enable before you can use them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "All Regions outside the United States"
+      },
+      {
+        "id": "b",
+        "text": "Regions launched after 20 March 2019"
+      },
+      {
+        "id": "c",
+        "text": "Only the European Sovereign Cloud"
+      },
+      {
+        "id": "d",
+        "text": "None; every Region is on by default"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Regions that existed before 20 March 2019, such as eu-west-1, are enabled by default. Newer ones are opt-in Regions."
+  },
+  {
+    "id": "gi-05",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "single-choice",
+    "prompt": "You disable an opt-in Region that still has a running instance. What happens to the instance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's deleted"
+      },
+      {
+        "id": "b",
+        "text": "It keeps running and keeps costing money, but you lose access to it"
+      },
+      {
+        "id": "c",
+        "text": "It moves to your default Region"
+      },
+      {
+        "id": "d",
+        "text": "It stops and stops being billed"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Disabling a Region removes IAM access to its resources but doesn't delete them; charges continue. Delete resources first."
+  },
+  {
+    "id": "gi-06",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "fill-blank",
+    "prompt": "A group of Regions with its own IAM, such as aws, aws-cn or aws-us-gov, is called a ____.",
+    "answer": [
+      "partition",
+      "partitions"
+    ],
+    "explanation": "Every Region is in exactly one partition, and an account belongs to one partition. GovCloud (US), China and the European Sovereign Cloud are separate partitions."
+  },
+  {
+    "id": "gi-07",
+    "topic": "global-infrastructure",
+    "lesson": "availability-zones",
+    "type": "single-choice",
+    "prompt": "What is an Availability Zone?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A country where AWS offers services"
+      },
+      {
+        "id": "b",
+        "text": "One or more data centers with independent power, cooling and network inside a Region"
+      },
+      {
+        "id": "c",
+        "text": "A copy of your files near users"
+      },
+      {
+        "id": "d",
+        "text": "A group of Regions"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An Availability Zone is one or more discrete data centers with redundant power, networking and connectivity, in separate facilities from the other zones."
+  },
+  {
+    "id": "gi-08",
+    "topic": "global-infrastructure",
+    "lesson": "availability-zones",
+    "type": "single-choice",
+    "prompt": "Two accounts both created in 2024 want to put resources in the same physical zone in eu-west-1. What should they compare?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Zone names such as eu-west-1a"
+      },
+      {
+        "id": "b",
+        "text": "AZ IDs such as euw1-az1"
+      },
+      {
+        "id": "c",
+        "text": "Their account IDs"
+      },
+      {
+        "id": "d",
+        "text": "Their Region codes"
+      }
+    ],
+    "answer": "b",
+    "explanation": "In the oldest Regions, including Europe (Ireland), zone names map to physical zones per account for accounts created before November 2025. AZ IDs are the same everywhere."
+  },
+  {
+    "id": "gi-09",
+    "topic": "global-infrastructure",
+    "lesson": "availability-zones",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Availability Zones are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every public Region has at least three"
+      },
+      {
+        "id": "b",
+        "text": "Zones in a Region can be up to about 100 km apart"
+      },
+      {
+        "id": "c",
+        "text": "An EC2 instance runs in several zones at once"
+      },
+      {
+        "id": "d",
+        "text": "Zones are linked by low-latency fiber"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "An instance runs in one zone. Running copies in two zones is how you survive a zone failure."
+  },
+  {
+    "id": "gi-10",
+    "topic": "global-infrastructure",
+    "lesson": "availability-zones",
+    "type": "ordering",
+    "prompt": "The café runs its API in two zones behind a load balancer, and zone a loses power. Put the events in order.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Zone a loses power"
+      },
+      {
+        "id": "s4",
+        "text": "Requests go only to the copy in zone b"
+      },
+      {
+        "id": "s1",
+        "text": "Requests go to the copy in zone a"
+      },
+      {
+        "id": "s3",
+        "text": "The load balancer's health check fails for zone a"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "The load balancer stops sending traffic to a copy that fails its health check, so customers keep getting the menu from zone b."
+  },
+  {
+    "id": "gi-11",
+    "topic": "global-infrastructure",
+    "lesson": "availability-zones",
+    "type": "single-choice",
+    "prompt": "What does AWS's cost reporting say about data transfer between Availability Zones in a Region?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's always free"
+      },
+      {
+        "id": "b",
+        "text": "It's metered for both the sending and the receiving resource"
+      },
+      {
+        "id": "c",
+        "text": "It's only charged across Regions"
+      },
+      {
+        "id": "d",
+        "text": "It's charged only for S3"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Data transfer between zones has its own usage type and is metered in both directions; some services don't charge for in-Region traffic, so check each pricing page."
+  },
+  {
+    "id": "gi-12",
+    "topic": "global-infrastructure",
+    "lesson": "edge-locations",
+    "type": "single-choice",
+    "prompt": "A customer opens the café's menu page through CloudFront, and the nearest edge location has no copy yet. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The customer gets an error"
+      },
+      {
+        "id": "b",
+        "text": "The edge location fetches the page from the origin, returns it and keeps a copy"
+      },
+      {
+        "id": "c",
+        "text": "CloudFront moves the café's server to the edge"
+      },
+      {
+        "id": "d",
+        "text": "Route 53 sends the customer to Ireland every time"
+      }
+    ],
+    "answer": "b",
+    "explanation": "On a miss, CloudFront fetches the file from the origin, such as an S3 bucket, and caches it at the edge for later requests."
+  },
+  {
+    "id": "gi-13",
+    "topic": "global-infrastructure",
+    "lesson": "edge-locations",
+    "type": "match-pair",
+    "prompt": "Match each option to what it does.",
+    "pairs": [
+      {
+        "left": "Edge location",
+        "right": "Serves cached copies near users"
+      },
+      {
+        "left": "Local Zone",
+        "right": "Extends a Region to a nearby city"
+      },
+      {
+        "left": "Wavelength Zone",
+        "right": "Runs AWS compute in a 5G carrier network"
+      },
+      {
+        "left": "AWS Outposts",
+        "right": "Puts AWS-managed capacity in your own building"
+      }
+    ],
+    "explanation": "The café needs only the edge locations, through CloudFront and Route 53 in chapter 20."
+  },
+  {
+    "id": "gi-14",
+    "topic": "global-infrastructure",
+    "lesson": "edge-locations",
+    "type": "single-choice",
+    "prompt": "Which of these can you NOT do at an edge location?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Serve cached copies of the menu page"
+      },
+      {
+        "id": "b",
+        "text": "Answer DNS questions with Route 53"
+      },
+      {
+        "id": "c",
+        "text": "Run the café's EC2 instance and database"
+      },
+      {
+        "id": "d",
+        "text": "Apply AWS WAF rules for CloudFront"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Edge locations serve copies and run the edge parts of a few services; EC2 instances and databases run in a Region (or a Local Zone or Outpost)."
+  },
+  {
+    "id": "ia-01",
+    "topic": "identity-and-access",
+    "lesson": "shared-responsibility-model",
+    "type": "single-choice",
+    "prompt": "Under the shared responsibility model, which of these is AWS's job?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Updating the operating system inside the café's EC2 instance"
+      },
+      {
+        "id": "b",
+        "text": "The physical security of the data centers"
+      },
+      {
+        "id": "c",
+        "text": "Deciding who may read the café's S3 bucket"
+      },
+      {
+        "id": "d",
+        "text": "Encrypting the café's customer data"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS secures the cloud itself: hardware, software, networking and facilities. What you put in it, including data, access and the guest OS on EC2, is yours."
+  },
+  {
+    "id": "ia-02",
+    "topic": "identity-and-access",
+    "lesson": "shared-responsibility-model",
+    "type": "ordering",
+    "prompt": "Order these services from the MOST security work left to the café to the LEAST.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Amazon RDS"
+      },
+      {
+        "id": "s1",
+        "text": "Amazon EC2 (IaaS)"
+      },
+      {
+        "id": "s3",
+        "text": "Amazon S3 (an abstracted service)"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "explanation": "On EC2 you manage the guest operating system and everything above it. RDS patches the OS and database engine for you. S3 leaves you only your data, its encryption options and access."
+  },
+  {
+    "id": "ia-03",
+    "topic": "identity-and-access",
+    "lesson": "shared-responsibility-model",
+    "type": "match-pair",
+    "prompt": "Match each control to its kind.",
+    "pairs": [
+      {
+        "left": "Locked data center doors and power",
+        "right": "Inherited"
+      },
+      {
+        "left": "Patching: AWS its infrastructure, you your guest OS",
+        "right": "Shared"
+      },
+      {
+        "left": "Keeping certain data inside specific parts of your network",
+        "right": "Customer-specific"
+      }
+    ],
+    "explanation": "Physical and environmental controls are inherited from AWS; patching, configuration and training are shared; some controls depend only on what you build."
+  },
+  {
+    "id": "ia-04",
+    "topic": "identity-and-access",
+    "lesson": "shared-responsibility-model",
+    "type": "single-choice",
+    "prompt": "An auditor asks the café for AWS's SOC report. Where can the café download it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "b",
+        "text": "AWS CloudShell"
+      },
+      {
+        "id": "c",
+        "text": "The IAM console"
+      },
+      {
+        "id": "d",
+        "text": "It must ask AWS Support by post"
+      }
+    ],
+    "answer": "a",
+    "explanation": "AWS Artifact provides on-demand downloads of AWS's security and compliance documents. The café's own compliance is still its responsibility."
+  },
+  {
+    "id": "ia-05",
+    "topic": "identity-and-access",
+    "lesson": "iam-users-and-groups",
+    "type": "single-choice",
+    "prompt": "What does IAM check first when a request arrives?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Authorization: whether the action is allowed"
+      },
+      {
+        "id": "b",
+        "text": "Authentication: whether the credentials match a principal"
+      },
+      {
+        "id": "c",
+        "text": "The bill"
+      },
+      {
+        "id": "d",
+        "text": "The Region"
+      }
+    ],
+    "answer": "b",
+    "explanation": "IAM first authenticates the principal from its credentials, then authorizes each action against its policies."
+  },
+  {
+    "id": "ia-06",
+    "topic": "identity-and-access",
+    "lesson": "iam-users-and-groups",
+    "type": "multiple-choice",
+    "prompt": "Which statements about IAM user groups are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A user can belong to several groups"
+      },
+      {
+        "id": "b",
+        "text": "A group can contain other groups"
+      },
+      {
+        "id": "c",
+        "text": "Policies attached to a group apply to its users"
+      },
+      {
+        "id": "d",
+        "text": "You can name a group as the Principal in a bucket policy"
+      }
+    ],
+    "answer": [
+      "a",
+      "c"
+    ],
+    "explanation": "Groups collect users and carry policies. They can't be nested, and they aren't principals, because nobody signs in as a group."
+  },
+  {
+    "id": "ia-07",
+    "topic": "identity-and-access",
+    "lesson": "iam-users-and-groups",
+    "type": "single-choice",
+    "prompt": "The café's manager should see which resources exist but not read the files inside buckets. Which AWS managed policy fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AdministratorAccess"
+      },
+      {
+        "id": "b",
+        "text": "ReadOnlyAccess"
+      },
+      {
+        "id": "c",
+        "text": "ViewOnlyAccess"
+      },
+      {
+        "id": "d",
+        "text": "IAMUserChangePassword"
+      }
+    ],
+    "answer": "c",
+    "explanation": "ViewOnlyAccess shows lists and basic metadata without reading resource contents. ReadOnlyAccess also includes actions such as s3:Get*."
+  },
+  {
+    "id": "ia-08",
+    "topic": "identity-and-access",
+    "lesson": "iam-users-and-groups",
+    "type": "single-choice",
+    "prompt": "According to AWS's best practices, how should people ideally sign in to AWS?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As the root user"
+      },
+      {
+        "id": "b",
+        "text": "With an IAM user and an access key"
+      },
+      {
+        "id": "c",
+        "text": "Through federation with an identity provider, using temporary credentials"
+      },
+      {
+        "id": "d",
+        "text": "With one shared IAM user per team"
+      }
+    ],
+    "answer": "c",
+    "explanation": "AWS recommends federation (for example IAM Identity Center) with temporary credentials. This course starts with IAM users because the free plan has no organization; lesson 22.1 moves on."
+  },
+  {
+    "id": "ia-09",
+    "topic": "identity-and-access",
+    "lesson": "iam-policies",
+    "type": "match-pair",
+    "prompt": "Match each policy element to what it says.",
+    "pairs": [
+      {
+        "left": "Effect",
+        "right": "Allow or Deny"
+      },
+      {
+        "left": "Action",
+        "right": "Which API operations, such as s3:PutObject"
+      },
+      {
+        "left": "Resource",
+        "right": "Which resources, by ARN"
+      },
+      {
+        "left": "Condition",
+        "right": "Only when something about the request is true"
+      }
+    ],
+    "explanation": "A statement reads: Allow or Deny these actions on these resources, under these conditions."
+  },
+  {
+    "id": "ia-10",
+    "topic": "identity-and-access",
+    "lesson": "iam-policies",
+    "type": "single-choice",
+    "prompt": "A user's group policy allows s3:DeleteObject, and another policy attached to the user denies it. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The delete is allowed, because an Allow exists"
+      },
+      {
+        "id": "b",
+        "text": "The delete is denied, because an explicit deny always wins"
+      },
+      {
+        "id": "c",
+        "text": "AWS uses whichever policy was attached last"
+      },
+      {
+        "id": "d",
+        "text": "AWS asks the user to choose"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An explicit Deny overrides every Allow, in any policy that applies."
+  },
+  {
+    "id": "ia-11",
+    "topic": "identity-and-access",
+    "lesson": "iam-policies",
+    "type": "single-choice",
+    "prompt": "Nothing in any policy mentions iam:CreateUser. What does AWS decide when an IAM user tries it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Allowed, because nothing denies it"
+      },
+      {
+        "id": "b",
+        "text": "Denied: an implicit deny"
+      },
+      {
+        "id": "c",
+        "text": "Denied: an explicit deny"
+      },
+      {
+        "id": "d",
+        "text": "It depends on the Region"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Every request starts denied. Without a matching Allow, the result is an implicit deny."
+  },
+  {
+    "id": "ia-12",
+    "topic": "identity-and-access",
+    "lesson": "iam-policies",
+    "type": "fill-blank",
+    "prompt": "The policy language version to put in every new policy's Version element is ____.",
+    "answer": [
+      "2012-10-17"
+    ],
+    "explanation": "2012-10-17 is the current version of the policy language; without it, features such as policy variables don't work."
+  },
+  {
+    "id": "ia-13",
+    "topic": "identity-and-access",
+    "lesson": "iam-policies",
+    "type": "multiple-choice",
+    "prompt": "Which are resource-based policies? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "An S3 bucket policy"
+      },
+      {
+        "id": "b",
+        "text": "A role's trust policy"
+      },
+      {
+        "id": "c",
+        "text": "The AWS managed policy ViewOnlyAccess"
+      },
+      {
+        "id": "d",
+        "text": "An inline policy on a user"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "Resource-based policies sit on the resource and name a Principal. Bucket policies and role trust policies are examples; policies on users, groups and roles are identity-based."
+  },
+  {
+    "id": "ia-14",
+    "topic": "identity-and-access",
+    "lesson": "iam-roles",
+    "type": "single-choice",
+    "prompt": "What does a role give you when you assume it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A new password"
+      },
+      {
+        "id": "b",
+        "text": "Long-term access keys"
+      },
+      {
+        "id": "c",
+        "text": "Temporary security credentials from AWS STS"
+      },
+      {
+        "id": "d",
+        "text": "Membership of the admins group"
+      }
+    ],
+    "answer": "c",
+    "explanation": "A role has no long-term credentials. Assuming it returns temporary credentials that expire on their own."
+  },
+  {
+    "id": "ia-15",
+    "topic": "identity-and-access",
+    "lesson": "iam-roles",
+    "type": "match-pair",
+    "prompt": "Match each part of a role to its job.",
+    "pairs": [
+      {
+        "left": "Trust policy",
+        "right": "Who may assume the role"
+      },
+      {
+        "left": "Permissions policy",
+        "right": "What the role may do"
+      },
+      {
+        "left": "AWS STS",
+        "right": "Issues the temporary credentials"
+      }
+    ],
+    "explanation": "Both policies are needed: one to become the role, one to act as it."
+  },
+  {
+    "id": "ia-16",
+    "topic": "identity-and-access",
+    "lesson": "iam-roles",
+    "type": "single-choice",
+    "prompt": "In a trust policy, what is ec2.amazonaws.com?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An S3 bucket"
+      },
+      {
+        "id": "b",
+        "text": "A service principal: the name of the EC2 service"
+      },
+      {
+        "id": "c",
+        "text": "A Region"
+      },
+      {
+        "id": "d",
+        "text": "An IAM user"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Service principals name AWS services. This one lets EC2 assume the role on behalf of instances."
+  },
+  {
+    "id": "co-01",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "multiple-choice",
+    "prompt": "Which three does AWS name as the basic drivers of cost? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compute"
+      },
+      {
+        "id": "b",
+        "text": "Storage"
+      },
+      {
+        "id": "c",
+        "text": "Outbound data transfer"
+      },
+      {
+        "id": "d",
+        "text": "The number of IAM users"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "AWS's pricing guide names compute, storage and outbound data transfer. IAM users don't cost anything."
+  },
+  {
+    "id": "co-02",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "single-choice",
+    "prompt": "The café's menu page is sent to thousands of phones. Which kind of charge grows with that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inbound data transfer"
+      },
+      {
+        "id": "b",
+        "text": "Outbound data transfer"
+      },
+      {
+        "id": "c",
+        "text": "The Region's opt-in fee"
+      },
+      {
+        "id": "d",
+        "text": "Basic Support"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Data leaving AWS for the internet is charged. AWS's guide says that in most cases data coming in isn't."
+  },
+  {
+    "id": "co-03",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "single-choice",
+    "prompt": "Nothing in the account is running, but the bill isn't zero. What is the most likely reason?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS charges a monthly account fee"
+      },
+      {
+        "id": "b",
+        "text": "Resources that exist still cost money, such as stored data or a kept IP address"
+      },
+      {
+        "id": "c",
+        "text": "Budgets cost money"
+      },
+      {
+        "id": "d",
+        "text": "Cost Explorer's console is charged"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Storage, kept IP addresses and many other resources are paid for while they exist, even when nothing runs."
+  },
+  {
+    "id": "co-04",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "match-pair",
+    "prompt": "Match each term to its meaning.",
+    "pairs": [
+      {
+        "left": "Pay-as-you-go",
+        "right": "No contract; pay for what you use"
+      },
+      {
+        "left": "Credits",
+        "right": "Pay for usage first, before anything is charged"
+      },
+      {
+        "left": "Always free",
+        "right": "A monthly amount that costs nothing on either plan"
+      },
+      {
+        "left": "Pricing Calculator",
+        "right": "An estimate before you build"
+      }
+    ],
+    "explanation": "Credits pay first; always-free amounts don't use credits; the calculator only estimates."
+  },
+  {
+    "id": "co-05",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "single-choice",
+    "prompt": "What does AWS's documentation say the Pricing Calculator's estimate leaves out?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Data transfer"
+      },
+      {
+        "id": "b",
+        "text": "Taxes"
+      },
+      {
+        "id": "c",
+        "text": "EC2"
+      },
+      {
+        "id": "d",
+        "text": "Storage"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The calculator estimates fees and charges for what you enter, but not taxes. Anything you forget is missing too."
+  },
+  {
+    "id": "co-06",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "single-choice",
+    "prompt": "Which Support plans end on 1 January 2027?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Basic and Business Support+"
+      },
+      {
+        "id": "b",
+        "text": "Developer and Business Support"
+      },
+      {
+        "id": "c",
+        "text": "Enterprise and Unified Operations"
+      },
+      {
+        "id": "d",
+        "text": "All paid plans"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Developer and Business Support (and Enterprise On-Ramp) end on 1 January 2027; Business Support+ is the replacement. Basic stays free for everyone."
+  },
+  {
+    "id": "co-07",
+    "topic": "costs",
+    "lesson": "budgets-and-billing-alerts",
+    "type": "single-choice",
+    "prompt": "Your administrative IAM user has AdministratorAccess but gets an error opening the Billing console. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "IAM users can never see billing"
+      },
+      {
+        "id": "b",
+        "text": "The root user hasn't activated IAM access to billing yet"
+      },
+      {
+        "id": "c",
+        "text": "Billing needs a paid Support plan"
+      },
+      {
+        "id": "d",
+        "text": "The CLI must be used instead of the console"
+      }
+    ],
+    "answer": "b",
+    "explanation": "By default IAM users and roles can't open the Billing and Cost Management console. The root user turns on Activate IAM Access once."
+  },
+  {
+    "id": "co-08",
+    "topic": "costs",
+    "lesson": "budgets-and-billing-alerts",
+    "type": "single-choice",
+    "prompt": "The café's cost budget reaches 100 percent. What does AWS do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stops all resources"
+      },
+      {
+        "id": "b",
+        "text": "Deletes the newest resources"
+      },
+      {
+        "id": "c",
+        "text": "Sends the alerts you configured"
+      },
+      {
+        "id": "d",
+        "text": "Upgrades the Support plan"
+      }
+    ],
+    "answer": "c",
+    "explanation": "A budget warns; it doesn't stop spending. Only a budget action, configured separately, can apply a policy or stop chosen instances."
+  },
+  {
+    "id": "co-09",
+    "topic": "costs",
+    "lesson": "budgets-and-billing-alerts",
+    "type": "single-choice",
+    "prompt": "On an account that uses credits, why set IncludeCredit to false in a cost budget?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To get alerts faster"
+      },
+      {
+        "id": "b",
+        "text": "So the budget sees what usage is worth before credits are subtracted"
+      },
+      {
+        "id": "c",
+        "text": "Because budgets can't be created otherwise"
+      },
+      {
+        "id": "d",
+        "text": "To stop credits from being used"
+      }
+    ],
+    "answer": "b",
+    "explanation": "By default a budget includes credits, so costs paid by credits are subtracted. With IncludeCredit false it also warns while credits are used up."
+  },
+  {
+    "id": "co-10",
+    "topic": "costs",
+    "lesson": "budgets-and-billing-alerts",
+    "type": "multiple-choice",
+    "prompt": "Which can a budget action do? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Apply an IAM policy that denies creating resources"
+      },
+      {
+        "id": "b",
+        "text": "Stop chosen EC2 or RDS instances"
+      },
+      {
+        "id": "c",
+        "text": "Delete your S3 buckets"
+      },
+      {
+        "id": "d",
+        "text": "Apply a service control policy"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Budget actions can apply an IAM policy or an SCP, or target specific EC2 or RDS instances, automatically or after approval."
+  },
+  {
+    "id": "co-11",
+    "topic": "costs",
+    "lesson": "budgets-and-billing-alerts",
+    "type": "fill-blank",
+    "prompt": "Before the Project tag can appear in Cost Explorer, you must activate it as a cost ____ tag.",
+    "answer": [
+      "allocation"
+    ],
+    "explanation": "User-defined tags show up in billing reports only after you activate them as cost allocation tags."
+  },
+  {
+    "id": "co-12",
+    "topic": "costs",
+    "lesson": "project-menu-page",
+    "type": "single-choice",
+    "prompt": "Why does `create-bucket` need --create-bucket-configuration LocationConstraint=eu-west-1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every bucket needs it"
+      },
+      {
+        "id": "b",
+        "text": "Buckets outside us-east-1 need the Region as a location constraint"
+      },
+      {
+        "id": "c",
+        "text": "It makes the bucket public"
+      },
+      {
+        "id": "d",
+        "text": "It turns on website hosting"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Outside us-east-1, the create-bucket request must name the Region in its location constraint."
+  },
+  {
+    "id": "co-13",
+    "topic": "costs",
+    "lesson": "project-menu-page",
+    "type": "ordering",
+    "prompt": "Put the project's main steps in order.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Turn on static website hosting"
+      },
+      {
+        "id": "s4",
+        "text": "Add the bucket policy"
+      },
+      {
+        "id": "s1",
+        "text": "Create and tag the bucket"
+      },
+      {
+        "id": "s3",
+        "text": "Allow a public policy on this bucket"
+      },
+      {
+        "id": "s5",
+        "text": "Upload the pages"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "The policy can only be added once Block Public Access allows it, and the pages go in last."
+  },
+  {
+    "id": "co-14",
+    "topic": "costs",
+    "lesson": "project-menu-page",
+    "type": "multiple-choice",
+    "prompt": "Which statements about the menu page's bucket policy are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Principal\": \"*\" means everyone"
+      },
+      {
+        "id": "b",
+        "text": "s3:GetObject lets visitors read files"
+      },
+      {
+        "id": "c",
+        "text": "It lets visitors list the bucket"
+      },
+      {
+        "id": "d",
+        "text": "It is a resource-based policy"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "It's attached to the bucket and names a Principal, so it is resource-based. It allows reading objects only, not listing or changing them."
+  },
+  {
+    "id": "co-15",
+    "topic": "costs",
+    "lesson": "project-menu-page",
+    "type": "single-choice",
+    "prompt": "Which address serves the menu page in eu-west-1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "https://BUCKET.s3-website-eu-west-1.amazonaws.com"
+      },
+      {
+        "id": "b",
+        "text": "http://BUCKET.s3-website-eu-west-1.amazonaws.com"
+      },
+      {
+        "id": "c",
+        "text": "https://eu-west-1.console.aws.amazon.com/BUCKET"
+      },
+      {
+        "id": "d",
+        "text": "http://BUCKET.cloudfront.net"
+      }
+    ],
+    "answer": "b",
+    "explanation": "S3 website endpoints use http only; eu-west-1 uses the dash form s3-website-eu-west-1. CloudFront adds HTTPS in chapter 20."
+  }
+]

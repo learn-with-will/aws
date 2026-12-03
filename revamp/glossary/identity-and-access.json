@@ -94,14 +94,6 @@
     "definedIn": "iam-users-and-groups"
   },
   {
-    "term": "IAM Identity Center",
-    "aliases": [
-      "Identity Center"
-    ],
-    "definition": "AWS's service for people's sign-in through federation with temporary credentials across accounts; it needs an AWS organization.",
-    "definedIn": "iam-users-and-groups"
-  },
-  {
     "term": "policy",
     "aliases": [
       "IAM policy",

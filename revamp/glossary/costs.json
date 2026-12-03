@@ -26,15 +26,6 @@
     "definedIn": "aws-pricing"
   },
   {
-    "term": "AWS Billing and Cost Management",
-    "aliases": [
-      "Billing console",
-      "Billing and Cost Management"
-    ],
-    "definition": "The console area for bills, payments, credits, budgets, Cost Explorer and cost allocation tags.",
-    "definedIn": "budgets-and-billing-alerts"
-  },
-  {
     "term": "AWS Budgets",
     "aliases": [],
     "definition": "The service that tracks costs or usage against amounts you set and sends alerts by email or Amazon SNS.",
