@@ -1,0 +1,386 @@
+[
+  {
+    "id": "lb-01",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "elastic-load-balancing",
+    "type": "match-pair",
+    "prompt": "Match each load balancer type to the traffic it fits.",
+    "pairs": [
+      {
+        "left": "Application Load Balancer",
+        "right": "HTTP and HTTPS, routing by path or host"
+      },
+      {
+        "left": "Network Load Balancer",
+        "right": "TCP and UDP at very high volume"
+      },
+      {
+        "left": "Gateway Load Balancer",
+        "right": "Firewalls and other virtual appliances"
+      }
+    ],
+    "explanation": "ALBs work at layer 7 and read requests; NLBs work at layer 4; Gateway Load Balancers run network appliances."
+  },
+  {
+    "id": "lb-02",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "elastic-load-balancing",
+    "type": "ordering",
+    "prompt": "Order the parts an ALB request passes through, from first to last.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Rule"
+      },
+      {
+        "id": "s4",
+        "text": "Target"
+      },
+      {
+        "id": "s1",
+        "text": "Listener"
+      },
+      {
+        "id": "s3",
+        "text": "Target group"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "The listener accepts the connection, its rules pick a target group, and the target group picks a healthy target."
+  },
+  {
+    "id": "lb-03",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "elastic-load-balancing",
+    "type": "single-choice",
+    "prompt": "Every target in a target group fails its health check at the same time. What does the ALB do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Returns 503 to every request"
+      },
+      {
+        "id": "b",
+        "text": "Fails open: sends requests to all the targets anyway"
+      },
+      {
+        "id": "c",
+        "text": "Deletes the targets"
+      },
+      {
+        "id": "d",
+        "text": "Stops listening"
+      }
+    ],
+    "answer": "b",
+    "explanation": "If all targets are unhealthy, an ALB routes to all of them, in case the health check itself is wrong."
+  },
+  {
+    "id": "lb-04",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "elastic-load-balancing",
+    "type": "single-choice",
+    "prompt": "How should the café's clients reach the ALB?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By one of its node IP addresses"
+      },
+      {
+        "id": "b",
+        "text": "By its DNS name"
+      },
+      {
+        "id": "c",
+        "text": "Through an Elastic IP address attached to it"
+      },
+      {
+        "id": "d",
+        "text": "Through the instances' public IPs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "ELB changes the addresses behind the name as it scales, so always use the DNS name."
+  },
+  {
+    "id": "lb-05",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "elastic-load-balancing",
+    "type": "fill-blank",
+    "prompt": "An Application Load Balancer must be enabled in at least ____ Availability Zones.",
+    "answer": [
+      "2",
+      "two"
+    ],
+    "explanation": "ALBs require at least two zones, so they keep working if one fails."
+  },
+  {
+    "id": "lb-06",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "application-load-balancers",
+    "type": "single-choice",
+    "prompt": "How does cafe-api-sg let only the load balancer reach the instances on port 80?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A rule whose source is cafe-alb-sg"
+      },
+      {
+        "id": "b",
+        "text": "A rule for 0.0.0.0/0"
+      },
+      {
+        "id": "c",
+        "text": "A rule for the ALB's IP addresses"
+      },
+      {
+        "id": "d",
+        "text": "A network ACL"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A rule can name another security group as its source; it follows the ALB's nodes even as their addresses change."
+  },
+  {
+    "id": "lb-07",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "application-load-balancers",
+    "type": "single-choice",
+    "prompt": "With the default health check path /, why would no café target turn healthy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The API answers / with 404, and the default success code is 200"
+      },
+      {
+        "id": "b",
+        "text": "/ is not allowed as a path"
+      },
+      {
+        "id": "c",
+        "text": "The ALB checks only HTTPS"
+      },
+      {
+        "id": "d",
+        "text": "The port is wrong"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The API only knows /menu, and in lesson 7.2 /health. A 404 doesn't match the default success code 200."
+  },
+  {
+    "id": "lb-08",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "application-load-balancers",
+    "type": "single-choice",
+    "prompt": "Which command waits until all registered targets in cafe-api-tg are healthy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "aws elbv2 wait load-balancer-available"
+      },
+      {
+        "id": "b",
+        "text": "aws elbv2 wait target-in-service"
+      },
+      {
+        "id": "c",
+        "text": "aws ec2 wait instance-running"
+      },
+      {
+        "id": "d",
+        "text": "aws elbv2 describe-target-health"
+      }
+    ],
+    "answer": "b",
+    "explanation": "load-balancer-available waits for the ALB itself; target-in-service waits for the targets."
+  },
+  {
+    "id": "lb-09",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "auto-scaling-groups",
+    "type": "match-pair",
+    "prompt": "Match each Auto Scaling setting to its job.",
+    "pairs": [
+      {
+        "left": "Launch template",
+        "right": "The recipe for every new instance"
+      },
+      {
+        "left": "Desired capacity",
+        "right": "How many instances to run now"
+      },
+      {
+        "left": "Maximum capacity",
+        "right": "The ceiling, which also caps the bill"
+      },
+      {
+        "left": "Health check grace period",
+        "right": "Time before checks on a new instance count"
+      }
+    ],
+    "explanation": "The group launches from the template and keeps the desired capacity between the minimum and maximum."
+  },
+  {
+    "id": "lb-10",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "auto-scaling-groups",
+    "type": "single-choice",
+    "prompt": "You create an Auto Scaling group with the CLI and ELB health checks, without --health-check-grace-period. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The default of 300 seconds applies"
+      },
+      {
+        "id": "b",
+        "text": "The grace period is 0, so new instances can be replaced before the app starts"
+      },
+      {
+        "id": "c",
+        "text": "The group fails to create"
+      },
+      {
+        "id": "d",
+        "text": "Health checks are turned off"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The console defaults to 300 seconds, but the CLI and SDKs default to 0, which turns the grace period off."
+  },
+  {
+    "id": "lb-11",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "auto-scaling-groups",
+    "type": "single-choice",
+    "prompt": "The café knows lunch starts at 11:30 every day. Which tool fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A target tracking policy on CPU"
+      },
+      {
+        "id": "b",
+        "text": "A scheduled action with a time zone"
+      },
+      {
+        "id": "c",
+        "text": "An instance refresh"
+      },
+      {
+        "id": "d",
+        "text": "A bigger maximum"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Scheduled actions handle load you can predict; target tracking reacts to load as it happens."
+  },
+  {
+    "id": "lb-12",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "auto-scaling-groups",
+    "type": "single-choice",
+    "prompt": "You change the user data in the launch template. How do running instances get the change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Automatically, within an hour"
+      },
+      {
+        "id": "b",
+        "text": "Start an instance refresh"
+      },
+      {
+        "id": "c",
+        "text": "Reboot the load balancer"
+      },
+      {
+        "id": "d",
+        "text": "They can't; delete the group"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Only new instances use the new template; an instance refresh replaces running ones in batches."
+  },
+  {
+    "id": "lb-13",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "unhealthy-targets",
+    "type": "single-choice",
+    "prompt": "Customers get 504 Gateway Timeout and targets show Target.Timeout. What's the most likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A wrong health check path"
+      },
+      {
+        "id": "b",
+        "text": "cafe-api-sg doesn't admit traffic from cafe-alb-sg"
+      },
+      {
+        "id": "c",
+        "text": "No targets are registered"
+      },
+      {
+        "id": "d",
+        "text": "The app returns 404"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A timeout means the connection never got through, typically because a security group drops it."
+  },
+  {
+    "id": "lb-14",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "unhealthy-targets",
+    "type": "match-pair",
+    "prompt": "Match each status code from the ALB to its meaning.",
+    "pairs": [
+      {
+        "left": "502",
+        "right": "The target refused or broke the connection"
+      },
+      {
+        "left": "503",
+        "right": "No registered or usable targets"
+      },
+      {
+        "left": "504",
+        "right": "The connection to the target timed out"
+      }
+    ],
+    "explanation": "AWS's ALB troubleshooting guide lists these causes for each code."
+  },
+  {
+    "id": "lb-15",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "unhealthy-targets",
+    "type": "single-choice",
+    "prompt": "Which command shows each target's health state and reason code?",
+    "options": [
+      {
+        "id": "a",
+        "text": "aws elbv2 describe-target-health"
+      },
+      {
+        "id": "b",
+        "text": "aws autoscaling describe-auto-scaling-groups"
+      },
+      {
+        "id": "c",
+        "text": "aws ec2 describe-instance-status"
+      },
+      {
+        "id": "d",
+        "text": "aws elbv2 describe-listeners"
+      }
+    ],
+    "answer": "a",
+    "explanation": "describe-target-health returns State, Reason and Description for every target: the first thing to read."
+  }
+]

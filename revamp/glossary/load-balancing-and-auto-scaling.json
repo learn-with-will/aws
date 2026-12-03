@@ -1,0 +1,161 @@
+[
+  {
+    "term": "load balancer",
+    "aliases": [
+      "load balancers"
+    ],
+    "definition": "A service that gives clients one address and spreads their requests over several healthy targets.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "Elastic Load Balancing",
+    "aliases": [
+      "ELB"
+    ],
+    "definition": "AWS's load balancing service: Application, Network and Gateway Load Balancers.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "Application Load Balancer",
+    "aliases": [
+      "ALB",
+      "ALBs"
+    ],
+    "definition": "A load balancer for HTTP and HTTPS that can route by path, host and other request details.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "Network Load Balancer",
+    "aliases": [
+      "NLB"
+    ],
+    "definition": "A load balancer for TCP, UDP and TLS connections at very high volume, with a static IP per zone.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "Gateway Load Balancer",
+    "aliases": [],
+    "definition": "A load balancer for running virtual network appliances such as firewalls.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "listener",
+    "aliases": [
+      "listeners"
+    ],
+    "definition": "The part of a load balancer that accepts connections on a protocol and port and applies its rules.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "target group",
+    "aliases": [
+      "target groups"
+    ],
+    "definition": "A set of targets, with the port to reach them and the health check to run on them.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "target",
+    "aliases": [
+      "targets"
+    ],
+    "definition": "Something a load balancer sends requests to, such as an EC2 instance, an IP address or a Lambda function.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "health check",
+    "aliases": [
+      "health checks"
+    ],
+    "definition": "A regular request from the load balancer to each target to test whether it's working.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "fail open",
+    "aliases": [],
+    "definition": "An ALB's behavior when every target is unhealthy: it sends requests to all of them anyway.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "cross-zone load balancing",
+    "aliases": [],
+    "definition": "Each load balancer node spreading requests over targets in all enabled zones; always on for ALBs.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "internet-facing",
+    "aliases": [],
+    "definition": "A load balancer scheme with public addresses, reachable from the internet; the default.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "Amazon EC2 Auto Scaling",
+    "aliases": [
+      "EC2 Auto Scaling",
+      "Auto Scaling"
+    ],
+    "definition": "The service that launches and terminates EC2 instances to keep a group at the capacity you set.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "Auto Scaling group",
+    "aliases": [
+      "Auto Scaling groups",
+      "ASG"
+    ],
+    "definition": "A set of instances launched from one launch template and kept at a desired capacity.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "launch template",
+    "aliases": [
+      "launch templates"
+    ],
+    "definition": "A versioned set of launch settings, such as image, instance type and user data, used to start instances.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "desired capacity",
+    "aliases": [],
+    "definition": "The number of instances an Auto Scaling group aims to run right now.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "health check grace period",
+    "aliases": [
+      "grace period"
+    ],
+    "definition": "How long Auto Scaling waits after a new instance starts before acting on failed health checks.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "target tracking policy",
+    "aliases": [
+      "target tracking"
+    ],
+    "definition": "A scaling policy that keeps a metric, such as average CPU, near a target value.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "scheduled action",
+    "aliases": [
+      "scheduled actions"
+    ],
+    "definition": "An Auto Scaling action that changes capacity at a set time, once or on a cron schedule.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "instance refresh",
+    "aliases": [],
+    "definition": "A gradual replacement of an Auto Scaling group's instances, for example after a launch template change.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "reason code",
+    "aliases": [
+      "reason codes"
+    ],
+    "definition": "The code a target group gives for a target's health state, such as Target.Timeout.",
+    "definedIn": "unhealthy-targets"
+  }
+]
