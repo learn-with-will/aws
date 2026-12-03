@@ -1,0 +1,488 @@
+[
+  {
+    "id": "cn-01",
+    "topic": "containers",
+    "lesson": "containers-on-aws",
+    "type": "single-choice",
+    "prompt": "What does a container orchestrator add to a container image?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It makes the image smaller"
+      },
+      {
+        "id": "b",
+        "text": "It starts containers, places them on capacity and replaces failed ones"
+      },
+      {
+        "id": "c",
+        "text": "It compiles the code inside the image"
+      },
+      {
+        "id": "d",
+        "text": "It encrypts the image"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An image runs the same everywhere, but something still has to start, place and replace it: that's orchestration."
+  },
+  {
+    "id": "cn-02",
+    "topic": "containers",
+    "lesson": "containers-on-aws",
+    "type": "match-pair",
+    "prompt": "Match each AWS option to what it is.",
+    "pairs": [
+      {
+        "left": "Amazon ECS",
+        "right": "AWS's own container orchestrator"
+      },
+      {
+        "left": "Amazon EKS",
+        "right": "Managed Kubernetes"
+      },
+      {
+        "left": "AWS Fargate",
+        "right": "Capacity AWS manages, per task"
+      },
+      {
+        "left": "EC2 capacity",
+        "right": "Instances you look after, running tasks"
+      }
+    ],
+    "explanation": "ECS and EKS orchestrate; Fargate and EC2 are the capacity they run containers on."
+  },
+  {
+    "id": "cn-03",
+    "topic": "containers",
+    "lesson": "containers-on-aws",
+    "type": "single-choice",
+    "prompt": "A new team wants to run one container image on AWS today. Which shortcut does AWS recommend instead of App Runner?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Amazon Lightsail"
+      },
+      {
+        "id": "b",
+        "text": "Amazon ECS Express Mode"
+      },
+      {
+        "id": "c",
+        "text": "AWS Elastic Beanstalk"
+      },
+      {
+        "id": "d",
+        "text": "Amazon EKS Auto Mode"
+      }
+    ],
+    "answer": "b",
+    "explanation": "App Runner is closed to new customers. ECS Express Mode builds a Fargate service, an HTTPS load balancer and auto scaling from one image."
+  },
+  {
+    "id": "cn-04",
+    "topic": "containers",
+    "lesson": "containers-on-aws",
+    "type": "single-choice",
+    "prompt": "The café's team has no Kubernetes experience. Which choice fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "EKS with self-managed nodes"
+      },
+      {
+        "id": "b",
+        "text": "ECS on Fargate"
+      },
+      {
+        "id": "c",
+        "text": "Kubernetes on EC2 instances you install yourself"
+      },
+      {
+        "id": "d",
+        "text": "Lambda for everything"
+      }
+    ],
+    "answer": "b",
+    "explanation": "ECS on Fargate leaves no nodes or Kubernetes to run. EKS pays off when the team already uses Kubernetes."
+  },
+  {
+    "id": "cn-05",
+    "topic": "containers",
+    "lesson": "amazon-ecr",
+    "type": "fill-blank",
+    "prompt": "An image's full name is registry / repository : ____.",
+    "answer": [
+      "tag"
+    ],
+    "explanation": "For example ACCOUNT.dkr.ecr.eu-west-1.amazonaws.com/cafe-api:1.0.0, where 1.0.0 is the tag."
+  },
+  {
+    "id": "cn-06",
+    "topic": "containers",
+    "lesson": "amazon-ecr",
+    "type": "single-choice",
+    "prompt": "How long does the Docker password from aws ecr get-login-password last?",
+    "options": [
+      {
+        "id": "a",
+        "text": "15 minutes"
+      },
+      {
+        "id": "b",
+        "text": "1 hour"
+      },
+      {
+        "id": "c",
+        "text": "12 hours"
+      },
+      {
+        "id": "d",
+        "text": "Until you sign out"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The token is valid for 12 hours; after that, pushes and pulls fail until you sign in again."
+  },
+  {
+    "id": "cn-07",
+    "topic": "containers",
+    "lesson": "amazon-ecr",
+    "type": "single-choice",
+    "prompt": "Why does the café's repository use immutable tags?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Immutable repositories are cheaper"
+      },
+      {
+        "id": "b",
+        "text": "A pushed tag such as 1.0.0 can't be overwritten, so it always means the same image"
+      },
+      {
+        "id": "c",
+        "text": "Docker can only pull immutable tags"
+      },
+      {
+        "id": "d",
+        "text": "Scanning only works with immutable tags"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Mutable is the default. With immutable tags, pushing a different image under an existing tag fails."
+  },
+  {
+    "id": "cn-08",
+    "topic": "containers",
+    "lesson": "amazon-ecr",
+    "type": "multiple-choice",
+    "prompt": "Which statements about ECR lifecycle policies are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "They delete images by age or count, so the repository doesn't grow forever"
+      },
+      {
+        "id": "b",
+        "text": "A rule with tagStatus any must have the highest rulePriority number"
+      },
+      {
+        "id": "c",
+        "text": "They delete images within seconds of becoming eligible"
+      },
+      {
+        "id": "d",
+        "text": "They also delete running ECS tasks"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "Lifecycle rules are evaluated and applied within 24 hours. Running tasks keep the image they already pulled."
+  },
+  {
+    "id": "cn-09",
+    "topic": "containers",
+    "lesson": "amazon-ecr",
+    "type": "match-pair",
+    "prompt": "Match each scanning type to what it does.",
+    "pairs": [
+      {
+        "left": "Basic scanning",
+        "right": "Operating system packages, on push or by hand"
+      },
+      {
+        "left": "Enhanced scanning",
+        "right": "OS and language packages, continuously, with Amazon Inspector"
+      }
+    ],
+    "explanation": "Both are set at registry level with put-registry-scanning-configuration."
+  },
+  {
+    "id": "cn-10",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "match-pair",
+    "prompt": "Match each ECS part to what it is.",
+    "pairs": [
+      {
+        "left": "Task definition",
+        "right": "A versioned description of the containers"
+      },
+      {
+        "left": "Task",
+        "right": "One running copy of a task definition"
+      },
+      {
+        "left": "Service",
+        "right": "Keeps the desired number of tasks running"
+      },
+      {
+        "left": "Cluster",
+        "right": "The group that tasks and services run in"
+      }
+    ],
+    "explanation": "A service also registers its tasks with a load balancer's target group."
+  },
+  {
+    "id": "cn-11",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "single-choice",
+    "prompt": "The café's code reads from an S3 bucket. Which role needs the S3 permission?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The task execution role"
+      },
+      {
+        "id": "b",
+        "text": "The task role"
+      },
+      {
+        "id": "c",
+        "text": "The ALB's role"
+      },
+      {
+        "id": "d",
+        "text": "The ECS service-linked role"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The task role is for your code. The task execution role is for ECS itself: pulling the image and writing logs."
+  },
+  {
+    "id": "cn-12",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "single-choice",
+    "prompt": "Tasks stop with an error pulling the image from ECR. Which role is most likely missing permissions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The task role"
+      },
+      {
+        "id": "b",
+        "text": "The task execution role"
+      },
+      {
+        "id": "c",
+        "text": "The developer's IAM user"
+      },
+      {
+        "id": "d",
+        "text": "The target group"
+      }
+    ],
+    "answer": "b",
+    "explanation": "ECS pulls the image with the task execution role, usually with the AmazonECSTaskExecutionRolePolicy managed policy."
+  },
+  {
+    "id": "cn-13",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "single-choice",
+    "prompt": "Why does the café's target group use target type ip?",
+    "options": [
+      {
+        "id": "a",
+        "text": "IP targets are cheaper"
+      },
+      {
+        "id": "b",
+        "text": "Fargate tasks use awsvpc networking, each with its own network interface and IP address"
+      },
+      {
+        "id": "c",
+        "text": "ALBs can't use instance targets"
+      },
+      {
+        "id": "d",
+        "text": "It makes HTTPS work"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Fargate requires awsvpc mode, so the load balancer sends traffic to each task's own IP address."
+  },
+  {
+    "id": "cn-14",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "ordering",
+    "prompt": "Order the steps to run the café API on ECS.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Register the task definition"
+      },
+      {
+        "id": "s4",
+        "text": "Create the service with the target group"
+      },
+      {
+        "id": "s1",
+        "text": "Push the image to ECR"
+      },
+      {
+        "id": "s3",
+        "text": "Create the cluster"
+      },
+      {
+        "id": "s5",
+        "text": "Wait for services-stable, then call the ALB"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "The service needs the task definition, the cluster and the target group before it can start tasks."
+  },
+  {
+    "id": "cn-15",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "multiple-choice",
+    "prompt": "A Fargate task in a public subnet can't pull its image. Which could fix it? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Assign the task a public IP address"
+      },
+      {
+        "id": "b",
+        "text": "Use private subnets with a NAT gateway"
+      },
+      {
+        "id": "c",
+        "text": "Add VPC endpoints for ECR"
+      },
+      {
+        "id": "d",
+        "text": "Raise the task's memory"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "The task needs a network route to ECR: a public IP, a NAT gateway, or ECR's VPC endpoints."
+  },
+  {
+    "id": "cn-16",
+    "topic": "containers",
+    "lesson": "amazon-eks",
+    "type": "single-choice",
+    "prompt": "In Amazon EKS, which part does AWS always run for you?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The nodes"
+      },
+      {
+        "id": "b",
+        "text": "The pods"
+      },
+      {
+        "id": "c",
+        "text": "The Kubernetes control plane"
+      },
+      {
+        "id": "d",
+        "text": "The container images"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The control plane is AWS's job. The data plane, where pods run, is yours unless you use Fargate or EKS Auto Mode."
+  },
+  {
+    "id": "cn-17",
+    "topic": "containers",
+    "lesson": "amazon-eks",
+    "type": "match-pair",
+    "prompt": "Match each EKS node option to who looks after the nodes.",
+    "pairs": [
+      {
+        "left": "Managed node groups",
+        "right": "EKS creates and updates EC2 nodes you choose"
+      },
+      {
+        "left": "Fargate",
+        "right": "No nodes: each pod runs on its own"
+      },
+      {
+        "left": "EKS Auto Mode",
+        "right": "EKS manages the nodes completely"
+      },
+      {
+        "left": "Self-managed nodes",
+        "right": "You do everything yourself"
+      }
+    ],
+    "explanation": "Hybrid Nodes add your own on-premises machines to a cluster."
+  },
+  {
+    "id": "cn-18",
+    "topic": "containers",
+    "lesson": "amazon-eks",
+    "type": "single-choice",
+    "prompt": "A cluster's Kubernetes version reaches the end of extended support. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The cluster is deleted"
+      },
+      {
+        "id": "b",
+        "text": "EKS upgrades the control plane to the next version automatically"
+      },
+      {
+        "id": "c",
+        "text": "Nothing; it runs forever"
+      },
+      {
+        "id": "d",
+        "text": "The cluster moves to Fargate"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each version gets 14 months of standard support and 12 months of paid extended support; then EKS upgrades it."
+  },
+  {
+    "id": "cn-19",
+    "topic": "containers",
+    "lesson": "amazon-eks",
+    "type": "fill-blank",
+    "prompt": "EKS upgrades a cluster one ____ version at a time.",
+    "answer": [
+      "minor"
+    ],
+    "explanation": "Going from 1.33 to 1.35 means two upgrades. Test each one first."
+  }
+]

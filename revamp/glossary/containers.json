@@ -1,0 +1,217 @@
+[
+  {
+    "term": "container orchestration",
+    "aliases": [
+      "container orchestrator",
+      "orchestration"
+    ],
+    "definition": "Starting containers, placing them on capacity, replacing failed ones and connecting them to load balancers, all automatically.",
+    "definedIn": "containers-on-aws"
+  },
+  {
+    "term": "Amazon ECS",
+    "aliases": [
+      "ECS",
+      "Amazon Elastic Container Service"
+    ],
+    "definition": "Amazon Elastic Container Service: AWS's own container orchestrator, with no charge for the orchestration itself.",
+    "definedIn": "containers-on-aws"
+  },
+  {
+    "term": "Amazon EKS",
+    "aliases": [
+      "EKS",
+      "Amazon Elastic Kubernetes Service"
+    ],
+    "definition": "Amazon Elastic Kubernetes Service: AWS runs a Kubernetes control plane for you.",
+    "definedIn": "containers-on-aws"
+  },
+  {
+    "term": "Kubernetes",
+    "aliases": [
+      "K8s"
+    ],
+    "definition": "An open-source container orchestrator, run on many clouds and on premises.",
+    "definedIn": "containers-on-aws"
+  },
+  {
+    "term": "ECS Managed Instances",
+    "aliases": [],
+    "definition": "An ECS capacity option where AWS manages the EC2 instances that run your tasks.",
+    "definedIn": "containers-on-aws"
+  },
+  {
+    "term": "AWS App Runner",
+    "aliases": [
+      "App Runner"
+    ],
+    "definition": "A service that ran a web app from an image; closed to new customers, with ECS Express Mode recommended instead.",
+    "definedIn": "containers-on-aws"
+  },
+  {
+    "term": "Amazon ECR",
+    "aliases": [
+      "ECR",
+      "Amazon Elastic Container Registry"
+    ],
+    "definition": "Amazon Elastic Container Registry: a private container registry in your AWS account.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "container registry",
+    "aliases": [
+      "registry"
+    ],
+    "definition": "A service that stores container images in repositories so that others can pull them.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "repository",
+    "aliases": [
+      "image repository"
+    ],
+    "definition": "In a container registry, the images of one app, told apart by tags.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "image tag",
+    "aliases": [],
+    "definition": "A name for one image in a repository, such as 1.0.0.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "immutable tags",
+    "aliases": [
+      "tag immutability"
+    ],
+    "definition": "A repository setting that stops a pushed tag from being overwritten by another image.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "lifecycle policy",
+    "aliases": [
+      "ECR lifecycle policy"
+    ],
+    "definition": "ECR rules that expire images by age or count, applied within 24 hours.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "image scanning",
+    "aliases": [
+      "basic scanning",
+      "enhanced scanning"
+    ],
+    "definition": "Checking an image's packages for known vulnerabilities; ECR offers basic and enhanced scanning.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "CVE",
+    "aliases": [],
+    "definition": "Common Vulnerabilities and Exposures: a public ID for one known software vulnerability.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "task definition",
+    "aliases": [
+      "task definitions"
+    ],
+    "definition": "A versioned JSON description of an ECS task's containers: image, CPU, memory, ports, roles and logging.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "task",
+    "aliases": [
+      "ECS task",
+      "tasks"
+    ],
+    "definition": "One running copy of an ECS task definition.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "ECS service",
+    "aliases": [
+      "service (ECS)"
+    ],
+    "definition": "Keeps a set number of ECS tasks running, replaces failed ones and registers them with a target group.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "ECS cluster",
+    "aliases": [
+      "Amazon ECS cluster"
+    ],
+    "definition": "The logical group that ECS tasks and services run in.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "task execution role",
+    "aliases": [],
+    "definition": "The IAM role ECS uses to start a task: pull its image and write its logs.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "task role",
+    "aliases": [],
+    "definition": "The IAM role your containers' code uses to call AWS services.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "awsvpc network mode",
+    "aliases": [
+      "awsvpc"
+    ],
+    "definition": "ECS networking where each task gets its own network interface and private IP address; Fargate requires it.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "control plane",
+    "aliases": [],
+    "definition": "In Kubernetes, the parts that store the cluster's state and decide where pods run; EKS runs it for you.",
+    "definedIn": "amazon-eks"
+  },
+  {
+    "term": "data plane",
+    "aliases": [],
+    "definition": "In Kubernetes, the nodes where pods run.",
+    "definedIn": "amazon-eks"
+  },
+  {
+    "term": "node",
+    "aliases": [
+      "nodes",
+      "worker node"
+    ],
+    "definition": "A machine that runs Kubernetes pods.",
+    "definedIn": "amazon-eks"
+  },
+  {
+    "term": "pod",
+    "aliases": [
+      "pods"
+    ],
+    "definition": "Kubernetes' smallest unit: one or more containers scheduled together.",
+    "definedIn": "amazon-eks"
+  },
+  {
+    "term": "managed node group",
+    "aliases": [
+      "managed node groups"
+    ],
+    "definition": "EC2 nodes that EKS creates, updates and drains for you, with no extra EKS charge.",
+    "definedIn": "amazon-eks"
+  },
+  {
+    "term": "EKS Auto Mode",
+    "aliases": [
+      "Auto Mode"
+    ],
+    "definition": "An EKS option that manages the nodes completely, including updates, with its own pricing.",
+    "definedIn": "amazon-eks"
+  },
+  {
+    "term": "EKS extended support",
+    "aliases": [],
+    "definition": "12 months of paid support for a Kubernetes version after its 14 months of standard support.",
+    "definedIn": "amazon-eks"
+  }
+]
