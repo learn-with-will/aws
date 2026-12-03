@@ -1,0 +1,425 @@
+[
+  {
+    "id": "re-01",
+    "topic": "reliability",
+    "lesson": "high-availability",
+    "type": "single-choice",
+    "prompt": "The café aims for 99.95 % availability. Roughly how much downtime a year does that allow?",
+    "options": [
+      {
+        "id": "a",
+        "text": "52 minutes"
+      },
+      {
+        "id": "b",
+        "text": "4 hours 22 minutes"
+      },
+      {
+        "id": "c",
+        "text": "8 hours 45 minutes"
+      },
+      {
+        "id": "d",
+        "text": "3 days 15 hours"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each extra nine allows a tenth of the downtime: 99.9 % is about 8 hours 45 minutes, 99.99 % about 52 minutes."
+  },
+  {
+    "id": "re-02",
+    "topic": "reliability",
+    "lesson": "high-availability",
+    "type": "match-pair",
+    "prompt": "Match each term to its meaning.",
+    "pairs": [
+      {
+        "left": "High availability",
+        "right": "Comes back quickly after a short interruption"
+      },
+      {
+        "left": "Fault tolerance",
+        "right": "Keeps working with no interruption"
+      },
+      {
+        "left": "Redundancy",
+        "right": "More than one of each part, in different places"
+      }
+    ],
+    "explanation": "Both high availability and fault tolerance rely on redundancy across failure boundaries."
+  },
+  {
+    "id": "re-03",
+    "topic": "reliability",
+    "lesson": "high-availability",
+    "type": "single-choice",
+    "prompt": "The café runs two API instances, both in eu-west-1a. Is the API highly available?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes: two instances are enough"
+      },
+      {
+        "id": "b",
+        "text": "No: both share the zone's failures; they need to be in different zones"
+      },
+      {
+        "id": "c",
+        "text": "Yes, if they're behind a load balancer"
+      },
+      {
+        "id": "d",
+        "text": "No: it needs at least four instances"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Redundancy only helps across failure boundaries, usually Availability Zones."
+  },
+  {
+    "id": "re-04",
+    "topic": "reliability",
+    "lesson": "high-availability",
+    "type": "multiple-choice",
+    "prompt": "Which parts of lesson 13.3's café were single points of failure? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The single-AZ database"
+      },
+      {
+        "id": "b",
+        "text": "The one NAT gateway"
+      },
+      {
+        "id": "c",
+        "text": "The Application Load Balancer"
+      },
+      {
+        "id": "d",
+        "text": "The Region"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "An ALB already spans at least two zones. The database, the NAT gateway and the Region each needed a fix."
+  },
+  {
+    "id": "re-05",
+    "topic": "reliability",
+    "lesson": "high-availability",
+    "type": "single-choice",
+    "prompt": "EC2 misses its SLA one month. What does the café get?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Payment for lost orders"
+      },
+      {
+        "id": "b",
+        "text": "Service credits off part of the EC2 bill, if it claims them through a Support case"
+      },
+      {
+        "id": "c",
+        "text": "Nothing: SLAs are informational"
+      },
+      {
+        "id": "d",
+        "text": "A free instance upgrade"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Credits are claimed, not automatic, and they don't cover lost business."
+  },
+  {
+    "id": "re-06",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "single-choice",
+    "prompt": "The café's last backup ran at 03:00 and the database is lost at 11:40. Which objective says whether losing those orders is acceptable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "RTO"
+      },
+      {
+        "id": "b",
+        "text": "RPO"
+      },
+      {
+        "id": "c",
+        "text": "SLA"
+      },
+      {
+        "id": "d",
+        "text": "TTL"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The RPO is how much recent data the café can afford to lose; the RTO is how long it can be down. The business sets both."
+  },
+  {
+    "id": "re-07",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "single-choice",
+    "prompt": "Why isn't the café's Multi-AZ database a backup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The standby is in the same zone"
+      },
+      {
+        "id": "b",
+        "text": "The standby receives a bad DELETE or corruption moments later too"
+      },
+      {
+        "id": "c",
+        "text": "Multi-AZ doesn't copy data"
+      },
+      {
+        "id": "d",
+        "text": "AWS deletes the standby every night"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Only copies from before the problem let you go back in time."
+  },
+  {
+    "id": "re-08",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "ordering",
+    "prompt": "Order the parts of AWS Backup from the container to what fills it.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Backup plan with rules"
+      },
+      {
+        "id": "s4",
+        "text": "Recovery points"
+      },
+      {
+        "id": "s1",
+        "text": "Backup vault"
+      },
+      {
+        "id": "s3",
+        "text": "Resource assignment by tag"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "The plan's rules run on a schedule for the assigned resources and put recovery points in the vault."
+  },
+  {
+    "id": "re-09",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "single-choice",
+    "prompt": "Which AWS Backup Vault Lock mode can nobody remove once its grace time is over?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Governance mode"
+      },
+      {
+        "id": "b",
+        "text": "Compliance mode"
+      },
+      {
+        "id": "c",
+        "text": "Legal hold"
+      },
+      {
+        "id": "d",
+        "text": "Cold storage"
+      }
+    ],
+    "answer": "b",
+    "explanation": "In governance mode, users with the right permissions can remove the lock; compliance mode is permanent."
+  },
+  {
+    "id": "re-10",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "single-choice",
+    "prompt": "Why does the café restore a backup as a drill?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Restoring is the only way to see the backup's size"
+      },
+      {
+        "id": "b",
+        "text": "To prove the backup works and measure the real recovery time against the RTO"
+      },
+      {
+        "id": "c",
+        "text": "AWS requires a restore every month"
+      },
+      {
+        "id": "d",
+        "text": "To make a second backup"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A backup you haven't restored is a hope."
+  },
+  {
+    "id": "re-11",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "fill-blank",
+    "prompt": "To protect against losing a whole Region, a backup rule's ____ action sends each recovery point to a vault in another Region.",
+    "answer": [
+      "copy"
+    ],
+    "explanation": "The café's plan copies every recovery point to cafe-vault-dr in Frankfurt."
+  },
+  {
+    "id": "re-12",
+    "topic": "reliability",
+    "lesson": "disaster-recovery-strategies",
+    "type": "match-pair",
+    "prompt": "Match each disaster recovery strategy to its typical RTO.",
+    "pairs": [
+      {
+        "left": "Backup and restore",
+        "right": "24 hours or less"
+      },
+      {
+        "left": "Pilot light",
+        "right": "Tens of minutes"
+      },
+      {
+        "left": "Warm standby",
+        "right": "Minutes"
+      },
+      {
+        "left": "Multi-site active/active",
+        "right": "Potentially zero"
+      }
+    ],
+    "explanation": "The more runs in the second Region before the disaster, the faster and costlier the recovery."
+  },
+  {
+    "id": "re-13",
+    "topic": "reliability",
+    "lesson": "disaster-recovery-strategies",
+    "type": "single-choice",
+    "prompt": "What is the difference between a pilot light and a warm standby?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A pilot light has no data in the second Region"
+      },
+      {
+        "id": "b",
+        "text": "A pilot light can't serve requests without some action first; a warm standby can, at reduced capacity"
+      },
+      {
+        "id": "c",
+        "text": "A warm standby is cheaper"
+      },
+      {
+        "id": "d",
+        "text": "There is none"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A pilot light keeps data live and servers off; a warm standby is a small, working copy."
+  },
+  {
+    "id": "re-14",
+    "topic": "reliability",
+    "lesson": "disaster-recovery-strategies",
+    "type": "single-choice",
+    "prompt": "Why should failover rely on data plane actions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They're free"
+      },
+      {
+        "id": "b",
+        "text": "Data planes typically have higher availability design goals than control planes"
+      },
+      {
+        "id": "c",
+        "text": "Control planes don't exist during a disaster"
+      },
+      {
+        "id": "d",
+        "text": "Data plane actions need no permissions"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Prepare resources in advance, then flip with data plane operations only."
+  },
+  {
+    "id": "re-15",
+    "topic": "reliability",
+    "lesson": "disaster-recovery-strategies",
+    "type": "multiple-choice",
+    "prompt": "Which statements about disaster recovery are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Backup and restore needs the infrastructure as code too"
+      },
+      {
+        "id": "b",
+        "text": "Active/active replication can copy a bad DELETE to every Region"
+      },
+      {
+        "id": "c",
+        "text": "A plan you haven't practised is a guess"
+      },
+      {
+        "id": "d",
+        "text": "Multi-AZ alone protects against losing a Region"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Multi-AZ covers zones within one Region, not the Region itself."
+  },
+  {
+    "id": "re-16",
+    "topic": "reliability",
+    "lesson": "disaster-recovery-strategies",
+    "type": "single-choice",
+    "prompt": "The café needs an RPO of minutes and an RTO of an hour, on a small budget. Which strategy fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Backup and restore with daily copies"
+      },
+      {
+        "id": "b",
+        "text": "Pilot light"
+      },
+      {
+        "id": "c",
+        "text": "Multi-site active/active"
+      },
+      {
+        "id": "d",
+        "text": "No plan"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Daily copies can't meet an RPO of minutes; active/active costs more than the café needs."
+  }
+]

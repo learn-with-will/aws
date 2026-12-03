@@ -1,0 +1,154 @@
+[
+  {
+    "term": "availability",
+    "aliases": [],
+    "definition": "The share of time a workload performs its agreed function when required, often written in nines.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "high availability",
+    "aliases": [
+      "highly available"
+    ],
+    "definition": "A design that recovers quickly from a failure, with only a short interruption.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "fault tolerance",
+    "aliases": [
+      "fault tolerant"
+    ],
+    "definition": "A design that keeps working through a failure with no interruption.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "redundancy",
+    "aliases": [],
+    "definition": "Having more than one of each important part, in places that don't fail together.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "resiliency",
+    "aliases": [
+      "resilience"
+    ],
+    "definition": "The ability of a workload to recover from disruptions, get the capacity it needs and limit damage.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "service level agreement",
+    "aliases": [
+      "SLA",
+      "SLAs"
+    ],
+    "definition": "A provider's published promise of a service's availability, with service credits when it's missed.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "service credit",
+    "aliases": [
+      "service credits"
+    ],
+    "definition": "A percentage off a month's bill that AWS gives, when claimed, for a missed SLA.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "recovery point objective",
+    "aliases": [
+      "RPO"
+    ],
+    "definition": "The maximum acceptable time since the last recovery point: how much data you can lose.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "recovery time objective",
+    "aliases": [
+      "RTO"
+    ],
+    "definition": "The maximum acceptable delay between an interruption and the service's restoration.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "AWS Backup",
+    "aliases": [],
+    "definition": "A service that backs up resources of many AWS services from one place, with plans and vaults.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "backup vault",
+    "aliases": [
+      "backup vaults",
+      "vault"
+    ],
+    "definition": "An AWS Backup container that stores recovery points, encrypted with a KMS key.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "backup plan",
+    "aliases": [
+      "backup plans"
+    ],
+    "definition": "An AWS Backup policy whose rules set when to back up, where to, for how long and where to copy.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "recovery point",
+    "aliases": [
+      "recovery points"
+    ],
+    "definition": "A backup stored in an AWS Backup vault.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "AWS Backup Vault Lock",
+    "aliases": [
+      "Vault Lock"
+    ],
+    "definition": "A setting that stops anyone deleting recovery points early, in governance or compliance mode.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "disaster recovery",
+    "aliases": [
+      "DR"
+    ],
+    "definition": "Preparing for and recovering from an event that takes out a workload, such as losing a Region.",
+    "definedIn": "disaster-recovery-strategies"
+  },
+  {
+    "term": "pilot light",
+    "aliases": [],
+    "definition": "A DR strategy that keeps data live in a second Region and the servers switched off until needed.",
+    "definedIn": "disaster-recovery-strategies"
+  },
+  {
+    "term": "warm standby",
+    "aliases": [],
+    "definition": "A DR strategy that runs a scaled-down but working copy in a second Region.",
+    "definedIn": "disaster-recovery-strategies"
+  },
+  {
+    "term": "multi-site active/active",
+    "aliases": [
+      "active/active"
+    ],
+    "definition": "A DR strategy where several Regions serve traffic all the time.",
+    "definedIn": "disaster-recovery-strategies"
+  },
+  {
+    "term": "AWS Elastic Disaster Recovery",
+    "aliases": [
+      "Elastic Disaster Recovery"
+    ],
+    "definition": "A service that replicates whole servers into an AWS Region, ready to launch after a disaster.",
+    "definedIn": "disaster-recovery-strategies"
+  },
+  {
+    "term": "AWS Resilience Hub",
+    "aliases": [
+      "Resilience Hub"
+    ],
+    "definition": "A service that tracks whether a workload is likely to meet its RTO and RPO.",
+    "definedIn": "disaster-recovery-strategies"
+  }
+]
