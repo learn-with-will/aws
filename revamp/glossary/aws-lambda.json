@@ -1,0 +1,197 @@
+[
+  {
+    "term": "AWS Lambda",
+    "aliases": [
+      "Lambda"
+    ],
+    "definition": "AWS's serverless compute service, which runs your code when something happens, on servers that AWS manages.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "Lambda function",
+    "aliases": [
+      "function",
+      "functions"
+    ],
+    "definition": "Code plus settings, such as runtime, memory and timeout, that Lambda runs when it's invoked.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "handler",
+    "aliases": [],
+    "definition": "The exported function in a Lambda event function's code that Lambda calls with each event.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "event",
+    "aliases": [
+      "events"
+    ],
+    "definition": "A JSON document describing what happened, such as a schedule firing or a file upload, passed to a function's handler.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "trigger",
+    "aliases": [
+      "triggers"
+    ],
+    "definition": "A source of events that invokes a Lambda function, such as a schedule, an S3 bucket or a queue.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "execution role",
+    "aliases": [],
+    "definition": "The IAM role a service assumes to act for you; a Lambda function's execution role decides what its code may do.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "execution environment",
+    "aliases": [
+      "execution environments"
+    ],
+    "definition": "The isolated space where Lambda runs a function's code, with its runtime, memory and /tmp folder.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "cold start",
+    "aliases": [
+      "cold starts"
+    ],
+    "definition": "A request that waits while Lambda creates a new execution environment and runs its init phase.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "warm start",
+    "aliases": [],
+    "definition": "A request served by a frozen execution environment that Lambda reuses, without the init phase.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "concurrency",
+    "aliases": [],
+    "definition": "The number of requests a Lambda function is handling at the same time.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "event function",
+    "aliases": [
+      "event functions",
+      "Lambda Event Functions"
+    ],
+    "definition": "The original kind of Lambda function: a handler invoked with events, one at a time per environment by default.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "web function",
+    "aliases": [
+      "web functions",
+      "Lambda Web Functions"
+    ],
+    "definition": "A kind of Lambda function that runs your own HTTP server behind an HTTPS endpoint, with many requests per environment.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "AWSLambdaBasicExecutionRole",
+    "aliases": [],
+    "definition": "An AWS managed policy that lets a function create log groups and streams and write logs to CloudWatch Logs.",
+    "definedIn": "lambda-functions"
+  },
+  {
+    "term": "deployment package",
+    "aliases": [],
+    "definition": "The .zip file (or container image) with a function's code and its dependencies.",
+    "definedIn": "lambda-functions"
+  },
+  {
+    "term": "synchronous invocation",
+    "aliases": [],
+    "definition": "An invocation where the caller waits for the function's result and handles any error itself.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "asynchronous invocation",
+    "aliases": [],
+    "definition": "An invocation where Lambda queues the event, answers at once and retries the function on errors.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "event source mapping",
+    "aliases": [
+      "event source mappings"
+    ],
+    "definition": "A Lambda resource that reads batches of records from a queue or stream and invokes a function with them.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "Amazon EventBridge Scheduler",
+    "aliases": [
+      "EventBridge Scheduler",
+      "Scheduler"
+    ],
+    "definition": "A service that invokes targets, such as Lambda functions, on one-time, rate or cron schedules in a chosen time zone.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "cron expression",
+    "aliases": [
+      "cron expressions"
+    ],
+    "definition": "A six-field schedule: minutes, hours, day of month, month, day of week and year.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "function URL",
+    "aliases": [
+      "function URLs"
+    ],
+    "definition": "A dedicated HTTPS address for one Lambda function, with IAM or no authentication.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "timeout",
+    "aliases": [],
+    "definition": "The longest one Lambda invocation may run before Lambda stops it: 3 seconds by default.",
+    "definedIn": "memory-timeouts-and-concurrency"
+  },
+  {
+    "term": "throttling",
+    "aliases": [
+      "throttles",
+      "throttled"
+    ],
+    "definition": "Lambda refusing or delaying requests because no concurrency is left.",
+    "definedIn": "memory-timeouts-and-concurrency"
+  },
+  {
+    "term": "reserved concurrency",
+    "aliases": [],
+    "definition": "A number of execution environments set aside for one function, which also caps it there.",
+    "definedIn": "memory-timeouts-and-concurrency"
+  },
+  {
+    "term": "provisioned concurrency",
+    "aliases": [],
+    "definition": "Execution environments that Lambda keeps initialized for a function, avoiding cold starts, for an extra charge.",
+    "definedIn": "memory-timeouts-and-concurrency"
+  },
+  {
+    "term": "AWS_LAMBDA_HTTP_ENDPOINT",
+    "aliases": [],
+    "definition": "The environment variable that tells a web function's server the host and port to listen on.",
+    "definedIn": "lambda-web-functions"
+  },
+  {
+    "term": "revision",
+    "aliases": [
+      "revisions"
+    ],
+    "definition": "An immutable snapshot of a web function's code and configuration; every deployment creates a new one.",
+    "definedIn": "lambda-web-functions"
+  },
+  {
+    "term": "revision weights",
+    "aliases": [],
+    "definition": "An endpoint setting that splits a web function's traffic between one or two revisions.",
+    "definedIn": "lambda-web-functions"
+  }
+]

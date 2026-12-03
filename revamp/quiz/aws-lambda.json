@@ -1,0 +1,542 @@
+[
+  {
+    "id": "la-01",
+    "topic": "aws-lambda",
+    "lesson": "aws-lambda",
+    "type": "ordering",
+    "prompt": "Put the phases of a Lambda execution environment in order.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Invoke: call the handler with the event"
+      },
+      {
+        "id": "s1",
+        "text": "Init: start the runtime and run the code outside the handler"
+      },
+      {
+        "id": "s3",
+        "text": "Shutdown: remove the environment"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "explanation": "Init runs once per environment, invoke once per event, and shutdown when Lambda no longer needs the environment."
+  },
+  {
+    "id": "la-02",
+    "topic": "aws-lambda",
+    "lesson": "aws-lambda",
+    "type": "single-choice",
+    "prompt": "A request reuses a frozen execution environment and skips the init phase. What is this called?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A cold start"
+      },
+      {
+        "id": "b",
+        "text": "A warm start"
+      },
+      {
+        "id": "c",
+        "text": "A throttle"
+      },
+      {
+        "id": "d",
+        "text": "Provisioned concurrency"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Reusing an environment is a warm start. A request that needs a new environment, with its init phase, is a cold start."
+  },
+  {
+    "id": "la-03",
+    "topic": "aws-lambda",
+    "lesson": "aws-lambda",
+    "type": "single-choice",
+    "prompt": "The café's API stores today's orders in a global variable in its Lambda function. What's wrong with that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing: environments last forever"
+      },
+      {
+        "id": "b",
+        "text": "Lambda deletes global variables after every call"
+      },
+      {
+        "id": "c",
+        "text": "The next event may run in another environment, and idle environments are removed"
+      },
+      {
+        "id": "d",
+        "text": "Global variables aren't allowed in Node.js handlers"
+      }
+    ],
+    "answer": "c",
+    "explanation": "A warm environment may keep the variable, but there's no guarantee. Keep data that matters in S3 or a database."
+  },
+  {
+    "id": "la-04",
+    "topic": "aws-lambda",
+    "lesson": "aws-lambda",
+    "type": "match-pair",
+    "prompt": "Match each kind of Lambda function to what you deploy.",
+    "pairs": [
+      {
+        "left": "Event function",
+        "right": "A handler that receives events"
+      },
+      {
+        "left": "Web function",
+        "right": "An HTTP server that listens on a port"
+      },
+      {
+        "left": "Lambda MicroVM",
+        "right": "A long-lived environment for one user or job"
+      }
+    ],
+    "explanation": "Event functions are the original Lambda functions; web functions run your own server; MicroVMs give each user or job its own environment."
+  },
+  {
+    "id": "la-05",
+    "topic": "aws-lambda",
+    "lesson": "aws-lambda",
+    "type": "single-choice",
+    "prompt": "What do you pay for with an event function?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An hourly fee per function"
+      },
+      {
+        "id": "b",
+        "text": "Requests, and duration multiplied by memory"
+      },
+      {
+        "id": "c",
+        "text": "Only data transfer"
+      },
+      {
+        "id": "d",
+        "text": "A monthly fee per execution environment"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Event functions are charged per request and for duration in GB-seconds. A function nobody calls costs nothing."
+  },
+  {
+    "id": "la-06",
+    "topic": "aws-lambda",
+    "lesson": "lambda-functions",
+    "type": "single-choice",
+    "prompt": "The handler setting is index.handler. What must the deployment package contain?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A folder named index with a file handler.js"
+      },
+      {
+        "id": "b",
+        "text": "A file index.mjs (or index.js) at the top level that exports handler"
+      },
+      {
+        "id": "c",
+        "text": "A file handler.mjs that exports index"
+      },
+      {
+        "id": "d",
+        "text": "A package.json with a start script"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The handler setting is the file name and the exported function, separated by a dot."
+  },
+  {
+    "id": "la-07",
+    "topic": "aws-lambda",
+    "lesson": "lambda-functions",
+    "type": "single-choice",
+    "prompt": "Which AWS managed policy lets a function write its logs to CloudWatch Logs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AdministratorAccess"
+      },
+      {
+        "id": "b",
+        "text": "ViewOnlyAccess"
+      },
+      {
+        "id": "c",
+        "text": "AWSLambdaBasicExecutionRole"
+      },
+      {
+        "id": "d",
+        "text": "IAMUserChangePassword"
+      }
+    ],
+    "answer": "c",
+    "explanation": "AWSLambdaBasicExecutionRole allows creating log groups and streams and writing log events, which every function needs first."
+  },
+  {
+    "id": "la-08",
+    "topic": "aws-lambda",
+    "lesson": "lambda-functions",
+    "type": "fill-blank",
+    "prompt": "By default, a function named cafe-nightly-report writes its logs to the log group /aws/lambda/____.",
+    "answer": [
+      "cafe-nightly-report"
+    ],
+    "explanation": "Lambda's default log group is /aws/lambda/ followed by the function name."
+  },
+  {
+    "id": "la-09",
+    "topic": "aws-lambda",
+    "lesson": "lambda-functions",
+    "type": "single-choice",
+    "prompt": "aws lambda invoke returns StatusCode 200, but the response also has a FunctionError field. What happened?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lambda couldn't run the function"
+      },
+      {
+        "id": "b",
+        "text": "The function ran and its code returned an error"
+      },
+      {
+        "id": "c",
+        "text": "The function was throttled"
+      },
+      {
+        "id": "d",
+        "text": "The role is missing"
+      }
+    ],
+    "answer": "b",
+    "explanation": "For a direct invoke, 200 means Lambda ran the function, even if the function returned an error. FunctionError and the output file show the error."
+  },
+  {
+    "id": "la-10",
+    "topic": "aws-lambda",
+    "lesson": "lambda-triggers",
+    "type": "single-choice",
+    "prompt": "An S3 upload triggers a function, and the function returns an error. What does Lambda do by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing; the event is lost immediately"
+      },
+      {
+        "id": "b",
+        "text": "Returns the error to S3, which shows it to the uploader"
+      },
+      {
+        "id": "c",
+        "text": "Retries the function two more times"
+      },
+      {
+        "id": "d",
+        "text": "Retries it forever until it succeeds"
+      }
+    ],
+    "answer": "c",
+    "explanation": "S3 invokes functions asynchronously. Lambda then retries a function error two more times, with waits between the attempts."
+  },
+  {
+    "id": "la-11",
+    "topic": "aws-lambda",
+    "lesson": "lambda-triggers",
+    "type": "match-pair",
+    "prompt": "Match each invocation type to an example.",
+    "pairs": [
+      {
+        "left": "Synchronous",
+        "right": "aws lambda invoke, waiting for the result"
+      },
+      {
+        "left": "Asynchronous",
+        "right": "An EventBridge Scheduler schedule"
+      },
+      {
+        "left": "Event source mapping",
+        "right": "Lambda polling an SQS queue for batches"
+      }
+    ],
+    "explanation": "Synchronous callers wait; asynchronous events are queued and retried; event source mappings poll queues and streams."
+  },
+  {
+    "id": "la-12",
+    "topic": "aws-lambda",
+    "lesson": "lambda-triggers",
+    "type": "single-choice",
+    "prompt": "How does EventBridge Scheduler get permission to invoke the café's report function?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The function's resource-based policy names scheduler.amazonaws.com"
+      },
+      {
+        "id": "b",
+        "text": "Through an execution role that the schedule assumes"
+      },
+      {
+        "id": "c",
+        "text": "It doesn't need permission"
+      },
+      {
+        "id": "d",
+        "text": "Through the root user's credentials"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Scheduler assumes the execution role you give the schedule; that role's policy allows lambda:InvokeFunction. Services such as S3 use the function's resource-based policy instead."
+  },
+  {
+    "id": "la-13",
+    "topic": "aws-lambda",
+    "lesson": "lambda-triggers",
+    "type": "single-choice",
+    "prompt": "A schedule uses cron(0 23 * * ? *) and no time zone. When does it run?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At 23:00 in the café's local time"
+      },
+      {
+        "id": "b",
+        "text": "At 23:00 UTC"
+      },
+      {
+        "id": "c",
+        "text": "Every 23 minutes"
+      },
+      {
+        "id": "d",
+        "text": "It's invalid without a time zone"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without a time zone, EventBridge Scheduler evaluates the expression in UTC. Set Europe/Dublin to follow local time."
+  },
+  {
+    "id": "la-14",
+    "topic": "aws-lambda",
+    "lesson": "memory-timeouts-and-concurrency",
+    "type": "single-choice",
+    "prompt": "How do you give a Lambda function more CPU?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set the CPU option"
+      },
+      {
+        "id": "b",
+        "text": "Increase its memory"
+      },
+      {
+        "id": "c",
+        "text": "Increase its timeout"
+      },
+      {
+        "id": "d",
+        "text": "Add provisioned concurrency"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Lambda allocates CPU in proportion to memory; at 1,769 MB a function has about one vCPU."
+  },
+  {
+    "id": "la-15",
+    "topic": "aws-lambda",
+    "lesson": "memory-timeouts-and-concurrency",
+    "type": "single-choice",
+    "prompt": "What is the maximum timeout of an event function, according to Lambda's quotas page?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3 seconds"
+      },
+      {
+        "id": "b",
+        "text": "15 minutes"
+      },
+      {
+        "id": "c",
+        "text": "30 minutes"
+      },
+      {
+        "id": "d",
+        "text": "There is no maximum"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The default is 3 seconds and the maximum is 1,800 seconds (30 minutes). The older 15-minute limit is still repeated in many articles."
+  },
+  {
+    "id": "la-16",
+    "topic": "aws-lambda",
+    "lesson": "memory-timeouts-and-concurrency",
+    "type": "match-pair",
+    "prompt": "Match each concurrency setting to what it does.",
+    "pairs": [
+      {
+        "left": "Reserved concurrency",
+        "right": "Guarantees and caps a function's concurrency, at no extra charge"
+      },
+      {
+        "left": "Provisioned concurrency",
+        "right": "Keeps environments initialized to avoid cold starts, for a charge"
+      },
+      {
+        "left": "Reserved concurrency of 0",
+        "right": "Stops the function from running at all"
+      }
+    ],
+    "explanation": "Reserved concurrency sets both a lower and upper bound; provisioned concurrency pre-initializes environments and is billed while configured."
+  },
+  {
+    "id": "la-17",
+    "topic": "aws-lambda",
+    "lesson": "memory-timeouts-and-concurrency",
+    "type": "multiple-choice",
+    "prompt": "Which statements about /tmp and environment variables are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "/tmp can be set between 512 MB and 10,240 MB"
+      },
+      {
+        "id": "b",
+        "text": "Files in /tmp are shared by all environments of the function"
+      },
+      {
+        "id": "c",
+        "text": "All environment variables together may use at most 4 KB"
+      },
+      {
+        "id": "d",
+        "text": "AWS recommends Secrets Manager rather than environment variables for passwords"
+      }
+    ],
+    "answer": [
+      "a",
+      "c",
+      "d"
+    ],
+    "explanation": "/tmp belongs to one execution environment. Environment variables share 4 KB and are readable by anyone who can read the function's configuration."
+  },
+  {
+    "id": "la-18",
+    "topic": "aws-lambda",
+    "lesson": "lambda-web-functions",
+    "type": "single-choice",
+    "prompt": "Where must a web function's HTTP server listen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Port 80 on all addresses"
+      },
+      {
+        "id": "b",
+        "text": "Port 443, with its own TLS certificate"
+      },
+      {
+        "id": "c",
+        "text": "On the host:port given in AWS_LAMBDA_HTTP_ENDPOINT"
+      },
+      {
+        "id": "d",
+        "text": "Wherever it likes; Lambda finds it"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Lambda sets AWS_LAMBDA_HTTP_ENDPOINT. A server that listens elsewhere never receives requests. Lambda terminates TLS at the endpoint."
+  },
+  {
+    "id": "la-19",
+    "topic": "aws-lambda",
+    "lesson": "lambda-web-functions",
+    "type": "single-choice",
+    "prompt": "How many requests can one web function execution environment handle at once by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1"
+      },
+      {
+        "id": "b",
+        "text": "10"
+      },
+      {
+        "id": "c",
+        "text": "64"
+      },
+      {
+        "id": "d",
+        "text": "Unlimited"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The default maxConcurrencyPerEnvironment is 64, configurable from 1 to 128. Don't keep per-request data in globals."
+  },
+  {
+    "id": "la-20",
+    "topic": "aws-lambda",
+    "lesson": "lambda-web-functions",
+    "type": "single-choice",
+    "prompt": "A web function endpoint uses LatestRevision mode. What happens when you deploy new code?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing until you set revision weights"
+      },
+      {
+        "id": "b",
+        "text": "A new revision is created and, once active, gets all the traffic"
+      },
+      {
+        "id": "c",
+        "text": "The old revision is changed in place"
+      },
+      {
+        "id": "d",
+        "text": "The endpoint gets a new domain name"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Revisions are immutable snapshots. In LatestRevision mode the endpoint routes all traffic to the newest active revision, at the same address."
+  },
+  {
+    "id": "la-21",
+    "topic": "aws-lambda",
+    "lesson": "lambda-web-functions",
+    "type": "single-choice",
+    "prompt": "The revision and endpoint are both Active, but every request fails. Why is that possible?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Active endpoints never fail"
+      },
+      {
+        "id": "b",
+        "text": "Lambda doesn't check that your server starts listening"
+      },
+      {
+        "id": "c",
+        "text": "The function needs provisioned concurrency"
+      },
+      {
+        "id": "d",
+        "text": "Web functions only accept HTTP, not HTTPS"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS's documentation warns that Lambda doesn't verify the server listens. Send a test request after every deployment and read the logs."
+  }
+]
