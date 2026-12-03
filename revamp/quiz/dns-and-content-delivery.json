@@ -1,0 +1,413 @@
+[
+  {
+    "id": "dn-01",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "match-pair",
+    "prompt": "Match each DNS record type to its answer.",
+    "pairs": [
+      {
+        "left": "A",
+        "right": "An IPv4 address"
+      },
+      {
+        "left": "AAAA",
+        "right": "An IPv6 address"
+      },
+      {
+        "left": "CNAME",
+        "right": "Another name to look up instead"
+      },
+      {
+        "left": "MX",
+        "right": "The domain's mail servers"
+      }
+    ],
+    "explanation": "Records answer DNS queries; each also has a TTL that says how long resolvers may cache the answer."
+  },
+  {
+    "id": "dn-02",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "multiple-choice",
+    "prompt": "Which are the three main jobs of Amazon Route 53? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Registering domain names"
+      },
+      {
+        "id": "b",
+        "text": "Answering DNS queries for your domains"
+      },
+      {
+        "id": "c",
+        "text": "Checking the health of resources"
+      },
+      {
+        "id": "d",
+        "text": "Caching images at edge locations"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Route 53 registers domains, routes traffic with DNS and checks health. Caching content is CloudFront's job."
+  },
+  {
+    "id": "dn-03",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "single-choice",
+    "prompt": "The café created a public hosted zone for its domain, but nothing resolves on the internet. What's the likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hosted zones take a week to start"
+      },
+      {
+        "id": "b",
+        "text": "The registrar doesn't yet list the zone's four name servers"
+      },
+      {
+        "id": "c",
+        "text": "Public hosted zones only work inside a VPC"
+      },
+      {
+        "id": "d",
+        "text": "The zone needs an alias record first"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A hosted zone answers only once the domain is delegated: the registrar must point to the zone's name servers."
+  },
+  {
+    "id": "dn-04",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "single-choice",
+    "prompt": "The café wants cornercafe.example itself (the zone apex) to reach its Application Load Balancer. Which record should it create?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A CNAME record"
+      },
+      {
+        "id": "b",
+        "text": "An alias A record"
+      },
+      {
+        "id": "c",
+        "text": "An MX record"
+      },
+      {
+        "id": "d",
+        "text": "A TXT record"
+      }
+    ],
+    "answer": "b",
+    "explanation": "DNS doesn't allow a CNAME at the zone apex. A Route 53 alias record can point the apex at an AWS resource, and alias queries to AWS resources are free."
+  },
+  {
+    "id": "dn-05",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "single-choice",
+    "prompt": "Which routing policy sends about 10 % of queries to a new version and 90 % to the current one?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Simple"
+      },
+      {
+        "id": "b",
+        "text": "Failover"
+      },
+      {
+        "id": "c",
+        "text": "Weighted"
+      },
+      {
+        "id": "d",
+        "text": "Geolocation"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Weighted routing splits queries between records with the same name in proportion to their weights."
+  },
+  {
+    "id": "dn-06",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "match-pair",
+    "prompt": "Match each routing policy to when you'd use it.",
+    "pairs": [
+      {
+        "left": "Failover",
+        "right": "A primary while healthy, otherwise a secondary"
+      },
+      {
+        "left": "Latency",
+        "right": "The Region with the lowest latency for the user"
+      },
+      {
+        "left": "Multivalue answer",
+        "right": "Up to eight healthy records at random"
+      }
+    ],
+    "explanation": "Routing policies choose between records with the same name; failover uses health checks."
+  },
+  {
+    "id": "dn-07",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "single-choice",
+    "prompt": "Why doesn't weighted DNS routing spread individual requests like a load balancer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Route 53 ignores weights for A records"
+      },
+      {
+        "id": "b",
+        "text": "Resolvers cache the answer for the record's TTL"
+      },
+      {
+        "id": "c",
+        "text": "Weights only work in private hosted zones"
+      },
+      {
+        "id": "d",
+        "text": "DNS can only return one record type"
+      }
+    ],
+    "answer": "b",
+    "explanation": "DNS picks an address per query, and resolvers reuse it until the TTL expires. Load balancers spread individual requests."
+  },
+  {
+    "id": "dn-08",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "single-choice",
+    "prompt": "Can AWS credits pay for registering a new domain with Route 53?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, always"
+      },
+      {
+        "id": "b",
+        "text": "No"
+      },
+      {
+        "id": "c",
+        "text": "Only for .com domains"
+      },
+      {
+        "id": "d",
+        "text": "Only on the free plan"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The Route 53 docs say AWS credits can't pay the fee for registering a new domain."
+  },
+  {
+    "id": "dn-09",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "single-choice",
+    "prompt": "A request for /menu/latte.jpg arrives at the café's distribution. Which cache behavior applies?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The default behavior, because it's always checked first"
+      },
+      {
+        "id": "b",
+        "text": "/menu/*, because path patterns are checked in order and the first match wins"
+      },
+      {
+        "id": "c",
+        "text": "Both, merged"
+      },
+      {
+        "id": "d",
+        "text": "Neither; photos bypass behaviors"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Cache behaviors are matched in order; the default (*) catches whatever no other pattern matched."
+  },
+  {
+    "id": "dn-10",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "single-choice",
+    "prompt": "Why does the café use the CachingDisabled policy for the API behavior?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's cheaper"
+      },
+      {
+        "id": "b",
+        "text": "Orders and prices must always be fresh"
+      },
+      {
+        "id": "c",
+        "text": "The ALB can't be cached"
+      },
+      {
+        "id": "d",
+        "text": "CachingOptimized only works with S3"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Dynamic API responses shouldn't be served from an edge cache; photos can be."
+  },
+  {
+    "id": "dn-11",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "multiple-choice",
+    "prompt": "Which statements about origin access control (OAC) are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudFront signs its requests to the S3 bucket"
+      },
+      {
+        "id": "b",
+        "text": "The bucket policy allows cloudfront.amazonaws.com with the distribution's ARN as AWS:SourceArn"
+      },
+      {
+        "id": "c",
+        "text": "The bucket must be public"
+      },
+      {
+        "id": "d",
+        "text": "It works with an S3 website endpoint"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "With OAC the bucket stays private and Block Public Access stays on. OAC needs the bucket's REST endpoint, not a website endpoint."
+  },
+  {
+    "id": "dn-12",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "single-choice",
+    "prompt": "In which Region must you request the ACM certificate for a CloudFront distribution's custom domain?",
+    "options": [
+      {
+        "id": "a",
+        "text": "eu-west-1, where the café runs"
+      },
+      {
+        "id": "b",
+        "text": "us-east-1"
+      },
+      {
+        "id": "c",
+        "text": "Any Region"
+      },
+      {
+        "id": "d",
+        "text": "The Region closest to most customers"
+      }
+    ],
+    "answer": "b",
+    "explanation": "CloudFront only uses ACM certificates requested or imported in US East (N. Virginia), us-east-1."
+  },
+  {
+    "id": "dn-13",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "single-choice",
+    "prompt": "The second request for a photo returns X-Cache: Hit from cloudfront. What does that mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The origin answered"
+      },
+      {
+        "id": "b",
+        "text": "The edge location served it from its cache"
+      },
+      {
+        "id": "c",
+        "text": "The request was blocked"
+      },
+      {
+        "id": "d",
+        "text": "The object was invalidated"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Miss means CloudFront fetched the object from the origin; Hit means the edge served its cached copy."
+  },
+  {
+    "id": "dn-14",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "single-choice",
+    "prompt": "A menu photo changes every week. What's the better habit than invalidating it each time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn caching off for all photos"
+      },
+      {
+        "id": "b",
+        "text": "Upload it under a new file name, such as latte-v2.jpg"
+      },
+      {
+        "id": "c",
+        "text": "Delete the distribution"
+      },
+      {
+        "id": "d",
+        "text": "Lower the TTL to 0 on the bucket"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A new name is fetched fresh without any invalidation; invalidation paths beyond a monthly allowance are charged."
+  },
+  {
+    "id": "dn-15",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "ordering",
+    "prompt": "Order the steps to delete a CloudFront distribution.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Update the distribution with Enabled set to false"
+      },
+      {
+        "id": "s4",
+        "text": "Delete it with the latest ETag"
+      },
+      {
+        "id": "s1",
+        "text": "Get the configuration and its ETag"
+      },
+      {
+        "id": "s3",
+        "text": "Wait until it's deployed"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "A distribution must be disabled before it can be deleted, and each change needs the current ETag."
+  }
+]

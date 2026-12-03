@@ -1,0 +1,198 @@
+[
+  {
+    "term": "DNS",
+    "aliases": [
+      "Domain Name System"
+    ],
+    "definition": "The Domain Name System: the internet's directory that turns names such as cornercafe.example into addresses.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "domain name",
+    "aliases": [
+      "domain names"
+    ],
+    "definition": "A name such as cornercafe.example, registered through a registrar.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "DNS resolver",
+    "aliases": [
+      "resolver",
+      "resolvers"
+    ],
+    "definition": "A server, often run by a network provider, that looks up names on behalf of devices and caches the answers.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "name server",
+    "aliases": [
+      "name servers"
+    ],
+    "definition": "A server that holds a domain's records and answers queries for them.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "DNS record",
+    "aliases": [
+      "DNS records"
+    ],
+    "definition": "One entry in a hosted zone, such as an A or CNAME record, with a name, a type, a value and a TTL.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "TTL",
+    "aliases": [
+      "time to live"
+    ],
+    "definition": "Time to live: how long a resolver or a cache may keep an answer or object before fetching it again.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "Amazon Route 53",
+    "aliases": [
+      "Route 53"
+    ],
+    "definition": "AWS's DNS service: it registers domains, answers DNS queries and checks the health of resources.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "hosted zone",
+    "aliases": [
+      "hosted zones",
+      "public hosted zone",
+      "private hosted zone"
+    ],
+    "definition": "A container for one domain's DNS records in Route 53; public zones answer on the internet, private ones inside VPCs.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "registrar",
+    "aliases": [
+      "domain registrar"
+    ],
+    "definition": "A company that registers domain names; it must list the domain's name servers.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "delegation",
+    "aliases": [],
+    "definition": "Pointing a domain at a hosted zone's name servers at the registrar, so the zone's records are used.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "zone apex",
+    "aliases": [],
+    "definition": "The domain name itself, such as cornercafe.example, without any subdomain in front.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "alias record",
+    "aliases": [
+      "alias records"
+    ],
+    "definition": "A Route 53 record that points a name, even the zone apex, at an AWS resource; its queries to AWS resources are free.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "routing policy",
+    "aliases": [
+      "routing policies"
+    ],
+    "definition": "The rule a Route 53 record uses to choose an answer: simple, weighted, failover, latency and others.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "weighted routing",
+    "aliases": [],
+    "definition": "A routing policy that splits queries between records in proportion to their weights.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "failover routing",
+    "aliases": [],
+    "definition": "A routing policy that answers with a primary record while it's healthy and a secondary one otherwise.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "Route 53 health check",
+    "aliases": [],
+    "definition": "Automated requests Route 53 sends to an endpoint to decide whether it's healthy.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "Amazon CloudFront",
+    "aliases": [
+      "CloudFront"
+    ],
+    "definition": "AWS's content delivery network, which serves content from edge locations near users.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "distribution",
+    "aliases": [
+      "distributions"
+    ],
+    "definition": "One CloudFront configuration with its own domain name, origins and cache behaviors.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "cache behavior",
+    "aliases": [
+      "cache behaviors",
+      "default behavior"
+    ],
+    "definition": "A CloudFront rule that matches a path pattern to an origin and to caching settings.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "cache policy",
+    "aliases": [
+      "cache policies"
+    ],
+    "definition": "CloudFront settings for the TTLs and the cache key, such as the managed CachingOptimized policy.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "cache key",
+    "aliases": [],
+    "definition": "The parts of a request that make CloudFront treat it as a different object.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "invalidation",
+    "aliases": [
+      "invalidations"
+    ],
+    "definition": "A request that removes objects from CloudFront's caches before their TTL ends.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "origin access control",
+    "aliases": [
+      "OAC"
+    ],
+    "definition": "A CloudFront setting that signs requests to a private S3 bucket, which allows only that distribution.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "AWS Certificate Manager",
+    "aliases": [
+      "ACM"
+    ],
+    "definition": "AWS's service for TLS certificates; certificates for CloudFront must come from us-east-1.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "alternate domain name",
+    "aliases": [],
+    "definition": "A custom name, such as www.cornercafe.example, that a CloudFront distribution answers to.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "viewer protocol policy",
+    "aliases": [],
+    "definition": "A cache behavior setting that allows HTTP, redirects it to HTTPS, or requires HTTPS.",
+    "definedIn": "amazon-cloudfront"
+  }
+]
