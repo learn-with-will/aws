@@ -70,10 +70,10 @@ _Virtual servers: launching one for the café, choosing its size and disks, and 
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 6.1 | **Compute options** | `compute-options` | Concept | Where the café's API could run: EC2, Lambda (event and web functions), ECS and Fargate, EKS, Elastic Beanstalk, Lightsail (App Runner closed to new customers in 2026); a decision flow; the path this track takes. | `compute-decision-matrix` | L23 | ⬜ |
+| 6.1 | **Compute options** | `compute-options` | Concept | Where the café's API could run: EC2, Lambda (event and web functions), ECS and Fargate, EKS, Elastic Beanstalk, Lightsail (App Runner closed to new customers in 2026); a decision flow; the path this track takes. | `compute-decision-matrix` | L23 | ✅ |
 | 6.2 | **EC2 instances** | `ec2-instances` | How-to | `aws ec2 run-instances` for the café API in the default VPC: the Amazon Linux 2023 image from its public SSM parameter (never a hard-coded AMI ID), a free-plan instance type that matches the image's architecture, a security group for port 80, user data that installs Node.js and starts the API; connecting with EC2 Instance Connect or SSH and a key pair (Session Manager in 12.2); terminate. | `ec2-virtual-servers`, `amis-and-bootstrapping`, `ec2-key-pairs-and-connecting` | L7 | ✅ |
-| 6.3 | **Instance types and EBS volumes** | `instance-types-and-ebs-volumes` | Concept | Reading `t4g.micro` (family, generation, processor, size); the families; burstable credits; Graviton (Arm) vs. x86; EBS volume types, root vs. data volumes, snapshots and your own AMIs; instance store and what it loses. | `ec2-instance-types`, `ebs-vs-instance-store`, `ebs-volume-types-and-snapshots` | L7, L10 | ⬜ |
-| 6.4 | **EC2 costs** | `ec2-costs` | Concept | On-Demand by the second; stopped vs. terminated (attached EBS volumes and Elastic IP addresses still cost money); public IPv4 addresses are charged by the hour; Spot Instances and the two-minute warning; Savings Plans and Reserved Instances in brief (22.2); Dedicated Hosts in one line. | `ec2-pricing-models` | L10 | ⬜ |
+| 6.3 | **Instance types and EBS volumes** | `instance-types-and-ebs-volumes` | Concept | Reading `t4g.micro` (family, generation, processor, size); the families; burstable credits; Graviton (Arm) vs. x86; EBS volume types, root vs. data volumes, snapshots and your own AMIs; instance store and what it loses. | `ec2-instance-types`, `ebs-vs-instance-store`, `ebs-volume-types-and-snapshots` | L7, L10 | ✅ |
+| 6.4 | **EC2 costs** | `ec2-costs` | Concept | On-Demand by the second; stopped vs. terminated (attached EBS volumes and Elastic IP addresses still cost money); public IPv4 addresses are charged by the hour; Spot Instances and the two-minute warning; Savings Plans and Reserved Instances in brief (22.2); Dedicated Hosts in one line. | `ec2-pricing-models` | L10 | ✅ |
 
 ### 7. Load balancing and Auto Scaling
 
@@ -81,10 +81,10 @@ _More than one server: a load balancer in front, Auto Scaling behind, and health
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 7.1 | **Elastic Load Balancing** | `elastic-load-balancing` | Concept | Why one server is not enough at lunchtime; Application, Network and Gateway Load Balancers; listeners, target groups and health checks; spreading across zones. | `elastic-load-balancing` | L11 | ⬜ |
-| 7.2 | **Application Load Balancers** | `application-load-balancers` | How-to | An ALB in front of two café instances in two zones: target group with `/health`, listener, the security-group chain (internet → ALB → instances), the ALB's DNS name. | `target-groups-and-health-checks` | L11 | ⬜ |
-| 7.3 | **Auto Scaling groups** | `auto-scaling-groups` | How-to | A launch template from 6.2's settings; minimum, maximum and desired capacity across zones; replacing unhealthy instances; a target tracking policy for the lunch rush and a scheduled action for opening hours; instance refresh in brief. | `auto-scaling-groups`, `asg-scaling-policies` | L11 | ⬜ |
-| 7.4 | **Unhealthy targets** | `unhealthy-targets` | Fix it | The ALB returns 502 or 503 and every target is unhealthy: the wrong health-check path or port, a security group that doesn't let the ALB in, user data that failed, a grace period that is too short. | *(new)* |  | ⬜ |
+| 7.1 | **Elastic Load Balancing** | `elastic-load-balancing` | Concept | Why one server is not enough at lunchtime; Application, Network and Gateway Load Balancers; listeners, target groups and health checks; spreading across zones. | `elastic-load-balancing` | L11 | ✅ |
+| 7.2 | **Application Load Balancers** | `application-load-balancers` | How-to | An ALB in front of two café instances in two zones: target group with `/health`, listener, the security-group chain (internet → ALB → instances), the ALB's DNS name. | `target-groups-and-health-checks` | L11 | ✅ |
+| 7.3 | **Auto Scaling groups** | `auto-scaling-groups` | How-to | A launch template from 6.2's settings; minimum, maximum and desired capacity across zones; replacing unhealthy instances; a target tracking policy for the lunch rush and a scheduled action for opening hours; instance refresh in brief. | `auto-scaling-groups`, `asg-scaling-policies` | L11 | ✅ |
+| 7.4 | **Unhealthy targets** | `unhealthy-targets` | Fix it | The ALB returns 502 or 503 and every target is unhealthy: the wrong health-check path or port, a security group that doesn't let the ALB in, user data that failed, a grace period that is too short. | *(new)* |  | ✅ |
 
 ### 8. AWS Lambda
 
@@ -92,11 +92,11 @@ _Code that runs when something happens, without servers to manage._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 8.1 | **AWS Lambda** | `aws-lambda` | Concept | Code that runs when something happens; functions, events and the execution environment (init, invoke, shutdown); event functions vs. web functions; paying per request and duration; the café's uses (nightly sales report, kitchen notices). | `serverless-computing-principles`, `lambda-execution-and-lifecycle` | L14 | ⬜ |
-| 8.2 | **Lambda functions** | `lambda-functions` | How-to | The nightly report as a Node.js 24 handler; an execution role (trust policy for Lambda, logging permissions); `aws lambda create-function`, `invoke`, logs in CloudWatch Logs; updating the code. | `lambda-permissions-and-execution-roles` | L14 | ⬜ |
-| 8.3 | **Lambda triggers** | `lambda-triggers` | How-to | Synchronous, asynchronous and polling (event source mappings); a schedule from EventBridge Scheduler for the nightly run; the function's resource-based policy; S3 events, function URLs and API Gateway in brief. | `lambda-triggers-and-invocations` | L14 | ⬜ |
-| 8.4 | **Memory, timeouts and concurrency** | `memory-timeouts-and-concurrency` | Concept | Memory buys CPU; the timeout (default and maximum); `/tmp`; environment variables; cold starts; reserved and provisioned concurrency; SnapStart in one line. | `lambda-configuration-and-limits`, `cold-starts-and-concurrency` | L14 | ⬜ |
-| 8.5 | **Lambda web functions** | `lambda-web-functions` | How-to | The café API's own `node:http` server on Lambda without a handler: the endpoint variable, the HTTPS endpoint, revisions, several requests per environment; where web functions are available (decision 3). | *(new)* |  | ⬜ |
+| 8.1 | **AWS Lambda** | `aws-lambda` | Concept | Code that runs when something happens; functions, events and the execution environment (init, invoke, shutdown); event functions vs. web functions; paying per request and duration; the café's uses (nightly sales report, kitchen notices). | `serverless-computing-principles`, `lambda-execution-and-lifecycle` | L14 | ✅ |
+| 8.2 | **Lambda functions** | `lambda-functions` | How-to | The nightly report as a Node.js 24 handler; an execution role (trust policy for Lambda, logging permissions); `aws lambda create-function`, `invoke`, logs in CloudWatch Logs; updating the code. | `lambda-permissions-and-execution-roles` | L14 | ✅ |
+| 8.3 | **Lambda triggers** | `lambda-triggers` | How-to | Synchronous, asynchronous and polling (event source mappings); a schedule from EventBridge Scheduler for the nightly run; the function's resource-based policy; S3 events, function URLs and API Gateway in brief. | `lambda-triggers-and-invocations` | L14 | ✅ |
+| 8.4 | **Memory, timeouts and concurrency** | `memory-timeouts-and-concurrency` | Concept | Memory buys CPU; the timeout (default and maximum); `/tmp`; environment variables; cold starts; reserved and provisioned concurrency; SnapStart in one line. | `lambda-configuration-and-limits`, `cold-starts-and-concurrency` | L14 | ✅ |
+| 8.5 | **Lambda web functions** | `lambda-web-functions` | How-to | The café API's own `node:http` server on Lambda without a handler: the endpoint variable, the HTTPS endpoint, revisions, several requests per environment; where web functions are available (decision 3). | *(new)* |  | ✅ |
 
 ### 9. Storage
 
@@ -104,11 +104,11 @@ _Amazon S3 and the other storage services: buckets, classes, versions and who ma
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 9.1 | **Storage on AWS** | `storage-on-aws` | Concept | Block, file and object storage: EBS (recap), EFS, FSx, S3; moving data in (DataSync, Transfer Family, Storage Gateway, Snow devices) in brief; what the café stores where. | *(new)* |  | ⬜ |
-| 9.2 | **S3 buckets and objects** | `s3-buckets-and-objects` | How-to | Bucket names and Regions, keys that look like folders, durability and strong consistency; `aws s3` (`mb`, `cp`, `ls`, `sync`) vs. `aws s3api`; the café's menu photos. | `s3-buckets-and-objects`, `s3-durability-and-consistency`, `s3-basic-operations-cli` | L8 | ⬜ |
-| 9.3 | **Storage classes and lifecycle** | `storage-classes-and-lifecycle` | How-to | Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, the Glacier classes and Express One Zone (storage price vs. retrieval, minimum days); a lifecycle rule that moves old receipts down and finally deletes them. | `s3-storage-classes`, `s3-lifecycle-management` | L12 | ⬜ |
-| 9.4 | **Versioning and Object Lock** | `versioning-and-object-lock` | How-to | Versioning and delete markers; getting a deleted photo back; Object Lock retention for receipts (governance vs. compliance mode); replication in brief. | `s3-versioning-and-object-lock` | L12 | ⬜ |
-| 9.5 | **S3 access** | `s3-access` | How-to | Private by default (Block Public Access, Object Ownership with ACLs disabled, default encryption); bucket policies vs. IAM policies; a presigned URL for one photo; CORS for the order page. | `s3-security-and-block-public-access`, `s3-bucket-policies-and-cors` | L8, L12 | ⬜ |
+| 9.1 | **Storage on AWS** | `storage-on-aws` | Concept | Block, file and object storage: EBS (recap), EFS, FSx, S3; moving data in (DataSync, Transfer Family, Storage Gateway, Snow devices) in brief; what the café stores where. | *(new)* |  | ✅ |
+| 9.2 | **S3 buckets and objects** | `s3-buckets-and-objects` | How-to | Bucket names and Regions, keys that look like folders, durability and strong consistency; `aws s3` (`mb`, `cp`, `ls`, `sync`) vs. `aws s3api`; the café's menu photos. | `s3-buckets-and-objects`, `s3-durability-and-consistency`, `s3-basic-operations-cli` | L8 | ✅ |
+| 9.3 | **Storage classes and lifecycle** | `storage-classes-and-lifecycle` | How-to | Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, the Glacier classes and Express One Zone (storage price vs. retrieval, minimum days); a lifecycle rule that moves old receipts down and finally deletes them. | `s3-storage-classes`, `s3-lifecycle-management` | L12 | ✅ |
+| 9.4 | **Versioning and Object Lock** | `versioning-and-object-lock` | How-to | Versioning and delete markers; getting a deleted photo back; Object Lock retention for receipts (governance vs. compliance mode); replication in brief. | `s3-versioning-and-object-lock` | L12 | ✅ |
+| 9.5 | **S3 access** | `s3-access` | How-to | Private by default (Block Public Access, Object Ownership with ACLs disabled, default encryption); bucket policies vs. IAM policies; a presigned URL for one photo; CORS for the order page. | `s3-security-and-block-public-access`, `s3-bucket-policies-and-cors` | L8, L12 | ✅ |
 
 ### 10. Relational databases
 
@@ -116,10 +116,10 @@ _Managed databases on AWS, with the café's PostgreSQL on Amazon RDS._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 10.1 | **Databases on AWS** | `databases-on-aws` | Concept | Managed vs. running your own on EC2; relational vs. NoSQL; RDS engines, Aurora, DynamoDB, ElastiCache and the special-purpose databases in brief; what the café picks. | `managed-databases-overview` | L13 | ⬜ |
-| 10.2 | **Amazon RDS for PostgreSQL** | `amazon-rds-for-postgresql` | How-to | A DB instance for the café's orders: instance class, storage, `--manage-master-user-password`, not publicly accessible, a security group that admits only the API; the API's connection settings and TLS. | `amazon-rds-architecture` | L13 | ⬜ |
-| 10.3 | **RDS availability and backups** | `rds-availability-and-backups` | Concept | Multi-AZ deployments and failover; read replicas (asynchronous, scaling reads, another Region); automated backups, point-in-time restore to a new instance, snapshots. | `rds-multi-az-vs-read-replicas` | L13 | ⬜ |
-| 10.4 | **Amazon Aurora** | `amazon-aurora` | Concept | Aurora's shared storage across three zones; Aurora PostgreSQL-compatible; Serverless v2; Global Database and Aurora DSQL in brief; when the café would move. | `amazon-aurora-storage` | L13 | ⬜ |
+| 10.1 | **Databases on AWS** | `databases-on-aws` | Concept | Managed vs. running your own on EC2; relational vs. NoSQL; RDS engines, Aurora, DynamoDB, ElastiCache and the special-purpose databases in brief; what the café picks. | `managed-databases-overview` | L13 | ✅ |
+| 10.2 | **Amazon RDS for PostgreSQL** | `amazon-rds-for-postgresql` | How-to | A DB instance for the café's orders: instance class, storage, `--manage-master-user-password`, not publicly accessible, a security group that admits only the API; the API's connection settings and TLS. | `amazon-rds-architecture` | L13 | ✅ |
+| 10.3 | **RDS availability and backups** | `rds-availability-and-backups` | Concept | Multi-AZ deployments and failover; read replicas (asynchronous, scaling reads, another Region); automated backups, point-in-time restore to a new instance, snapshots. | `rds-multi-az-vs-read-replicas` | L13 | ✅ |
+| 10.4 | **Amazon Aurora** | `amazon-aurora` | Concept | Aurora's shared storage across three zones; Aurora PostgreSQL-compatible; Serverless v2; Global Database and Aurora DSQL in brief; when the café would move. | `amazon-aurora-storage` | L13 | ✅ |
 
 ### 11. Amazon VPC
 
@@ -127,11 +127,11 @@ _The café's own network: subnets, routes, gateways and the rules that let traff
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 11.1 | **VPCs and subnets** | `vpcs-and-subnets` | How-to | Address ranges in plain words (CIDR); the default VPC vs. the café's own (`10.0.0.0/16`); public and private subnets in two zones; the addresses AWS keeps in every subnet. | `vpc-architecture-and-cidrs`, `subnets-public-and-private` | L9 | ⬜ |
-| 11.2 | **Route tables and gateways** | `route-tables-and-gateways` | How-to | Route tables; the internet gateway (what makes a subnet public); a NAT gateway for private subnets and what it costs; egress-only gateways for IPv6 in brief. | `internet-and-nat-gateways` | L9 | ⬜ |
-| 11.3 | **Security groups and network ACLs** | `security-groups-and-network-acls` | How-to | Stateful vs. stateless; security groups that reference each other (ALB → API → database); network ACL rule order and ephemeral ports; the café's three groups. | `security-groups-vs-nacls` | L9 | ⬜ |
-| 11.4 | **Traffic that doesn't arrive** | `traffic-that-doesnt-arrive` | Fix it | The API can't reach the database: the wrong security-group source, a network ACL, a missing route; Reachability Analyzer and VPC Flow Logs (`REJECT` records). | `vpc-flow-logs-and-troubleshooting` | L9 | ⬜ |
-| 11.5 | **VPC endpoints and connections** | `vpc-endpoints-and-connections` | Concept | A gateway endpoint so private instances reach S3 without a NAT gateway; interface endpoints (PrivateLink); VPC peering and Transit Gateway; Site-to-Site VPN, Client VPN and Direct Connect for the café's shops. | `vpc-peering-and-endpoints` | L9 | ⬜ |
+| 11.1 | **VPCs and subnets** | `vpcs-and-subnets` | How-to | Address ranges in plain words (CIDR); the default VPC vs. the café's own (`10.0.0.0/16`); public and private subnets in two zones; the addresses AWS keeps in every subnet. | `vpc-architecture-and-cidrs`, `subnets-public-and-private` | L9 | ✅ |
+| 11.2 | **Route tables and gateways** | `route-tables-and-gateways` | How-to | Route tables; the internet gateway (what makes a subnet public); a NAT gateway for private subnets and what it costs; egress-only gateways for IPv6 in brief. | `internet-and-nat-gateways` | L9 | ✅ |
+| 11.3 | **Security groups and network ACLs** | `security-groups-and-network-acls` | How-to | Stateful vs. stateless; security groups that reference each other (ALB → API → database); network ACL rule order and ephemeral ports; the café's three groups. | `security-groups-vs-nacls` | L9 | ✅ |
+| 11.4 | **Traffic that doesn't arrive** | `traffic-that-doesnt-arrive` | Fix it | The API can't reach the database: the wrong security-group source, a network ACL, a missing route; Reachability Analyzer and VPC Flow Logs (`REJECT` records). | `vpc-flow-logs-and-troubleshooting` | L9 | ✅ |
+| 11.5 | **VPC endpoints and connections** | `vpc-endpoints-and-connections` | Concept | A gateway endpoint so private instances reach S3 without a NAT gateway; interface endpoints (PrivateLink); VPC peering and Transit Gateway; Site-to-Site VPN, Client VPN and Direct Connect for the café's shops. | `vpc-peering-and-endpoints` | L9 | ✅ |
 
 ### 12. Access for applications
 
@@ -139,9 +139,9 @@ _Permissions for code instead of people: least privilege, roles for EC2 and read
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 12.1 | **Least privilege** | `least-privilege` | How-to | Narrowing the developers' and the API's policies: conditions, the full evaluation order (identity and resource policies, permissions boundaries, SCPs in brief); IAM Access Analyzer and last-accessed information. | `iam-least-privilege` | L5 | ⬜ |
-| 12.2 | **Roles for EC2** | `roles-for-ec2` | How-to | An instance profile for the café API; IMDSv2 and how the SDK finds credentials; the API reads menu photos from S3 with the AWS SDK for JavaScript v3 and no keys; Session Manager now works. | `ec2-instance-profiles-and-metadata`, `aws-sdks-and-programmatic-access` | L6, L10 | ⬜ |
-| 12.3 | **Access denied** | `access-denied` | Fix it | `AccessDenied` and `UnauthorizedOperation`: reading the message (which policy type denied), no allow, an explicit deny, a bucket policy, the wrong role (`aws sts get-caller-identity`), `decode-authorization-message`. | *(new)* |  | ⬜ |
+| 12.1 | **Least privilege** | `least-privilege` | How-to | Narrowing the developers' and the API's policies: conditions, the full evaluation order (identity and resource policies, permissions boundaries, SCPs in brief); IAM Access Analyzer and last-accessed information. | `iam-least-privilege` | L5 | ✅ |
+| 12.2 | **Roles for EC2** | `roles-for-ec2` | How-to | An instance profile for the café API; IMDSv2 and how the SDK finds credentials; the API reads menu photos from S3 with the AWS SDK for JavaScript v3 and no keys; Session Manager now works. | `ec2-instance-profiles-and-metadata`, `aws-sdks-and-programmatic-access` | L6, L10 | ✅ |
+| 12.3 | **Access denied** | `access-denied` | Fix it | `AccessDenied` and `UnauthorizedOperation`: reading the message (which policy type denied), no allow, an explicit deny, a bucket policy, the wrong role (`aws sts get-caller-identity`), `decode-authorization-message`. | *(new)* |  | ✅ |
 
 ### 13. Secrets and configuration
 
@@ -149,9 +149,9 @@ _Passwords and settings out of the code, and the whole ordering app on AWS._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 13.1 | **Secrets Manager and Parameter Store** | `secrets-manager-and-parameter-store` | How-to | The database password RDS keeps in Secrets Manager; reading it from the API with the instance role; rotation; settings that aren't secret (`SHOP_NAME`) in Parameter Store; SecureString; when each fits. | `secrets-manager-vs-parameter-store` | L20 | ⬜ |
-| 13.2 | **A leaked access key** | `a-leaked-access-key` | Fix it | An access key pushed to GitHub: what AWS does (notification, quarantine policy), what you do first (deactivate, then delete), checking CloudTrail for misuse, replacing keys with roles and `aws login`; secret scanning. | *(new)* |  | ⬜ |
-| 13.3 | **Project: the café's ordering app on AWS** | `project-ordering-app` | Project | The café's VPC; the API in an Auto Scaling group behind an ALB with an instance role; RDS for PostgreSQL in private subnets with its password in Secrets Manager; menu photos in S3 through a gateway endpoint; the nightly report as a scheduled Lambda function; tags and a budget; delete it all at the end. | *(new)* |  | ⬜ |
+| 13.1 | **Secrets Manager and Parameter Store** | `secrets-manager-and-parameter-store` | How-to | The database password RDS keeps in Secrets Manager; reading it from the API with the instance role; rotation; settings that aren't secret (`SHOP_NAME`) in Parameter Store; SecureString; when each fits. | `secrets-manager-vs-parameter-store` | L20 | ✅ |
+| 13.2 | **A leaked access key** | `a-leaked-access-key` | Fix it | An access key pushed to GitHub: what AWS does (notification, quarantine policy), what you do first (deactivate, then delete), checking CloudTrail for misuse, replacing keys with roles and `aws login`; secret scanning. | *(new)* |  | ✅ |
+| 13.3 | **Project: the café's ordering app on AWS** | `project-ordering-app` | Project | The café's VPC; the API in an Auto Scaling group behind an ALB with an instance role; RDS for PostgreSQL in private subnets with its password in Secrets Manager; menu photos in S3 through a gateway endpoint; the nightly report as a scheduled Lambda function; tags and a budget; delete it all at the end. | *(new)* |  | ✅ |
 
 ## Track: AWS in production (advanced)
 
@@ -297,4 +297,4 @@ _The Well-Architected Framework, moving to the cloud, and the café in productio
 | L23 | `containers-on-aws` | containers-on-aws, amazon-ecr, amazon-ecs-and-fargate, amazon-eks, compute-options |
 | L24 | `capstone-well-architected-web-app` | project-cafe-in-production, aws-well-architected-framework, tracing |
 
-**24 chapters, 85 lessons**, 19 written.
+**24 chapters, 85 lessons**, 51 written.

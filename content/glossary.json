@@ -16,6 +16,14 @@
     "definedIn": "aws-accounts"
   },
   {
+    "term": "AccessDenied",
+    "aliases": [
+      "Access Denied"
+    ],
+    "definition": "The error code many services, including S3, return when authorization refuses a request.",
+    "definedIn": "access-denied"
+  },
+  {
     "term": "account alias",
     "aliases": [],
     "definition": "A name that replaces the account ID in the IAM users' sign-in URL. It is public, not secret.",
@@ -30,10 +38,145 @@
     "definedIn": "aws-accounts"
   },
   {
+    "term": "account regional namespace",
+    "aliases": [],
+    "definition": "A part of the S3 bucket namespace where names end in your account ID, Region and -an, and only your account can create them.",
+    "definedIn": "s3-buckets-and-objects"
+  },
+  {
+    "term": "ACL",
+    "aliases": [
+      "ACLs",
+      "access control list"
+    ],
+    "definition": "Access control list: S3's older per-object permission system, disabled by default for new buckets.",
+    "definedIn": "s3-access"
+  },
+  {
     "term": "AdministratorAccess",
     "aliases": [],
     "definition": "An AWS managed policy that allows every action on every resource.",
     "definedIn": "administrative-user"
+  },
+  {
+    "term": "Amazon Aurora",
+    "aliases": [
+      "Aurora"
+    ],
+    "definition": "AWS's own MySQL- and PostgreSQL-compatible relational engine with storage shared across three zones.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "Amazon Aurora DSQL",
+    "aliases": [
+      "Aurora DSQL",
+      "DSQL"
+    ],
+    "definition": "A serverless, distributed, PostgreSQL-compatible relational database with active-active availability.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "Amazon EBS",
+    "aliases": [
+      "EBS",
+      "Elastic Block Store"
+    ],
+    "definition": "Elastic Block Store: network disks, called volumes, for EC2 instances.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "Amazon EC2",
+    "aliases": [
+      "EC2",
+      "Elastic Compute Cloud"
+    ],
+    "definition": "Elastic Compute Cloud: AWS's service for renting virtual servers, called instances.",
+    "definedIn": "compute-options"
+  },
+  {
+    "term": "Amazon EC2 Auto Scaling",
+    "aliases": [
+      "EC2 Auto Scaling",
+      "Auto Scaling"
+    ],
+    "definition": "The service that launches and terminates EC2 instances to keep a group at the capacity you set.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "Amazon ECS Express Mode",
+    "aliases": [
+      "ECS Express Mode"
+    ],
+    "definition": "A way to deploy a container image with a Fargate service, a load balancer and auto scaling in one step.",
+    "definedIn": "compute-options"
+  },
+  {
+    "term": "Amazon EFS",
+    "aliases": [
+      "EFS",
+      "Elastic File System"
+    ],
+    "definition": "Amazon Elastic File System: a shared, automatically growing file system for Linux, reached over NFS.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "Amazon ElastiCache",
+    "aliases": [
+      "ElastiCache"
+    ],
+    "definition": "An in-memory data store that answers repeated reads faster, for example in front of a database.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "Amazon EventBridge Scheduler",
+    "aliases": [
+      "EventBridge Scheduler",
+      "Scheduler"
+    ],
+    "definition": "A service that invokes targets, such as Lambda functions, on one-time, rate or cron schedules in a chosen time zone.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "Amazon FSx",
+    "aliases": [
+      "FSx"
+    ],
+    "definition": "Managed file systems such as Windows File Server, NetApp ONTAP, OpenZFS and Lustre.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "Amazon Lightsail",
+    "aliases": [
+      "Lightsail"
+    ],
+    "definition": "A simplified service that bundles a small server, storage, DNS and load balancing.",
+    "definedIn": "compute-options"
+  },
+  {
+    "term": "Amazon Linux 2023",
+    "aliases": [
+      "AL2023"
+    ],
+    "definition": "AWS's own Linux distribution for EC2, supported until 30 June 2029.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "Amazon RDS",
+    "aliases": [
+      "RDS",
+      "Relational Database Service"
+    ],
+    "definition": "Amazon Relational Database Service: AWS runs relational database engines such as PostgreSQL for you.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "Amazon S3",
+    "aliases": [
+      "S3",
+      "Simple Storage Service"
+    ],
+    "definition": "Amazon Simple Storage Service: object storage for any number of objects, up to 50 TB each.",
+    "definedIn": "storage-on-aws"
   },
   {
     "term": "Amazon Web Services",
@@ -44,6 +187,15 @@
     "definedIn": "amazon-web-services"
   },
   {
+    "term": "AMI",
+    "aliases": [
+      "Amazon Machine Image",
+      "AMIs"
+    ],
+    "definition": "Amazon Machine Image: the template for an instance's disks, including the operating system.",
+    "definedIn": "ec2-instances"
+  },
+  {
     "term": "API",
     "aliases": [
       "APIs"
@@ -52,12 +204,68 @@
     "definedIn": "amazon-web-services"
   },
   {
+    "term": "Application Load Balancer",
+    "aliases": [
+      "ALB",
+      "ALBs"
+    ],
+    "definition": "A load balancer for HTTP and HTTPS that can route by path, host and other request details.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
     "term": "ARN",
     "aliases": [
       "Amazon Resource Name"
     ],
     "definition": "Amazon Resource Name: the full name of an AWS resource, such as arn:aws:s3:::cafe-photos-7f3a.",
     "definedIn": "iam-policies"
+  },
+  {
+    "term": "asynchronous invocation",
+    "aliases": [],
+    "definition": "An invocation where Lambda queues the event, answers at once and retries the function on errors.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "asynchronous replication",
+    "aliases": [
+      "asynchronously"
+    ],
+    "definition": "Copying writes to another copy after they finish, so the copy can lag slightly behind.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "Aurora capacity unit",
+    "aliases": [
+      "ACU",
+      "ACUs"
+    ],
+    "definition": "The unit of Aurora Serverless capacity: about 2 GiB of memory with matching CPU and networking.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "Aurora Global Database",
+    "aliases": [
+      "Global Database"
+    ],
+    "definition": "An Aurora database with a primary Region for writes and read-only secondary clusters in other Regions.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "Aurora Replica",
+    "aliases": [
+      "Aurora Replicas"
+    ],
+    "definition": "A read-only DB instance in an Aurora cluster that reads the shared cluster volume.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "Aurora Serverless v2",
+    "aliases": [
+      "Serverless v2"
+    ],
+    "definition": "An Aurora option that scales each DB instance's capacity automatically between a minimum and maximum.",
+    "definedIn": "amazon-aurora"
   },
   {
     "term": "authentication",
@@ -70,6 +278,23 @@
     "aliases": [],
     "definition": "Deciding whether an authenticated principal may perform an action on a resource.",
     "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "Auto Scaling group",
+    "aliases": [
+      "Auto Scaling groups",
+      "ASG"
+    ],
+    "definition": "A set of instances launched from one launch template and kept at a desired capacity.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "automated backups",
+    "aliases": [
+      "automated backup"
+    ],
+    "definition": "RDS's daily storage snapshots plus transaction logs, kept for the retention period.",
+    "definedIn": "rds-availability-and-backups"
   },
   {
     "term": "Availability Zone",
@@ -123,6 +348,14 @@
     "definedIn": "aws-cli"
   },
   {
+    "term": "AWS Client VPN",
+    "aliases": [
+      "Client VPN"
+    ],
+    "definition": "A managed VPN that individual users connect to with an OpenVPN-based client.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
     "term": "AWS CloudShell",
     "aliases": [
       "CloudShell"
@@ -147,6 +380,31 @@
     "definedIn": "aws-accounts"
   },
   {
+    "term": "AWS DataSync",
+    "aliases": [
+      "DataSync"
+    ],
+    "definition": "A service that copies large amounts of data over the network into and between AWS storage services.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "AWS Direct Connect",
+    "aliases": [
+      "Direct Connect"
+    ],
+    "definition": "A dedicated network connection from your premises to AWS through a Direct Connect location.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "AWS Elastic Beanstalk",
+    "aliases": [
+      "Elastic Beanstalk",
+      "Beanstalk"
+    ],
+    "definition": "A managed platform that builds EC2 instances, load balancing and scaling around your application code.",
+    "definedIn": "compute-options"
+  },
+  {
     "term": "AWS European Sovereign Cloud",
     "aliases": [
       "European Sovereign Cloud"
@@ -155,12 +413,45 @@
     "definedIn": "regions"
   },
   {
+    "term": "AWS Fargate",
+    "aliases": [
+      "Fargate"
+    ],
+    "definition": "Serverless compute for containers: runs ECS or EKS containers without EC2 instances to manage.",
+    "definedIn": "compute-options"
+  },
+  {
     "term": "AWS GovCloud (US)",
     "aliases": [
       "GovCloud"
     ],
     "definition": "Isolated AWS Regions for U.S. government agencies and customers with strict regulatory requirements, in their own partition.",
     "definedIn": "regions"
+  },
+  {
+    "term": "AWS Graviton",
+    "aliases": [
+      "Graviton"
+    ],
+    "definition": "AWS's own Arm-based processors, used by instance types with g in their options.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "AWS KMS",
+    "aliases": [
+      "KMS",
+      "KMS key"
+    ],
+    "definition": "AWS Key Management Service, which creates and controls the encryption keys other services use.",
+    "definedIn": "secrets-manager-and-parameter-store"
+  },
+  {
+    "term": "AWS Lambda",
+    "aliases": [
+      "Lambda"
+    ],
+    "definition": "AWS's serverless compute service, which runs your code when something happens, on servers that AWS manages.",
+    "definedIn": "aws-lambda"
   },
   {
     "term": "aws login",
@@ -203,6 +494,14 @@
     "definedIn": "aws-pricing"
   },
   {
+    "term": "AWS PrivateLink",
+    "aliases": [
+      "PrivateLink"
+    ],
+    "definition": "The technology behind interface endpoints: private access to services through network interfaces in your VPC.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
     "term": "AWS Region",
     "aliases": [
       "Region",
@@ -222,12 +521,36 @@
     "definedIn": "amazon-web-services"
   },
   {
+    "term": "AWS Secrets Manager",
+    "aliases": [
+      "Secrets Manager"
+    ],
+    "definition": "A service that stores, encrypts and rotates secrets such as database credentials and API keys.",
+    "definedIn": "secrets-manager-and-parameter-store"
+  },
+  {
     "term": "AWS service",
     "aliases": [
       "service"
     ],
     "definition": "One AWS product with its own name, console page and API, such as Amazon EC2 or Amazon S3.",
     "definedIn": "amazon-web-services"
+  },
+  {
+    "term": "AWS Site-to-Site VPN",
+    "aliases": [
+      "Site-to-Site VPN"
+    ],
+    "definition": "An IPsec VPN connection between a VPC and your own network.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "AWS Storage Gateway",
+    "aliases": [
+      "Storage Gateway"
+    ],
+    "definition": "A service that connects servers in your own building to cloud storage, for example as a file share backed by S3.",
+    "definedIn": "storage-on-aws"
   },
   {
     "term": "AWS STS",
@@ -249,6 +572,48 @@
     "definedIn": "aws-pricing"
   },
   {
+    "term": "AWS Transfer Family",
+    "aliases": [
+      "Transfer Family"
+    ],
+    "definition": "Managed SFTP, FTPS, FTP and AS2 servers that store files in S3 or EFS.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "AWS Transit Gateway",
+    "aliases": [
+      "Transit Gateway"
+    ],
+    "definition": "A regional hub that connects many VPCs and on-premises networks.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "AWS_LAMBDA_HTTP_ENDPOINT",
+    "aliases": [],
+    "definition": "The environment variable that tells a web function's server the host and port to listen on.",
+    "definedIn": "lambda-web-functions"
+  },
+  {
+    "term": "AWSCompromisedKeyQuarantineV3",
+    "aliases": [
+      "quarantine policy"
+    ],
+    "definition": "An AWS managed policy that AWS attaches to an IAM user whose access key was exposed; it denies certain actions.",
+    "definedIn": "a-leaked-access-key"
+  },
+  {
+    "term": "AWSCURRENT",
+    "aliases": [],
+    "definition": "The staging label on a secret's current version; requests without a version get it.",
+    "definedIn": "secrets-manager-and-parameter-store"
+  },
+  {
+    "term": "AWSLambdaBasicExecutionRole",
+    "aliases": [],
+    "definition": "An AWS managed policy that lets a function create log groups and streams and write logs to CloudWatch Logs.",
+    "definedIn": "lambda-functions"
+  },
+  {
     "term": "AZ ID",
     "aliases": [
       "AZ IDs"
@@ -257,12 +622,24 @@
     "definedIn": "availability-zones"
   },
   {
+    "term": "backup retention period",
+    "aliases": [],
+    "definition": "How many days RDS keeps automated backups: 0 to 35, where 0 turns them off.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
     "term": "Block Public Access",
     "aliases": [
       "S3 Block Public Access"
     ],
     "definition": "Four S3 settings, for buckets and accounts, that block or limit public access through ACLs and bucket policies. On by default.",
     "definedIn": "project-menu-page"
+  },
+  {
+    "term": "block storage",
+    "aliases": [],
+    "definition": "Storage that a server uses as a disk, split into blocks managed by its operating system, such as EBS.",
+    "definedIn": "storage-on-aws"
   },
   {
     "term": "bucket",
@@ -290,12 +667,38 @@
     "definedIn": "budgets-and-billing-alerts"
   },
   {
+    "term": "burstable performance instance",
+    "aliases": [
+      "burstable instance",
+      "T instance"
+    ],
+    "definition": "A T instance that earns CPU credits below its baseline and spends them to burst above it.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
     "term": "capital expenditure",
     "aliases": [
       "CapEx"
     ],
     "definition": "Money spent up front on things you own, such as servers.",
     "definedIn": "cloud-computing"
+  },
+  {
+    "term": "certificate bundle",
+    "aliases": [
+      "CA bundle"
+    ],
+    "definition": "AWS's file of RDS certificate authorities that clients use to verify the server, such as eu-west-1-bundle.pem.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "CIDR block",
+    "aliases": [
+      "CIDR",
+      "CIDR blocks"
+    ],
+    "definition": "A range of IP addresses written as an address and a prefix length, such as 10.0.0.0/16.",
+    "definedIn": "vpcs-and-subnets"
   },
   {
     "term": "cloud computing",
@@ -316,12 +719,86 @@
     "definedIn": "cloud-computing"
   },
   {
+    "term": "CloudTrail event history",
+    "aliases": [
+      "event history"
+    ],
+    "definition": "The record of the last 90 days of management events in a Region, searchable without setting up a trail.",
+    "definedIn": "a-leaked-access-key"
+  },
+  {
+    "term": "cluster endpoint",
+    "aliases": [],
+    "definition": "The Aurora endpoint that always points to the cluster's current writer.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "cluster volume",
+    "aliases": [],
+    "definition": "Aurora's shared storage, copied six ways across three Availability Zones and growing by itself.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "cold start",
+    "aliases": [
+      "cold starts"
+    ],
+    "definition": "A request that waits while Lambda creates a new execution environment and runs its init phase.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "compliance mode",
+    "aliases": [],
+    "definition": "An Object Lock retention mode that nobody, not even the root user, can shorten or bypass.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "compute",
+    "aliases": [
+      "compute service",
+      "compute services"
+    ],
+    "definition": "AWS's word for services that run your code, such as EC2, Lambda and Fargate.",
+    "definedIn": "compute-options"
+  },
+  {
+    "term": "concurrency",
+    "aliases": [],
+    "definition": "The number of requests a Lambda function is handling at the same time.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "condition key",
+    "aliases": [
+      "condition keys"
+    ],
+    "definition": "A fact about a request, such as aws:RequestedRegion or a resource's tag, that a policy's Condition element can test.",
+    "definedIn": "least-privilege"
+  },
+  {
+    "term": "container",
+    "aliases": [
+      "containers",
+      "container image"
+    ],
+    "definition": "An app packaged with everything it needs to run, started from a container image.",
+    "definedIn": "compute-options"
+  },
+  {
     "term": "content delivery network",
     "aliases": [
       "CDN"
     ],
     "definition": "A network of servers around the world that delivers copies of web content from near the user; CloudFront is AWS's.",
     "definedIn": "edge-locations"
+  },
+  {
+    "term": "CORS",
+    "aliases": [
+      "cross-origin resource sharing"
+    ],
+    "definition": "Cross-origin resource sharing: rules that tell browsers which other websites' scripts may read a server's responses.",
+    "definedIn": "s3-access"
   },
   {
     "term": "cost allocation tag",
@@ -340,6 +817,34 @@
     "definedIn": "budgets-and-billing-alerts"
   },
   {
+    "term": "CPU credit",
+    "aliases": [
+      "CPU credits"
+    ],
+    "definition": "The unit a burstable instance earns while below its baseline and spends to run above it.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "credential provider chain",
+    "aliases": [],
+    "definition": "The ordered list of places an AWS SDK looks for credentials, from environment variables to instance metadata.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "cron expression",
+    "aliases": [
+      "cron expressions"
+    ],
+    "definition": "A six-field schedule: minutes, hours, day of month, month, day of week and year.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "cross-zone load balancing",
+    "aliases": [],
+    "definition": "Each load balancer node spreading requests over targets in all enabled zones; always on for ALBs.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
     "term": "customer managed policy",
     "aliases": [],
     "definition": "A reusable policy you write and maintain in your own account.",
@@ -355,12 +860,147 @@
     "definedIn": "availability-zones"
   },
   {
+    "term": "database",
+    "aliases": [
+      "databases"
+    ],
+    "definition": "An organized store of data that many programs can share and query, kept safe beyond the life of any one server.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "DB cluster",
+    "aliases": [
+      "Aurora DB cluster"
+    ],
+    "definition": "An Aurora database: one or more DB instances that share one cluster volume.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "DB endpoint",
+    "aliases": [],
+    "definition": "The DNS name and port that clients use to connect to a DB instance or cluster.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "DB engine",
+    "aliases": [
+      "engine",
+      "database engine"
+    ],
+    "definition": "The database software an RDS DB instance runs, such as PostgreSQL or MySQL.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "DB instance",
+    "aliases": [
+      "DB instances"
+    ],
+    "definition": "A database server that RDS runs: an engine on a DB instance class with storage attached.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "DB instance class",
+    "aliases": [
+      "instance class"
+    ],
+    "definition": "The CPU and memory size of a DB instance, such as db.t4g.micro.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "DB snapshot",
+    "aliases": [
+      "DB snapshots",
+      "manual snapshot"
+    ],
+    "definition": "A backup of a DB instance's storage; manual snapshots stay until you delete them.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "DB subnet group",
+    "aliases": [
+      "DB subnet groups"
+    ],
+    "definition": "A list of subnets in a VPC where RDS may place a DB instance.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "Dedicated Host",
+    "aliases": [
+      "Dedicated Hosts"
+    ],
+    "definition": "A physical server fully dedicated to you, often used to bring existing software licenses.",
+    "definedIn": "ec2-costs"
+  },
+  {
+    "term": "default network ACL",
+    "aliases": [],
+    "definition": "The network ACL that comes with a VPC; it allows all inbound and outbound traffic.",
+    "definedIn": "security-groups-and-network-acls"
+  },
+  {
+    "term": "default VPC",
+    "aliases": [],
+    "definition": "The network AWS creates in each Region for your account, with a default subnet in each Availability Zone.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "delete marker",
+    "aliases": [
+      "delete markers"
+    ],
+    "definition": "A placeholder that becomes an object's current version when it's deleted without a version ID in a versioned bucket.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
     "term": "deployment model",
     "aliases": [
       "deployment models"
     ],
     "definition": "Where a cloud runs and who owns it: public, private, hybrid or multicloud.",
     "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "deployment package",
+    "aliases": [],
+    "definition": "The .zip file (or container image) with a function's code and its dependencies.",
+    "definedIn": "lambda-functions"
+  },
+  {
+    "term": "desired capacity",
+    "aliases": [],
+    "definition": "The number of instances an Auto Scaling group aims to run right now.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "durability",
+    "aliases": [],
+    "definition": "How unlikely it is that stored data is lost; S3 Standard is designed for 99.999999999 % over a year.",
+    "definedIn": "s3-buckets-and-objects"
+  },
+  {
+    "term": "EBS snapshot",
+    "aliases": [
+      "snapshot",
+      "snapshots"
+    ],
+    "definition": "An incremental, point-in-time backup of an EBS volume.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "EBS volume",
+    "aliases": [
+      "EBS volumes"
+    ],
+    "definition": "A block storage disk in one Availability Zone that attaches to an instance and survives stops.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "EC2 Instance Connect",
+    "aliases": [
+      "Instance Connect"
+    ],
+    "definition": "A way to connect with SSH by pushing a temporary public key, valid for 60 seconds, to the instance.",
+    "definedIn": "ec2-instances"
   },
   {
     "term": "edge location",
@@ -371,6 +1011,29 @@
     "definedIn": "edge-locations"
   },
   {
+    "term": "egress-only internet gateway",
+    "aliases": [],
+    "definition": "A VPC component that allows outbound IPv6 connections only, the IPv6 counterpart of a NAT gateway.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "Elastic IP address",
+    "aliases": [
+      "Elastic IP",
+      "Elastic IP addresses"
+    ],
+    "definition": "A public IPv4 address you keep until you release it; charged whether attached or not.",
+    "definedIn": "ec2-costs"
+  },
+  {
+    "term": "Elastic Load Balancing",
+    "aliases": [
+      "ELB"
+    ],
+    "definition": "AWS's load balancing service: Application, Network and Gateway Load Balancers.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
     "term": "elasticity",
     "aliases": [
       "elastic"
@@ -379,10 +1042,100 @@
     "definedIn": "cloud-computing"
   },
   {
+    "term": "encoded authorization message",
+    "aliases": [],
+    "definition": "EC2's encrypted details of a refused request, readable with aws sts decode-authorization-message.",
+    "definedIn": "access-denied"
+  },
+  {
+    "term": "endpoint policy",
+    "aliases": [
+      "VPC endpoint policy"
+    ],
+    "definition": "A policy on a VPC endpoint that limits what can be accessed through it.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "ephemeral port",
+    "aliases": [
+      "ephemeral ports"
+    ],
+    "definition": "A temporary port a client picks for its side of a connection, where responses are sent.",
+    "definedIn": "security-groups-and-network-acls"
+  },
+  {
+    "term": "event",
+    "aliases": [
+      "events"
+    ],
+    "definition": "A JSON document describing what happened, such as a schedule firing or a file upload, passed to a function's handler.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "event function",
+    "aliases": [
+      "event functions",
+      "Lambda Event Functions"
+    ],
+    "definition": "The original kind of Lambda function: a handler invoked with events, one at a time per environment by default.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "event source mapping",
+    "aliases": [
+      "event source mappings"
+    ],
+    "definition": "A Lambda resource that reads batches of records from a queue or stream and invokes a function with them.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "execution environment",
+    "aliases": [
+      "execution environments"
+    ],
+    "definition": "The isolated space where Lambda runs a function's code, with its runtime, memory and /tmp folder.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "execution role",
+    "aliases": [],
+    "definition": "The IAM role a service assumes to act for you; a Lambda function's execution role decides what its code may do.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "explanation code",
+    "aliases": [
+      "explanation codes"
+    ],
+    "definition": "Reachability Analyzer's name for why a path is blocked, such as ENI_SG_RULES_MISMATCH.",
+    "definedIn": "traffic-that-doesnt-arrive"
+  },
+  {
     "term": "explicit deny",
     "aliases": [],
     "definition": "A matching Deny statement; it overrides every Allow.",
     "definedIn": "iam-policies"
+  },
+  {
+    "term": "fail open",
+    "aliases": [],
+    "definition": "An ALB's behavior when every target is unhealthy: it sends requests to all of them anyway.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "failover",
+    "aliases": [
+      "fail over",
+      "fails over"
+    ],
+    "definition": "Switching automatically from a failed primary to a standby or replica.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "file storage",
+    "aliases": [],
+    "definition": "Shared folders and files that several servers open over a network file protocol, such as EFS or FSx.",
+    "definedIn": "storage-on-aws"
   },
   {
     "term": "free plan",
@@ -401,6 +1154,29 @@
     "definedIn": "budgets-and-billing-alerts"
   },
   {
+    "term": "function URL",
+    "aliases": [
+      "function URLs"
+    ],
+    "definition": "A dedicated HTTPS address for one Lambda function, with IAM or no authentication.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "gateway endpoint",
+    "aliases": [
+      "gateway endpoints",
+      "gateway VPC endpoint"
+    ],
+    "definition": "A free VPC endpoint that adds a route to S3 or DynamoDB in the same Region.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "Gateway Load Balancer",
+    "aliases": [],
+    "definition": "A load balancer for running virtual network appliances such as firewalls.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
     "term": "global service",
     "aliases": [
       "global services"
@@ -409,12 +1185,46 @@
     "definedIn": "regions"
   },
   {
+    "term": "governance mode",
+    "aliases": [],
+    "definition": "An Object Lock retention mode that users with special permission can bypass.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
     "term": "guest operating system",
     "aliases": [
       "guest OS"
     ],
     "definition": "The operating system running inside your EC2 instance. You keep it updated, not AWS.",
     "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "handler",
+    "aliases": [],
+    "definition": "The exported function in a Lambda event function's code that Lambda calls with each event.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "health check",
+    "aliases": [
+      "health checks"
+    ],
+    "definition": "A regular request from the load balancer to each target to test whether it's working.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "health check grace period",
+    "aliases": [
+      "grace period"
+    ],
+    "definition": "How long Auto Scaling waits after a new instance starts before acting on failed health checks.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "hop limit",
+    "aliases": [],
+    "definition": "How many network hops the metadata service's token response may travel; 2 lets containers on the instance reach it.",
+    "definedIn": "roles-for-ec2"
   },
   {
     "term": "horizontal scaling",
@@ -439,6 +1249,14 @@
     ],
     "definition": "AWS Identity and Access Management: the service that controls who can sign in to an AWS account and what they may do.",
     "definedIn": "administrative-user"
+  },
+  {
+    "term": "IAM Access Analyzer",
+    "aliases": [
+      "Access Analyzer"
+    ],
+    "definition": "An IAM feature that validates policies, finds external and unused access, and generates policies from activity.",
+    "definedIn": "least-privilege"
   },
   {
     "term": "IAM Identity Center",
@@ -482,6 +1300,12 @@
     "definedIn": "iam-policies"
   },
   {
+    "term": "IMDSv2",
+    "aliases": [],
+    "definition": "The token-based version of the instance metadata service: a PUT request returns a session token that every GET must carry.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
     "term": "implicit deny",
     "aliases": [],
     "definition": "The default result when no policy allows a request.",
@@ -510,16 +1334,184 @@
     "definedIn": "iam-policies"
   },
   {
+    "term": "instance",
+    "aliases": [
+      "instances",
+      "EC2 instance"
+    ],
+    "definition": "A virtual server in Amazon EC2.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "instance family",
+    "aliases": [
+      "instance families"
+    ],
+    "definition": "The part of an instance type before the dot, such as t4g: series, generation and options.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "instance metadata service",
+    "aliases": [
+      "IMDS"
+    ],
+    "definition": "A service at 169.254.169.254 that answers only from inside an instance, with its details and its role's credentials.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "instance profile",
+    "aliases": [
+      "instance profiles"
+    ],
+    "definition": "A container that holds one IAM role and passes it to an EC2 instance.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "instance refresh",
+    "aliases": [],
+    "definition": "A gradual replacement of an Auto Scaling group's instances, for example after a launch template change.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "instance store",
+    "aliases": [],
+    "definition": "Temporary local disks on the host computer; their data is erased when the instance stops or terminates.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "instance type",
+    "aliases": [
+      "instance types"
+    ],
+    "definition": "The name that sets an instance's CPU, memory, storage and network, such as t3.micro.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "interface endpoint",
+    "aliases": [
+      "interface endpoints",
+      "interface VPC endpoint"
+    ],
+    "definition": "A VPC endpoint that puts network interfaces for an AWS service in your subnets; charged per hour per zone and per GB.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "internet gateway",
+    "aliases": [
+      "internet gateways",
+      "IGW"
+    ],
+    "definition": "A highly available VPC component that connects the VPC to the internet and translates public IPv4 addresses.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "internet-facing",
+    "aliases": [],
+    "definition": "A load balancer scheme with public addresses, reachable from the internet; the default.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
     "term": "JMESPath",
     "aliases": [],
     "definition": "The query language for JSON used by the AWS CLI's --query option.",
     "definedIn": "aws-cli"
   },
   {
+    "term": "key",
+    "aliases": [
+      "object key",
+      "keys"
+    ],
+    "definition": "An object's full name in its bucket, such as menu/latte.jpg.",
+    "definedIn": "s3-buckets-and-objects"
+  },
+  {
+    "term": "key pair",
+    "aliases": [
+      "key pairs"
+    ],
+    "definition": "A public key stored by EC2 and a private key you keep, used to sign in with SSH.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "Lambda function",
+    "aliases": [
+      "function",
+      "functions"
+    ],
+    "definition": "Code plus settings, such as runtime, memory and timeout, that Lambda runs when it's invoked.",
+    "definedIn": "aws-lambda"
+  },
+  {
+    "term": "last-accessed information",
+    "aliases": [],
+    "definition": "IAM's record of when a user, group, role or policy last used each service.",
+    "definedIn": "least-privilege"
+  },
+  {
     "term": "latency",
     "aliases": [],
     "definition": "The time a request takes to reach a server and for the answer to come back; distance adds to it.",
     "definedIn": "regions"
+  },
+  {
+    "term": "latest restorable time",
+    "aliases": [],
+    "definition": "The most recent moment a point-in-time restore can reach, usually a few minutes ago.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "launch template",
+    "aliases": [
+      "launch templates"
+    ],
+    "definition": "A versioned set of launch settings, such as image, instance type and user data, used to start instances.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "least privilege",
+    "aliases": [
+      "least-privilege permissions"
+    ],
+    "definition": "Granting only the permissions a task requires: specific actions on specific resources under specific conditions.",
+    "definedIn": "least-privilege"
+  },
+  {
+    "term": "legal hold",
+    "aliases": [],
+    "definition": "An Object Lock setting that protects an object version with no end date until it's removed.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "lifecycle rule",
+    "aliases": [
+      "lifecycle rules",
+      "lifecycle configuration"
+    ],
+    "definition": "A bucket rule that transitions objects to other storage classes and expires them, by prefix and age.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "listener",
+    "aliases": [
+      "listeners"
+    ],
+    "definition": "The part of a load balancer that accepts connections on a protocol and port and applies its rules.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "load balancer",
+    "aliases": [
+      "load balancers"
+    ],
+    "definition": "A service that gives clients one address and spreads their requests over several healthy targets.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "local route",
+    "aliases": [],
+    "definition": "The route in every VPC route table that lets all subnets in the VPC reach each other.",
+    "definedIn": "route-tables-and-gateways"
   },
   {
     "term": "Local Zone",
@@ -539,6 +1531,57 @@
     "definedIn": "project-menu-page"
   },
   {
+    "term": "main route table",
+    "aliases": [],
+    "definition": "The route table that comes with a VPC and serves every subnet not explicitly associated with another one.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "managed database",
+    "aliases": [
+      "managed databases"
+    ],
+    "definition": "A database service where the provider patches, backs up and recovers the database for you, such as Amazon RDS.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "managed secret",
+    "aliases": [
+      "managed secrets"
+    ],
+    "definition": "A secret that another AWS service creates and manages, such as the master user password RDS keeps; its name starts with the service's ID.",
+    "definedIn": "secrets-manager-and-parameter-store"
+  },
+  {
+    "term": "master user",
+    "aliases": [
+      "master username"
+    ],
+    "definition": "The first database user of a DB instance, with full rights in the database.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "minimum storage duration",
+    "aliases": [],
+    "definition": "The number of days an object in some storage classes is charged for, even if it's removed sooner.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "Multi-AZ DB cluster",
+    "aliases": [],
+    "definition": "An RDS deployment with a writer and two readable standbys in three Availability Zones.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "Multi-AZ DB instance deployment",
+    "aliases": [
+      "Multi-AZ",
+      "Multi-AZ deployment"
+    ],
+    "definition": "An RDS DB instance with a synchronous standby replica in another Availability Zone for automatic failover.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
     "term": "multi-factor authentication",
     "aliases": [
       "MFA"
@@ -555,6 +1598,55 @@
     "definedIn": "cloud-deployment-models"
   },
   {
+    "term": "NAT gateway",
+    "aliases": [
+      "NAT gateways"
+    ],
+    "definition": "A managed service that lets instances in private subnets start outbound connections; charged per hour and per GB.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "network ACL",
+    "aliases": [
+      "network ACLs",
+      "NACL",
+      "NACLs",
+      "network access control list"
+    ],
+    "definition": "A subnet-level firewall with numbered allow and deny rules, evaluated from the lowest number.",
+    "definedIn": "security-groups-and-network-acls"
+  },
+  {
+    "term": "network address translation",
+    "aliases": [
+      "NAT"
+    ],
+    "definition": "Rewriting addresses on packets, for example between an instance's private and public IPv4 address.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "Network Load Balancer",
+    "aliases": [
+      "NLB"
+    ],
+    "definition": "A load balancer for TCP, UDP and TLS connections at very high volume, with a static IP per zone.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "noncurrent version",
+    "aliases": [
+      "noncurrent versions"
+    ],
+    "definition": "An older version of an object in a versioned bucket, kept after a newer version or a delete marker.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "NoSQL",
+    "aliases": [],
+    "definition": "A name for databases that aren't relational, such as key-value, document and graph databases.",
+    "definedIn": "databases-on-aws"
+  },
+  {
     "term": "object",
     "aliases": [
       "objects",
@@ -562,6 +1654,27 @@
     ],
     "definition": "A file stored in an S3 bucket, with its data and metadata, found by its key (name).",
     "definedIn": "project-menu-page"
+  },
+  {
+    "term": "Object Ownership",
+    "aliases": [],
+    "definition": "An S3 bucket setting; Bucket owner enforced disables ACLs so only policies decide access.",
+    "definedIn": "s3-access"
+  },
+  {
+    "term": "object storage",
+    "aliases": [],
+    "definition": "Storage that keeps each file whole, with a key and metadata, reached over HTTPS, such as S3.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "On-Demand Instance",
+    "aliases": [
+      "On-Demand",
+      "On-Demand Instances"
+    ],
+    "definition": "An instance with no commitment, billed per second while running.",
+    "definedIn": "ec2-costs"
   },
   {
     "term": "on-premises",
@@ -619,6 +1732,22 @@
     "definedIn": "aws-accounts"
   },
   {
+    "term": "parameter",
+    "aliases": [
+      "parameters"
+    ],
+    "definition": "A named value in Parameter Store, such as /cafe/shop-name, of type String, StringList or SecureString.",
+    "definedIn": "secrets-manager-and-parameter-store"
+  },
+  {
+    "term": "Parameter Store",
+    "aliases": [
+      "AWS Systems Manager Parameter Store"
+    ],
+    "definition": "A capability of AWS Systems Manager that stores configuration values and small secrets by name or path.",
+    "definedIn": "secrets-manager-and-parameter-store"
+  },
+  {
     "term": "partition",
     "aliases": [
       "partitions"
@@ -633,6 +1762,14 @@
     ],
     "definition": "Paying for the time and amount of resources you use, with nothing up front and nothing after you stop.",
     "definedIn": "cloud-computing"
+  },
+  {
+    "term": "permissions boundary",
+    "aliases": [
+      "permissions boundaries"
+    ],
+    "definition": "A managed policy set on a user or role as the maximum its identity-based policies can grant; it grants nothing itself.",
+    "definedIn": "least-privilege"
   },
   {
     "term": "platform as a service",
@@ -653,6 +1790,15 @@
     "definedIn": "edge-locations"
   },
   {
+    "term": "point-in-time restore",
+    "aliases": [
+      "point-in-time recovery",
+      "PITR"
+    ],
+    "definition": "Creating a new DB instance with the data as it was at a chosen moment.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
     "term": "policy",
     "aliases": [
       "IAM policy",
@@ -661,6 +1807,30 @@
     ],
     "definition": "A JSON document that allows or denies actions on resources; AWS evaluates it for every request.",
     "definedIn": "iam-policies"
+  },
+  {
+    "term": "prefix",
+    "aliases": [
+      "prefixes"
+    ],
+    "definition": "The start of a key, such as menu/, used to list or select a group of objects.",
+    "definedIn": "s3-buckets-and-objects"
+  },
+  {
+    "term": "prefix list",
+    "aliases": [
+      "prefix lists"
+    ],
+    "definition": "A named set of CIDR blocks, such as the AWS-managed list of S3's addresses in a Region.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "presigned URL",
+    "aliases": [
+      "presigned URLs"
+    ],
+    "definition": "An HTTPS address signed with your credentials that lets anyone holding it perform one action, such as reading an object, until it expires.",
+    "definedIn": "s3-access"
   },
   {
     "term": "principal",
@@ -679,6 +1849,22 @@
     "definedIn": "cloud-deployment-models"
   },
   {
+    "term": "private IP address range",
+    "aliases": [
+      "RFC 1918"
+    ],
+    "definition": "Addresses reserved by RFC 1918 for private networks, such as 10.0.0.0/8, never used on the public internet.",
+    "definedIn": "vpcs-and-subnets"
+  },
+  {
+    "term": "private subnet",
+    "aliases": [
+      "private subnets"
+    ],
+    "definition": "A subnet without a route to an internet gateway.",
+    "definedIn": "vpcs-and-subnets"
+  },
+  {
     "term": "profile",
     "aliases": [
       "profiles",
@@ -688,10 +1874,83 @@
     "definedIn": "aws-cli"
   },
   {
+    "term": "provisioned concurrency",
+    "aliases": [],
+    "definition": "Execution environments that Lambda keeps initialized for a function, avoiding cold starts, for an extra charge.",
+    "definedIn": "memory-timeouts-and-concurrency"
+  },
+  {
     "term": "public cloud",
     "aliases": [],
     "definition": "Computing resources owned and run by a cloud provider and shared by many customers.",
     "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "public parameter",
+    "aliases": [
+      "public parameters",
+      "SSM parameter"
+    ],
+    "definition": "A value AWS publishes in Systems Manager Parameter Store, such as the latest AMI ID for an image.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "public subnet",
+    "aliases": [
+      "public subnets"
+    ],
+    "definition": "A subnet whose route table has a route to an internet gateway.",
+    "definedIn": "vpcs-and-subnets"
+  },
+  {
+    "term": "publicly accessible",
+    "aliases": [],
+    "definition": "An RDS setting: when on, the DB instance's endpoint resolves to a public IP address from outside the VPC.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "push protection",
+    "aliases": [],
+    "definition": "A GitHub feature that blocks a push containing a recognized secret before it lands.",
+    "definedIn": "a-leaked-access-key"
+  },
+  {
+    "term": "RDS Extended Support",
+    "aliases": [
+      "Extended Support"
+    ],
+    "definition": "A charged option that keeps a database major version running after the end of RDS standard support.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "Reachability Analyzer",
+    "aliases": [
+      "VPC Reachability Analyzer"
+    ],
+    "definition": "A VPC tool that checks whether a network path exists by analyzing configuration, without sending packets.",
+    "definedIn": "traffic-that-doesnt-arrive"
+  },
+  {
+    "term": "read replica",
+    "aliases": [
+      "read replicas"
+    ],
+    "definition": "A read-only copy of a DB instance, updated asynchronously, that can be promoted to a standalone instance.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "reader endpoint",
+    "aliases": [],
+    "definition": "The Aurora endpoint that spreads read-only connections across the Aurora Replicas.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "reason code",
+    "aliases": [
+      "reason codes"
+    ],
+    "definition": "The code a target group gives for a target's health state, such as Target.Timeout.",
+    "definedIn": "unhealthy-targets"
   },
   {
     "term": "Region code",
@@ -716,12 +1975,54 @@
     "definedIn": "regions"
   },
   {
+    "term": "relational database",
+    "aliases": [
+      "relational databases"
+    ],
+    "definition": "A database that stores rows in tables with fixed columns, links tables with keys, and is queried with SQL.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "reserved concurrency",
+    "aliases": [],
+    "definition": "A number of execution environments set aside for one function, which also caps it there.",
+    "definedIn": "memory-timeouts-and-concurrency"
+  },
+  {
+    "term": "Reserved Instance",
+    "aliases": [
+      "Reserved Instances"
+    ],
+    "definition": "A discount for committing to a specific instance configuration for one or three years.",
+    "definedIn": "ec2-costs"
+  },
+  {
     "term": "resource-based policy",
     "aliases": [
       "resource-based policies"
     ],
     "definition": "A policy attached to a resource, such as an S3 bucket policy, that names who may use it in its Principal element.",
     "definedIn": "iam-policies"
+  },
+  {
+    "term": "retention period",
+    "aliases": [],
+    "definition": "An Object Lock setting that protects an object version until its retain-until date.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "revision",
+    "aliases": [
+      "revisions"
+    ],
+    "definition": "An immutable snapshot of a web function's code and configuration; every deployment creates a new one.",
+    "definedIn": "lambda-web-functions"
+  },
+  {
+    "term": "revision weights",
+    "aliases": [],
+    "definition": "An endpoint setting that splits a web function's traffic between one or two revisions.",
+    "definedIn": "lambda-web-functions"
   },
   {
     "term": "root user",
@@ -733,10 +2034,90 @@
     "definedIn": "aws-accounts"
   },
   {
+    "term": "root volume",
+    "aliases": [],
+    "definition": "The volume an instance boots from.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "rotation",
+    "aliases": [
+      "secret rotation"
+    ],
+    "definition": "Replacing a secret with a new value on a schedule or on demand, and updating the system that uses it.",
+    "definedIn": "secrets-manager-and-parameter-store"
+  },
+  {
+    "term": "route",
+    "aliases": [
+      "routes"
+    ],
+    "definition": "A rule in a route table: a destination CIDR block and a target such as an internet gateway.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "route table",
+    "aliases": [
+      "route tables"
+    ],
+    "definition": "A list of routes that decides where traffic from its associated subnets goes next.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
     "term": "runtime",
     "aliases": [],
     "definition": "The software an app needs in order to run, such as Node.js.",
     "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "S3 Glacier Deep Archive",
+    "aliases": [
+      "Deep Archive"
+    ],
+    "definition": "The lowest-cost S3 storage class for data read less than once a year; reads need a restore that takes hours.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "S3 Intelligent-Tiering",
+    "aliases": [
+      "Intelligent-Tiering"
+    ],
+    "definition": "A storage class that moves each object between access tiers by itself, based on how often it's read.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "S3 Object Lock",
+    "aliases": [
+      "Object Lock"
+    ],
+    "definition": "An S3 feature that stores object versions write-once-read-many, so they can't be deleted or overwritten for a time.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "S3 Replication",
+    "aliases": [
+      "Cross-Region Replication",
+      "Same-Region Replication"
+    ],
+    "definition": "Automatic copying of new objects to another bucket, in another Region (CRR) or the same one (SRR).",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "S3 Standard-IA",
+    "aliases": [
+      "Standard-IA"
+    ],
+    "definition": "S3 Standard-Infrequent Access: millisecond access with a retrieval fee and a 30-day minimum, across at least three zones.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "Savings Plans",
+    "aliases": [
+      "Savings Plan",
+      "Compute Savings Plans"
+    ],
+    "definition": "A discount for committing to an hourly amount of compute spend for one or three years.",
+    "definedIn": "ec2-costs"
   },
   {
     "term": "scalability",
@@ -745,6 +2126,42 @@
     ],
     "definition": "A system's ability to grow to handle more demand.",
     "definedIn": "cloud-computing"
+  },
+  {
+    "term": "scheduled action",
+    "aliases": [
+      "scheduled actions"
+    ],
+    "definition": "An Auto Scaling action that changes capacity at a set time, once or on a cron schedule.",
+    "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "secret",
+    "aliases": [
+      "secrets"
+    ],
+    "definition": "A value kept in Secrets Manager, such as a password or API key, with versions and an encryption key.",
+    "definedIn": "secrets-manager-and-parameter-store"
+  },
+  {
+    "term": "secret scanning",
+    "aliases": [],
+    "definition": "A GitHub feature that finds known secret formats in repositories and can report them to the provider.",
+    "definedIn": "a-leaked-access-key"
+  },
+  {
+    "term": "SecureString",
+    "aliases": [],
+    "definition": "A Parameter Store type whose value is encrypted with an AWS KMS key.",
+    "definedIn": "secrets-manager-and-parameter-store"
+  },
+  {
+    "term": "security group",
+    "aliases": [
+      "security groups"
+    ],
+    "definition": "A stateful firewall around an instance that admits only the traffic its rules allow.",
+    "definedIn": "ec2-instances"
   },
   {
     "term": "security in the cloud",
@@ -785,6 +2202,20 @@
     ],
     "definition": "A role that an AWS service creates and owns; you can view but not edit its permissions.",
     "definedIn": "iam-roles"
+  },
+  {
+    "term": "Session Manager",
+    "aliases": [],
+    "definition": "A capability of AWS Systems Manager that opens a shell on an instance without SSH keys or open inbound ports.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "session policy",
+    "aliases": [
+      "session policies"
+    ],
+    "definition": "A policy passed when a role session is created, which limits that session's permissions.",
+    "definedIn": "least-privilege"
   },
   {
     "term": "shared control",
@@ -831,6 +2262,53 @@
     "definedIn": "budgets-and-billing-alerts"
   },
   {
+    "term": "Spot Instance",
+    "aliases": [
+      "Spot",
+      "Spot Instances"
+    ],
+    "definition": "An instance on spare EC2 capacity at a discount, which EC2 can interrupt with two minutes' notice.",
+    "definedIn": "ec2-costs"
+  },
+  {
+    "term": "SQL",
+    "aliases": [],
+    "definition": "Structured Query Language: the language for querying and changing relational databases.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "SSE-S3",
+    "aliases": [],
+    "definition": "Server-side encryption with keys that S3 manages, applied to every new object by default.",
+    "definedIn": "s3-access"
+  },
+  {
+    "term": "SSM Agent",
+    "aliases": [],
+    "definition": "The Systems Manager agent on an instance, preinstalled on Amazon Linux 2023, that Session Manager connects through.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "standby replica",
+    "aliases": [
+      "standby"
+    ],
+    "definition": "The copy in a Multi-AZ deployment that only takes over on failover and serves no traffic.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "stateful",
+    "aliases": [],
+    "definition": "Remembering connections, so responses to allowed traffic are allowed automatically, as in security groups.",
+    "definedIn": "security-groups-and-network-acls"
+  },
+  {
+    "term": "stateless",
+    "aliases": [],
+    "definition": "Checking every packet on its own, so responses need their own rules, as in network ACLs.",
+    "definedIn": "security-groups-and-network-acls"
+  },
+  {
     "term": "statement",
     "aliases": [
       "statements"
@@ -847,12 +2325,72 @@
     "definedIn": "project-menu-page"
   },
   {
+    "term": "storage class",
+    "aliases": [
+      "storage classes"
+    ],
+    "definition": "An S3 object's tier of storage, trading storage price against retrieval fees, minimum durations and access speed.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "strong read-after-write consistency",
+    "aliases": [],
+    "definition": "S3's promise that every read and list after a successful write or delete sees it.",
+    "definedIn": "s3-buckets-and-objects"
+  },
+  {
+    "term": "subnet",
+    "aliases": [
+      "subnets"
+    ],
+    "definition": "A slice of a VPC's address range in one Availability Zone.",
+    "definedIn": "vpcs-and-subnets"
+  },
+  {
+    "term": "synchronous invocation",
+    "aliases": [],
+    "definition": "An invocation where the caller waits for the function's result and handles any error itself.",
+    "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "synchronous replication",
+    "aliases": [
+      "synchronously"
+    ],
+    "definition": "Copying each write to another copy before the write counts as finished.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
     "term": "tag",
     "aliases": [
       "tags"
     ],
     "definition": "A key and value label, such as Project=cafe, attached to an AWS resource to organize it and track its cost.",
     "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "target",
+    "aliases": [
+      "targets"
+    ],
+    "definition": "Something a load balancer sends requests to, such as an EC2 instance, an IP address or a Lambda function.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "target group",
+    "aliases": [
+      "target groups"
+    ],
+    "definition": "A set of targets, with the port to reach them and the health check to run on them.",
+    "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "target tracking policy",
+    "aliases": [
+      "target tracking"
+    ],
+    "definition": "A scaling policy that keeps a metric, such as average CPU, near a target value.",
+    "definedIn": "auto-scaling-groups"
   },
   {
     "term": "temporary security credentials",
@@ -863,6 +2401,37 @@
     "definedIn": "iam-roles"
   },
   {
+    "term": "throttling",
+    "aliases": [
+      "throttles",
+      "throttled"
+    ],
+    "definition": "Lambda refusing or delaying requests because no concurrency is left.",
+    "definedIn": "memory-timeouts-and-concurrency"
+  },
+  {
+    "term": "timeout",
+    "aliases": [],
+    "definition": "The longest one Lambda invocation may run before Lambda stops it: 3 seconds by default.",
+    "definedIn": "memory-timeouts-and-concurrency"
+  },
+  {
+    "term": "transaction",
+    "aliases": [
+      "transactions"
+    ],
+    "definition": "A group of database changes that are saved all together or not at all.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "trigger",
+    "aliases": [
+      "triggers"
+    ],
+    "definition": "A source of events that invokes a Lambda function, such as a schedule, an S3 bucket or a queue.",
+    "definedIn": "aws-lambda"
+  },
+  {
     "term": "trust policy",
     "aliases": [
       "role trust policy"
@@ -871,10 +2440,36 @@
     "definedIn": "iam-roles"
   },
   {
+    "term": "UnauthorizedOperation",
+    "aliases": [],
+    "definition": "The error code EC2 returns when a principal may not perform an action; its message can be encoded.",
+    "definedIn": "access-denied"
+  },
+  {
     "term": "Unified Settings",
     "aliases": [],
     "definition": "The console page for your settings, such as display, language and default Region.",
     "definedIn": "aws-management-console"
+  },
+  {
+    "term": "unlimited mode",
+    "aliases": [],
+    "definition": "A burstable credit mode that keeps bursting after the credits run out and charges for the surplus.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "user data",
+    "aliases": [],
+    "definition": "A script passed at launch that runs once, as root, on the instance's first boot.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "versioning",
+    "aliases": [
+      "S3 Versioning"
+    ],
+    "definition": "An S3 bucket setting that keeps every version of every object, so overwrites and deletes can be undone.",
+    "definedIn": "versioning-and-object-lock"
   },
   {
     "term": "vertical scaling",
@@ -906,6 +2501,40 @@
     "definedIn": "cloud-deployment-models"
   },
   {
+    "term": "VPC",
+    "aliases": [
+      "VPCs",
+      "virtual private cloud",
+      "Amazon VPC"
+    ],
+    "definition": "Virtual private cloud: a virtual network dedicated to your account in one Region, isolated from other networks.",
+    "definedIn": "vpcs-and-subnets"
+  },
+  {
+    "term": "VPC Flow Logs",
+    "aliases": [
+      "flow log",
+      "flow logs"
+    ],
+    "definition": "A feature that records IP traffic through network interfaces, subnets or VPCs to CloudWatch Logs or S3.",
+    "definedIn": "traffic-that-doesnt-arrive"
+  },
+  {
+    "term": "VPC peering",
+    "aliases": [
+      "peering connection",
+      "VPC peering connection"
+    ],
+    "definition": "A connection between two VPCs so they route to each other's private addresses; it isn't transitive.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "warm start",
+    "aliases": [],
+    "definition": "A request served by a frozen execution environment that Lambda reuses, without the init phase.",
+    "definedIn": "aws-lambda"
+  },
+  {
     "term": "Wavelength Zone",
     "aliases": [
       "Wavelength Zones",
@@ -913,6 +2542,15 @@
     ],
     "definition": "An AWS zone inside a telecommunication carrier's 5G network, tied to a Region, for low latency to mobile devices.",
     "definedIn": "edge-locations"
+  },
+  {
+    "term": "web function",
+    "aliases": [
+      "web functions",
+      "Lambda Web Functions"
+    ],
+    "definition": "A kind of Lambda function that runs your own HTTP server behind an HTTPS endpoint, with many requests per environment.",
+    "definedIn": "aws-lambda"
   },
   {
     "term": "website endpoint",

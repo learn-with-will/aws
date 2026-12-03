@@ -9,8 +9,8 @@ account), and nothing invented.
 **Status: approved 2026-12-03 with every recommended decision in §7 (1b local lab, 2 IAM user +
 `aws login`, 3 EC2 + ALB + Auto Scaling and keep 8.5, 4 `eu-west-1`, 5 RDS for PostgreSQL, 6 85
 lessons, 7 CLF-C02 table, 8 Node.js + Bash, 9 Corner Café). Steps 0–3 done (see "Step 0
-results" below): outline and samples approved, Track 1 (chapters 1–5, 18 lessons) written;
-waiting for the step-4 check-in.** Work happens in
+results" below): outline and samples approved, Track 1 (chapters 1–5, 18 lessons) checked in;
+Track 2 (chapters 6–13, 33 lessons, 136 questions) written. Next: Track 3 (chapters 14–24).** Work happens in
 the worktree `aws-revamp` (branch `revamp/topics`); the live course and the local `aws/` checkout
 are untouched.
 
@@ -48,6 +48,13 @@ are untouched.
   spend limits) and "Sign up for AWS (advanced)" (the classic account). The course uses the
   advanced path; 2.2 explains both. IAM user creation docs note the new experience can't create
   IAM users with console access.
+- **Found while writing Track 2:** Lambda now has three forms (Event Functions, Web Functions,
+  MicroVMs); the event-function timeout is up to 1,800 s; S3 objects up to 50 TB, plus an account
+  regional bucket namespace; Snow devices closed to new customers; Elastic Beanstalk AL2 platforms
+  retired; ELB for Envoy; EBS Adaptive and Multi-AZ volumes; Database Savings Plans; the free plan
+  excludes Savings Plans and Reserved Instances; RDS can't create a read replica of an instance
+  whose password it manages in Secrets Manager. 13.3 uses one zonal NAT gateway plus an S3
+  gateway endpoint (Secrets Manager and Systems Manager need a way out).
 - **Still to check, per chapter as it is written** (as in the Azure revamp): the rest of the list
   under "To check at step 0" in §5.
 

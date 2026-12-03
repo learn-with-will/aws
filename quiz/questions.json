@@ -2003,5 +2003,3554 @@
     ],
     "answer": "b",
     "explanation": "S3 website endpoints use http only; eu-west-1 uses the dash form s3-website-eu-west-1. CloudFront adds HTTPS in chapter 20."
+  },
+  {
+    "id": "ec-01",
+    "topic": "amazon-ec2",
+    "lesson": "compute-options",
+    "type": "match-pair",
+    "prompt": "Match each compute service to what it's best at.",
+    "pairs": [
+      {
+        "left": "Amazon EC2",
+        "right": "Whole virtual servers you manage"
+      },
+      {
+        "left": "AWS Lambda event functions",
+        "right": "Code that runs when an event arrives"
+      },
+      {
+        "left": "Amazon ECS on AWS Fargate",
+        "right": "Containers without servers to manage"
+      },
+      {
+        "left": "AWS Elastic Beanstalk",
+        "right": "App code deployed onto environments it builds for you"
+      }
+    ],
+    "explanation": "EC2 gives the most control; Lambda runs code on demand; Fargate runs containers; Beanstalk builds the infrastructure around your code."
+  },
+  {
+    "id": "ec-02",
+    "topic": "amazon-ec2",
+    "lesson": "compute-options",
+    "type": "single-choice",
+    "prompt": "A new customer wants to run a container image with a load balancer and auto scaling, with the least setup. What does AWS point them to now?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS App Runner"
+      },
+      {
+        "id": "b",
+        "text": "Amazon ECS Express Mode"
+      },
+      {
+        "id": "c",
+        "text": "Amazon Lightsail"
+      },
+      {
+        "id": "d",
+        "text": "EC2 Image Builder"
+      }
+    ],
+    "answer": "b",
+    "explanation": "App Runner stopped accepting new customers in 2026; ECS Express Mode creates a Fargate service, load balancer and scaling from an image."
+  },
+  {
+    "id": "ec-03",
+    "topic": "amazon-ec2",
+    "lesson": "compute-options",
+    "type": "single-choice",
+    "prompt": "Which Lambda form runs an ordinary web server, such as the café's node:http API, without Lambda-specific code?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Event functions"
+      },
+      {
+        "id": "b",
+        "text": "Web functions"
+      },
+      {
+        "id": "c",
+        "text": "MicroVMs"
+      },
+      {
+        "id": "d",
+        "text": "Lambda layers"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Web functions run a standard web server listening on a port, and one environment can serve several requests at once."
+  },
+  {
+    "id": "ec-04",
+    "topic": "amazon-ec2",
+    "lesson": "compute-options",
+    "type": "multiple-choice",
+    "prompt": "On which of these is patching the guest operating system the café's job? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Amazon EC2 instances"
+      },
+      {
+        "id": "b",
+        "text": "AWS Lambda functions"
+      },
+      {
+        "id": "c",
+        "text": "AWS Fargate tasks"
+      },
+      {
+        "id": "d",
+        "text": "Amazon Lightsail instances"
+      }
+    ],
+    "answer": [
+      "a",
+      "d"
+    ],
+    "explanation": "EC2 and Lightsail instances are servers you run. Lambda and Fargate manage the operating system for you."
+  },
+  {
+    "id": "ec-05",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-instances",
+    "type": "single-choice",
+    "prompt": "Why does lesson 6.2 launch from resolve:ssm:/aws/service/ami-amazon-linux-latest/... instead of an AMI ID?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SSM parameters are cheaper"
+      },
+      {
+        "id": "b",
+        "text": "AMI IDs differ by Region and change with each release; the parameter points at the latest image"
+      },
+      {
+        "id": "c",
+        "text": "AMI IDs can't be used with the CLI"
+      },
+      {
+        "id": "d",
+        "text": "It makes the instance boot faster"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A copied AMI ID points at an old image or fails in another Region. The public parameter resolves to the latest AMI in the current Region."
+  },
+  {
+    "id": "ec-06",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-instances",
+    "type": "single-choice",
+    "prompt": "When does an instance's user data script run by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "On every boot, as ec2-user"
+      },
+      {
+        "id": "b",
+        "text": "Once, as root, on the first boot"
+      },
+      {
+        "id": "c",
+        "text": "Only when you connect with SSH"
+      },
+      {
+        "id": "d",
+        "text": "Every hour"
+      }
+    ],
+    "answer": "b",
+    "explanation": "User data runs once, as root, when the instance first boots, which is when lesson 6.2 installs Node.js."
+  },
+  {
+    "id": "ec-07",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-instances",
+    "type": "single-choice",
+    "prompt": "You lost the private key of an EC2 key pair. What can AWS do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Email it to the root user"
+      },
+      {
+        "id": "b",
+        "text": "Let you download it again from the console"
+      },
+      {
+        "id": "c",
+        "text": "Nothing: EC2 keeps only the public key"
+      },
+      {
+        "id": "d",
+        "text": "Restore it from a snapshot"
+      }
+    ],
+    "answer": "c",
+    "explanation": "EC2 stores the public key only. Use another way in, such as EC2 Instance Connect."
+  },
+  {
+    "id": "ec-08",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-instances",
+    "type": "fill-blank",
+    "prompt": "EC2 Instance Connect pushes a temporary public key that is valid for ____ seconds.",
+    "answer": [
+      "60",
+      "sixty"
+    ],
+    "explanation": "Each connection gets a fresh key that expires after 60 seconds, so there's no long-lived key to lose."
+  },
+  {
+    "id": "ec-09",
+    "topic": "amazon-ec2",
+    "lesson": "instance-types-and-ebs-volumes",
+    "type": "single-choice",
+    "prompt": "In the instance type t4g.micro, what does the g mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "General purpose"
+      },
+      {
+        "id": "b",
+        "text": "AWS Graviton (Arm) processor"
+      },
+      {
+        "id": "c",
+        "text": "GPU"
+      },
+      {
+        "id": "d",
+        "text": "Generation"
+      }
+    ],
+    "answer": "b",
+    "explanation": "t is the series (burstable), 4 the generation, g the option for AWS Graviton processors, micro the size."
+  },
+  {
+    "id": "ec-10",
+    "topic": "amazon-ec2",
+    "lesson": "instance-types-and-ebs-volumes",
+    "type": "single-choice",
+    "prompt": "You launch a t4g.micro from the al2023-ami-kernel-default-x86_64 image. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It works but runs slowly"
+      },
+      {
+        "id": "b",
+        "text": "The launch fails: the image and the type must have the same architecture"
+      },
+      {
+        "id": "c",
+        "text": "EC2 converts the image to Arm"
+      },
+      {
+        "id": "d",
+        "text": "It works only in unlimited mode"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Graviton types need arm64 images; x86 types need x86_64 images."
+  },
+  {
+    "id": "ec-11",
+    "topic": "amazon-ec2",
+    "lesson": "instance-types-and-ebs-volumes",
+    "type": "single-choice",
+    "prompt": "A T3 instance in its default credit mode runs above its CPU baseline all day. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It slows to the baseline"
+      },
+      {
+        "id": "b",
+        "text": "It's stopped"
+      },
+      {
+        "id": "c",
+        "text": "It keeps bursting and the surplus is charged per vCPU-hour"
+      },
+      {
+        "id": "d",
+        "text": "Nothing changes"
+      }
+    ],
+    "answer": "c",
+    "explanation": "T3 and newer T types launch in unlimited mode by default. If the 24-hour average stays above the baseline, the surplus is charged."
+  },
+  {
+    "id": "ec-12",
+    "topic": "amazon-ec2",
+    "lesson": "instance-types-and-ebs-volumes",
+    "type": "match-pair",
+    "prompt": "Match each kind of disk to how it behaves.",
+    "pairs": [
+      {
+        "left": "EBS volume",
+        "right": "Network disk in one zone that survives a stop"
+      },
+      {
+        "left": "Instance store",
+        "right": "Local disk erased when the instance stops"
+      },
+      {
+        "left": "EBS snapshot",
+        "right": "Incremental backup kept in the Region"
+      },
+      {
+        "left": "AMI",
+        "right": "Image you launch new instances from"
+      }
+    ],
+    "explanation": "EBS volumes persist; instance store is temporary; snapshots back volumes up; AMIs are snapshots plus launch settings."
+  },
+  {
+    "id": "ec-13",
+    "topic": "amazon-ec2",
+    "lesson": "instance-types-and-ebs-volumes",
+    "type": "single-choice",
+    "prompt": "Which EBS volume type is the general default for boot volumes and most workloads?",
+    "options": [
+      {
+        "id": "a",
+        "text": "sc1"
+      },
+      {
+        "id": "b",
+        "text": "st1"
+      },
+      {
+        "id": "c",
+        "text": "gp3"
+      },
+      {
+        "id": "d",
+        "text": "io2"
+      }
+    ],
+    "answer": "c",
+    "explanation": "gp3 is General Purpose SSD. The HDD types st1 and sc1 can't be boot volumes; io2 is for databases that need steady, fast I/O."
+  },
+  {
+    "id": "ec-14",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-costs",
+    "type": "single-choice",
+    "prompt": "How are On-Demand Instances billed while running?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Per hour, rounded up"
+      },
+      {
+        "id": "b",
+        "text": "Per second, with a 60-second minimum"
+      },
+      {
+        "id": "c",
+        "text": "Per day"
+      },
+      {
+        "id": "d",
+        "text": "Per request"
+      }
+    ],
+    "answer": "b",
+    "explanation": "You pay for the seconds the instance is in the running state, with a minimum of 60 seconds each time it starts."
+  },
+  {
+    "id": "ec-15",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-costs",
+    "type": "multiple-choice",
+    "prompt": "The café stops an instance overnight. What still costs money? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its EBS volumes"
+      },
+      {
+        "id": "b",
+        "text": "An Elastic IP address it holds"
+      },
+      {
+        "id": "c",
+        "text": "Its compute time"
+      },
+      {
+        "id": "d",
+        "text": "Snapshots taken of it"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "A stopped instance has no compute charge, but volumes, Elastic IP addresses and snapshots are charged while they exist."
+  },
+  {
+    "id": "ec-16",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-costs",
+    "type": "single-choice",
+    "prompt": "How much warning does a Spot Instance get before EC2 interrupts it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "None"
+      },
+      {
+        "id": "b",
+        "text": "Two minutes"
+      },
+      {
+        "id": "c",
+        "text": "One hour"
+      },
+      {
+        "id": "d",
+        "text": "One day"
+      }
+    ],
+    "answer": "b",
+    "explanation": "EC2 emits an interruption notice two minutes before, visible through EventBridge or the instance metadata."
+  },
+  {
+    "id": "ec-17",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-costs",
+    "type": "match-pair",
+    "prompt": "Match each purchase option to what you commit to.",
+    "pairs": [
+      {
+        "left": "Compute Savings Plans",
+        "right": "An hourly amount, across families and Regions"
+      },
+      {
+        "left": "EC2 Instance Savings Plans",
+        "right": "An hourly amount for one family in one Region"
+      },
+      {
+        "left": "Reserved Instances",
+        "right": "A specific instance configuration"
+      },
+      {
+        "left": "On-Demand",
+        "right": "Nothing at all"
+      }
+    ],
+    "explanation": "Commitments run for one or three years; the more specific the commitment, the less flexible it is."
+  },
+  {
+    "id": "lb-01",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "elastic-load-balancing",
+    "type": "match-pair",
+    "prompt": "Match each load balancer type to the traffic it fits.",
+    "pairs": [
+      {
+        "left": "Application Load Balancer",
+        "right": "HTTP and HTTPS, routing by path or host"
+      },
+      {
+        "left": "Network Load Balancer",
+        "right": "TCP and UDP at very high volume"
+      },
+      {
+        "left": "Gateway Load Balancer",
+        "right": "Firewalls and other virtual appliances"
+      }
+    ],
+    "explanation": "ALBs work at layer 7 and read requests; NLBs work at layer 4; Gateway Load Balancers run network appliances."
+  },
+  {
+    "id": "lb-02",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "elastic-load-balancing",
+    "type": "ordering",
+    "prompt": "Order the parts an ALB request passes through, from first to last.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Rule"
+      },
+      {
+        "id": "s4",
+        "text": "Target"
+      },
+      {
+        "id": "s1",
+        "text": "Listener"
+      },
+      {
+        "id": "s3",
+        "text": "Target group"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "The listener accepts the connection, its rules pick a target group, and the target group picks a healthy target."
+  },
+  {
+    "id": "lb-03",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "elastic-load-balancing",
+    "type": "single-choice",
+    "prompt": "Every target in a target group fails its health check at the same time. What does the ALB do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Returns 503 to every request"
+      },
+      {
+        "id": "b",
+        "text": "Fails open: sends requests to all the targets anyway"
+      },
+      {
+        "id": "c",
+        "text": "Deletes the targets"
+      },
+      {
+        "id": "d",
+        "text": "Stops listening"
+      }
+    ],
+    "answer": "b",
+    "explanation": "If all targets are unhealthy, an ALB routes to all of them, in case the health check itself is wrong."
+  },
+  {
+    "id": "lb-04",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "elastic-load-balancing",
+    "type": "single-choice",
+    "prompt": "How should the café's clients reach the ALB?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By one of its node IP addresses"
+      },
+      {
+        "id": "b",
+        "text": "By its DNS name"
+      },
+      {
+        "id": "c",
+        "text": "Through an Elastic IP address attached to it"
+      },
+      {
+        "id": "d",
+        "text": "Through the instances' public IPs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "ELB changes the addresses behind the name as it scales, so always use the DNS name."
+  },
+  {
+    "id": "lb-05",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "elastic-load-balancing",
+    "type": "fill-blank",
+    "prompt": "An Application Load Balancer must be enabled in at least ____ Availability Zones.",
+    "answer": [
+      "2",
+      "two"
+    ],
+    "explanation": "ALBs require at least two zones, so they keep working if one fails."
+  },
+  {
+    "id": "lb-06",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "application-load-balancers",
+    "type": "single-choice",
+    "prompt": "How does cafe-api-sg let only the load balancer reach the instances on port 80?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A rule whose source is cafe-alb-sg"
+      },
+      {
+        "id": "b",
+        "text": "A rule for 0.0.0.0/0"
+      },
+      {
+        "id": "c",
+        "text": "A rule for the ALB's IP addresses"
+      },
+      {
+        "id": "d",
+        "text": "A network ACL"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A rule can name another security group as its source; it follows the ALB's nodes even as their addresses change."
+  },
+  {
+    "id": "lb-07",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "application-load-balancers",
+    "type": "single-choice",
+    "prompt": "With the default health check path /, why would no café target turn healthy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The API answers / with 404, and the default success code is 200"
+      },
+      {
+        "id": "b",
+        "text": "/ is not allowed as a path"
+      },
+      {
+        "id": "c",
+        "text": "The ALB checks only HTTPS"
+      },
+      {
+        "id": "d",
+        "text": "The port is wrong"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The API only knows /menu, and in lesson 7.2 /health. A 404 doesn't match the default success code 200."
+  },
+  {
+    "id": "lb-08",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "application-load-balancers",
+    "type": "single-choice",
+    "prompt": "Which command waits until all registered targets in cafe-api-tg are healthy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "aws elbv2 wait load-balancer-available"
+      },
+      {
+        "id": "b",
+        "text": "aws elbv2 wait target-in-service"
+      },
+      {
+        "id": "c",
+        "text": "aws ec2 wait instance-running"
+      },
+      {
+        "id": "d",
+        "text": "aws elbv2 describe-target-health"
+      }
+    ],
+    "answer": "b",
+    "explanation": "load-balancer-available waits for the ALB itself; target-in-service waits for the targets."
+  },
+  {
+    "id": "lb-09",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "auto-scaling-groups",
+    "type": "match-pair",
+    "prompt": "Match each Auto Scaling setting to its job.",
+    "pairs": [
+      {
+        "left": "Launch template",
+        "right": "The recipe for every new instance"
+      },
+      {
+        "left": "Desired capacity",
+        "right": "How many instances to run now"
+      },
+      {
+        "left": "Maximum capacity",
+        "right": "The ceiling, which also caps the bill"
+      },
+      {
+        "left": "Health check grace period",
+        "right": "Time before checks on a new instance count"
+      }
+    ],
+    "explanation": "The group launches from the template and keeps the desired capacity between the minimum and maximum."
+  },
+  {
+    "id": "lb-10",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "auto-scaling-groups",
+    "type": "single-choice",
+    "prompt": "You create an Auto Scaling group with the CLI and ELB health checks, without --health-check-grace-period. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The default of 300 seconds applies"
+      },
+      {
+        "id": "b",
+        "text": "The grace period is 0, so new instances can be replaced before the app starts"
+      },
+      {
+        "id": "c",
+        "text": "The group fails to create"
+      },
+      {
+        "id": "d",
+        "text": "Health checks are turned off"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The console defaults to 300 seconds, but the CLI and SDKs default to 0, which turns the grace period off."
+  },
+  {
+    "id": "lb-11",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "auto-scaling-groups",
+    "type": "single-choice",
+    "prompt": "The café knows lunch starts at 11:30 every day. Which tool fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A target tracking policy on CPU"
+      },
+      {
+        "id": "b",
+        "text": "A scheduled action with a time zone"
+      },
+      {
+        "id": "c",
+        "text": "An instance refresh"
+      },
+      {
+        "id": "d",
+        "text": "A bigger maximum"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Scheduled actions handle load you can predict; target tracking reacts to load as it happens."
+  },
+  {
+    "id": "lb-12",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "auto-scaling-groups",
+    "type": "single-choice",
+    "prompt": "You change the user data in the launch template. How do running instances get the change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Automatically, within an hour"
+      },
+      {
+        "id": "b",
+        "text": "Start an instance refresh"
+      },
+      {
+        "id": "c",
+        "text": "Reboot the load balancer"
+      },
+      {
+        "id": "d",
+        "text": "They can't; delete the group"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Only new instances use the new template; an instance refresh replaces running ones in batches."
+  },
+  {
+    "id": "lb-13",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "unhealthy-targets",
+    "type": "single-choice",
+    "prompt": "Customers get 504 Gateway Timeout and targets show Target.Timeout. What's the most likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A wrong health check path"
+      },
+      {
+        "id": "b",
+        "text": "cafe-api-sg doesn't admit traffic from cafe-alb-sg"
+      },
+      {
+        "id": "c",
+        "text": "No targets are registered"
+      },
+      {
+        "id": "d",
+        "text": "The app returns 404"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A timeout means the connection never got through, typically because a security group drops it."
+  },
+  {
+    "id": "lb-14",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "unhealthy-targets",
+    "type": "match-pair",
+    "prompt": "Match each status code from the ALB to its meaning.",
+    "pairs": [
+      {
+        "left": "502",
+        "right": "The target refused or broke the connection"
+      },
+      {
+        "left": "503",
+        "right": "No registered or usable targets"
+      },
+      {
+        "left": "504",
+        "right": "The connection to the target timed out"
+      }
+    ],
+    "explanation": "AWS's ALB troubleshooting guide lists these causes for each code."
+  },
+  {
+    "id": "lb-15",
+    "topic": "load-balancing-and-auto-scaling",
+    "lesson": "unhealthy-targets",
+    "type": "single-choice",
+    "prompt": "Which command shows each target's health state and reason code?",
+    "options": [
+      {
+        "id": "a",
+        "text": "aws elbv2 describe-target-health"
+      },
+      {
+        "id": "b",
+        "text": "aws autoscaling describe-auto-scaling-groups"
+      },
+      {
+        "id": "c",
+        "text": "aws ec2 describe-instance-status"
+      },
+      {
+        "id": "d",
+        "text": "aws elbv2 describe-listeners"
+      }
+    ],
+    "answer": "a",
+    "explanation": "describe-target-health returns State, Reason and Description for every target: the first thing to read."
+  },
+  {
+    "id": "la-01",
+    "topic": "aws-lambda",
+    "lesson": "aws-lambda",
+    "type": "ordering",
+    "prompt": "Put the phases of a Lambda execution environment in order.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Invoke: call the handler with the event"
+      },
+      {
+        "id": "s1",
+        "text": "Init: start the runtime and run the code outside the handler"
+      },
+      {
+        "id": "s3",
+        "text": "Shutdown: remove the environment"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "explanation": "Init runs once per environment, invoke once per event, and shutdown when Lambda no longer needs the environment."
+  },
+  {
+    "id": "la-02",
+    "topic": "aws-lambda",
+    "lesson": "aws-lambda",
+    "type": "single-choice",
+    "prompt": "A request reuses a frozen execution environment and skips the init phase. What is this called?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A cold start"
+      },
+      {
+        "id": "b",
+        "text": "A warm start"
+      },
+      {
+        "id": "c",
+        "text": "A throttle"
+      },
+      {
+        "id": "d",
+        "text": "Provisioned concurrency"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Reusing an environment is a warm start. A request that needs a new environment, with its init phase, is a cold start."
+  },
+  {
+    "id": "la-03",
+    "topic": "aws-lambda",
+    "lesson": "aws-lambda",
+    "type": "single-choice",
+    "prompt": "The café's API stores today's orders in a global variable in its Lambda function. What's wrong with that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing: environments last forever"
+      },
+      {
+        "id": "b",
+        "text": "Lambda deletes global variables after every call"
+      },
+      {
+        "id": "c",
+        "text": "The next event may run in another environment, and idle environments are removed"
+      },
+      {
+        "id": "d",
+        "text": "Global variables aren't allowed in Node.js handlers"
+      }
+    ],
+    "answer": "c",
+    "explanation": "A warm environment may keep the variable, but there's no guarantee. Keep data that matters in S3 or a database."
+  },
+  {
+    "id": "la-04",
+    "topic": "aws-lambda",
+    "lesson": "aws-lambda",
+    "type": "match-pair",
+    "prompt": "Match each kind of Lambda function to what you deploy.",
+    "pairs": [
+      {
+        "left": "Event function",
+        "right": "A handler that receives events"
+      },
+      {
+        "left": "Web function",
+        "right": "An HTTP server that listens on a port"
+      },
+      {
+        "left": "Lambda MicroVM",
+        "right": "A long-lived environment for one user or job"
+      }
+    ],
+    "explanation": "Event functions are the original Lambda functions; web functions run your own server; MicroVMs give each user or job its own environment."
+  },
+  {
+    "id": "la-05",
+    "topic": "aws-lambda",
+    "lesson": "aws-lambda",
+    "type": "single-choice",
+    "prompt": "What do you pay for with an event function?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An hourly fee per function"
+      },
+      {
+        "id": "b",
+        "text": "Requests, and duration multiplied by memory"
+      },
+      {
+        "id": "c",
+        "text": "Only data transfer"
+      },
+      {
+        "id": "d",
+        "text": "A monthly fee per execution environment"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Event functions are charged per request and for duration in GB-seconds. A function nobody calls costs nothing."
+  },
+  {
+    "id": "la-06",
+    "topic": "aws-lambda",
+    "lesson": "lambda-functions",
+    "type": "single-choice",
+    "prompt": "The handler setting is index.handler. What must the deployment package contain?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A folder named index with a file handler.js"
+      },
+      {
+        "id": "b",
+        "text": "A file index.mjs (or index.js) at the top level that exports handler"
+      },
+      {
+        "id": "c",
+        "text": "A file handler.mjs that exports index"
+      },
+      {
+        "id": "d",
+        "text": "A package.json with a start script"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The handler setting is the file name and the exported function, separated by a dot."
+  },
+  {
+    "id": "la-07",
+    "topic": "aws-lambda",
+    "lesson": "lambda-functions",
+    "type": "single-choice",
+    "prompt": "Which AWS managed policy lets a function write its logs to CloudWatch Logs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AdministratorAccess"
+      },
+      {
+        "id": "b",
+        "text": "ViewOnlyAccess"
+      },
+      {
+        "id": "c",
+        "text": "AWSLambdaBasicExecutionRole"
+      },
+      {
+        "id": "d",
+        "text": "IAMUserChangePassword"
+      }
+    ],
+    "answer": "c",
+    "explanation": "AWSLambdaBasicExecutionRole allows creating log groups and streams and writing log events, which every function needs first."
+  },
+  {
+    "id": "la-08",
+    "topic": "aws-lambda",
+    "lesson": "lambda-functions",
+    "type": "fill-blank",
+    "prompt": "By default, a function named cafe-nightly-report writes its logs to the log group /aws/lambda/____.",
+    "answer": [
+      "cafe-nightly-report"
+    ],
+    "explanation": "Lambda's default log group is /aws/lambda/ followed by the function name."
+  },
+  {
+    "id": "la-09",
+    "topic": "aws-lambda",
+    "lesson": "lambda-functions",
+    "type": "single-choice",
+    "prompt": "aws lambda invoke returns StatusCode 200, but the response also has a FunctionError field. What happened?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lambda couldn't run the function"
+      },
+      {
+        "id": "b",
+        "text": "The function ran and its code returned an error"
+      },
+      {
+        "id": "c",
+        "text": "The function was throttled"
+      },
+      {
+        "id": "d",
+        "text": "The role is missing"
+      }
+    ],
+    "answer": "b",
+    "explanation": "For a direct invoke, 200 means Lambda ran the function, even if the function returned an error. FunctionError and the output file show the error."
+  },
+  {
+    "id": "la-10",
+    "topic": "aws-lambda",
+    "lesson": "lambda-triggers",
+    "type": "single-choice",
+    "prompt": "An S3 upload triggers a function, and the function returns an error. What does Lambda do by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing; the event is lost immediately"
+      },
+      {
+        "id": "b",
+        "text": "Returns the error to S3, which shows it to the uploader"
+      },
+      {
+        "id": "c",
+        "text": "Retries the function two more times"
+      },
+      {
+        "id": "d",
+        "text": "Retries it forever until it succeeds"
+      }
+    ],
+    "answer": "c",
+    "explanation": "S3 invokes functions asynchronously. Lambda then retries a function error two more times, with waits between the attempts."
+  },
+  {
+    "id": "la-11",
+    "topic": "aws-lambda",
+    "lesson": "lambda-triggers",
+    "type": "match-pair",
+    "prompt": "Match each invocation type to an example.",
+    "pairs": [
+      {
+        "left": "Synchronous",
+        "right": "aws lambda invoke, waiting for the result"
+      },
+      {
+        "left": "Asynchronous",
+        "right": "An EventBridge Scheduler schedule"
+      },
+      {
+        "left": "Event source mapping",
+        "right": "Lambda polling an SQS queue for batches"
+      }
+    ],
+    "explanation": "Synchronous callers wait; asynchronous events are queued and retried; event source mappings poll queues and streams."
+  },
+  {
+    "id": "la-12",
+    "topic": "aws-lambda",
+    "lesson": "lambda-triggers",
+    "type": "single-choice",
+    "prompt": "How does EventBridge Scheduler get permission to invoke the café's report function?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The function's resource-based policy names scheduler.amazonaws.com"
+      },
+      {
+        "id": "b",
+        "text": "Through an execution role that the schedule assumes"
+      },
+      {
+        "id": "c",
+        "text": "It doesn't need permission"
+      },
+      {
+        "id": "d",
+        "text": "Through the root user's credentials"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Scheduler assumes the execution role you give the schedule; that role's policy allows lambda:InvokeFunction. Services such as S3 use the function's resource-based policy instead."
+  },
+  {
+    "id": "la-13",
+    "topic": "aws-lambda",
+    "lesson": "lambda-triggers",
+    "type": "single-choice",
+    "prompt": "A schedule uses cron(0 23 * * ? *) and no time zone. When does it run?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At 23:00 in the café's local time"
+      },
+      {
+        "id": "b",
+        "text": "At 23:00 UTC"
+      },
+      {
+        "id": "c",
+        "text": "Every 23 minutes"
+      },
+      {
+        "id": "d",
+        "text": "It's invalid without a time zone"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without a time zone, EventBridge Scheduler evaluates the expression in UTC. Set Europe/Dublin to follow local time."
+  },
+  {
+    "id": "la-14",
+    "topic": "aws-lambda",
+    "lesson": "memory-timeouts-and-concurrency",
+    "type": "single-choice",
+    "prompt": "How do you give a Lambda function more CPU?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set the CPU option"
+      },
+      {
+        "id": "b",
+        "text": "Increase its memory"
+      },
+      {
+        "id": "c",
+        "text": "Increase its timeout"
+      },
+      {
+        "id": "d",
+        "text": "Add provisioned concurrency"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Lambda allocates CPU in proportion to memory; at 1,769 MB a function has about one vCPU."
+  },
+  {
+    "id": "la-15",
+    "topic": "aws-lambda",
+    "lesson": "memory-timeouts-and-concurrency",
+    "type": "single-choice",
+    "prompt": "What is the maximum timeout of an event function, according to Lambda's quotas page?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3 seconds"
+      },
+      {
+        "id": "b",
+        "text": "15 minutes"
+      },
+      {
+        "id": "c",
+        "text": "30 minutes"
+      },
+      {
+        "id": "d",
+        "text": "There is no maximum"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The default is 3 seconds and the maximum is 1,800 seconds (30 minutes). The older 15-minute limit is still repeated in many articles."
+  },
+  {
+    "id": "la-16",
+    "topic": "aws-lambda",
+    "lesson": "memory-timeouts-and-concurrency",
+    "type": "match-pair",
+    "prompt": "Match each concurrency setting to what it does.",
+    "pairs": [
+      {
+        "left": "Reserved concurrency",
+        "right": "Guarantees and caps a function's concurrency, at no extra charge"
+      },
+      {
+        "left": "Provisioned concurrency",
+        "right": "Keeps environments initialized to avoid cold starts, for a charge"
+      },
+      {
+        "left": "Reserved concurrency of 0",
+        "right": "Stops the function from running at all"
+      }
+    ],
+    "explanation": "Reserved concurrency sets both a lower and upper bound; provisioned concurrency pre-initializes environments and is billed while configured."
+  },
+  {
+    "id": "la-17",
+    "topic": "aws-lambda",
+    "lesson": "memory-timeouts-and-concurrency",
+    "type": "multiple-choice",
+    "prompt": "Which statements about /tmp and environment variables are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "/tmp can be set between 512 MB and 10,240 MB"
+      },
+      {
+        "id": "b",
+        "text": "Files in /tmp are shared by all environments of the function"
+      },
+      {
+        "id": "c",
+        "text": "All environment variables together may use at most 4 KB"
+      },
+      {
+        "id": "d",
+        "text": "AWS recommends Secrets Manager rather than environment variables for passwords"
+      }
+    ],
+    "answer": [
+      "a",
+      "c",
+      "d"
+    ],
+    "explanation": "/tmp belongs to one execution environment. Environment variables share 4 KB and are readable by anyone who can read the function's configuration."
+  },
+  {
+    "id": "la-18",
+    "topic": "aws-lambda",
+    "lesson": "lambda-web-functions",
+    "type": "single-choice",
+    "prompt": "Where must a web function's HTTP server listen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Port 80 on all addresses"
+      },
+      {
+        "id": "b",
+        "text": "Port 443, with its own TLS certificate"
+      },
+      {
+        "id": "c",
+        "text": "On the host:port given in AWS_LAMBDA_HTTP_ENDPOINT"
+      },
+      {
+        "id": "d",
+        "text": "Wherever it likes; Lambda finds it"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Lambda sets AWS_LAMBDA_HTTP_ENDPOINT. A server that listens elsewhere never receives requests. Lambda terminates TLS at the endpoint."
+  },
+  {
+    "id": "la-19",
+    "topic": "aws-lambda",
+    "lesson": "lambda-web-functions",
+    "type": "single-choice",
+    "prompt": "How many requests can one web function execution environment handle at once by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1"
+      },
+      {
+        "id": "b",
+        "text": "10"
+      },
+      {
+        "id": "c",
+        "text": "64"
+      },
+      {
+        "id": "d",
+        "text": "Unlimited"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The default maxConcurrencyPerEnvironment is 64, configurable from 1 to 128. Don't keep per-request data in globals."
+  },
+  {
+    "id": "la-20",
+    "topic": "aws-lambda",
+    "lesson": "lambda-web-functions",
+    "type": "single-choice",
+    "prompt": "A web function endpoint uses LatestRevision mode. What happens when you deploy new code?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing until you set revision weights"
+      },
+      {
+        "id": "b",
+        "text": "A new revision is created and, once active, gets all the traffic"
+      },
+      {
+        "id": "c",
+        "text": "The old revision is changed in place"
+      },
+      {
+        "id": "d",
+        "text": "The endpoint gets a new domain name"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Revisions are immutable snapshots. In LatestRevision mode the endpoint routes all traffic to the newest active revision, at the same address."
+  },
+  {
+    "id": "la-21",
+    "topic": "aws-lambda",
+    "lesson": "lambda-web-functions",
+    "type": "single-choice",
+    "prompt": "The revision and endpoint are both Active, but every request fails. Why is that possible?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Active endpoints never fail"
+      },
+      {
+        "id": "b",
+        "text": "Lambda doesn't check that your server starts listening"
+      },
+      {
+        "id": "c",
+        "text": "The function needs provisioned concurrency"
+      },
+      {
+        "id": "d",
+        "text": "Web functions only accept HTTP, not HTTPS"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS's documentation warns that Lambda doesn't verify the server listens. Send a test request after every deployment and read the logs."
+  },
+  {
+    "id": "st-01",
+    "topic": "storage",
+    "lesson": "storage-on-aws",
+    "type": "match-pair",
+    "prompt": "Match each storage service to its shape.",
+    "pairs": [
+      {
+        "left": "Amazon EBS",
+        "right": "Block: a disk for one instance"
+      },
+      {
+        "left": "Amazon EFS",
+        "right": "File: a shared Linux file system"
+      },
+      {
+        "left": "Amazon S3",
+        "right": "Object: whole objects reached over HTTPS"
+      }
+    ],
+    "explanation": "EBS is block storage, EFS and FSx are file storage, and S3 is object storage."
+  },
+  {
+    "id": "st-02",
+    "topic": "storage",
+    "lesson": "storage-on-aws",
+    "type": "single-choice",
+    "prompt": "Several API instances must share uploaded menu photos. Where should the photos go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "On each instance's EBS root volume"
+      },
+      {
+        "id": "b",
+        "text": "In the instance store"
+      },
+      {
+        "id": "c",
+        "text": "In an S3 bucket"
+      },
+      {
+        "id": "d",
+        "text": "In the Lambda /tmp folder"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Any instance, function or browser can reach S3, and there's one copy. Disks belong to one instance, and instance store loses data."
+  },
+  {
+    "id": "st-03",
+    "topic": "storage",
+    "lesson": "storage-on-aws",
+    "type": "single-choice",
+    "prompt": "A supplier sends invoices by SFTP. Which service accepts them straight into S3 without running a server?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS DataSync"
+      },
+      {
+        "id": "b",
+        "text": "AWS Transfer Family"
+      },
+      {
+        "id": "c",
+        "text": "AWS Storage Gateway"
+      },
+      {
+        "id": "d",
+        "text": "Amazon FSx for Lustre"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Transfer Family runs managed SFTP, FTPS, FTP and AS2 servers that store files in S3 or EFS."
+  },
+  {
+    "id": "st-04",
+    "topic": "storage",
+    "lesson": "storage-on-aws",
+    "type": "single-choice",
+    "prompt": "A new customer needs to move a large amount of data from its office to S3. Which service does AWS now point to first for online transfers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS Snowball Edge"
+      },
+      {
+        "id": "b",
+        "text": "AWS DataSync"
+      },
+      {
+        "id": "c",
+        "text": "Amazon EFS"
+      },
+      {
+        "id": "d",
+        "text": "S3 Express One Zone"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Snow devices are no longer available to new customers; AWS recommends DataSync for online transfers and Data Transfer Terminal for physical ones."
+  },
+  {
+    "id": "st-05",
+    "topic": "storage",
+    "lesson": "s3-buckets-and-objects",
+    "type": "single-choice",
+    "prompt": "Why is the course's bucket name cafe-photos-7f3a followed by 'pick your own characters'?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bucket names must contain a random part"
+      },
+      {
+        "id": "b",
+        "text": "Bucket names in the shared namespace are unique across all accounts in a partition"
+      },
+      {
+        "id": "c",
+        "text": "S3 rejects names without numbers"
+      },
+      {
+        "id": "d",
+        "text": "Each Region allows only one bucket per name prefix"
+      }
+    ],
+    "answer": "b",
+    "explanation": "In the shared global namespace, a name can belong to only one account in the partition at a time."
+  },
+  {
+    "id": "st-06",
+    "topic": "storage",
+    "lesson": "s3-buckets-and-objects",
+    "type": "single-choice",
+    "prompt": "What does the key menu/latte.jpg tell you about folders in S3?",
+    "options": [
+      {
+        "id": "a",
+        "text": "S3 created a folder named menu"
+      },
+      {
+        "id": "b",
+        "text": "Nothing: menu/ is just a prefix of the key that tools display as a folder"
+      },
+      {
+        "id": "c",
+        "text": "The object is stored in a separate bucket called menu"
+      },
+      {
+        "id": "d",
+        "text": "The object is in the menu storage class"
+      }
+    ],
+    "answer": "b",
+    "explanation": "S3 has no real folders. Prefixes and the / delimiter make keys look like folders."
+  },
+  {
+    "id": "st-07",
+    "topic": "storage",
+    "lesson": "s3-buckets-and-objects",
+    "type": "single-choice",
+    "prompt": "A photo upload succeeds. When does a following GET return the new photo?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Immediately: S3 has strong read-after-write consistency"
+      },
+      {
+        "id": "b",
+        "text": "After about a minute"
+      },
+      {
+        "id": "c",
+        "text": "After the next lifecycle run"
+      },
+      {
+        "id": "d",
+        "text": "Only in the same Availability Zone"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Once a write or delete succeeds, every following read and list sees it, in all Regions."
+  },
+  {
+    "id": "st-08",
+    "topic": "storage",
+    "lesson": "s3-buckets-and-objects",
+    "type": "match-pair",
+    "prompt": "Match each command to what it does.",
+    "pairs": [
+      {
+        "left": "aws s3 sync",
+        "right": "Uploads only new or changed files"
+      },
+      {
+        "left": "aws s3api head-object",
+        "right": "Shows one object's metadata as JSON"
+      },
+      {
+        "left": "aws s3 mb",
+        "right": "Creates a bucket"
+      },
+      {
+        "left": "aws s3api list-objects-v2",
+        "right": "Lists objects through the API, filterable with --query"
+      }
+    ],
+    "explanation": "aws s3 works like a file system; aws s3api maps one to one to API operations."
+  },
+  {
+    "id": "st-09",
+    "topic": "storage",
+    "lesson": "storage-classes-and-lifecycle",
+    "type": "single-choice",
+    "prompt": "A receipt is moved to S3 Standard-IA and deleted 10 days later. What is it charged?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10 days in Standard-IA"
+      },
+      {
+        "id": "b",
+        "text": "30 days in Standard-IA"
+      },
+      {
+        "id": "c",
+        "text": "Nothing"
+      },
+      {
+        "id": "d",
+        "text": "90 days"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Standard-IA has a 30-day minimum storage duration: an object removed earlier is charged for the rest of the 30 days."
+  },
+  {
+    "id": "st-10",
+    "topic": "storage",
+    "lesson": "storage-classes-and-lifecycle",
+    "type": "single-choice",
+    "prompt": "The accountant needs an archived receipt right now. In which class can it NOT be read directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "S3 Standard-IA"
+      },
+      {
+        "id": "b",
+        "text": "S3 Glacier Instant Retrieval"
+      },
+      {
+        "id": "c",
+        "text": "S3 Glacier Deep Archive"
+      },
+      {
+        "id": "d",
+        "text": "S3 Intelligent-Tiering"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Glacier Flexible Retrieval and Deep Archive objects must be restored first, which takes minutes to hours (hours for Deep Archive)."
+  },
+  {
+    "id": "st-11",
+    "topic": "storage",
+    "lesson": "storage-classes-and-lifecycle",
+    "type": "ordering",
+    "prompt": "Order these classes from the shortest minimum storage duration to the longest.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "S3 Standard-IA (30 days)"
+      },
+      {
+        "id": "s4",
+        "text": "S3 Glacier Deep Archive (180 days)"
+      },
+      {
+        "id": "s1",
+        "text": "S3 Standard (none)"
+      },
+      {
+        "id": "s3",
+        "text": "S3 Glacier Flexible Retrieval (90 days)"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Standard has none, the IA classes 30 days, Glacier Instant and Flexible Retrieval 90, Deep Archive 180."
+  },
+  {
+    "id": "st-12",
+    "topic": "storage",
+    "lesson": "storage-classes-and-lifecycle",
+    "type": "single-choice",
+    "prompt": "A lifecycle rule should move thousands of 20 KB receipt files to Glacier. What happens by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They move as planned"
+      },
+      {
+        "id": "b",
+        "text": "They aren't transitioned, because objects under 128 KB are skipped by default"
+      },
+      {
+        "id": "c",
+        "text": "They're deleted instead"
+      },
+      {
+        "id": "d",
+        "text": "The rule is rejected"
+      }
+    ],
+    "answer": "b",
+    "explanation": "By default, lifecycle rules don't transition objects smaller than 128 KB; bundling them into larger files avoids that."
+  },
+  {
+    "id": "st-13",
+    "topic": "storage",
+    "lesson": "storage-classes-and-lifecycle",
+    "type": "fill-blank",
+    "prompt": "In a lifecycle rule, the StorageClass value for S3 Glacier Flexible Retrieval is ____.",
+    "answer": [
+      "GLACIER"
+    ],
+    "explanation": "The API name GLACIER means S3 Glacier Flexible Retrieval; Deep Archive is DEEP_ARCHIVE."
+  },
+  {
+    "id": "st-14",
+    "topic": "storage",
+    "lesson": "versioning-and-object-lock",
+    "type": "single-choice",
+    "prompt": "In a versioned bucket, you run aws s3 rm on menu/latte.jpg. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "All versions are deleted"
+      },
+      {
+        "id": "b",
+        "text": "S3 adds a delete marker; the versions stay"
+      },
+      {
+        "id": "c",
+        "text": "The command fails"
+      },
+      {
+        "id": "d",
+        "text": "The newest version is deleted for good"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A delete without a version ID adds a delete marker. Removing the marker brings the object back."
+  },
+  {
+    "id": "st-15",
+    "topic": "storage",
+    "lesson": "versioning-and-object-lock",
+    "type": "single-choice",
+    "prompt": "How do you bring back an object that was hidden by a delete marker?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn versioning off"
+      },
+      {
+        "id": "b",
+        "text": "Delete the delete marker by its version ID"
+      },
+      {
+        "id": "c",
+        "text": "Restore it from Glacier"
+      },
+      {
+        "id": "d",
+        "text": "Suspend Object Lock"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Deleting the delete marker makes the previous version current again."
+  },
+  {
+    "id": "st-16",
+    "topic": "storage",
+    "lesson": "versioning-and-object-lock",
+    "type": "match-pair",
+    "prompt": "Match each Object Lock setting to its behaviour.",
+    "pairs": [
+      {
+        "left": "Governance mode",
+        "right": "Users with s3:BypassGovernanceRetention can delete early"
+      },
+      {
+        "left": "Compliance mode",
+        "right": "Nobody can delete early, not even the root user"
+      },
+      {
+        "left": "Legal hold",
+        "right": "Protection with no end date until removed"
+      }
+    ],
+    "explanation": "Test retention in governance mode; compliance mode can't be shortened or removed."
+  },
+  {
+    "id": "st-17",
+    "topic": "storage",
+    "lesson": "versioning-and-object-lock",
+    "type": "multiple-choice",
+    "prompt": "Which statements are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Object Lock requires versioning"
+      },
+      {
+        "id": "b",
+        "text": "A versioning-enabled bucket can return to unversioned"
+      },
+      {
+        "id": "c",
+        "text": "S3 Replication needs versioning on both buckets"
+      },
+      {
+        "id": "d",
+        "text": "Once Object Lock is on, you can't turn it off"
+      }
+    ],
+    "answer": [
+      "a",
+      "c",
+      "d"
+    ],
+    "explanation": "A versioned bucket can only be suspended, never unversioned; Object Lock and replication both depend on versioning."
+  },
+  {
+    "id": "st-18",
+    "topic": "storage",
+    "lesson": "s3-access",
+    "type": "single-choice",
+    "prompt": "Which protection does a new S3 bucket have without any setup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Public read access for objects"
+      },
+      {
+        "id": "b",
+        "text": "ACLs enabled for every object"
+      },
+      {
+        "id": "c",
+        "text": "Block Public Access, ACLs disabled and SSE-S3 encryption"
+      },
+      {
+        "id": "d",
+        "text": "MFA delete"
+      }
+    ],
+    "answer": "c",
+    "explanation": "New buckets block public access, use Bucket owner enforced (ACLs disabled), and encrypt objects with SSE-S3."
+  },
+  {
+    "id": "st-19",
+    "topic": "storage",
+    "lesson": "s3-access",
+    "type": "single-choice",
+    "prompt": "In the same account, the café API's role has no IAM permission for the bucket, but the bucket policy allows the role to read. Can it read?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes: within one account an allow in either policy is enough"
+      },
+      {
+        "id": "b",
+        "text": "No: both policies must allow"
+      },
+      {
+        "id": "c",
+        "text": "Only with a presigned URL"
+      },
+      {
+        "id": "d",
+        "text": "Only if ACLs are enabled"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Within an account, AWS takes the union of identity-based and resource-based policies; an explicit deny in either still wins. Across accounts both must allow."
+  },
+  {
+    "id": "st-20",
+    "topic": "storage",
+    "lesson": "s3-access",
+    "type": "single-choice",
+    "prompt": "You create a presigned URL for 7 days while signed in with aws login. Why might it stop working sooner?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Presigned URLs always last one hour"
+      },
+      {
+        "id": "b",
+        "text": "It can't outlive the temporary credentials that signed it"
+      },
+      {
+        "id": "c",
+        "text": "CORS blocks it"
+      },
+      {
+        "id": "d",
+        "text": "Block Public Access cancels it"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A presigned URL expires when the signing credentials expire, even if you asked for longer."
+  },
+  {
+    "id": "st-21",
+    "topic": "storage",
+    "lesson": "s3-access",
+    "type": "single-choice",
+    "prompt": "What does a bucket's CORS configuration do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Grants anonymous read access"
+      },
+      {
+        "id": "b",
+        "text": "Tells browsers which other websites' scripts may read responses"
+      },
+      {
+        "id": "c",
+        "text": "Encrypts objects in transit"
+      },
+      {
+        "id": "d",
+        "text": "Blocks plain HTTP requests"
+      }
+    ],
+    "answer": "b",
+    "explanation": "CORS only guides browsers; requests still need a policy or a presigned URL. Blocking HTTP is done with aws:SecureTransport in a bucket policy."
+  },
+  {
+    "id": "rd-01",
+    "topic": "relational-databases",
+    "lesson": "databases-on-aws",
+    "type": "single-choice",
+    "prompt": "Compared with running PostgreSQL on an EC2 instance, what does Amazon RDS take off the café's hands?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Designing the tables and writing the queries"
+      },
+      {
+        "id": "b",
+        "text": "Deciding who may connect to the database"
+      },
+      {
+        "id": "c",
+        "text": "Patching the database software, backups and failure recovery"
+      },
+      {
+        "id": "d",
+        "text": "Owning the data"
+      }
+    ],
+    "answer": "c",
+    "explanation": "RDS manages backups, software patching, automatic failure detection and recovery. The schema, the data and access stay yours."
+  },
+  {
+    "id": "rd-02",
+    "topic": "relational-databases",
+    "lesson": "databases-on-aws",
+    "type": "match-pair",
+    "prompt": "Match each kind of data to the AWS service built for it.",
+    "pairs": [
+      {
+        "left": "Orders linked to menu items, saved in transactions",
+        "right": "Amazon RDS"
+      },
+      {
+        "left": "Huge traffic looked up by key",
+        "right": "Amazon DynamoDB"
+      },
+      {
+        "left": "A cache in front of a database",
+        "right": "Amazon ElastiCache"
+      },
+      {
+        "left": "Highly connected data, such as fraud detection",
+        "right": "Amazon Neptune"
+      }
+    ],
+    "explanation": "AWS sorts its databases by data shape: relational, key-value, in-memory, document, wide column, graph and time series."
+  },
+  {
+    "id": "rd-03",
+    "topic": "relational-databases",
+    "lesson": "databases-on-aws",
+    "type": "single-choice",
+    "prompt": "Why does the café choose a relational database for its orders?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Relational databases never need backups"
+      },
+      {
+        "id": "b",
+        "text": "Orders, items and tables are related and must be saved together in transactions"
+      },
+      {
+        "id": "c",
+        "text": "NoSQL databases can't store numbers"
+      },
+      {
+        "id": "d",
+        "text": "Only relational databases run in eu-west-1"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Related rows and transactions that save all or nothing are what relational databases are built for."
+  },
+  {
+    "id": "rd-04",
+    "topic": "relational-databases",
+    "lesson": "amazon-rds-for-postgresql",
+    "type": "single-choice",
+    "prompt": "The café creates a DB instance with the CLI and doesn't name a DB subnet group. What happens to public access if it also leaves out --no-publicly-accessible?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's private, as always"
+      },
+      {
+        "id": "b",
+        "text": "It's publicly accessible: the endpoint resolves to a public IP address"
+      },
+      {
+        "id": "c",
+        "text": "The command fails"
+      },
+      {
+        "id": "d",
+        "text": "RDS asks which one you want"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without a DB subnet group, a non-Aurora DB instance defaults to publicly accessible. Pass --no-publicly-accessible."
+  },
+  {
+    "id": "rd-05",
+    "topic": "relational-databases",
+    "lesson": "amazon-rds-for-postgresql",
+    "type": "single-choice",
+    "prompt": "What does --manage-master-user-password do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prompts you for a password"
+      },
+      {
+        "id": "b",
+        "text": "Generates the master password and stores it in AWS Secrets Manager, rotating it every seven days by default"
+      },
+      {
+        "id": "c",
+        "text": "Turns off the master user"
+      },
+      {
+        "id": "d",
+        "text": "Stores the password in the instance's tags"
+      }
+    ],
+    "answer": "b",
+    "explanation": "RDS generates the password, keeps it as a secret in Secrets Manager, rotates it by default every seven days and deletes it with the DB instance."
+  },
+  {
+    "id": "rd-06",
+    "topic": "relational-databases",
+    "lesson": "amazon-rds-for-postgresql",
+    "type": "single-choice",
+    "prompt": "Which inbound rule should cafe-db-sg have?",
+    "options": [
+      {
+        "id": "a",
+        "text": "TCP 5432 from 0.0.0.0/0"
+      },
+      {
+        "id": "b",
+        "text": "TCP 5432 from the security group cafe-api-sg"
+      },
+      {
+        "id": "c",
+        "text": "All traffic from the VPC"
+      },
+      {
+        "id": "d",
+        "text": "TCP 22 from your IP"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Only the API may reach the database, and naming its security group as the source keeps that true as instances come and go."
+  },
+  {
+    "id": "rd-07",
+    "topic": "relational-databases",
+    "lesson": "amazon-rds-for-postgresql",
+    "type": "fill-blank",
+    "prompt": "To make psql check both the encryption and the server's certificate and name, use sslmode=____.",
+    "answer": [
+      "verify-full"
+    ],
+    "explanation": "verify-full checks the certificate against the RDS bundle and the host name; require only encrypts."
+  },
+  {
+    "id": "rd-08",
+    "topic": "relational-databases",
+    "lesson": "rds-availability-and-backups",
+    "type": "multiple-choice",
+    "prompt": "Which statements about a Multi-AZ DB instance deployment are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The standby is in a different Availability Zone"
+      },
+      {
+        "id": "b",
+        "text": "Writes are replicated to the standby synchronously"
+      },
+      {
+        "id": "c",
+        "text": "The standby serves read queries"
+      },
+      {
+        "id": "d",
+        "text": "On failover, the endpoint's DNS record points to the standby"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "The standby exists only to take over; it serves no reads. Failover changes the DNS record, typically within 60 to 120 seconds."
+  },
+  {
+    "id": "rd-09",
+    "topic": "relational-databases",
+    "lesson": "rds-availability-and-backups",
+    "type": "match-pair",
+    "prompt": "Match each feature to what it's for.",
+    "pairs": [
+      {
+        "left": "Multi-AZ standby",
+        "right": "Surviving a failed zone"
+      },
+      {
+        "left": "Read replica",
+        "right": "Scaling reads and copies elsewhere"
+      },
+      {
+        "left": "Point-in-time restore",
+        "right": "Undoing a mistaken DELETE"
+      },
+      {
+        "left": "Manual DB snapshot",
+        "right": "A backup before a planned change"
+      }
+    ],
+    "explanation": "Copies protect against failures; backups protect against mistakes in the data."
+  },
+  {
+    "id": "rd-10",
+    "topic": "relational-databases",
+    "lesson": "rds-availability-and-backups",
+    "type": "single-choice",
+    "prompt": "An admin page deleted every order at 09:15. What does a point-in-time restore to 09:14 do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rewinds cafe-db in place"
+      },
+      {
+        "id": "b",
+        "text": "Creates a new DB instance with the data as it was at 09:14"
+      },
+      {
+        "id": "c",
+        "text": "Copies the standby over the primary"
+      },
+      {
+        "id": "d",
+        "text": "Restores only the orders table"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A restore never overwrites the source; you get a new DB instance beside it and copy the rows back or switch over."
+  },
+  {
+    "id": "rd-11",
+    "topic": "relational-databases",
+    "lesson": "rds-availability-and-backups",
+    "type": "fill-blank",
+    "prompt": "The automated backup retention period can be set from 0 to ____ days.",
+    "answer": [
+      "35"
+    ],
+    "explanation": "0 turns automated backups off; the CLI's default is 1 day and the console's 7."
+  },
+  {
+    "id": "rd-12",
+    "topic": "relational-databases",
+    "lesson": "rds-availability-and-backups",
+    "type": "single-choice",
+    "prompt": "How do read replicas receive changes from the primary?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Synchronously, before each commit finishes"
+      },
+      {
+        "id": "b",
+        "text": "Asynchronously, so they can lag slightly behind"
+      },
+      {
+        "id": "c",
+        "text": "Once a day from the backup"
+      },
+      {
+        "id": "d",
+        "text": "Only when you promote them"
+      }
+    ],
+    "answer": "b",
+    "explanation": "RDS copies changes asynchronously to read replicas; a promoted replica becomes a standalone DB instance."
+  },
+  {
+    "id": "rd-13",
+    "topic": "relational-databases",
+    "lesson": "amazon-aurora",
+    "type": "single-choice",
+    "prompt": "How does Aurora store a cluster's data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Each DB instance keeps its own full copy"
+      },
+      {
+        "id": "b",
+        "text": "In a cluster volume copied six ways across three Availability Zones"
+      },
+      {
+        "id": "c",
+        "text": "In one EBS volume in one zone"
+      },
+      {
+        "id": "d",
+        "text": "In S3 buckets you create"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The cluster volume is shared by all DB instances; each 10 GiB segment is copied six ways across three zones."
+  },
+  {
+    "id": "rd-14",
+    "topic": "relational-databases",
+    "lesson": "amazon-aurora",
+    "type": "match-pair",
+    "prompt": "Match each Aurora term to its meaning.",
+    "pairs": [
+      {
+        "left": "Cluster endpoint",
+        "right": "Always points to the current writer"
+      },
+      {
+        "left": "Reader endpoint",
+        "right": "Spreads connections across the Aurora Replicas"
+      },
+      {
+        "left": "ACU",
+        "right": "About 2 GiB of memory with matching CPU"
+      },
+      {
+        "left": "Global Database",
+        "right": "Read-only secondary clusters in other Regions"
+      }
+    ],
+    "explanation": "Endpoints hide which instance is which; Serverless v2 measures capacity in ACUs."
+  },
+  {
+    "id": "rd-15",
+    "topic": "relational-databases",
+    "lesson": "amazon-aurora",
+    "type": "single-choice",
+    "prompt": "An Aurora cluster has only a writer, no replicas. What happens when the writer fails?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A replica is promoted in under 30 seconds"
+      },
+      {
+        "id": "b",
+        "text": "Aurora recovers the writer in the same zone, typically in less than 10 minutes"
+      },
+      {
+        "id": "c",
+        "text": "The data is lost"
+      },
+      {
+        "id": "d",
+        "text": "Traffic moves to another Region"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without a replica there's nothing to promote. AWS recommends at least one Aurora Replica in another zone for high availability."
+  },
+  {
+    "id": "vp-01",
+    "topic": "amazon-vpc",
+    "lesson": "vpcs-and-subnets",
+    "type": "single-choice",
+    "prompt": "How many IPv4 addresses does the CIDR block 10.0.1.0/24 contain?",
+    "options": [
+      {
+        "id": "a",
+        "text": "16"
+      },
+      {
+        "id": "b",
+        "text": "24"
+      },
+      {
+        "id": "c",
+        "text": "256"
+      },
+      {
+        "id": "d",
+        "text": "65,536"
+      }
+    ],
+    "answer": "c",
+    "explanation": "24 bits are fixed, leaving 8 bits: 2 to the power of 8 is 256 addresses, from 10.0.1.0 to 10.0.1.255."
+  },
+  {
+    "id": "vp-02",
+    "topic": "amazon-vpc",
+    "lesson": "vpcs-and-subnets",
+    "type": "fill-blank",
+    "prompt": "In every subnet, AWS reserves the first four addresses and the last one, so a /24 subnet has ____ usable addresses.",
+    "answer": [
+      "251"
+    ],
+    "explanation": "256 minus the network address, the VPC router, the DNS server, one for future use and the broadcast address."
+  },
+  {
+    "id": "vp-03",
+    "topic": "amazon-vpc",
+    "lesson": "vpcs-and-subnets",
+    "type": "multiple-choice",
+    "prompt": "Which statements about subnets are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A subnet lives entirely in one Availability Zone"
+      },
+      {
+        "id": "b",
+        "text": "A subnet's range is part of its VPC's range"
+      },
+      {
+        "id": "c",
+        "text": "A subnet named 'public' is public"
+      },
+      {
+        "id": "d",
+        "text": "You can change a subnet's range after creating it"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "Subnets can't span zones, and their range is fixed. Only a route to an internet gateway makes a subnet public."
+  },
+  {
+    "id": "vp-04",
+    "topic": "amazon-vpc",
+    "lesson": "vpcs-and-subnets",
+    "type": "single-choice",
+    "prompt": "Why did lesson 6.2's instance get a public IPv4 address without asking?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every EC2 instance gets one"
+      },
+      {
+        "id": "b",
+        "text": "It ran in a default subnet of the default VPC, which assigns one"
+      },
+      {
+        "id": "c",
+        "text": "The security group added it"
+      },
+      {
+        "id": "d",
+        "text": "t3.micro instances always have one"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Instances in default subnets get public IPv4 addresses; subnets in a VPC you create don't, unless you change that."
+  },
+  {
+    "id": "vp-05",
+    "topic": "amazon-vpc",
+    "lesson": "route-tables-and-gateways",
+    "type": "single-choice",
+    "prompt": "What makes a subnet public?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its name"
+      },
+      {
+        "id": "b",
+        "text": "Its route table has a route to an internet gateway"
+      },
+      {
+        "id": "c",
+        "text": "Its network ACL allows all traffic"
+      },
+      {
+        "id": "d",
+        "text": "It's in the first Availability Zone"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS defines a public subnet as one with a direct route to an internet gateway. Resources still need a public IPv4 address."
+  },
+  {
+    "id": "vp-06",
+    "topic": "amazon-vpc",
+    "lesson": "route-tables-and-gateways",
+    "type": "single-choice",
+    "prompt": "A subnet isn't explicitly associated with any route table. Which one does it use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "None: it has no routes"
+      },
+      {
+        "id": "b",
+        "text": "The VPC's main route table"
+      },
+      {
+        "id": "c",
+        "text": "The route table created most recently"
+      },
+      {
+        "id": "d",
+        "text": "The default VPC's"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Subnets without an explicit association use the main route table, so editing it changes all of them."
+  },
+  {
+    "id": "vp-07",
+    "topic": "amazon-vpc",
+    "lesson": "route-tables-and-gateways",
+    "type": "single-choice",
+    "prompt": "Private API instances need to reach the internet only outbound. Which component allows that, and how is it charged?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An internet gateway, free"
+      },
+      {
+        "id": "b",
+        "text": "A NAT gateway, per hour and per GB processed"
+      },
+      {
+        "id": "c",
+        "text": "An egress-only internet gateway, for IPv4"
+      },
+      {
+        "id": "d",
+        "text": "A second VPC, per hour"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A NAT gateway lets private instances start connections out but never in, and is charged for each hour and each GB."
+  },
+  {
+    "id": "vp-08",
+    "topic": "amazon-vpc",
+    "lesson": "route-tables-and-gateways",
+    "type": "ordering",
+    "prompt": "Order the steps to give two public subnets internet access.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Attach it to the VPC"
+      },
+      {
+        "id": "s4",
+        "text": "Associate the route table with both public subnets"
+      },
+      {
+        "id": "s1",
+        "text": "Create an internet gateway"
+      },
+      {
+        "id": "s3",
+        "text": "Create a route table with 0.0.0.0/0 to the gateway"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "The gateway must exist and be attached before a route can target it; the subnets use the route only once associated."
+  },
+  {
+    "id": "vp-09",
+    "topic": "amazon-vpc",
+    "lesson": "security-groups-and-network-acls",
+    "type": "match-pair",
+    "prompt": "Match each property to the right firewall.",
+    "pairs": [
+      {
+        "left": "Stateful, allow rules only",
+        "right": "Security group"
+      },
+      {
+        "left": "Stateless, numbered allow and deny rules",
+        "right": "Network ACL"
+      },
+      {
+        "left": "Applies to network interfaces",
+        "right": "Security group rules"
+      },
+      {
+        "left": "Applies to whole subnets",
+        "right": "Network ACL rules"
+      }
+    ],
+    "explanation": "Security groups protect network interfaces and remember connections; network ACLs filter at the subnet edge and remember nothing."
+  },
+  {
+    "id": "vp-10",
+    "topic": "amazon-vpc",
+    "lesson": "security-groups-and-network-acls",
+    "type": "single-choice",
+    "prompt": "cafe-api-sg allows TCP 80 with cafe-alb-sg as the source. What does that rule allow?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Traffic from anywhere on the internet"
+      },
+      {
+        "id": "b",
+        "text": "Traffic from resources that have cafe-alb-sg, using their private addresses"
+      },
+      {
+        "id": "c",
+        "text": "Traffic to the load balancer"
+      },
+      {
+        "id": "d",
+        "text": "Copying cafe-alb-sg's rules into cafe-api-sg"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A security group as a source means every resource associated with it; no rules are copied."
+  },
+  {
+    "id": "vp-11",
+    "topic": "amazon-vpc",
+    "lesson": "security-groups-and-network-acls",
+    "type": "single-choice",
+    "prompt": "A custom network ACL allows inbound TCP 80 but has no outbound rules except the final deny. What happens to web requests?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They work, because network ACLs are stateful"
+      },
+      {
+        "id": "b",
+        "text": "Requests arrive but the responses to the clients' ephemeral ports are denied"
+      },
+      {
+        "id": "c",
+        "text": "The instance's security group fixes it"
+      },
+      {
+        "id": "d",
+        "text": "They're redirected to port 443"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Network ACLs are stateless, so responses need their own outbound rule for the clients' ephemeral ports."
+  },
+  {
+    "id": "vp-12",
+    "topic": "amazon-vpc",
+    "lesson": "traffic-that-doesnt-arrive",
+    "type": "single-choice",
+    "prompt": "The API's connection to the database times out instead of failing at once. What does that usually mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The password is wrong"
+      },
+      {
+        "id": "b",
+        "text": "Nothing is listening on the port"
+      },
+      {
+        "id": "c",
+        "text": "A security group or network ACL is dropping the packets"
+      },
+      {
+        "id": "d",
+        "text": "The database is full"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Firewalls drop silently, so the client waits. A refusal would mean the packets arrived and nothing listened."
+  },
+  {
+    "id": "vp-13",
+    "topic": "amazon-vpc",
+    "lesson": "traffic-that-doesnt-arrive",
+    "type": "match-pair",
+    "prompt": "Match each Reachability Analyzer explanation code to its cause.",
+    "pairs": [
+      {
+        "left": "ENI_SG_RULES_MISMATCH",
+        "right": "A security group doesn't allow the traffic"
+      },
+      {
+        "left": "SUBNET_ACL_RESTRICTION",
+        "right": "A network ACL doesn't admit the traffic"
+      }
+    ],
+    "explanation": "Reachability Analyzer models your configuration and names the component that blocks the path, without sending packets."
+  },
+  {
+    "id": "vp-14",
+    "topic": "amazon-vpc",
+    "lesson": "traffic-that-doesnt-arrive",
+    "type": "single-choice",
+    "prompt": "In a VPC flow log record, which field confirms that a security group or network ACL blocked the traffic?",
+    "options": [
+      {
+        "id": "a",
+        "text": "log-status NODATA"
+      },
+      {
+        "id": "b",
+        "text": "action REJECT"
+      },
+      {
+        "id": "c",
+        "text": "protocol 6"
+      },
+      {
+        "id": "d",
+        "text": "dstport 5432"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The action field is ACCEPT or REJECT; REJECT means the security groups or network ACLs didn't allow the traffic."
+  },
+  {
+    "id": "vp-15",
+    "topic": "amazon-vpc",
+    "lesson": "vpc-endpoints-and-connections",
+    "type": "single-choice",
+    "prompt": "The café's private subnets need to reach S3 in eu-west-1 with no internet access. What's the cheapest fit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A NAT gateway"
+      },
+      {
+        "id": "b",
+        "text": "A gateway endpoint for S3"
+      },
+      {
+        "id": "c",
+        "text": "An interface endpoint for S3 in each zone"
+      },
+      {
+        "id": "d",
+        "text": "A Site-to-Site VPN"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Gateway endpoints add a route to S3 or DynamoDB from the chosen route tables, and there's no additional charge for them."
+  },
+  {
+    "id": "vp-16",
+    "topic": "amazon-vpc",
+    "lesson": "vpc-endpoints-and-connections",
+    "type": "multiple-choice",
+    "prompt": "Which statements about VPC peering are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It connects exactly two VPCs"
+      },
+      {
+        "id": "b",
+        "text": "The VPCs' address ranges must not overlap"
+      },
+      {
+        "id": "c",
+        "text": "If A peers with B and B with C, A can reach C"
+      },
+      {
+        "id": "d",
+        "text": "It can connect VPCs in different Regions"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Peering isn't transitive; for many VPCs, a transit gateway acts as a hub."
+  },
+  {
+    "id": "vp-17",
+    "topic": "amazon-vpc",
+    "lesson": "vpc-endpoints-and-connections",
+    "type": "match-pair",
+    "prompt": "Match each connection to what it connects.",
+    "pairs": [
+      {
+        "left": "Site-to-Site VPN",
+        "right": "A shop's whole network, over an IPsec tunnel"
+      },
+      {
+        "left": "Client VPN",
+        "right": "One person's laptop, with an OpenVPN-based client"
+      },
+      {
+        "left": "Direct Connect",
+        "right": "A data center, over a dedicated fiber connection"
+      }
+    ],
+    "explanation": "VPNs travel over the internet, encrypted; Direct Connect bypasses internet providers."
+  },
+  {
+    "id": "ap-01",
+    "topic": "access-for-applications",
+    "lesson": "least-privilege",
+    "type": "single-choice",
+    "prompt": "Which statement best describes least privilege?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give everyone ReadOnlyAccess first"
+      },
+      {
+        "id": "b",
+        "text": "Grant only the actions, resources and conditions a task needs"
+      },
+      {
+        "id": "c",
+        "text": "Use only AWS managed policies"
+      },
+      {
+        "id": "d",
+        "text": "Deny everything with an explicit Deny"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS defines least-privilege permissions as granting only what a task requires: specific actions on specific resources under specific conditions."
+  },
+  {
+    "id": "ap-02",
+    "topic": "access-for-applications",
+    "lesson": "least-privilege",
+    "type": "single-choice",
+    "prompt": "A developer policy allows ec2:StopInstances only when aws:ResourceTag/Project is cafe. A developer tries to stop an instance with no Project tag. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It stops, because the action is allowed"
+      },
+      {
+        "id": "b",
+        "text": "It's denied: the condition doesn't match, so nothing allows it"
+      },
+      {
+        "id": "c",
+        "text": "AWS adds the tag automatically"
+      },
+      {
+        "id": "d",
+        "text": "It's denied by an explicit deny"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A condition that doesn't match means the Allow statement doesn't apply. With no other Allow, the result is an implicit deny."
+  },
+  {
+    "id": "ap-03",
+    "topic": "access-for-applications",
+    "lesson": "least-privilege",
+    "type": "ordering",
+    "prompt": "Order these steps as AWS evaluates a request in one account.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Check SCPs and RCPs from AWS Organizations"
+      },
+      {
+        "id": "s4",
+        "text": "Check identity-based policies"
+      },
+      {
+        "id": "s6",
+        "text": "Check session policies"
+      },
+      {
+        "id": "s1",
+        "text": "Look for an explicit Deny in any policy"
+      },
+      {
+        "id": "s3",
+        "text": "Check resource-based policies"
+      },
+      {
+        "id": "s5",
+        "text": "Check permissions boundaries"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "explanation": "An explicit deny ends it first; then Organizations policies, resource-based, identity-based, boundaries and session policies."
+  },
+  {
+    "id": "ap-04",
+    "topic": "access-for-applications",
+    "lesson": "least-privilege",
+    "type": "multiple-choice",
+    "prompt": "Which statements about permissions boundaries are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A boundary sets the maximum permissions of a user or role"
+      },
+      {
+        "id": "b",
+        "text": "A boundary grants permissions by itself"
+      },
+      {
+        "id": "c",
+        "text": "An action must be allowed by both the policies and the boundary"
+      },
+      {
+        "id": "d",
+        "text": "Boundaries are set on IAM groups"
+      }
+    ],
+    "answer": [
+      "a",
+      "c"
+    ],
+    "explanation": "A boundary is a managed policy on a user or role that limits what its identity-based policies can grant. It never grants anything, and it applies to users and roles, not groups."
+  },
+  {
+    "id": "ap-05",
+    "topic": "access-for-applications",
+    "lesson": "least-privilege",
+    "type": "match-pair",
+    "prompt": "Match each tool to what it does.",
+    "pairs": [
+      {
+        "left": "Policy validation",
+        "right": "Checks a policy's grammar and best practices"
+      },
+      {
+        "left": "External access analyzer",
+        "right": "Finds resources reachable from outside the account"
+      },
+      {
+        "left": "Unused access analyzer",
+        "right": "Finds roles, keys and permissions nobody uses"
+      },
+      {
+        "left": "Last-accessed information",
+        "right": "Shows when each service was last used"
+      }
+    ],
+    "explanation": "IAM Access Analyzer validates policies and finds external and unused access; IAM's last-accessed information shows service use over at least 400 days."
+  },
+  {
+    "id": "ap-06",
+    "topic": "access-for-applications",
+    "lesson": "roles-for-ec2",
+    "type": "single-choice",
+    "prompt": "What does EC2 use to carry an IAM role onto an instance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A key pair"
+      },
+      {
+        "id": "b",
+        "text": "An instance profile"
+      },
+      {
+        "id": "c",
+        "text": "A security group"
+      },
+      {
+        "id": "d",
+        "text": "User data"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An instance profile is a container for one IAM role. The CLI's --iam-instance-profile option takes the profile's name."
+  },
+  {
+    "id": "ap-07",
+    "topic": "access-for-applications",
+    "lesson": "roles-for-ec2",
+    "type": "single-choice",
+    "prompt": "Where does code on an EC2 instance get the role's temporary credentials?",
+    "options": [
+      {
+        "id": "a",
+        "text": "From a file AWS copies to /etc/aws"
+      },
+      {
+        "id": "b",
+        "text": "From the instance metadata service at 169.254.169.254"
+      },
+      {
+        "id": "c",
+        "text": "From the user data script"
+      },
+      {
+        "id": "d",
+        "text": "From the instance's key pair"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The instance metadata service serves the role's credentials, which AWS rotates automatically."
+  },
+  {
+    "id": "ap-08",
+    "topic": "access-for-applications",
+    "lesson": "roles-for-ec2",
+    "type": "multiple-choice",
+    "prompt": "Which are true for instances launched from the Amazon Linux 2023 image? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "IMDSv2 is required by default"
+      },
+      {
+        "id": "b",
+        "text": "The metadata hop limit is 2"
+      },
+      {
+        "id": "c",
+        "text": "IMDSv1 is on by default"
+      },
+      {
+        "id": "d",
+        "text": "The SSM Agent is preinstalled"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "AL2023 AMIs set ImdsSupport to v2.0: IMDSv2 only, hop limit 2. The SSM Agent comes preinstalled."
+  },
+  {
+    "id": "ap-09",
+    "topic": "access-for-applications",
+    "lesson": "roles-for-ec2",
+    "type": "single-choice",
+    "prompt": "An instance has a role, and someone also sets AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY in the API's environment. Which credentials does the AWS SDK for JavaScript use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The role's, because roles always win"
+      },
+      {
+        "id": "b",
+        "text": "The access key from the environment, because environment variables come first"
+      },
+      {
+        "id": "c",
+        "text": "Neither: the SDK fails"
+      },
+      {
+        "id": "d",
+        "text": "It alternates between them"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The default credential provider chain checks environment variables first and instance metadata last."
+  },
+  {
+    "id": "ap-10",
+    "topic": "access-for-applications",
+    "lesson": "roles-for-ec2",
+    "type": "fill-blank",
+    "prompt": "To open a shell with Session Manager, the instance's role needs the AWS managed policy ____.",
+    "answer": [
+      "AmazonSSMManagedInstanceCore"
+    ],
+    "explanation": "AmazonSSMManagedInstanceCore gives the SSM Agent the permissions Session Manager needs; your computer also needs the Session Manager plugin."
+  },
+  {
+    "id": "ap-11",
+    "topic": "access-for-applications",
+    "lesson": "access-denied",
+    "type": "single-choice",
+    "prompt": "An error ends with \"because no identity-based policy allows the s3:GetObject action\". What does that tell you?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An explicit Deny matched"
+      },
+      {
+        "id": "b",
+        "text": "Nothing in the caller's user or role policies allows the action"
+      },
+      {
+        "id": "c",
+        "text": "The bucket doesn't exist"
+      },
+      {
+        "id": "d",
+        "text": "The credentials expired"
+      }
+    ],
+    "answer": "b",
+    "explanation": "\"No ... policy allows\" means an implicit deny in that policy type. An explicit deny reads \"with an explicit deny in a ... policy\"."
+  },
+  {
+    "id": "ap-12",
+    "topic": "access-for-applications",
+    "lesson": "access-denied",
+    "type": "single-choice",
+    "prompt": "A role may read menu/* but has no s3:ListBucket. It asks for menu/flat-white.jpg, which doesn't exist. What does S3 return?",
+    "options": [
+      {
+        "id": "a",
+        "text": "404 Not Found"
+      },
+      {
+        "id": "b",
+        "text": "403 Access Denied"
+      },
+      {
+        "id": "c",
+        "text": "200 with an empty body"
+      },
+      {
+        "id": "d",
+        "text": "500 Internal Error"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without s3:ListBucket, S3 returns 403 for a missing key, so callers can't probe which names exist."
+  },
+  {
+    "id": "ap-13",
+    "topic": "access-for-applications",
+    "lesson": "access-denied",
+    "type": "single-choice",
+    "prompt": "Which command shows which identity your credentials belong to, and needs no permissions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "aws iam get-user"
+      },
+      {
+        "id": "b",
+        "text": "aws sts get-caller-identity"
+      },
+      {
+        "id": "c",
+        "text": "aws configure list"
+      },
+      {
+        "id": "d",
+        "text": "aws iam list-roles"
+      }
+    ],
+    "answer": "b",
+    "explanation": "GetCallerIdentity returns the account, user ID and ARN of the caller; it works whatever the caller's policies say."
+  },
+  {
+    "id": "ap-14",
+    "topic": "access-for-applications",
+    "lesson": "access-denied",
+    "type": "single-choice",
+    "prompt": "EC2 returns UnauthorizedOperation with an encoded authorization failure message. How do you read it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Base64-decode it"
+      },
+      {
+        "id": "b",
+        "text": "aws sts decode-authorization-message, with permission to call it"
+      },
+      {
+        "id": "c",
+        "text": "Open a support case"
+      },
+      {
+        "id": "d",
+        "text": "It can't be read"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The message is encoded because it can contain privileged details; a principal allowed sts:DecodeAuthorizationMessage decodes it."
+  },
+  {
+    "id": "ap-15",
+    "topic": "access-for-applications",
+    "lesson": "access-denied",
+    "type": "single-choice",
+    "prompt": "The message says \"with an explicit deny in a resource-based policy\". What fixes it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add an Allow to the caller's identity policy"
+      },
+      {
+        "id": "b",
+        "text": "Change or remove the Deny in the resource's policy"
+      },
+      {
+        "id": "c",
+        "text": "Attach AdministratorAccess"
+      },
+      {
+        "id": "d",
+        "text": "Wait a few minutes"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An explicit Deny overrides every Allow, so only changing the Deny helps."
+  },
+  {
+    "id": "se-01",
+    "topic": "secrets-and-configuration",
+    "lesson": "secrets-manager-and-parameter-store",
+    "type": "single-choice",
+    "prompt": "A DB instance was created with --manage-master-user-password. Where is its password?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the DB instance's tags"
+      },
+      {
+        "id": "b",
+        "text": "In a managed secret in AWS Secrets Manager whose name starts with rds!"
+      },
+      {
+        "id": "c",
+        "text": "In Parameter Store under /aws/rds"
+      },
+      {
+        "id": "d",
+        "text": "Nowhere: you must set one with modify-db-instance"
+      }
+    ],
+    "answer": "b",
+    "explanation": "RDS generates the password and keeps it in a managed secret; managed secrets' names start with the managing service's ID."
+  },
+  {
+    "id": "se-02",
+    "topic": "secrets-and-configuration",
+    "lesson": "secrets-manager-and-parameter-store",
+    "type": "multiple-choice",
+    "prompt": "Which are true for a master user secret that RDS manages? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "RDS rotates it every seven days by default"
+      },
+      {
+        "id": "b",
+        "text": "Deleting the DB instance deletes the secret"
+      },
+      {
+        "id": "c",
+        "text": "You rotate it immediately with modify-db-instance --rotate-master-user-password"
+      },
+      {
+        "id": "d",
+        "text": "It's stored unencrypted"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "RDS rotates the secret on a schedule (seven days by default), deletes it with the instance, and rotates it on demand through modify-db-instance. Secrets are always encrypted with KMS."
+  },
+  {
+    "id": "se-03",
+    "topic": "secrets-and-configuration",
+    "lesson": "secrets-manager-and-parameter-store",
+    "type": "single-choice",
+    "prompt": "Code asks Secrets Manager for a secret without naming a version. Which version does it get?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWSPREVIOUS"
+      },
+      {
+        "id": "b",
+        "text": "AWSPENDING"
+      },
+      {
+        "id": "c",
+        "text": "AWSCURRENT"
+      },
+      {
+        "id": "d",
+        "text": "The oldest version"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Without a version ID or stage, GetSecretValue returns the version labelled AWSCURRENT."
+  },
+  {
+    "id": "se-04",
+    "topic": "secrets-and-configuration",
+    "lesson": "secrets-manager-and-parameter-store",
+    "type": "single-choice",
+    "prompt": "After a rotation, the API's new database connections fail with PostgreSQL error 28P01. What should the API do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Restart the database"
+      },
+      {
+        "id": "b",
+        "text": "Read the secret again and reconnect"
+      },
+      {
+        "id": "c",
+        "text": "Switch to the AWSPREVIOUS version for good"
+      },
+      {
+        "id": "d",
+        "text": "Ignore it: the old password still works"
+      }
+    ],
+    "answer": "b",
+    "explanation": "28P01 means the password was rejected. Re-reading AWSCURRENT gives the new password."
+  },
+  {
+    "id": "se-05",
+    "topic": "secrets-and-configuration",
+    "lesson": "secrets-manager-and-parameter-store",
+    "type": "match-pair",
+    "prompt": "Match each setting to where it belongs.",
+    "pairs": [
+      {
+        "left": "The database password that rotates",
+        "right": "Secrets Manager"
+      },
+      {
+        "left": "The shop's name",
+        "right": "Parameter Store, String"
+      },
+      {
+        "left": "A Wi-Fi password nobody rotates",
+        "right": "Parameter Store, SecureString"
+      }
+    ],
+    "explanation": "Rotating credentials belong in Secrets Manager; plain settings are String parameters; small secrets that don't rotate can be SecureStrings."
+  },
+  {
+    "id": "se-06",
+    "topic": "secrets-and-configuration",
+    "lesson": "secrets-manager-and-parameter-store",
+    "type": "single-choice",
+    "prompt": "What do standard-tier parameters in Parameter Store cost?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A fee per parameter per month"
+      },
+      {
+        "id": "b",
+        "text": "No additional charge"
+      },
+      {
+        "id": "c",
+        "text": "The same as a secret"
+      },
+      {
+        "id": "d",
+        "text": "Only SecureStrings are free"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Standard parameters (up to 10,000 per account and Region, 4 KB each) have no additional charge; advanced parameters are charged."
+  },
+  {
+    "id": "se-07",
+    "topic": "secrets-and-configuration",
+    "lesson": "secrets-manager-and-parameter-store",
+    "type": "fill-blank",
+    "prompt": "Without --with-decryption, a SecureString parameter's value comes back ____.",
+    "answer": [
+      "encrypted",
+      "as ciphertext",
+      "ciphertext"
+    ],
+    "explanation": "SecureString values are encrypted with a KMS key; readers pass --with-decryption to get the plain value."
+  },
+  {
+    "id": "se-08",
+    "topic": "secrets-and-configuration",
+    "lesson": "a-leaked-access-key",
+    "type": "single-choice",
+    "prompt": "An access key was pushed to a public GitHub repository. What do you do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rewrite the Git history"
+      },
+      {
+        "id": "b",
+        "text": "Deactivate the key"
+      },
+      {
+        "id": "c",
+        "text": "Open a support case and wait"
+      },
+      {
+        "id": "d",
+        "text": "Remove the quarantine policy"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Deactivating stops the key at once and can be undone if something critical breaks; investigation and deletion follow."
+  },
+  {
+    "id": "se-09",
+    "topic": "secrets-and-configuration",
+    "lesson": "a-leaked-access-key",
+    "type": "single-choice",
+    "prompt": "What does AWS attach to an IAM user whose key it learns was exposed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AdministratorAccess"
+      },
+      {
+        "id": "b",
+        "text": "A permissions boundary that denies everything"
+      },
+      {
+        "id": "c",
+        "text": "The AWS managed policy AWSCompromisedKeyQuarantineV3"
+      },
+      {
+        "id": "d",
+        "text": "Nothing; it only sends an email"
+      }
+    ],
+    "answer": "c",
+    "explanation": "AWS applies the quarantine policy, which denies certain actions, and notifies you through email, the Health Dashboard and a support case."
+  },
+  {
+    "id": "se-10",
+    "topic": "secrets-and-configuration",
+    "lesson": "a-leaked-access-key",
+    "type": "single-choice",
+    "prompt": "Why must you check CloudTrail event history in every enabled Region after a leak?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudTrail only works in us-east-1"
+      },
+      {
+        "id": "b",
+        "text": "Event history is kept per Region, and attackers often use Regions you don't"
+      },
+      {
+        "id": "c",
+        "text": "It's required to close the support case"
+      },
+      {
+        "id": "d",
+        "text": "Keys only work in one Region"
+      }
+    ],
+    "answer": "b",
+    "explanation": "lookup-events shows management events of the last 90 days in one Region at a time."
+  },
+  {
+    "id": "se-11",
+    "topic": "secrets-and-configuration",
+    "lesson": "a-leaked-access-key",
+    "type": "ordering",
+    "prompt": "Order the response to a leaked access key.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Check its last use and CloudTrail history"
+      },
+      {
+        "id": "s4",
+        "text": "Delete the key"
+      },
+      {
+        "id": "s1",
+        "text": "Deactivate the key"
+      },
+      {
+        "id": "s3",
+        "text": "Undo what you didn't do"
+      },
+      {
+        "id": "s5",
+        "text": "Replace it with a role or aws login"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "Stop the key, find out what it did, repair, remove it for good, then remove the need for a key."
+  },
+  {
+    "id": "se-12",
+    "topic": "secrets-and-configuration",
+    "lesson": "a-leaked-access-key",
+    "type": "multiple-choice",
+    "prompt": "Which replace long-term access keys? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "An instance profile on EC2"
+      },
+      {
+        "id": "b",
+        "text": "aws login on a developer's laptop"
+      },
+      {
+        "id": "c",
+        "text": "OpenID Connect from GitHub Actions"
+      },
+      {
+        "id": "d",
+        "text": "A longer secret access key"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Roles on AWS, aws login on laptops and OIDC for deployments all give short-lived credentials; a longer key is still a key."
+  },
+  {
+    "id": "se-13",
+    "topic": "secrets-and-configuration",
+    "lesson": "project-ordering-app",
+    "type": "single-choice",
+    "prompt": "In the project, why do the API instances need a NAT gateway although an S3 gateway endpoint exists?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To reach the load balancer"
+      },
+      {
+        "id": "b",
+        "text": "To reach Secrets Manager and Systems Manager, which the S3 endpoint doesn't cover"
+      },
+      {
+        "id": "c",
+        "text": "To install packages with dnf"
+      },
+      {
+        "id": "d",
+        "text": "To accept requests from customers"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The gateway endpoint covers S3 only, which is enough for dnf and the release. Other AWS services need a NAT gateway or interface endpoints."
+  },
+  {
+    "id": "se-14",
+    "topic": "secrets-and-configuration",
+    "lesson": "project-ordering-app",
+    "type": "single-choice",
+    "prompt": "Which security group rule lets the API reach the database in the project?",
+    "options": [
+      {
+        "id": "a",
+        "text": "cafe-db-sg allows 5432 from 0.0.0.0/0"
+      },
+      {
+        "id": "b",
+        "text": "cafe-db-sg allows 5432 from cafe-api-sg"
+      },
+      {
+        "id": "c",
+        "text": "cafe-api-sg allows 5432 from cafe-db-sg"
+      },
+      {
+        "id": "d",
+        "text": "No rule is needed in the same VPC"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The database's group admits PostgreSQL only from members of cafe-api-sg: internet to ALB, ALB to API, API to database."
+  },
+  {
+    "id": "se-15",
+    "topic": "secrets-and-configuration",
+    "lesson": "project-ordering-app",
+    "type": "single-choice",
+    "prompt": "What does the start-up script put into the launch template's user data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The database password"
+      },
+      {
+        "id": "b",
+        "text": "The secret's ARN, the database's address and the bucket name"
+      },
+      {
+        "id": "c",
+        "text": "An access key for S3"
+      },
+      {
+        "id": "d",
+        "text": "The KMS key"
+      }
+    ],
+    "answer": "b",
+    "explanation": "None of those values is a secret. The password stays in Secrets Manager and the API reads it with its role."
   }
 ]
