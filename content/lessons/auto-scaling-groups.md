@@ -120,7 +120,8 @@ SUBNETS=$(aws ec2 describe-subnets \
 OLD=$(aws ec2 describe-instances \
   --filters Name=tag:Name,Values=cafe-api Name=instance-state-name,Values=running \
   --query 'Reservations[].Instances[].InstanceId' --output text)
-aws elbv2 deregister-targets --target-group-arn "$TG" \n  --targets $(printf 'Id=%s ' $OLD)
+aws elbv2 deregister-targets --target-group-arn "$TG" \
+  --targets $(printf 'Id=%s ' $OLD)
 aws ec2 terminate-instances --instance-ids $OLD
 ```
 
