@@ -1200,7 +1200,17 @@
           "kind": "concept",
           "aliases": [],
           "from": [],
-          "content": "The AWS Cloud Adoption Framework's perspectives; migration strategies (the 7 Rs) for the café's old server; Application Migration Service and DMS in brief."
+          "content": "The AWS Cloud Adoption Framework's six perspectives and four phases; the 7 Rs for the café's old systems; AWS Transform MGN, DMS, DataSync and AWS Transform in brief."
+        },
+        {
+          "slug": "project-production-infrastructure",
+          "title": "Project: the café's production infrastructure",
+          "kind": "build",
+          "aliases": [],
+          "from": [
+            24
+          ],
+          "content": "Part 1: lesson 13.3's app as one CloudFormation stack, cafe-prod, of nested network, data and app stacks; RDS Multi-AZ with a managed secret; a deploy script; a failover test and a rolling release by instance refresh."
         },
         {
           "slug": "project-cafe-in-production",
@@ -1213,7 +1223,7 @@
           "from": [
             24
           ],
-          "content": "The whole app from CloudFormation: VPC, ALB and Auto Scaling group, RDS Multi-AZ with Secrets Manager, S3 and CloudFront, alarms, a budget, a backup plan, and a GitHub workflow with OIDC; a Well-Architected review of the result. May be split in two when written (as Azure's was)."
+          "content": "Part 2: CloudFront with origin access control, an alarm, a budget and AWS Backup with a copy in Frankfurt as nested stacks; a GitHub pipeline through a CloudFormation service role; a Well-Architected review; the full clean-up."
         }
       ]
     }

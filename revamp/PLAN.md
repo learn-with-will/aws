@@ -10,7 +10,10 @@ account), and nothing invented.
 `aws login`, 3 EC2 + ALB + Auto Scaling and keep 8.5, 4 `eu-west-1`, 5 RDS for PostgreSQL, 6 85
 lessons, 7 CLF-C02 table, 8 Node.js + Bash, 9 Corner Café). Steps 0–3 done (see "Step 0
 results" below): outline and samples approved, Track 1 (chapters 1–5, 18 lessons) checked in;
-Track 2 (chapters 6–13, 33 lessons, 136 questions) written. Next: Track 3 (chapters 14–24).** Work happens in
+Track 2 (chapters 6–13, 33 lessons) and Track 3 (chapters 14–24, 35 lessons) written: 86 lessons,
+403 questions; strict validation passes. The final project was split into 24.3 (infrastructure)
+and 24.4 (edge, operations, CI/CD and review), so the course has 86 lessons, not 85. Next: step 6
+(course.json home, README with the CLF-C02 table, authoring prompt), then step 7 checks.** Work happens in
 the worktree `aws-revamp` (branch `revamp/topics`); the live course and the local `aws/` checkout
 are untouched.
 
@@ -55,6 +58,14 @@ are untouched.
   excludes Savings Plans and Reserved Instances; RDS can't create a read replica of an instance
   whose password it manages in Secrets Manager. 13.3 uses one zonal NAT gateway plus an S3
   gateway endpoint (Secrets Manager and Systems Manager need a way out).
+- **Found while writing Track 3:** SQS messages up to 1 MiB; EventBridge's new Custom Event Bus
+  (Sept 2026, `aws eventsv2`) beside Classic buses; ECR scanning set at registry level; EKS 14 +
+  12 months support; CloudTrail Lake closed to new customers (31 May 2026); CloudWatch Logs
+  Essentials class; drift-aware change sets; CDK default removal policy RETAIN; GitHub OIDC `sub`
+  with numeric IDs for repositories created after 15 July 2026, no thumbprint needed; Route 53
+  AZ-affinity routing; CloudFront flat-rate plans; new Security Hub (GA 2 Dec 2025) and Security
+  Hub CSPM; WAF "protection packs". 15.2 was not run against DynamoDB Local (the auto-mode
+  classifier blocked starting Java); its outputs come from the docs.
 - **Still to check, per chapter as it is written** (as in the Azure revamp): the rest of the list
   under "To check at step 0" in §5.
 

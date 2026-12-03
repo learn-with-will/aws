@@ -5552,5 +5552,5062 @@
     ],
     "answer": "b",
     "explanation": "None of those values is a secret. The password stays in Secrets Manager and the API reads it with its role."
+  },
+  {
+    "id": "cn-01",
+    "topic": "containers",
+    "lesson": "containers-on-aws",
+    "type": "single-choice",
+    "prompt": "What does a container orchestrator add to a container image?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It makes the image smaller"
+      },
+      {
+        "id": "b",
+        "text": "It starts containers, places them on capacity and replaces failed ones"
+      },
+      {
+        "id": "c",
+        "text": "It compiles the code inside the image"
+      },
+      {
+        "id": "d",
+        "text": "It encrypts the image"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An image runs the same everywhere, but something still has to start, place and replace it: that's orchestration."
+  },
+  {
+    "id": "cn-02",
+    "topic": "containers",
+    "lesson": "containers-on-aws",
+    "type": "match-pair",
+    "prompt": "Match each AWS option to what it is.",
+    "pairs": [
+      {
+        "left": "Amazon ECS",
+        "right": "AWS's own container orchestrator"
+      },
+      {
+        "left": "Amazon EKS",
+        "right": "Managed Kubernetes"
+      },
+      {
+        "left": "AWS Fargate",
+        "right": "Capacity AWS manages, per task"
+      },
+      {
+        "left": "EC2 capacity",
+        "right": "Instances you look after, running tasks"
+      }
+    ],
+    "explanation": "ECS and EKS orchestrate; Fargate and EC2 are the capacity they run containers on."
+  },
+  {
+    "id": "cn-03",
+    "topic": "containers",
+    "lesson": "containers-on-aws",
+    "type": "single-choice",
+    "prompt": "A new team wants to run one container image on AWS today. Which shortcut does AWS recommend instead of App Runner?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Amazon Lightsail"
+      },
+      {
+        "id": "b",
+        "text": "Amazon ECS Express Mode"
+      },
+      {
+        "id": "c",
+        "text": "AWS Elastic Beanstalk"
+      },
+      {
+        "id": "d",
+        "text": "Amazon EKS Auto Mode"
+      }
+    ],
+    "answer": "b",
+    "explanation": "App Runner is closed to new customers. ECS Express Mode builds a Fargate service, an HTTPS load balancer and auto scaling from one image."
+  },
+  {
+    "id": "cn-04",
+    "topic": "containers",
+    "lesson": "containers-on-aws",
+    "type": "single-choice",
+    "prompt": "The café's team has no Kubernetes experience. Which choice fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "EKS with self-managed nodes"
+      },
+      {
+        "id": "b",
+        "text": "ECS on Fargate"
+      },
+      {
+        "id": "c",
+        "text": "Kubernetes on EC2 instances you install yourself"
+      },
+      {
+        "id": "d",
+        "text": "Lambda for everything"
+      }
+    ],
+    "answer": "b",
+    "explanation": "ECS on Fargate leaves no nodes or Kubernetes to run. EKS pays off when the team already uses Kubernetes."
+  },
+  {
+    "id": "cn-05",
+    "topic": "containers",
+    "lesson": "amazon-ecr",
+    "type": "fill-blank",
+    "prompt": "An image's full name is registry / repository : ____.",
+    "answer": [
+      "tag"
+    ],
+    "explanation": "For example ACCOUNT.dkr.ecr.eu-west-1.amazonaws.com/cafe-api:1.0.0, where 1.0.0 is the tag."
+  },
+  {
+    "id": "cn-06",
+    "topic": "containers",
+    "lesson": "amazon-ecr",
+    "type": "single-choice",
+    "prompt": "How long does the Docker password from aws ecr get-login-password last?",
+    "options": [
+      {
+        "id": "a",
+        "text": "15 minutes"
+      },
+      {
+        "id": "b",
+        "text": "1 hour"
+      },
+      {
+        "id": "c",
+        "text": "12 hours"
+      },
+      {
+        "id": "d",
+        "text": "Until you sign out"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The token is valid for 12 hours; after that, pushes and pulls fail until you sign in again."
+  },
+  {
+    "id": "cn-07",
+    "topic": "containers",
+    "lesson": "amazon-ecr",
+    "type": "single-choice",
+    "prompt": "Why does the café's repository use immutable tags?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Immutable repositories are cheaper"
+      },
+      {
+        "id": "b",
+        "text": "A pushed tag such as 1.0.0 can't be overwritten, so it always means the same image"
+      },
+      {
+        "id": "c",
+        "text": "Docker can only pull immutable tags"
+      },
+      {
+        "id": "d",
+        "text": "Scanning only works with immutable tags"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Mutable is the default. With immutable tags, pushing a different image under an existing tag fails."
+  },
+  {
+    "id": "cn-08",
+    "topic": "containers",
+    "lesson": "amazon-ecr",
+    "type": "multiple-choice",
+    "prompt": "Which statements about ECR lifecycle policies are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "They delete images by age or count, so the repository doesn't grow forever"
+      },
+      {
+        "id": "b",
+        "text": "A rule with tagStatus any must have the highest rulePriority number"
+      },
+      {
+        "id": "c",
+        "text": "They delete images within seconds of becoming eligible"
+      },
+      {
+        "id": "d",
+        "text": "They also delete running ECS tasks"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "Lifecycle rules are evaluated and applied within 24 hours. Running tasks keep the image they already pulled."
+  },
+  {
+    "id": "cn-09",
+    "topic": "containers",
+    "lesson": "amazon-ecr",
+    "type": "match-pair",
+    "prompt": "Match each scanning type to what it does.",
+    "pairs": [
+      {
+        "left": "Basic scanning",
+        "right": "Operating system packages, on push or by hand"
+      },
+      {
+        "left": "Enhanced scanning",
+        "right": "OS and language packages, continuously, with Amazon Inspector"
+      }
+    ],
+    "explanation": "Both are set at registry level with put-registry-scanning-configuration."
+  },
+  {
+    "id": "cn-10",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "match-pair",
+    "prompt": "Match each ECS part to what it is.",
+    "pairs": [
+      {
+        "left": "Task definition",
+        "right": "A versioned description of the containers"
+      },
+      {
+        "left": "Task",
+        "right": "One running copy of a task definition"
+      },
+      {
+        "left": "Service",
+        "right": "Keeps the desired number of tasks running"
+      },
+      {
+        "left": "Cluster",
+        "right": "The group that tasks and services run in"
+      }
+    ],
+    "explanation": "A service also registers its tasks with a load balancer's target group."
+  },
+  {
+    "id": "cn-11",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "single-choice",
+    "prompt": "The café's code reads from an S3 bucket. Which role needs the S3 permission?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The task execution role"
+      },
+      {
+        "id": "b",
+        "text": "The task role"
+      },
+      {
+        "id": "c",
+        "text": "The ALB's role"
+      },
+      {
+        "id": "d",
+        "text": "The ECS service-linked role"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The task role is for your code. The task execution role is for ECS itself: pulling the image and writing logs."
+  },
+  {
+    "id": "cn-12",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "single-choice",
+    "prompt": "Tasks stop with an error pulling the image from ECR. Which role is most likely missing permissions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The task role"
+      },
+      {
+        "id": "b",
+        "text": "The task execution role"
+      },
+      {
+        "id": "c",
+        "text": "The developer's IAM user"
+      },
+      {
+        "id": "d",
+        "text": "The target group"
+      }
+    ],
+    "answer": "b",
+    "explanation": "ECS pulls the image with the task execution role, usually with the AmazonECSTaskExecutionRolePolicy managed policy."
+  },
+  {
+    "id": "cn-13",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "single-choice",
+    "prompt": "Why does the café's target group use target type ip?",
+    "options": [
+      {
+        "id": "a",
+        "text": "IP targets are cheaper"
+      },
+      {
+        "id": "b",
+        "text": "Fargate tasks use awsvpc networking, each with its own network interface and IP address"
+      },
+      {
+        "id": "c",
+        "text": "ALBs can't use instance targets"
+      },
+      {
+        "id": "d",
+        "text": "It makes HTTPS work"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Fargate requires awsvpc mode, so the load balancer sends traffic to each task's own IP address."
+  },
+  {
+    "id": "cn-14",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "ordering",
+    "prompt": "Order the steps to run the café API on ECS.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Register the task definition"
+      },
+      {
+        "id": "s4",
+        "text": "Create the service with the target group"
+      },
+      {
+        "id": "s1",
+        "text": "Push the image to ECR"
+      },
+      {
+        "id": "s3",
+        "text": "Create the cluster"
+      },
+      {
+        "id": "s5",
+        "text": "Wait for services-stable, then call the ALB"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "The service needs the task definition, the cluster and the target group before it can start tasks."
+  },
+  {
+    "id": "cn-15",
+    "topic": "containers",
+    "lesson": "amazon-ecs-and-fargate",
+    "type": "multiple-choice",
+    "prompt": "A Fargate task in a public subnet can't pull its image. Which could fix it? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Assign the task a public IP address"
+      },
+      {
+        "id": "b",
+        "text": "Use private subnets with a NAT gateway"
+      },
+      {
+        "id": "c",
+        "text": "Add VPC endpoints for ECR"
+      },
+      {
+        "id": "d",
+        "text": "Raise the task's memory"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "The task needs a network route to ECR: a public IP, a NAT gateway, or ECR's VPC endpoints."
+  },
+  {
+    "id": "cn-16",
+    "topic": "containers",
+    "lesson": "amazon-eks",
+    "type": "single-choice",
+    "prompt": "In Amazon EKS, which part does AWS always run for you?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The nodes"
+      },
+      {
+        "id": "b",
+        "text": "The pods"
+      },
+      {
+        "id": "c",
+        "text": "The Kubernetes control plane"
+      },
+      {
+        "id": "d",
+        "text": "The container images"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The control plane is AWS's job. The data plane, where pods run, is yours unless you use Fargate or EKS Auto Mode."
+  },
+  {
+    "id": "cn-17",
+    "topic": "containers",
+    "lesson": "amazon-eks",
+    "type": "match-pair",
+    "prompt": "Match each EKS node option to who looks after the nodes.",
+    "pairs": [
+      {
+        "left": "Managed node groups",
+        "right": "EKS creates and updates EC2 nodes you choose"
+      },
+      {
+        "left": "Fargate",
+        "right": "No nodes: each pod runs on its own"
+      },
+      {
+        "left": "EKS Auto Mode",
+        "right": "EKS manages the nodes completely"
+      },
+      {
+        "left": "Self-managed nodes",
+        "right": "You do everything yourself"
+      }
+    ],
+    "explanation": "Hybrid Nodes add your own on-premises machines to a cluster."
+  },
+  {
+    "id": "cn-18",
+    "topic": "containers",
+    "lesson": "amazon-eks",
+    "type": "single-choice",
+    "prompt": "A cluster's Kubernetes version reaches the end of extended support. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The cluster is deleted"
+      },
+      {
+        "id": "b",
+        "text": "EKS upgrades the control plane to the next version automatically"
+      },
+      {
+        "id": "c",
+        "text": "Nothing; it runs forever"
+      },
+      {
+        "id": "d",
+        "text": "The cluster moves to Fargate"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each version gets 14 months of standard support and 12 months of paid extended support; then EKS upgrades it."
+  },
+  {
+    "id": "cn-19",
+    "topic": "containers",
+    "lesson": "amazon-eks",
+    "type": "fill-blank",
+    "prompt": "EKS upgrades a cluster one ____ version at a time.",
+    "answer": [
+      "minor"
+    ],
+    "explanation": "Going from 1.33 to 1.35 means two upgrades. Test each one first."
+  },
+  {
+    "id": "dy-01",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "match-pair",
+    "prompt": "Match each DynamoDB word to its nearest PostgreSQL word.",
+    "pairs": [
+      {
+        "left": "Table",
+        "right": "Table"
+      },
+      {
+        "left": "Item",
+        "right": "Row"
+      },
+      {
+        "left": "Attribute",
+        "right": "Column"
+      }
+    ],
+    "explanation": "Unlike a row, an item can have attributes other items don't: only the primary key is fixed."
+  },
+  {
+    "id": "dy-02",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "Which part of a DynamoDB table's design is fixed when you create it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every attribute and its type"
+      },
+      {
+        "id": "b",
+        "text": "Only the primary key (and the keys of any indexes)"
+      },
+      {
+        "id": "c",
+        "text": "Nothing at all"
+      },
+      {
+        "id": "d",
+        "text": "The number of items"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Apart from the primary key, a table is schemaless: items carry whatever other attributes they need."
+  },
+  {
+    "id": "dy-03",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "What does the partition key decide?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The order of items in a query"
+      },
+      {
+        "id": "b",
+        "text": "Which partition (slice of storage) holds the item"
+      },
+      {
+        "id": "c",
+        "text": "How long the item is kept"
+      },
+      {
+        "id": "d",
+        "text": "Who may read the item"
+      }
+    ],
+    "answer": "b",
+    "explanation": "DynamoDB hashes the partition key's value to choose the partition. The sort key orders items that share a partition key."
+  },
+  {
+    "id": "dy-04",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "The café needs \"all visits of c-1042, newest first\". Which operation reads only that customer's items?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A scan with a filter"
+      },
+      {
+        "id": "b",
+        "text": "A query on partition key c-1042"
+      },
+      {
+        "id": "c",
+        "text": "A get-item for every visit"
+      },
+      {
+        "id": "d",
+        "text": "A join"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A query names one partition key value. A scan reads the whole table and filters afterwards."
+  },
+  {
+    "id": "dy-05",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "How does DynamoDB's design guide say you should start a table design?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Normalize the data into entities first"
+      },
+      {
+        "id": "b",
+        "text": "List the app's access patterns (questions) first"
+      },
+      {
+        "id": "c",
+        "text": "Copy the relational schema"
+      },
+      {
+        "id": "d",
+        "text": "Create one table per attribute"
+      }
+    ],
+    "answer": "b",
+    "explanation": "DynamoDB has no joins, so data read together is stored together, shaped by the questions the app asks."
+  },
+  {
+    "id": "dy-06",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "The café must find a card by e-mail address, which isn't part of the primary key. What answers that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A scan on every request"
+      },
+      {
+        "id": "b",
+        "text": "A global secondary index keyed on email"
+      },
+      {
+        "id": "c",
+        "text": "A second table copied by hand"
+      },
+      {
+        "id": "d",
+        "text": "A sort key on email"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A GSI keeps a copy of chosen attributes under a different key, and DynamoDB maintains it for you."
+  },
+  {
+    "id": "dy-07",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "match-pair",
+    "prompt": "Match each capacity mode to how it charges.",
+    "pairs": [
+      {
+        "left": "On-demand",
+        "right": "Per read and write request"
+      },
+      {
+        "left": "Provisioned",
+        "right": "Per hour, for the capacity you reserve"
+      }
+    ],
+    "explanation": "AWS calls on-demand the default and recommended mode for most workloads; you can switch later."
+  },
+  {
+    "id": "dy-08",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "multiple-choice",
+    "prompt": "Which statements about DynamoDB reads are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reads are eventually consistent by default"
+      },
+      {
+        "id": "b",
+        "text": "Eventually consistent reads cost half as much"
+      },
+      {
+        "id": "c",
+        "text": "Global secondary indexes support strongly consistent reads"
+      },
+      {
+        "id": "d",
+        "text": "ConsistentRead returns the latest data from a table"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "GSIs support eventually consistent reads only."
+  },
+  {
+    "id": "dy-09",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "Which data should stay in PostgreSQL rather than move to DynamoDB?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Loyalty stamps, looked up by customer"
+      },
+      {
+        "id": "b",
+        "text": "Orders that the owner's reports join with items and days"
+      },
+      {
+        "id": "c",
+        "text": "Session tokens looked up by ID"
+      },
+      {
+        "id": "d",
+        "text": "A counter per customer"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Reports with joins and new questions every month suit a relational database; known lookups suit DynamoDB."
+  },
+  {
+    "id": "dy-10",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "single-choice",
+    "prompt": "Why does create-table declare only customerId, entry and email in --attribute-definitions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "DynamoDB can only store three attributes"
+      },
+      {
+        "id": "b",
+        "text": "Only attributes used in the table's or an index's keys are declared"
+      },
+      {
+        "id": "c",
+        "text": "The others are added by TTL"
+      },
+      {
+        "id": "d",
+        "text": "email is the sort key"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Attributes such as stamps and drink need no definition; items simply carry them."
+  },
+  {
+    "id": "dy-11",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "fill-blank",
+    "prompt": "In the key schema, the partition key has KeyType HASH and the sort key has KeyType ____.",
+    "answer": [
+      "RANGE"
+    ],
+    "explanation": "HASH and RANGE are the API's names for the partition key and the sort key."
+  },
+  {
+    "id": "dy-12",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "single-choice",
+    "prompt": "The till puts the card for c-1042 twice with the condition attribute_not_exists(customerId). What happens the second time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The card is overwritten"
+      },
+      {
+        "id": "b",
+        "text": "It fails with ConditionalCheckFailedException"
+      },
+      {
+        "id": "c",
+        "text": "A second card is created"
+      },
+      {
+        "id": "d",
+        "text": "DynamoDB merges the two"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The condition stops a write from replacing an existing item. The message is \"The conditional request failed\"."
+  },
+  {
+    "id": "dy-13",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "single-choice",
+    "prompt": "Why does the café add a stamp with \"ADD stamps :one\" instead of reading stamps, adding one and writing it back?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ADD is free"
+      },
+      {
+        "id": "b",
+        "text": "ADD changes the number in one request, so two tills at once can't lose a stamp"
+      },
+      {
+        "id": "c",
+        "text": "update-item can't use SET"
+      },
+      {
+        "id": "d",
+        "text": "Numbers can't be read"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Read, add, write back lets two tills overwrite each other. An update expression does it in one step."
+  },
+  {
+    "id": "dy-14",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "single-choice",
+    "prompt": "A card has 2 stamps. What does the redeem update with condition \"stamps >= :ten\" do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sets stamps to -8"
+      },
+      {
+        "id": "b",
+        "text": "Fails with \"The conditional request failed\" and leaves the card unchanged"
+      },
+      {
+        "id": "c",
+        "text": "Waits until there are ten stamps"
+      },
+      {
+        "id": "d",
+        "text": "Deletes the card"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The check and the change happen as one step, so no other request can slip in between."
+  },
+  {
+    "id": "dy-15",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "single-choice",
+    "prompt": "Which query option returns the visits newest first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "--scan-index-forward"
+      },
+      {
+        "id": "b",
+        "text": "--no-scan-index-forward"
+      },
+      {
+        "id": "c",
+        "text": "--consistent-read"
+      },
+      {
+        "id": "d",
+        "text": "--select ALL_ATTRIBUTES"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Items are stored sorted by the sort key; --no-scan-index-forward reads them in reverse."
+  },
+  {
+    "id": "dy-16",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "multiple-choice",
+    "prompt": "Which statements about the café's TTL setting are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "expiresAt must be a Number of seconds since 1970"
+      },
+      {
+        "id": "b",
+        "text": "Expired items are usually deleted within a few days, not at once"
+      },
+      {
+        "id": "c",
+        "text": "TTL deletions don't use write capacity"
+      },
+      {
+        "id": "d",
+        "text": "Cards are deleted too, after a year"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Cards have no expiresAt attribute, so TTL never deletes them."
+  },
+  {
+    "id": "dy-17",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "ordering",
+    "prompt": "Order the steps of the lab against DynamoDB local.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Point AWS_ENDPOINT_URL_DYNAMODB at localhost:8000"
+      },
+      {
+        "id": "s4",
+        "text": "Put the card and record visits"
+      },
+      {
+        "id": "s1",
+        "text": "Start DynamoDB local"
+      },
+      {
+        "id": "s3",
+        "text": "Create the table and wait for it"
+      },
+      {
+        "id": "s5",
+        "text": "Delete the table"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "Without the endpoint variable, the commands go to your AWS account instead."
+  },
+  {
+    "id": "me-01",
+    "topic": "messaging-and-events",
+    "lesson": "loose-coupling",
+    "type": "single-choice",
+    "prompt": "The order API calls the kitchen printer directly and waits. The printer jams. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing; the API carries on"
+      },
+      {
+        "id": "b",
+        "text": "Orders fail or hang: the printer's failure becomes the API's failure"
+      },
+      {
+        "id": "c",
+        "text": "AWS restarts the printer"
+      },
+      {
+        "id": "d",
+        "text": "The orders are queued automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "That's tight coupling. With a queue in between, the API answers once the order is stored."
+  },
+  {
+    "id": "me-02",
+    "topic": "messaging-and-events",
+    "lesson": "loose-coupling",
+    "type": "match-pair",
+    "prompt": "Match each need to the building block.",
+    "pairs": [
+      {
+        "left": "Work for one worker",
+        "right": "A queue (SQS)"
+      },
+      {
+        "left": "News for many listeners",
+        "right": "A topic (SNS)"
+      },
+      {
+        "left": "Events routed by their content",
+        "right": "An event bus (EventBridge)"
+      }
+    ],
+    "explanation": "Each one decouples the sender from who receives the message."
+  },
+  {
+    "id": "me-03",
+    "topic": "messaging-and-events",
+    "lesson": "loose-coupling",
+    "type": "single-choice",
+    "prompt": "Why must the kitchen's consumer be idempotent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Queues reorder messages alphabetically"
+      },
+      {
+        "id": "b",
+        "text": "Delivery is at least once, so a message can occasionally arrive twice"
+      },
+      {
+        "id": "c",
+        "text": "Lambda runs every message twice on purpose"
+      },
+      {
+        "id": "d",
+        "text": "SQS deletes messages before they're read"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Handling the same order twice must have the same effect as once, for example by remembering printed order IDs."
+  },
+  {
+    "id": "me-04",
+    "topic": "messaging-and-events",
+    "lesson": "loose-coupling",
+    "type": "single-choice",
+    "prompt": "Which call should stay synchronous rather than go through a queue?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Printing a kitchen ticket"
+      },
+      {
+        "id": "b",
+        "text": "Showing the customer the menu and prices"
+      },
+      {
+        "id": "c",
+        "text": "Sending a receipt e-mail"
+      },
+      {
+        "id": "d",
+        "text": "Updating the loyalty stamps"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Keep synchronous calls for answers the customer must see now."
+  },
+  {
+    "id": "me-05",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "ordering",
+    "prompt": "Order a message's life in a standard SQS queue.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "A consumer receives it; it's hidden for the visibility timeout"
+      },
+      {
+        "id": "s4",
+        "text": "The consumer deletes it with the receipt handle"
+      },
+      {
+        "id": "s1",
+        "text": "A producer sends the message"
+      },
+      {
+        "id": "s3",
+        "text": "The consumer does the work"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "If the consumer doesn't delete it in time, the message becomes visible again and is retried."
+  },
+  {
+    "id": "me-06",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "single-choice",
+    "prompt": "A consumer receives a message and crashes before deleting it. What happens to the message?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's lost"
+      },
+      {
+        "id": "b",
+        "text": "It becomes visible again after the visibility timeout and is received again"
+      },
+      {
+        "id": "c",
+        "text": "It moves to the DLQ at once"
+      },
+      {
+        "id": "d",
+        "text": "SQS sends it back to the producer"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Receiving doesn't delete. That's what makes SQS safe against crashed consumers."
+  },
+  {
+    "id": "me-07",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "fill-blank",
+    "prompt": "With long polling, a receive waits up to ____ seconds for a message instead of returning empty at once.",
+    "answer": [
+      "20"
+    ],
+    "explanation": "The café's queue sets ReceiveMessageWaitTimeSeconds to 20, which saves empty requests."
+  },
+  {
+    "id": "me-08",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "single-choice",
+    "prompt": "cafe-orders has a redrive policy with maxReceiveCount 3. A garbled order fails every time. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's retried forever"
+      },
+      {
+        "id": "b",
+        "text": "After three receives without a delete, SQS moves it to cafe-orders-dlq"
+      },
+      {
+        "id": "c",
+        "text": "SQS deletes it after the first failure"
+      },
+      {
+        "id": "d",
+        "text": "It's sent to the owner's e-mail"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The dead-letter queue keeps poison messages for a person to inspect; a redrive moves them back once fixed."
+  },
+  {
+    "id": "me-09",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "multiple-choice",
+    "prompt": "Which statements about the café's dead-letter queue are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It must be in the same account and Region as cafe-orders"
+      },
+      {
+        "id": "b",
+        "text": "It must be the same type (standard) as cafe-orders"
+      },
+      {
+        "id": "c",
+        "text": "It should keep messages longer than the source queue"
+      },
+      {
+        "id": "d",
+        "text": "It must be a FIFO queue"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "For standard queues the moved message keeps its original timestamp, so a longer retention stops it expiring early."
+  },
+  {
+    "id": "me-10",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "match-pair",
+    "prompt": "Match each queue type to its behaviour.",
+    "pairs": [
+      {
+        "left": "Standard queue",
+        "right": "At least once, best-effort order"
+      },
+      {
+        "left": "FIFO queue",
+        "right": "Exactly-once processing, order per message group"
+      }
+    ],
+    "explanation": "A FIFO queue's name ends in .fifo, and every message needs a message group ID."
+  },
+  {
+    "id": "me-11",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "single-choice",
+    "prompt": "A batch of ten messages reaches the kitchen function and one is garbled. What lets the other nine be deleted?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Raising the batch size"
+      },
+      {
+        "id": "b",
+        "text": "Returning batchItemFailures with ReportBatchItemFailures turned on"
+      },
+      {
+        "id": "c",
+        "text": "A longer visibility timeout"
+      },
+      {
+        "id": "d",
+        "text": "Purging the queue"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without it, one failure fails the whole batch and all ten come back."
+  },
+  {
+    "id": "me-12",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sns",
+    "type": "single-choice",
+    "prompt": "How is a topic different from a queue?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A topic keeps messages for 14 days"
+      },
+      {
+        "id": "b",
+        "text": "A topic pushes a copy of each message to every subscription"
+      },
+      {
+        "id": "c",
+        "text": "A topic has only one consumer"
+      },
+      {
+        "id": "d",
+        "text": "A topic needs no permissions"
+      }
+    ],
+    "answer": "b",
+    "explanation": "SNS pushes right away and retries for a while; a queue holds work until one consumer takes it."
+  },
+  {
+    "id": "me-13",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sns",
+    "type": "single-choice",
+    "prompt": "The owner subscribes an e-mail address but gets no messages. What's the most likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "E-mail isn't a supported protocol"
+      },
+      {
+        "id": "b",
+        "text": "The subscription is still pending confirmation"
+      },
+      {
+        "id": "c",
+        "text": "Topics can't send e-mail in eu-west-1"
+      },
+      {
+        "id": "d",
+        "text": "The message was too small"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Someone must click the confirmation link, so nobody can subscribe a stranger's address."
+  },
+  {
+    "id": "me-14",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sns",
+    "type": "single-choice",
+    "prompt": "The owner's filter policy tests the body field total, but nothing ever matches. What's missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "RawMessageDelivery"
+      },
+      {
+        "id": "b",
+        "text": "FilterPolicyScope set to MessageBody"
+      },
+      {
+        "id": "c",
+        "text": "A dead-letter queue"
+      },
+      {
+        "id": "d",
+        "text": "A FIFO topic"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The default scope is MessageAttributes, which looks at message attributes, not the JSON body."
+  },
+  {
+    "id": "me-15",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sns",
+    "type": "single-choice",
+    "prompt": "Why does the queue's subscription turn on RawMessageDelivery?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To make delivery faster"
+      },
+      {
+        "id": "b",
+        "text": "So the queue receives the order itself, not SNS's JSON envelope around it"
+      },
+      {
+        "id": "c",
+        "text": "To encrypt the message"
+      },
+      {
+        "id": "d",
+        "text": "E-mail subscriptions need it"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without it, the order is a string in the envelope's Message field and the kitchen function can't read it."
+  },
+  {
+    "id": "me-16",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sns",
+    "type": "multiple-choice",
+    "prompt": "What must be true for SNS to deliver to the cafe-orders queue? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The queue's policy allows sns.amazonaws.com to SendMessage"
+      },
+      {
+        "id": "b",
+        "text": "The policy's condition names the topic's ARN as aws:SourceArn"
+      },
+      {
+        "id": "c",
+        "text": "The topic and queue share a name"
+      },
+      {
+        "id": "d",
+        "text": "The queue is subscribed to the topic"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "A subscription without the queue policy exists, but nothing arrives."
+  },
+  {
+    "id": "me-17",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "single-choice",
+    "prompt": "In an EventBridge event, which field holds the sender's own data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "source"
+      },
+      {
+        "id": "b",
+        "text": "detail-type"
+      },
+      {
+        "id": "c",
+        "text": "detail"
+      },
+      {
+        "id": "d",
+        "text": "resources"
+      }
+    ],
+    "answer": "c",
+    "explanation": "source says who sent it, detail-type what kind of event it is, and detail holds the data."
+  },
+  {
+    "id": "me-18",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "single-choice",
+    "prompt": "Which events does this pattern match? {\"source\": [\"cornercafe.orders\"], \"detail\": {\"channel\": [\"web\", \"app\"]}}",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only events with both channel web and app"
+      },
+      {
+        "id": "b",
+        "text": "Events from cornercafe.orders whose channel is web or app"
+      },
+      {
+        "id": "c",
+        "text": "Every event from cornercafe.orders"
+      },
+      {
+        "id": "d",
+        "text": "Any event with a channel field"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Every field must match, and any one value in a list is enough."
+  },
+  {
+    "id": "me-19",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "single-choice",
+    "prompt": "A rule that matches EC2 instance state changes is on the cafe-events bus and never fires. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "EC2 sends no events"
+      },
+      {
+        "id": "b",
+        "text": "AWS service events arrive on the default bus, not on a custom bus"
+      },
+      {
+        "id": "c",
+        "text": "The pattern needs five targets"
+      },
+      {
+        "id": "d",
+        "text": "Rules only match custom events"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Put rules for AWS's own events on the default event bus."
+  },
+  {
+    "id": "me-20",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "multiple-choice",
+    "prompt": "Which statements about EventBridge rules are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A rule belongs to one event bus"
+      },
+      {
+        "id": "b",
+        "text": "A rule can have up to five targets"
+      },
+      {
+        "id": "c",
+        "text": "An event matching no rule is dropped without an error"
+      },
+      {
+        "id": "d",
+        "text": "A rule can only target Lambda functions"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Targets include Lambda, SQS, SNS, Step Functions and many more."
+  },
+  {
+    "id": "me-21",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "match-pair",
+    "prompt": "Match each EventBridge feature to what it does.",
+    "pairs": [
+      {
+        "left": "Event bus with rules",
+        "right": "Routes many sources to many targets by content"
+      },
+      {
+        "left": "EventBridge Scheduler",
+        "right": "Invokes a target at set times"
+      },
+      {
+        "left": "EventBridge Pipes",
+        "right": "Connects one source to one target, with optional enrichment"
+      }
+    ],
+    "explanation": "The café uses a bus for orders, Scheduler for its nightly report, and could use a pipe for table changes."
+  },
+  {
+    "id": "me-22",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "fill-blank",
+    "prompt": "To check a pattern against a sample event without creating anything, run aws events ____.",
+    "answer": [
+      "test-event-pattern"
+    ],
+    "explanation": "It prints \"Result\": true or false. The sample event needs id, account, source, time, region, resources and detail-type."
+  },
+  {
+    "id": "mo-01",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-metrics",
+    "type": "single-choice",
+    "prompt": "The café publishes OrdersPlaced once with a dimension Shop=main and once without. How many metrics does CloudWatch have?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One: the name is the same"
+      },
+      {
+        "id": "b",
+        "text": "Two: different dimensions make a different metric"
+      },
+      {
+        "id": "c",
+        "text": "None until a dashboard uses them"
+      },
+      {
+        "id": "d",
+        "text": "One per data point"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A metric is identified by its namespace, name and dimensions together; change any of them and it's a different metric."
+  },
+  {
+    "id": "mo-02",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-metrics",
+    "type": "single-choice",
+    "prompt": "Which statistic should a graph of orders per minute use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Average"
+      },
+      {
+        "id": "b",
+        "text": "Maximum"
+      },
+      {
+        "id": "c",
+        "text": "Sum"
+      },
+      {
+        "id": "d",
+        "text": "p95"
+      }
+    ],
+    "answer": "c",
+    "explanation": "For things you count, such as orders or requests, use Sum (or SampleCount); an average of counts says little."
+  },
+  {
+    "id": "mo-03",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-metrics",
+    "type": "single-choice",
+    "prompt": "Where does an EC2 instance's memory use come from in CloudWatch?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The AWS/EC2 namespace, every 5 minutes"
+      },
+      {
+        "id": "b",
+        "text": "Detailed monitoring"
+      },
+      {
+        "id": "c",
+        "text": "The CloudWatch agent running on the instance"
+      },
+      {
+        "id": "d",
+        "text": "AWS Health"
+      }
+    ],
+    "answer": "c",
+    "explanation": "EC2 sees the instance from outside: CPU, network and disk. Memory and disk space are inside the guest, so the CloudWatch agent publishes them."
+  },
+  {
+    "id": "mo-04",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-metrics",
+    "type": "match-pair",
+    "prompt": "Match each metric to its namespace.",
+    "pairs": [
+      {
+        "left": "TargetResponseTime",
+        "right": "AWS/ApplicationELB"
+      },
+      {
+        "left": "FreeStorageSpace",
+        "right": "AWS/RDS"
+      },
+      {
+        "left": "OrdersPlaced",
+        "right": "Cafe"
+      }
+    ],
+    "explanation": "AWS services publish into AWS/ namespaces; the café's own business metrics live in its custom namespace, Cafe."
+  },
+  {
+    "id": "mo-05",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-metrics",
+    "type": "fill-blank",
+    "prompt": "With EC2's default (basic) monitoring, CPUUtilization arrives every ____ minutes.",
+    "answer": [
+      "5",
+      "five"
+    ],
+    "explanation": "Basic monitoring sends data every 5 minutes at no charge; detailed monitoring sends it every minute and is charged."
+  },
+  {
+    "id": "mo-06",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-logs",
+    "type": "single-choice",
+    "prompt": "What is a new log group's retention unless you set one?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1 day"
+      },
+      {
+        "id": "b",
+        "text": "30 days"
+      },
+      {
+        "id": "c",
+        "text": "90 days"
+      },
+      {
+        "id": "d",
+        "text": "Never expire"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Log groups keep events forever by default, and you pay to store them; set a retention such as 30 days."
+  },
+  {
+    "id": "mo-07",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-logs",
+    "type": "ordering",
+    "prompt": "Order these from largest to smallest.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Log stream"
+      },
+      {
+        "id": "s1",
+        "text": "Log group"
+      },
+      {
+        "id": "s3",
+        "text": "Log event"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "explanation": "A log group holds the streams of one application; each stream is a sequence of events from one source."
+  },
+  {
+    "id": "mo-08",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-logs",
+    "type": "single-choice",
+    "prompt": "The CloudWatch agent is running on an instance, but nothing reaches /cafe/api. What's the likeliest cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The log group has no retention"
+      },
+      {
+        "id": "b",
+        "text": "The instance role lacks CloudWatchAgentServerPolicy"
+      },
+      {
+        "id": "c",
+        "text": "Logs Insights isn't enabled"
+      },
+      {
+        "id": "d",
+        "text": "The instance uses Graviton"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The agent writes with the instance's role; without the permissions in CloudWatchAgentServerPolicy it runs but can't write."
+  },
+  {
+    "id": "mo-09",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-logs",
+    "type": "single-choice",
+    "prompt": "What does a Logs Insights query cost depend on?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The number of results"
+      },
+      {
+        "id": "b",
+        "text": "The amount of log data scanned"
+      },
+      {
+        "id": "c",
+        "text": "The number of log groups"
+      },
+      {
+        "id": "d",
+        "text": "Nothing: queries are free"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Logs Insights charges per GB scanned, so narrow the time range and the log groups."
+  },
+  {
+    "id": "mo-10",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-alarms",
+    "type": "single-choice",
+    "prompt": "An alarm has period 60 s, 5 evaluation periods and 3 datapoints to alarm. When does it go to ALARM?",
+    "options": [
+      {
+        "id": "a",
+        "text": "After 3 breaching minutes in a row only"
+      },
+      {
+        "id": "b",
+        "text": "When 3 of the last 5 one-minute periods breach"
+      },
+      {
+        "id": "c",
+        "text": "After 5 breaching minutes"
+      },
+      {
+        "id": "d",
+        "text": "When the 3rd data point arrives"
+      }
+    ],
+    "answer": "b",
+    "explanation": "\"M out of N\": the alarm looks at the last N periods and goes to ALARM when M of them breach, in any order."
+  },
+  {
+    "id": "mo-11",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-alarms",
+    "type": "multiple-choice",
+    "prompt": "Which are alarm states? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "OK"
+      },
+      {
+        "id": "b",
+        "text": "ALARM"
+      },
+      {
+        "id": "c",
+        "text": "INSUFFICIENT_DATA"
+      },
+      {
+        "id": "d",
+        "text": "WARNING"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "CloudWatch alarms have three states; there is no WARNING state."
+  },
+  {
+    "id": "mo-12",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-alarms",
+    "type": "single-choice",
+    "prompt": "cafe-alb-5xx counts 5XX errors. At night there are no requests and no data points. Which missing-data setting fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "breaching"
+      },
+      {
+        "id": "b",
+        "text": "notBreaching"
+      },
+      {
+        "id": "c",
+        "text": "missing (the default)"
+      },
+      {
+        "id": "d",
+        "text": "ignore"
+      }
+    ],
+    "answer": "b",
+    "explanation": "No requests means no errors, so missing data should count as good: notBreaching."
+  },
+  {
+    "id": "mo-13",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-alarms",
+    "type": "single-choice",
+    "prompt": "What can a composite alarm do that a metric alarm can't?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stop an EC2 instance"
+      },
+      {
+        "id": "b",
+        "text": "Combine other alarms' states with AND, OR and NOT"
+      },
+      {
+        "id": "c",
+        "text": "Read logs directly"
+      },
+      {
+        "id": "d",
+        "text": "Scale an Auto Scaling group"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A composite alarm's rule combines other alarms, so one incident sends one message. It can notify SNS but takes no EC2 or Auto Scaling actions."
+  },
+  {
+    "id": "mo-14",
+    "topic": "monitoring",
+    "lesson": "tracing",
+    "type": "single-choice",
+    "prompt": "What is a span?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One timed step of a request, such as a database query"
+      },
+      {
+        "id": "b",
+        "text": "The time between two requests"
+      },
+      {
+        "id": "c",
+        "text": "A log line with a trace ID"
+      },
+      {
+        "id": "d",
+        "text": "The sampling rate"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A span is one timed step; a trace is the tree of spans that share one trace ID."
+  },
+  {
+    "id": "mo-15",
+    "topic": "monitoring",
+    "lesson": "tracing",
+    "type": "single-choice",
+    "prompt": "Which should new code on AWS use to produce traces?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The AWS X-Ray SDK"
+      },
+      {
+        "id": "b",
+        "text": "OpenTelemetry, for example AWS Distro for OpenTelemetry"
+      },
+      {
+        "id": "c",
+        "text": "CloudTrail data events"
+      },
+      {
+        "id": "d",
+        "text": "VPC Flow Logs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The X-Ray SDKs are in maintenance mode; AWS recommends OpenTelemetry, which sends spans to X-Ray and Application Signals."
+  },
+  {
+    "id": "mo-16",
+    "topic": "monitoring",
+    "lesson": "tracing",
+    "type": "single-choice",
+    "prompt": "The kitchen service's spans start new traces instead of joining the API's. What's missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sampling"
+      },
+      {
+        "id": "b",
+        "text": "Context propagation in the request headers"
+      },
+      {
+        "id": "c",
+        "text": "A log group"
+      },
+      {
+        "id": "d",
+        "text": "A CloudWatch alarm"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The trace ID travels in headers such as traceparent; a service that doesn't propagate it breaks the tree."
+  },
+  {
+    "id": "mo-17",
+    "topic": "monitoring",
+    "lesson": "aws-cloudtrail",
+    "type": "single-choice",
+    "prompt": "Who deleted a bucket 10 days ago? Where can you look with nothing set up beforehand?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudWatch Logs"
+      },
+      {
+        "id": "b",
+        "text": "CloudTrail event history"
+      },
+      {
+        "id": "c",
+        "text": "AWS Config"
+      },
+      {
+        "id": "d",
+        "text": "S3 server access logs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Event history keeps 90 days of management events per Region, free and always on."
+  },
+  {
+    "id": "mo-18",
+    "topic": "monitoring",
+    "lesson": "aws-cloudtrail",
+    "type": "match-pair",
+    "prompt": "Match each CloudTrail event kind to an example.",
+    "pairs": [
+      {
+        "left": "Management event",
+        "right": "DeleteBucket"
+      },
+      {
+        "left": "Data event",
+        "right": "Reading an S3 object"
+      },
+      {
+        "left": "Insights event",
+        "right": "A burst of TerminateInstances calls"
+      }
+    ],
+    "explanation": "Management events are operations on resources; data events are operations in them; Insights events flag unusual activity."
+  },
+  {
+    "id": "mo-19",
+    "topic": "monitoring",
+    "lesson": "aws-cloudtrail",
+    "type": "multiple-choice",
+    "prompt": "Which are true of a trail? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It delivers log files to an S3 bucket"
+      },
+      {
+        "id": "b",
+        "text": "AWS recommends making it multi-Region"
+      },
+      {
+        "id": "c",
+        "text": "It keeps events for only 90 days"
+      },
+      {
+        "id": "d",
+        "text": "Integrity validation writes digest files"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "A trail keeps events as long as the bucket does; event history is the one limited to 90 days."
+  },
+  {
+    "id": "mo-20",
+    "topic": "monitoring",
+    "lesson": "aws-cloudtrail",
+    "type": "single-choice",
+    "prompt": "What does AWS Config record that CloudTrail doesn't?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Who made each API call"
+      },
+      {
+        "id": "b",
+        "text": "What each resource's configuration looked like over time"
+      },
+      {
+        "id": "c",
+        "text": "Application logs"
+      },
+      {
+        "id": "d",
+        "text": "Request traces"
+      }
+    ],
+    "answer": "b",
+    "explanation": "CloudTrail records calls; Config records configurations and checks them with rules."
+  },
+  {
+    "id": "ic-01",
+    "topic": "infrastructure-as-code",
+    "lesson": "infrastructure-as-code",
+    "type": "single-choice",
+    "prompt": "What makes a CloudFormation template declarative?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's written in YAML"
+      },
+      {
+        "id": "b",
+        "text": "It lists what should exist; the tool works out the steps"
+      },
+      {
+        "id": "c",
+        "text": "It runs commands in order"
+      },
+      {
+        "id": "d",
+        "text": "It can only create resources"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A declarative file describes the desired result; CloudFormation compares it with what exists and decides what to create, change or remove."
+  },
+  {
+    "id": "ic-02",
+    "topic": "infrastructure-as-code",
+    "lesson": "infrastructure-as-code",
+    "type": "single-choice",
+    "prompt": "You deploy the same unchanged template twice. What happens the second time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A second copy of every resource"
+      },
+      {
+        "id": "b",
+        "text": "An error: the resources exist"
+      },
+      {
+        "id": "c",
+        "text": "Nothing changes"
+      },
+      {
+        "id": "d",
+        "text": "Every resource is replaced"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Deploying is idempotent: the same file leaves the same result."
+  },
+  {
+    "id": "ic-03",
+    "topic": "infrastructure-as-code",
+    "lesson": "infrastructure-as-code",
+    "type": "single-choice",
+    "prompt": "Someone opened port 22 in the console on a security group a template manages. What's that called?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rollback"
+      },
+      {
+        "id": "b",
+        "text": "Drift"
+      },
+      {
+        "id": "c",
+        "text": "Replacement"
+      },
+      {
+        "id": "d",
+        "text": "An export"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Drift is any difference between the file and reality, usually from a change made by hand."
+  },
+  {
+    "id": "ic-04",
+    "topic": "infrastructure-as-code",
+    "lesson": "infrastructure-as-code",
+    "type": "match-pair",
+    "prompt": "Match each tool to what you write.",
+    "pairs": [
+      {
+        "left": "AWS CloudFormation",
+        "right": "YAML or JSON templates"
+      },
+      {
+        "left": "AWS CDK",
+        "right": "TypeScript, Python and other languages"
+      },
+      {
+        "left": "Terraform",
+        "right": "HCL"
+      }
+    ],
+    "explanation": "CloudFormation reads templates; the CDK synthesizes them from code; Terraform has its own language and engine."
+  },
+  {
+    "id": "ic-05",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-templates",
+    "type": "single-choice",
+    "prompt": "Which is the only required section of a CloudFormation template?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Parameters"
+      },
+      {
+        "id": "b",
+        "text": "Outputs"
+      },
+      {
+        "id": "c",
+        "text": "Resources"
+      },
+      {
+        "id": "d",
+        "text": "AWSTemplateFormatVersion"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Only Resources is required; the other sections make the template reusable and useful."
+  },
+  {
+    "id": "ic-06",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-templates",
+    "type": "match-pair",
+    "prompt": "Match each intrinsic function to what it returns here.",
+    "pairs": [
+      {
+        "left": "!Ref PhotosBucket",
+        "right": "The bucket's name"
+      },
+      {
+        "left": "!GetAtt PhotosBucket.Arn",
+        "right": "The bucket's ARN"
+      },
+      {
+        "left": "!Sub cafe-loyalty-${Env}",
+        "right": "cafe-loyalty-dev"
+      }
+    ],
+    "explanation": "Ref on a bucket returns its name, GetAtt returns another attribute, and Sub substitutes values into a string."
+  },
+  {
+    "id": "ic-07",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-templates",
+    "type": "single-choice",
+    "prompt": "Why does cafe-storage.yaml leave out BucketName?",
+    "options": [
+      {
+        "id": "a",
+        "text": "S3 doesn't allow names in templates"
+      },
+      {
+        "id": "b",
+        "text": "So CloudFormation generates unique names and can replace the bucket if needed"
+      },
+      {
+        "id": "c",
+        "text": "To make the bucket public"
+      },
+      {
+        "id": "d",
+        "text": "Names cost extra"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Generated names let dev and prod copies coexist; with a fixed name, updates that require replacement aren't possible."
+  },
+  {
+    "id": "ic-08",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-templates",
+    "type": "single-choice",
+    "prompt": "BillingMode says ON_DEMAND. Which check catches it before deployment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "validate-template"
+      },
+      {
+        "id": "b",
+        "text": "cfn-lint"
+      },
+      {
+        "id": "c",
+        "text": "Drift detection"
+      },
+      {
+        "id": "d",
+        "text": "describe-stacks"
+      }
+    ],
+    "answer": "b",
+    "explanation": "cfn-lint checks values against the resource specifications (E3030); validate-template checks only the template's shape."
+  },
+  {
+    "id": "ic-09",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-templates",
+    "type": "fill-blank",
+    "prompt": "The pseudo parameter ${AWS::____} returns the current account's ID.",
+    "answer": [
+      "AccountId"
+    ],
+    "explanation": "Pseudo parameters such as AWS::AccountId, AWS::Region and AWS::StackName avoid hard-coding."
+  },
+  {
+    "id": "ic-10",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-stacks",
+    "type": "single-choice",
+    "prompt": "Before executing an update, which field of a change set shows that a table will be recreated empty?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Action: Add"
+      },
+      {
+        "id": "b",
+        "text": "Replacement: True"
+      },
+      {
+        "id": "c",
+        "text": "Scope: Tags"
+      },
+      {
+        "id": "d",
+        "text": "Status: CREATE_COMPLETE"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Replacement True means CloudFormation creates a new resource and deletes the old one."
+  },
+  {
+    "id": "ic-11",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-stacks",
+    "type": "single-choice",
+    "prompt": "A stack's first creation failed and it's in ROLLBACK_COMPLETE. What now?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run deploy again"
+      },
+      {
+        "id": "b",
+        "text": "Delete the stack, fix the template, deploy again"
+      },
+      {
+        "id": "c",
+        "text": "Detect drift"
+      },
+      {
+        "id": "d",
+        "text": "Execute the last change set"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A stack in ROLLBACK_COMPLETE can only be deleted."
+  },
+  {
+    "id": "ic-12",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-stacks",
+    "type": "single-choice",
+    "prompt": "Versioning was suspended by hand. A plain deploy of the unchanged template reports no changes. What sets it back?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Termination protection"
+      },
+      {
+        "id": "b",
+        "text": "A drift-aware change set with --deployment-mode REVERT_DRIFT"
+      },
+      {
+        "id": "c",
+        "text": "An export"
+      },
+      {
+        "id": "d",
+        "text": "DeletionPolicy: Retain"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Ordinary change sets compare templates; a drift-aware change set compares with the actual state and reverts drifted properties."
+  },
+  {
+    "id": "ic-13",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-stacks",
+    "type": "match-pair",
+    "prompt": "Match each DeletionPolicy to what deleting the stack does.",
+    "pairs": [
+      {
+        "left": "Delete",
+        "right": "Removes the resource"
+      },
+      {
+        "left": "Retain",
+        "right": "Keeps it outside the stack"
+      },
+      {
+        "left": "Snapshot",
+        "right": "Takes a snapshot, then deletes it"
+      }
+    ],
+    "explanation": "Delete is CloudFormation's usual default; Snapshot is the default for RDS DB instances."
+  },
+  {
+    "id": "ic-14",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-stacks",
+    "type": "multiple-choice",
+    "prompt": "Which are true of exports? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "They work within one account and Region"
+      },
+      {
+        "id": "b",
+        "text": "An imported value can't change while it's imported"
+      },
+      {
+        "id": "c",
+        "text": "They copy resources between stacks"
+      },
+      {
+        "id": "d",
+        "text": "Another stack reads them with !ImportValue"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Exports share values, not resources; for other accounts or Regions there's Fn::GetStackOutput."
+  },
+  {
+    "id": "ic-15",
+    "topic": "infrastructure-as-code",
+    "lesson": "aws-cdk",
+    "type": "single-choice",
+    "prompt": "What does cdk synth produce?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A running stack"
+      },
+      {
+        "id": "b",
+        "text": "A CloudFormation template in cdk.out"
+      },
+      {
+        "id": "c",
+        "text": "A Docker image"
+      },
+      {
+        "id": "d",
+        "text": "A change set"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Synthesis runs the app and writes the template; it needs no AWS account."
+  },
+  {
+    "id": "ic-16",
+    "topic": "infrastructure-as-code",
+    "lesson": "aws-cdk",
+    "type": "match-pair",
+    "prompt": "Match each construct level to an example.",
+    "pairs": [
+      {
+        "left": "L1",
+        "right": "CfnBucket"
+      },
+      {
+        "left": "L2",
+        "right": "s3.Bucket"
+      },
+      {
+        "left": "L3",
+        "right": "ApplicationLoadBalancedFargateService"
+      }
+    ],
+    "explanation": "L1 maps one to one to CloudFormation; L2 adds defaults and helpers; L3 patterns combine many resources."
+  },
+  {
+    "id": "ic-17",
+    "topic": "infrastructure-as-code",
+    "lesson": "aws-cdk",
+    "type": "single-choice",
+    "prompt": "A CDK table has no removalPolicy. What happens to it on cdk destroy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's deleted"
+      },
+      {
+        "id": "b",
+        "text": "It's retained"
+      },
+      {
+        "id": "c",
+        "text": "It's snapshotted"
+      },
+      {
+        "id": "d",
+        "text": "The destroy fails"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The CDK's default removal policy for stateful resources is RETAIN, the opposite of CloudFormation's default."
+  },
+  {
+    "id": "ic-18",
+    "topic": "infrastructure-as-code",
+    "lesson": "aws-cdk",
+    "type": "single-choice",
+    "prompt": "What does cdk bootstrap create?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The app's stacks"
+      },
+      {
+        "id": "b",
+        "text": "A CDKToolkit stack with a bucket, an ECR repository and deployment roles"
+      },
+      {
+        "id": "c",
+        "text": "A Git repository"
+      },
+      {
+        "id": "d",
+        "text": "A VPC"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each environment (account and Region) is bootstrapped once before CDK deployments."
+  },
+  {
+    "id": "ic-19",
+    "topic": "infrastructure-as-code",
+    "lesson": "aws-cdk",
+    "type": "ordering",
+    "prompt": "Order the steps for a new CDK stack.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "cdk synth"
+      },
+      {
+        "id": "s4",
+        "text": "cdk diff"
+      },
+      {
+        "id": "s1",
+        "text": "cdk init"
+      },
+      {
+        "id": "s3",
+        "text": "cdk bootstrap"
+      },
+      {
+        "id": "s5",
+        "text": "cdk deploy"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "Create the app, read the template, prepare the environment once, preview, then deploy."
+  },
+  {
+    "id": "cd-01",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "match-pair",
+    "prompt": "Match each term to what it means.",
+    "pairs": [
+      {
+        "left": "Continuous integration",
+        "right": "Build and test every change automatically"
+      },
+      {
+        "left": "Continuous delivery",
+        "right": "Deploy the tested change to an environment"
+      },
+      {
+        "left": "Workflow",
+        "right": "A YAML file of jobs in .github/workflows"
+      }
+    ],
+    "explanation": "CI catches broken changes early; CD delivers tested ones; GitHub Actions runs workflows made of jobs and steps."
+  },
+  {
+    "id": "cd-02",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "single-choice",
+    "prompt": "Why shouldn't the café's workflow use an IAM user's access key saved as a GitHub secret?",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub can't store secrets"
+      },
+      {
+        "id": "b",
+        "text": "The key is long-lived and can leak; an OIDC role gives one-hour credentials instead"
+      },
+      {
+        "id": "c",
+        "text": "Access keys don't work with the AWS CLI"
+      },
+      {
+        "id": "d",
+        "text": "Secrets make workflows slower"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An access key never expires on its own. With OIDC, each job swaps a short-lived token for temporary role credentials, and nothing is stored."
+  },
+  {
+    "id": "cd-03",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "single-choice",
+    "prompt": "Which AWS STS operation does a GitHub Actions job call with its ID token?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AssumeRole"
+      },
+      {
+        "id": "b",
+        "text": "GetSessionToken"
+      },
+      {
+        "id": "c",
+        "text": "AssumeRoleWithWebIdentity"
+      },
+      {
+        "id": "d",
+        "text": "GetCallerIdentity"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The job presents GitHub's OIDC token to AssumeRoleWithWebIdentity; STS checks the role's trust policy and returns temporary credentials."
+  },
+  {
+    "id": "cd-04",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "single-choice",
+    "prompt": "Which workflow setting lets a job request an OIDC ID token from GitHub?",
+    "options": [
+      {
+        "id": "a",
+        "text": "permissions: id-token: write"
+      },
+      {
+        "id": "b",
+        "text": "permissions: contents: write"
+      },
+      {
+        "id": "c",
+        "text": "environment: production"
+      },
+      {
+        "id": "d",
+        "text": "runs-on: ubuntu-latest"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Without id-token: write, the job can't request a token and the AWS credentials action can't use OIDC."
+  },
+  {
+    "id": "cd-05",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "single-choice",
+    "prompt": "A job references the environment production in repository cornercafe/cafe-api (created before 15 July 2026). What is its sub claim?",
+    "options": [
+      {
+        "id": "a",
+        "text": "repo:cornercafe/cafe-api:ref:refs/heads/main"
+      },
+      {
+        "id": "b",
+        "text": "repo:cornercafe/cafe-api:environment:production"
+      },
+      {
+        "id": "c",
+        "text": "cornercafe/cafe-api"
+      },
+      {
+        "id": "d",
+        "text": "environment:production"
+      }
+    ],
+    "answer": "b",
+    "explanation": "When a job references an environment, GitHub's default subject is repo:OWNER/REPO:environment:NAME; otherwise it names the branch or tag."
+  },
+  {
+    "id": "cd-06",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "multiple-choice",
+    "prompt": "Which statements about the role's trust policy for GitHub are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It should check the aud claim is sts.amazonaws.com"
+      },
+      {
+        "id": "b",
+        "text": "IAM refuses a GitHub trust policy whose sub condition is missing or only a wildcard"
+      },
+      {
+        "id": "c",
+        "text": "Repositories created after 15 July 2026 use a sub with numeric owner and repository IDs"
+      },
+      {
+        "id": "d",
+        "text": "It must contain a certificate thumbprint"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "aud and sub are the key conditions. New repositories use the immutable subject format. AWS verifies GitHub's certificate with trusted CAs, so you don't supply a thumbprint."
+  },
+  {
+    "id": "cd-07",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "fill-blank",
+    "prompt": "The URL of GitHub's OIDC provider, registered in IAM, is https://____",
+    "answer": [
+      "token.actions.githubusercontent.com"
+    ],
+    "explanation": "The IAM OIDC identity provider for GitHub Actions uses https://token.actions.githubusercontent.com with the client ID sts.amazonaws.com."
+  },
+  {
+    "id": "cd-08",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "ordering",
+    "prompt": "Order the steps of a GitHub job signing in to AWS.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "The job calls AssumeRoleWithWebIdentity with the token"
+      },
+      {
+        "id": "s4",
+        "text": "STS returns temporary credentials for the role"
+      },
+      {
+        "id": "s1",
+        "text": "The job requests an ID token from GitHub"
+      },
+      {
+        "id": "s3",
+        "text": "STS checks the trust policy's aud and sub conditions"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Token from GitHub, exchange with STS, trust policy check, then one hour of role credentials by default."
+  },
+  {
+    "id": "cd-09",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "single-choice",
+    "prompt": "In the café's workflow, why does only the deploy job reference the production environment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Environments slow down tests"
+      },
+      {
+        "id": "b",
+        "text": "So only the deploy job's token matches the role's sub condition, and it waits for a reviewer"
+      },
+      {
+        "id": "c",
+        "text": "GitHub allows one environment per workflow"
+      },
+      {
+        "id": "d",
+        "text": "The test job runs on Windows"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The environment name is part of the sub claim. The test job's token doesn't match, so it can't assume the role, and only the deploy job waits for approval."
+  },
+  {
+    "id": "cd-10",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "single-choice",
+    "prompt": "Why does the deploy script run aws cloudformation deploy before uploading the API release?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudFormation deletes old releases"
+      },
+      {
+        "id": "b",
+        "text": "A new release may depend on a new resource, so infrastructure goes first"
+      },
+      {
+        "id": "c",
+        "text": "S3 uploads need a change set"
+      },
+      {
+        "id": "d",
+        "text": "It doesn't matter"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Updating the stack first means any bucket, queue or setting the new code needs already exists."
+  },
+  {
+    "id": "cd-11",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "single-choice",
+    "prompt": "The deploy role has only cloudformation:* on its stack. The stack creates an S3 bucket and fails with AccessDenied. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudFormation never creates buckets"
+      },
+      {
+        "id": "b",
+        "text": "Without a service role, CloudFormation creates resources with the deployer's permissions, so the role needs S3 actions too"
+      },
+      {
+        "id": "c",
+        "text": "The stack name is wrong"
+      },
+      {
+        "id": "d",
+        "text": "S3 needs a separate GitHub environment"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Users who create stacks need permissions for the services their templates describe, unless CloudFormation has its own service role."
+  },
+  {
+    "id": "cd-12",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "multiple-choice",
+    "prompt": "Which protections can the production environment have? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Required reviewers, up to six people or teams"
+      },
+      {
+        "id": "b",
+        "text": "Prevent self-review"
+      },
+      {
+        "id": "c",
+        "text": "Deployment branches, such as only main"
+      },
+      {
+        "id": "d",
+        "text": "An IAM policy"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "These are GitHub environment protection rules. IAM policies live in AWS, on the role."
+  },
+  {
+    "id": "cd-13",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "single-choice",
+    "prompt": "On GitHub's Free plan, where do required reviewers work?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In every repository"
+      },
+      {
+        "id": "b",
+        "text": "Only in public repositories"
+      },
+      {
+        "id": "c",
+        "text": "Only in private repositories"
+      },
+      {
+        "id": "d",
+        "text": "Nowhere"
+      }
+    ],
+    "answer": "b",
+    "explanation": "On the Free, Pro and Team plans, required reviewers are available only for public repositories."
+  },
+  {
+    "id": "cd-14",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "single-choice",
+    "prompt": "What does --no-fail-on-empty-changeset do in aws cloudformation deploy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deletes the stack when the template is empty"
+      },
+      {
+        "id": "b",
+        "text": "Lets the command succeed when the template hasn't changed"
+      },
+      {
+        "id": "c",
+        "text": "Skips the change set and updates directly"
+      },
+      {
+        "id": "d",
+        "text": "Ignores AccessDenied errors"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without it, a push that doesn't change the template would fail the deploy step."
+  },
+  {
+    "id": "dn-01",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "match-pair",
+    "prompt": "Match each DNS record type to its answer.",
+    "pairs": [
+      {
+        "left": "A",
+        "right": "An IPv4 address"
+      },
+      {
+        "left": "AAAA",
+        "right": "An IPv6 address"
+      },
+      {
+        "left": "CNAME",
+        "right": "Another name to look up instead"
+      },
+      {
+        "left": "MX",
+        "right": "The domain's mail servers"
+      }
+    ],
+    "explanation": "Records answer DNS queries; each also has a TTL that says how long resolvers may cache the answer."
+  },
+  {
+    "id": "dn-02",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "multiple-choice",
+    "prompt": "Which are the three main jobs of Amazon Route 53? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Registering domain names"
+      },
+      {
+        "id": "b",
+        "text": "Answering DNS queries for your domains"
+      },
+      {
+        "id": "c",
+        "text": "Checking the health of resources"
+      },
+      {
+        "id": "d",
+        "text": "Caching images at edge locations"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Route 53 registers domains, routes traffic with DNS and checks health. Caching content is CloudFront's job."
+  },
+  {
+    "id": "dn-03",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "single-choice",
+    "prompt": "The café created a public hosted zone for its domain, but nothing resolves on the internet. What's the likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hosted zones take a week to start"
+      },
+      {
+        "id": "b",
+        "text": "The registrar doesn't yet list the zone's four name servers"
+      },
+      {
+        "id": "c",
+        "text": "Public hosted zones only work inside a VPC"
+      },
+      {
+        "id": "d",
+        "text": "The zone needs an alias record first"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A hosted zone answers only once the domain is delegated: the registrar must point to the zone's name servers."
+  },
+  {
+    "id": "dn-04",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "single-choice",
+    "prompt": "The café wants cornercafe.example itself (the zone apex) to reach its Application Load Balancer. Which record should it create?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A CNAME record"
+      },
+      {
+        "id": "b",
+        "text": "An alias A record"
+      },
+      {
+        "id": "c",
+        "text": "An MX record"
+      },
+      {
+        "id": "d",
+        "text": "A TXT record"
+      }
+    ],
+    "answer": "b",
+    "explanation": "DNS doesn't allow a CNAME at the zone apex. A Route 53 alias record can point the apex at an AWS resource, and alias queries to AWS resources are free."
+  },
+  {
+    "id": "dn-05",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "single-choice",
+    "prompt": "Which routing policy sends about 10 % of queries to a new version and 90 % to the current one?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Simple"
+      },
+      {
+        "id": "b",
+        "text": "Failover"
+      },
+      {
+        "id": "c",
+        "text": "Weighted"
+      },
+      {
+        "id": "d",
+        "text": "Geolocation"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Weighted routing splits queries between records with the same name in proportion to their weights."
+  },
+  {
+    "id": "dn-06",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "match-pair",
+    "prompt": "Match each routing policy to when you'd use it.",
+    "pairs": [
+      {
+        "left": "Failover",
+        "right": "A primary while healthy, otherwise a secondary"
+      },
+      {
+        "left": "Latency",
+        "right": "The Region with the lowest latency for the user"
+      },
+      {
+        "left": "Multivalue answer",
+        "right": "Up to eight healthy records at random"
+      }
+    ],
+    "explanation": "Routing policies choose between records with the same name; failover uses health checks."
+  },
+  {
+    "id": "dn-07",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "single-choice",
+    "prompt": "Why doesn't weighted DNS routing spread individual requests like a load balancer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Route 53 ignores weights for A records"
+      },
+      {
+        "id": "b",
+        "text": "Resolvers cache the answer for the record's TTL"
+      },
+      {
+        "id": "c",
+        "text": "Weights only work in private hosted zones"
+      },
+      {
+        "id": "d",
+        "text": "DNS can only return one record type"
+      }
+    ],
+    "answer": "b",
+    "explanation": "DNS picks an address per query, and resolvers reuse it until the TTL expires. Load balancers spread individual requests."
+  },
+  {
+    "id": "dn-08",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-route-53",
+    "type": "single-choice",
+    "prompt": "Can AWS credits pay for registering a new domain with Route 53?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, always"
+      },
+      {
+        "id": "b",
+        "text": "No"
+      },
+      {
+        "id": "c",
+        "text": "Only for .com domains"
+      },
+      {
+        "id": "d",
+        "text": "Only on the free plan"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The Route 53 docs say AWS credits can't pay the fee for registering a new domain."
+  },
+  {
+    "id": "dn-09",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "single-choice",
+    "prompt": "A request for /menu/latte.jpg arrives at the café's distribution. Which cache behavior applies?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The default behavior, because it's always checked first"
+      },
+      {
+        "id": "b",
+        "text": "/menu/*, because path patterns are checked in order and the first match wins"
+      },
+      {
+        "id": "c",
+        "text": "Both, merged"
+      },
+      {
+        "id": "d",
+        "text": "Neither; photos bypass behaviors"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Cache behaviors are matched in order; the default (*) catches whatever no other pattern matched."
+  },
+  {
+    "id": "dn-10",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "single-choice",
+    "prompt": "Why does the café use the CachingDisabled policy for the API behavior?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's cheaper"
+      },
+      {
+        "id": "b",
+        "text": "Orders and prices must always be fresh"
+      },
+      {
+        "id": "c",
+        "text": "The ALB can't be cached"
+      },
+      {
+        "id": "d",
+        "text": "CachingOptimized only works with S3"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Dynamic API responses shouldn't be served from an edge cache; photos can be."
+  },
+  {
+    "id": "dn-11",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "multiple-choice",
+    "prompt": "Which statements about origin access control (OAC) are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudFront signs its requests to the S3 bucket"
+      },
+      {
+        "id": "b",
+        "text": "The bucket policy allows cloudfront.amazonaws.com with the distribution's ARN as AWS:SourceArn"
+      },
+      {
+        "id": "c",
+        "text": "The bucket must be public"
+      },
+      {
+        "id": "d",
+        "text": "It works with an S3 website endpoint"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "With OAC the bucket stays private and Block Public Access stays on. OAC needs the bucket's REST endpoint, not a website endpoint."
+  },
+  {
+    "id": "dn-12",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "single-choice",
+    "prompt": "In which Region must you request the ACM certificate for a CloudFront distribution's custom domain?",
+    "options": [
+      {
+        "id": "a",
+        "text": "eu-west-1, where the café runs"
+      },
+      {
+        "id": "b",
+        "text": "us-east-1"
+      },
+      {
+        "id": "c",
+        "text": "Any Region"
+      },
+      {
+        "id": "d",
+        "text": "The Region closest to most customers"
+      }
+    ],
+    "answer": "b",
+    "explanation": "CloudFront only uses ACM certificates requested or imported in US East (N. Virginia), us-east-1."
+  },
+  {
+    "id": "dn-13",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "single-choice",
+    "prompt": "The second request for a photo returns X-Cache: Hit from cloudfront. What does that mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The origin answered"
+      },
+      {
+        "id": "b",
+        "text": "The edge location served it from its cache"
+      },
+      {
+        "id": "c",
+        "text": "The request was blocked"
+      },
+      {
+        "id": "d",
+        "text": "The object was invalidated"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Miss means CloudFront fetched the object from the origin; Hit means the edge served its cached copy."
+  },
+  {
+    "id": "dn-14",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "single-choice",
+    "prompt": "A menu photo changes every week. What's the better habit than invalidating it each time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn caching off for all photos"
+      },
+      {
+        "id": "b",
+        "text": "Upload it under a new file name, such as latte-v2.jpg"
+      },
+      {
+        "id": "c",
+        "text": "Delete the distribution"
+      },
+      {
+        "id": "d",
+        "text": "Lower the TTL to 0 on the bucket"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A new name is fetched fresh without any invalidation; invalidation paths beyond a monthly allowance are charged."
+  },
+  {
+    "id": "dn-15",
+    "topic": "dns-and-content-delivery",
+    "lesson": "amazon-cloudfront",
+    "type": "ordering",
+    "prompt": "Order the steps to delete a CloudFront distribution.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Update the distribution with Enabled set to false"
+      },
+      {
+        "id": "s4",
+        "text": "Delete it with the latest ETag"
+      },
+      {
+        "id": "s1",
+        "text": "Get the configuration and its ETag"
+      },
+      {
+        "id": "s3",
+        "text": "Wait until it's deployed"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "A distribution must be disabled before it can be deleted, and each change needs the current ETag."
+  },
+  {
+    "id": "sc-01",
+    "topic": "security",
+    "lesson": "defense-in-depth",
+    "type": "single-choice",
+    "prompt": "What does defense in depth mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One very strong firewall"
+      },
+      {
+        "id": "b",
+        "text": "Several independent controls at every layer, so one failure isn't enough"
+      },
+      {
+        "id": "c",
+        "text": "Encrypting everything twice"
+      },
+      {
+        "id": "d",
+        "text": "Keeping all servers in private subnets"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS's Well-Architected security pillar: apply security at all layers, from the edge of the network to the code."
+  },
+  {
+    "id": "sc-02",
+    "topic": "security",
+    "lesson": "defense-in-depth",
+    "type": "ordering",
+    "prompt": "Order the café's layers from the outside in.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Network: subnets and security groups"
+      },
+      {
+        "id": "s4",
+        "text": "Application: least-privilege role, secrets"
+      },
+      {
+        "id": "s1",
+        "text": "Edge: CloudFront, AWS WAF, Shield"
+      },
+      {
+        "id": "s3",
+        "text": "Compute: patched OS, IMDSv2"
+      },
+      {
+        "id": "s5",
+        "text": "Data: encryption and backups"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "Identity and detection run across all of these layers."
+  },
+  {
+    "id": "sc-03",
+    "topic": "security",
+    "lesson": "defense-in-depth",
+    "type": "single-choice",
+    "prompt": "An attacker runs commands on one café API instance. What mainly limits what they can do in AWS?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The instance's public IP address"
+      },
+      {
+        "id": "b",
+        "text": "The instance role's small set of permissions"
+      },
+      {
+        "id": "c",
+        "text": "The ALB's listener"
+      },
+      {
+        "id": "d",
+        "text": "The Region"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The attacker inherits the instance's role. A least-privilege role keeps the blast radius small."
+  },
+  {
+    "id": "sc-04",
+    "topic": "security",
+    "lesson": "defense-in-depth",
+    "type": "single-choice",
+    "prompt": "Why does the café's database still require TLS and a password when only the API's security group may connect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "PostgreSQL can't work without them"
+      },
+      {
+        "id": "b",
+        "text": "Inner layers shouldn't trust outer ones: if a rule is widened by mistake, these still stand"
+      },
+      {
+        "id": "c",
+        "text": "Security groups don't work for databases"
+      },
+      {
+        "id": "d",
+        "text": "TLS makes queries faster"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each layer checks for itself, so one mistake isn't enough to expose the data."
+  },
+  {
+    "id": "sc-05",
+    "topic": "security",
+    "lesson": "defense-in-depth",
+    "type": "single-choice",
+    "prompt": "How does AWS describe zero trust?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trust everything inside the VPC"
+      },
+      {
+        "id": "b",
+        "text": "Access decided not only by network location, but by strongly proven identity and fine-grained authorization"
+      },
+      {
+        "id": "c",
+        "text": "Never use the cloud"
+      },
+      {
+        "id": "d",
+        "text": "Block all traffic by default and never allow any"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Zero trust adds identity checks to every access instead of trusting the network a request comes from."
+  },
+  {
+    "id": "sc-06",
+    "topic": "security",
+    "lesson": "encryption-and-aws-kms",
+    "type": "match-pair",
+    "prompt": "Match each protection to the café's example.",
+    "pairs": [
+      {
+        "left": "Encryption in transit",
+        "right": "HTTPS between customers and CloudFront"
+      },
+      {
+        "left": "Encryption at rest",
+        "right": "SSE-S3 on every new object in a bucket"
+      },
+      {
+        "left": "Envelope encryption",
+        "right": "A data key encrypts the data; KMS protects the data key"
+      }
+    ],
+    "explanation": "In transit protects data on the move, at rest protects stored data, and envelope encryption is how services use KMS for large data."
+  },
+  {
+    "id": "sc-07",
+    "topic": "security",
+    "lesson": "encryption-and-aws-kms",
+    "type": "single-choice",
+    "prompt": "The café created an RDS instance without encryption. How can it encrypt it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn on encryption in the instance's settings"
+      },
+      {
+        "id": "b",
+        "text": "Copy a snapshot with encryption and restore a new instance from it"
+      },
+      {
+        "id": "c",
+        "text": "Enable EBS encryption by default"
+      },
+      {
+        "id": "d",
+        "text": "It can't ever be encrypted"
+      }
+    ],
+    "answer": "b",
+    "explanation": "RDS encrypts only at creation. An encrypted snapshot copy, restored, gives an encrypted instance."
+  },
+  {
+    "id": "sc-08",
+    "topic": "security",
+    "lesson": "encryption-and-aws-kms",
+    "type": "match-pair",
+    "prompt": "Match each KMS key type to who controls it.",
+    "pairs": [
+      {
+        "left": "Customer managed key",
+        "right": "You: policy, rotation and deletion"
+      },
+      {
+        "left": "AWS managed key",
+        "right": "A service, in your account"
+      },
+      {
+        "left": "AWS owned key",
+        "right": "A service, in its own account"
+      }
+    ],
+    "explanation": "Customer managed keys have a monthly fee; AWS managed keys are a legacy type; AWS owned keys are free and invisible to you."
+  },
+  {
+    "id": "sc-09",
+    "topic": "security",
+    "lesson": "encryption-and-aws-kms",
+    "type": "single-choice",
+    "prompt": "Why do services such as S3 use envelope encryption instead of sending your data to KMS's Encrypt operation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "KMS doesn't support AES"
+      },
+      {
+        "id": "b",
+        "text": "Encrypt accepts at most 4,096 bytes with a symmetric key"
+      },
+      {
+        "id": "c",
+        "text": "Envelope encryption needs no key"
+      },
+      {
+        "id": "d",
+        "text": "KMS only works in us-east-1"
+      }
+    ],
+    "answer": "b",
+    "explanation": "KMS generates a data key; the data key encrypts the data locally, and KMS protects the data key."
+  },
+  {
+    "id": "sc-10",
+    "topic": "security",
+    "lesson": "encryption-and-aws-kms",
+    "type": "fill-blank",
+    "prompt": "When you enable automatic rotation for a customer managed key without a period, KMS rotates it every ____ days.",
+    "answer": [
+      "365"
+    ],
+    "explanation": "The default rotation period is 365 days; you can choose 90 to 2,560 days. AWS managed keys rotate every year by themselves."
+  },
+  {
+    "id": "sc-11",
+    "topic": "security",
+    "lesson": "encryption-and-aws-kms",
+    "type": "multiple-choice",
+    "prompt": "Which statements about deleting a KMS key are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "KMS makes you wait 7 to 30 days, 30 by default"
+      },
+      {
+        "id": "b",
+        "text": "You can cancel during the waiting period"
+      },
+      {
+        "id": "c",
+        "text": "Data encrypted with the key becomes unreadable once it's deleted"
+      },
+      {
+        "id": "d",
+        "text": "Deleted keys can be restored from AWS Backup"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Deletion is destructive, so KMS enforces a waiting period. Disabling a key first is a safer test."
+  },
+  {
+    "id": "sc-12",
+    "topic": "security",
+    "lesson": "threat-detection-and-protection",
+    "type": "match-pair",
+    "prompt": "Match each service to what it finds.",
+    "pairs": [
+      {
+        "left": "Amazon GuardDuty",
+        "right": "Threats, such as stolen credentials in use"
+      },
+      {
+        "left": "Amazon Inspector",
+        "right": "Software vulnerabilities in instances, images and functions"
+      },
+      {
+        "left": "Amazon Macie",
+        "right": "Sensitive data in S3, and exposed buckets"
+      },
+      {
+        "left": "Amazon Detective",
+        "right": "What happened around a finding, with history"
+      }
+    ],
+    "explanation": "Security Hub correlates their findings with Security Hub CSPM's posture checks."
+  },
+  {
+    "id": "sc-13",
+    "topic": "security",
+    "lesson": "threat-detection-and-protection",
+    "type": "single-choice",
+    "prompt": "GuardDuty reports an instance talking to a known malicious server. What does GuardDuty do about it by itself?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Terminates the instance"
+      },
+      {
+        "id": "b",
+        "text": "Blocks the traffic"
+      },
+      {
+        "id": "c",
+        "text": "Reports a finding; a person or an automated response must act"
+      },
+      {
+        "id": "d",
+        "text": "Rotates the role's credentials"
+      }
+    ],
+    "answer": "c",
+    "explanation": "GuardDuty detects and reports. Actions come from you, for example through EventBridge."
+  },
+  {
+    "id": "sc-14",
+    "topic": "security",
+    "lesson": "threat-detection-and-protection",
+    "type": "single-choice",
+    "prompt": "What is AWS Security Hub CSPM?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A new firewall"
+      },
+      {
+        "id": "b",
+        "text": "The original Security Hub under a new name, checking settings against standards such as CIS and PCI DSS"
+      },
+      {
+        "id": "c",
+        "text": "A DDoS service"
+      },
+      {
+        "id": "d",
+        "text": "A replacement for GuardDuty"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The new AWS Security Hub correlates findings from GuardDuty, Inspector, Macie and Security Hub CSPM."
+  },
+  {
+    "id": "sc-15",
+    "topic": "security",
+    "lesson": "threat-detection-and-protection",
+    "type": "multiple-choice",
+    "prompt": "Which rule types would stop one client from flooding the café's order form and block common web exploits? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A rate-based rule"
+      },
+      {
+        "id": "b",
+        "text": "The AWS core rule set managed rule group"
+      },
+      {
+        "id": "c",
+        "text": "A security group on the database"
+      },
+      {
+        "id": "d",
+        "text": "An S3 lifecycle rule"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "AWS WAF rate-based rules block addresses over a limit; the core rule set covers common exploits."
+  },
+  {
+    "id": "sc-16",
+    "topic": "security",
+    "lesson": "threat-detection-and-protection",
+    "type": "single-choice",
+    "prompt": "The café wants a web ACL on its CloudFront distribution. Where must it create it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "eu-west-1, with the REGIONAL scope"
+      },
+      {
+        "id": "b",
+        "text": "us-east-1, with the CLOUDFRONT scope"
+      },
+      {
+        "id": "c",
+        "text": "Any Region"
+      },
+      {
+        "id": "d",
+        "text": "Inside the S3 bucket"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Web ACLs for CloudFront use the CLOUDFRONT scope and are created in US East (N. Virginia)."
+  },
+  {
+    "id": "sc-17",
+    "topic": "security",
+    "lesson": "threat-detection-and-protection",
+    "type": "single-choice",
+    "prompt": "Which is true of AWS Shield Standard?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It costs a monthly subscription"
+      },
+      {
+        "id": "b",
+        "text": "It's automatic for all customers at no extra charge and stops common network floods"
+      },
+      {
+        "id": "c",
+        "text": "It includes the Shield Response Team"
+      },
+      {
+        "id": "d",
+        "text": "It only protects EC2 instances"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Shield Advanced is the paid tier with application layer mitigation and the Shield Response Team."
+  },
+  {
+    "id": "gv-01",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "single-choice",
+    "prompt": "Why would the café put production in its own AWS account?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accounts are cheaper than VPCs"
+      },
+      {
+        "id": "b",
+        "text": "An account is the strongest boundary AWS has: a mistake in development can't touch production's resources"
+      },
+      {
+        "id": "c",
+        "text": "Production can only run in a separate account"
+      },
+      {
+        "id": "d",
+        "text": "To get a second free plan"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An account is a boundary for resources, permissions and billing. Separate accounts keep experiments away from production."
+  },
+  {
+    "id": "gv-02",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "match-pair",
+    "prompt": "Match each part of an organization to its role.",
+    "pairs": [
+      {
+        "left": "Management account",
+        "right": "Creates the organization, sets policies and pays"
+      },
+      {
+        "left": "Member account",
+        "right": "A full AWS account that holds a workload"
+      },
+      {
+        "left": "Organizational unit",
+        "right": "A folder of accounts that need the same rules"
+      }
+    ],
+    "explanation": "The root sits at the top of the tree; policies attached to an OU apply to every account under it."
+  },
+  {
+    "id": "gv-03",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "single-choice",
+    "prompt": "An SCP attached to the café's Workloads OU allows `s3:*`. A developer in cafe-dev has no IAM policy that allows S3. Can they read a bucket?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, the SCP allows it"
+      },
+      {
+        "id": "b",
+        "text": "No: SCPs never grant permissions; an IAM policy must also allow the action"
+      },
+      {
+        "id": "c",
+        "text": "Only in the management account"
+      },
+      {
+        "id": "d",
+        "text": "Only if the bucket is public"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An SCP sets the maximum permissions. The request still needs an Allow from an identity or resource policy."
+  },
+  {
+    "id": "gv-04",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "multiple-choice",
+    "prompt": "Which statements about SCPs and RCPs are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "They need an organization with all features enabled"
+      },
+      {
+        "id": "b",
+        "text": "They don't affect the management account"
+      },
+      {
+        "id": "c",
+        "text": "An RCP limits what can be done to resources in member accounts"
+      },
+      {
+        "id": "d",
+        "text": "They grant permissions to new roles automatically"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Both are guardrails that only limit, and only in member accounts."
+  },
+  {
+    "id": "gv-05",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "single-choice",
+    "prompt": "Which SCP does AWS recommend attaching at the root of every organization?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deny all S3 actions"
+      },
+      {
+        "id": "b",
+        "text": "Deny member accounts leaving the organization or closing themselves"
+      },
+      {
+        "id": "c",
+        "text": "Allow only eu-west-1"
+      },
+      {
+        "id": "d",
+        "text": "Deny the root user everything"
+      }
+    ],
+    "answer": "b",
+    "explanation": "It denies `organizations:LeaveOrganization` and `account:CloseAccount`, so accounts can't slip out of the organization's controls."
+  },
+  {
+    "id": "gv-06",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "single-choice",
+    "prompt": "What does consolidated billing give the café?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A separate bill per account"
+      },
+      {
+        "id": "b",
+        "text": "One bill paid by the management account, with usage combined across accounts for discounts"
+      },
+      {
+        "id": "c",
+        "text": "Free usage for member accounts"
+      },
+      {
+        "id": "d",
+        "text": "A monthly fee per account"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Consolidated billing is part of every organization at no extra cost; Savings Plans and Reserved Instances discounts are shared."
+  },
+  {
+    "id": "gv-07",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "match-pair",
+    "prompt": "Match each service or feature to what it does.",
+    "pairs": [
+      {
+        "left": "AWS Control Tower",
+        "right": "Sets up a governed multi-account landing zone"
+      },
+      {
+        "left": "IAM Identity Center",
+        "right": "One sign-in for people across all accounts"
+      },
+      {
+        "left": "Permission set",
+        "right": "A reusable set of permissions assigned per account"
+      },
+      {
+        "left": "Account Factory",
+        "right": "Creates new accounts that already follow the rules"
+      }
+    ],
+    "explanation": "Control Tower builds on Organizations and IAM Identity Center."
+  },
+  {
+    "id": "gv-08",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "single-choice",
+    "prompt": "A learner on the free plan creates an organization to try SCPs. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing changes"
+      },
+      {
+        "id": "b",
+        "text": "The account moves to the paid plan, and its free-plan credits expire"
+      },
+      {
+        "id": "c",
+        "text": "The organization is deleted after 30 days"
+      },
+      {
+        "id": "d",
+        "text": "Only the SCP feature is disabled"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Joining Organizations upgrades a free-plan account; that's why this course used IAM users and no organization."
+  },
+  {
+    "id": "gv-09",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "single-choice",
+    "prompt": "The café tags every resource `Project=cafe`, but Cost Explorer can't group costs by it. What's missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The tag must be in upper case"
+      },
+      {
+        "id": "b",
+        "text": "The tag must be activated as a cost allocation tag"
+      },
+      {
+        "id": "c",
+        "text": "Cost Explorer can't group by tags"
+      },
+      {
+        "id": "d",
+        "text": "Tags only work in us-east-1"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Tags appear in billing only after activation, and only from then on."
+  },
+  {
+    "id": "gv-10",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "ordering",
+    "prompt": "Order the café's cost work as the lesson suggests.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Delete leftovers"
+      },
+      {
+        "id": "s4",
+        "text": "Commit to the steady part with a Savings Plan"
+      },
+      {
+        "id": "s1",
+        "text": "See the costs by service and tag"
+      },
+      {
+        "id": "s3",
+        "text": "Rightsize what remains"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Commit last: a Savings Plan bought before cleaning up pays for waste for one or three years."
+  },
+  {
+    "id": "gv-11",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "single-choice",
+    "prompt": "What does AWS Compute Optimizer need before it makes recommendations?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Business Support plan"
+      },
+      {
+        "id": "b",
+        "text": "You opt in; it then analyzes recent metrics"
+      },
+      {
+        "id": "c",
+        "text": "A Savings Plan"
+      },
+      {
+        "id": "d",
+        "text": "Nothing: it's always on"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Compute Optimizer is opt-in and looks at the last 14 days of CloudWatch metrics."
+  },
+  {
+    "id": "gv-12",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "match-pair",
+    "prompt": "Match each way to pay to the café's workload it suits best.",
+    "pairs": [
+      {
+        "left": "On-Demand with scheduled actions",
+        "right": "The development copy, off at night"
+      },
+      {
+        "left": "Compute Savings Plan",
+        "right": "The two always-on API instances"
+      },
+      {
+        "left": "Spot Instances",
+        "right": "A nightly batch job that can restart"
+      }
+    ],
+    "explanation": "Commit only to steady usage; Spot suits work that can be interrupted."
+  },
+  {
+    "id": "gv-13",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Savings Plans are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Terms are one or three years"
+      },
+      {
+        "id": "b",
+        "text": "A Compute Savings Plan also covers Fargate and Lambda"
+      },
+      {
+        "id": "c",
+        "text": "The terms can be changed after purchase"
+      },
+      {
+        "id": "d",
+        "text": "The free plan can't buy them"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "The more flexible the plan, the smaller the discount; the terms are fixed once bought."
+  },
+  {
+    "id": "gv-14",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "single-choice",
+    "prompt": "Which statement about Trusted Advisor is true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every account gets every check"
+      },
+      {
+        "id": "b",
+        "text": "Basic Support gets the service limit checks and some security and fault tolerance checks; all checks need a higher Support plan"
+      },
+      {
+        "id": "c",
+        "text": "It only checks costs"
+      },
+      {
+        "id": "d",
+        "text": "It changes resources automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Trusted Advisor recommends; the Support plan decides how many checks you see."
+  },
+  {
+    "id": "gv-15",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "fill-blank",
+    "prompt": "Spot Instances use spare EC2 capacity, and EC2 can interrupt them with a ____-minute warning.",
+    "answer": [
+      "two",
+      "2"
+    ],
+    "explanation": "That's why Spot suits work that can stop and start again."
+  },
+  {
+    "id": "re-01",
+    "topic": "reliability",
+    "lesson": "high-availability",
+    "type": "single-choice",
+    "prompt": "The café aims for 99.95 % availability. Roughly how much downtime a year does that allow?",
+    "options": [
+      {
+        "id": "a",
+        "text": "52 minutes"
+      },
+      {
+        "id": "b",
+        "text": "4 hours 22 minutes"
+      },
+      {
+        "id": "c",
+        "text": "8 hours 45 minutes"
+      },
+      {
+        "id": "d",
+        "text": "3 days 15 hours"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each extra nine allows a tenth of the downtime: 99.9 % is about 8 hours 45 minutes, 99.99 % about 52 minutes."
+  },
+  {
+    "id": "re-02",
+    "topic": "reliability",
+    "lesson": "high-availability",
+    "type": "match-pair",
+    "prompt": "Match each term to its meaning.",
+    "pairs": [
+      {
+        "left": "High availability",
+        "right": "Comes back quickly after a short interruption"
+      },
+      {
+        "left": "Fault tolerance",
+        "right": "Keeps working with no interruption"
+      },
+      {
+        "left": "Redundancy",
+        "right": "More than one of each part, in different places"
+      }
+    ],
+    "explanation": "Both high availability and fault tolerance rely on redundancy across failure boundaries."
+  },
+  {
+    "id": "re-03",
+    "topic": "reliability",
+    "lesson": "high-availability",
+    "type": "single-choice",
+    "prompt": "The café runs two API instances, both in eu-west-1a. Is the API highly available?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes: two instances are enough"
+      },
+      {
+        "id": "b",
+        "text": "No: both share the zone's failures; they need to be in different zones"
+      },
+      {
+        "id": "c",
+        "text": "Yes, if they're behind a load balancer"
+      },
+      {
+        "id": "d",
+        "text": "No: it needs at least four instances"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Redundancy only helps across failure boundaries, usually Availability Zones."
+  },
+  {
+    "id": "re-04",
+    "topic": "reliability",
+    "lesson": "high-availability",
+    "type": "multiple-choice",
+    "prompt": "Which parts of lesson 13.3's café were single points of failure? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The single-AZ database"
+      },
+      {
+        "id": "b",
+        "text": "The one NAT gateway"
+      },
+      {
+        "id": "c",
+        "text": "The Application Load Balancer"
+      },
+      {
+        "id": "d",
+        "text": "The Region"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "An ALB already spans at least two zones. The database, the NAT gateway and the Region each needed a fix."
+  },
+  {
+    "id": "re-05",
+    "topic": "reliability",
+    "lesson": "high-availability",
+    "type": "single-choice",
+    "prompt": "EC2 misses its SLA one month. What does the café get?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Payment for lost orders"
+      },
+      {
+        "id": "b",
+        "text": "Service credits off part of the EC2 bill, if it claims them through a Support case"
+      },
+      {
+        "id": "c",
+        "text": "Nothing: SLAs are informational"
+      },
+      {
+        "id": "d",
+        "text": "A free instance upgrade"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Credits are claimed, not automatic, and they don't cover lost business."
+  },
+  {
+    "id": "re-06",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "single-choice",
+    "prompt": "The café's last backup ran at 03:00 and the database is lost at 11:40. Which objective says whether losing those orders is acceptable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "RTO"
+      },
+      {
+        "id": "b",
+        "text": "RPO"
+      },
+      {
+        "id": "c",
+        "text": "SLA"
+      },
+      {
+        "id": "d",
+        "text": "TTL"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The RPO is how much recent data the café can afford to lose; the RTO is how long it can be down. The business sets both."
+  },
+  {
+    "id": "re-07",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "single-choice",
+    "prompt": "Why isn't the café's Multi-AZ database a backup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The standby is in the same zone"
+      },
+      {
+        "id": "b",
+        "text": "The standby receives a bad DELETE or corruption moments later too"
+      },
+      {
+        "id": "c",
+        "text": "Multi-AZ doesn't copy data"
+      },
+      {
+        "id": "d",
+        "text": "AWS deletes the standby every night"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Only copies from before the problem let you go back in time."
+  },
+  {
+    "id": "re-08",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "ordering",
+    "prompt": "Order the parts of AWS Backup from the container to what fills it.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Backup plan with rules"
+      },
+      {
+        "id": "s4",
+        "text": "Recovery points"
+      },
+      {
+        "id": "s1",
+        "text": "Backup vault"
+      },
+      {
+        "id": "s3",
+        "text": "Resource assignment by tag"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "The plan's rules run on a schedule for the assigned resources and put recovery points in the vault."
+  },
+  {
+    "id": "re-09",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "single-choice",
+    "prompt": "Which AWS Backup Vault Lock mode can nobody remove once its grace time is over?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Governance mode"
+      },
+      {
+        "id": "b",
+        "text": "Compliance mode"
+      },
+      {
+        "id": "c",
+        "text": "Legal hold"
+      },
+      {
+        "id": "d",
+        "text": "Cold storage"
+      }
+    ],
+    "answer": "b",
+    "explanation": "In governance mode, users with the right permissions can remove the lock; compliance mode is permanent."
+  },
+  {
+    "id": "re-10",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "single-choice",
+    "prompt": "Why does the café restore a backup as a drill?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Restoring is the only way to see the backup's size"
+      },
+      {
+        "id": "b",
+        "text": "To prove the backup works and measure the real recovery time against the RTO"
+      },
+      {
+        "id": "c",
+        "text": "AWS requires a restore every month"
+      },
+      {
+        "id": "d",
+        "text": "To make a second backup"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A backup you haven't restored is a hope."
+  },
+  {
+    "id": "re-11",
+    "topic": "reliability",
+    "lesson": "backups-and-recovery-objectives",
+    "type": "fill-blank",
+    "prompt": "To protect against losing a whole Region, a backup rule's ____ action sends each recovery point to a vault in another Region.",
+    "answer": [
+      "copy"
+    ],
+    "explanation": "The café's plan copies every recovery point to cafe-vault-dr in Frankfurt."
+  },
+  {
+    "id": "re-12",
+    "topic": "reliability",
+    "lesson": "disaster-recovery-strategies",
+    "type": "match-pair",
+    "prompt": "Match each disaster recovery strategy to its typical RTO.",
+    "pairs": [
+      {
+        "left": "Backup and restore",
+        "right": "24 hours or less"
+      },
+      {
+        "left": "Pilot light",
+        "right": "Tens of minutes"
+      },
+      {
+        "left": "Warm standby",
+        "right": "Minutes"
+      },
+      {
+        "left": "Multi-site active/active",
+        "right": "Potentially zero"
+      }
+    ],
+    "explanation": "The more runs in the second Region before the disaster, the faster and costlier the recovery."
+  },
+  {
+    "id": "re-13",
+    "topic": "reliability",
+    "lesson": "disaster-recovery-strategies",
+    "type": "single-choice",
+    "prompt": "What is the difference between a pilot light and a warm standby?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A pilot light has no data in the second Region"
+      },
+      {
+        "id": "b",
+        "text": "A pilot light can't serve requests without some action first; a warm standby can, at reduced capacity"
+      },
+      {
+        "id": "c",
+        "text": "A warm standby is cheaper"
+      },
+      {
+        "id": "d",
+        "text": "There is none"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A pilot light keeps data live and servers off; a warm standby is a small, working copy."
+  },
+  {
+    "id": "re-14",
+    "topic": "reliability",
+    "lesson": "disaster-recovery-strategies",
+    "type": "single-choice",
+    "prompt": "Why should failover rely on data plane actions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They're free"
+      },
+      {
+        "id": "b",
+        "text": "Data planes typically have higher availability design goals than control planes"
+      },
+      {
+        "id": "c",
+        "text": "Control planes don't exist during a disaster"
+      },
+      {
+        "id": "d",
+        "text": "Data plane actions need no permissions"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Prepare resources in advance, then flip with data plane operations only."
+  },
+  {
+    "id": "re-15",
+    "topic": "reliability",
+    "lesson": "disaster-recovery-strategies",
+    "type": "multiple-choice",
+    "prompt": "Which statements about disaster recovery are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Backup and restore needs the infrastructure as code too"
+      },
+      {
+        "id": "b",
+        "text": "Active/active replication can copy a bad DELETE to every Region"
+      },
+      {
+        "id": "c",
+        "text": "A plan you haven't practised is a guess"
+      },
+      {
+        "id": "d",
+        "text": "Multi-AZ alone protects against losing a Region"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Multi-AZ covers zones within one Region, not the Region itself."
+  },
+  {
+    "id": "re-16",
+    "topic": "reliability",
+    "lesson": "disaster-recovery-strategies",
+    "type": "single-choice",
+    "prompt": "The café needs an RPO of minutes and an RTO of an hour, on a small budget. Which strategy fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Backup and restore with daily copies"
+      },
+      {
+        "id": "b",
+        "text": "Pilot light"
+      },
+      {
+        "id": "c",
+        "text": "Multi-site active/active"
+      },
+      {
+        "id": "d",
+        "text": "No plan"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Daily copies can't meet an RPO of minutes; active/active costs more than the café needs."
+  },
+  {
+    "id": "ar-01",
+    "topic": "architecture",
+    "lesson": "aws-well-architected-framework",
+    "type": "multiple-choice",
+    "prompt": "Which are pillars of the AWS Well-Architected Framework? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sustainability"
+      },
+      {
+        "id": "b",
+        "text": "Performance efficiency"
+      },
+      {
+        "id": "c",
+        "text": "Scalability"
+      },
+      {
+        "id": "d",
+        "text": "Operational excellence"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "The six pillars: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability."
+  },
+  {
+    "id": "ar-02",
+    "topic": "architecture",
+    "lesson": "aws-well-architected-framework",
+    "type": "match-pair",
+    "prompt": "Match each pillar to the café's question.",
+    "pairs": [
+      {
+        "left": "Reliability",
+        "right": "Does it keep working, and recover when it doesn't?"
+      },
+      {
+        "left": "Cost optimization",
+        "right": "Does each order cost as little as it can?"
+      },
+      {
+        "left": "Operational excellence",
+        "right": "Can we deploy, watch and improve it safely?"
+      },
+      {
+        "left": "Sustainability",
+        "right": "Does it use no more resources than it needs?"
+      }
+    ],
+    "explanation": "Each pillar is a different lens on the same workload."
+  },
+  {
+    "id": "ar-03",
+    "topic": "architecture",
+    "lesson": "aws-well-architected-framework",
+    "type": "single-choice",
+    "prompt": "The café runs Multi-AZ in production but a single zone in development. What does the framework call this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A mistake to fix"
+      },
+      {
+        "id": "b",
+        "text": "A trade-off between pillars, made on purpose per environment"
+      },
+      {
+        "id": "c",
+        "text": "A security risk"
+      },
+      {
+        "id": "d",
+        "text": "A migration strategy"
+      }
+    ],
+    "answer": "b",
+    "explanation": "You can't maximize every pillar at once; write down why each trade is made."
+  },
+  {
+    "id": "ar-04",
+    "topic": "architecture",
+    "lesson": "aws-well-architected-framework",
+    "type": "single-choice",
+    "prompt": "Which is one of the reliability pillar's design principles?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Scale vertically"
+      },
+      {
+        "id": "b",
+        "text": "Automatically recover from failure"
+      },
+      {
+        "id": "c",
+        "text": "Avoid automation"
+      },
+      {
+        "id": "d",
+        "text": "Guess capacity early"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Others: test recovery procedures, scale horizontally, stop guessing capacity, manage change through automation."
+  },
+  {
+    "id": "ar-05",
+    "topic": "architecture",
+    "lesson": "aws-well-architected-framework",
+    "type": "ordering",
+    "prompt": "Order a review in the Well-Architected Tool.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Answer the questions pillar by pillar"
+      },
+      {
+        "id": "s4",
+        "text": "Save a milestone, fix, and review again"
+      },
+      {
+        "id": "s1",
+        "text": "Define the workload"
+      },
+      {
+        "id": "s3",
+        "text": "Read the risks and the improvement plan"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "A review is a snapshot: milestones let you compare it over time."
+  },
+  {
+    "id": "ar-06",
+    "topic": "architecture",
+    "lesson": "cloud-adoption-and-migration",
+    "type": "match-pair",
+    "prompt": "Match each of the café's old systems to the migration strategy the lesson chose.",
+    "pairs": [
+      {
+        "left": "The invoice file share",
+        "right": "Retire"
+      },
+      {
+        "left": "The till by the door",
+        "right": "Retain"
+      },
+      {
+        "left": "The back-office server",
+        "right": "Rehost"
+      },
+      {
+        "left": "The accounting program",
+        "right": "Repurchase"
+      },
+      {
+        "left": "The back-office database, onto RDS",
+        "right": "Replatform"
+      }
+    ],
+    "explanation": "Each application gets its own strategy; refactoring is reserved for strong business needs."
+  },
+  {
+    "id": "ar-07",
+    "topic": "architecture",
+    "lesson": "cloud-adoption-and-migration",
+    "type": "single-choice",
+    "prompt": "What does \"lift and shift\" mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rehost: move the application to AWS without changing it"
+      },
+      {
+        "id": "b",
+        "text": "Refactor it as serverless"
+      },
+      {
+        "id": "c",
+        "text": "Replace it with SaaS"
+      },
+      {
+        "id": "d",
+        "text": "Switch it off"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Replatform is \"lift, tinker and shift\"; repurchase is \"drop and shop\"."
+  },
+  {
+    "id": "ar-08",
+    "topic": "architecture",
+    "lesson": "cloud-adoption-and-migration",
+    "type": "multiple-choice",
+    "prompt": "Which are perspectives of the AWS Cloud Adoption Framework? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "People"
+      },
+      {
+        "id": "b",
+        "text": "Governance"
+      },
+      {
+        "id": "c",
+        "text": "Platform"
+      },
+      {
+        "id": "d",
+        "text": "Hardware"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "The six perspectives: business, people, governance, platform, security and operations."
+  },
+  {
+    "id": "ar-09",
+    "topic": "architecture",
+    "lesson": "cloud-adoption-and-migration",
+    "type": "ordering",
+    "prompt": "Order the phases of the CAF's cloud transformation journey.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Align"
+      },
+      {
+        "id": "s4",
+        "text": "Scale"
+      },
+      {
+        "id": "s1",
+        "text": "Envision"
+      },
+      {
+        "id": "s3",
+        "text": "Launch"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Envision the outcomes, align on the gaps, launch pilots, then scale them."
+  },
+  {
+    "id": "ar-10",
+    "topic": "architecture",
+    "lesson": "cloud-adoption-and-migration",
+    "type": "match-pair",
+    "prompt": "Match each AWS service to what it moves.",
+    "pairs": [
+      {
+        "left": "AWS Transform MGN",
+        "right": "Whole servers, by block-level replication"
+      },
+      {
+        "left": "AWS DMS",
+        "right": "Databases, once or continuously"
+      },
+      {
+        "left": "AWS DataSync",
+        "right": "Files and objects into S3 or EFS"
+      }
+    ],
+    "explanation": "AWS Transform MGN was called AWS Application Migration Service until June 2026."
+  },
+  {
+    "id": "ar-11",
+    "topic": "architecture",
+    "lesson": "project-production-infrastructure",
+    "type": "single-choice",
+    "prompt": "In cafe-prod, how does the App stack learn the database's address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's typed into app.yaml"
+      },
+      {
+        "id": "b",
+        "text": "The root stack passes the Data stack's output as a parameter"
+      },
+      {
+        "id": "c",
+        "text": "The instances look it up in the console"
+      },
+      {
+        "id": "d",
+        "text": "Through an Elastic IP"
+      }
+    ],
+    "answer": "b",
+    "explanation": "`!GetAtt Data.Outputs.DbHost` in the root stack wires one nested stack's output into the next."
+  },
+  {
+    "id": "ar-12",
+    "topic": "architecture",
+    "lesson": "project-production-infrastructure",
+    "type": "single-choice",
+    "prompt": "What does `aws cloudformation package` do in deploy.sh?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Builds the Node.js app"
+      },
+      {
+        "id": "b",
+        "text": "Uploads the local nested templates to S3 and rewrites TemplateURL to point at them"
+      },
+      {
+        "id": "c",
+        "text": "Deletes the old stack"
+      },
+      {
+        "id": "d",
+        "text": "Creates the release bucket"
+      }
+    ],
+    "answer": "b",
+    "explanation": "`deploy` then works from packaged.yaml, whose nested stacks point at S3."
+  },
+  {
+    "id": "ar-13",
+    "topic": "architecture",
+    "lesson": "project-production-infrastructure",
+    "type": "single-choice",
+    "prompt": "A new AppVersion is deployed. What replaces the API instances?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing: running instances update themselves"
+      },
+      {
+        "id": "b",
+        "text": "An instance refresh, started by the AutoScalingInstanceRefresh update policy because the launch template changed"
+      },
+      {
+        "id": "c",
+        "text": "The ALB"
+      },
+      {
+        "id": "d",
+        "text": "A manual terminate in the console"
+      }
+    ],
+    "answer": "b",
+    "explanation": "With a minimum healthy percentage of 100, new instances launch before old ones are terminated."
+  },
+  {
+    "id": "ar-14",
+    "topic": "architecture",
+    "lesson": "project-production-infrastructure",
+    "type": "single-choice",
+    "prompt": "`aws rds reboot-db-instance --force-failover` runs against cafe-db. What changes for the API?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It needs a new endpoint in its settings"
+      },
+      {
+        "id": "b",
+        "text": "Nothing in its settings: the endpoint stays, and after a short interruption orders work again"
+      },
+      {
+        "id": "c",
+        "text": "The database loses its data"
+      },
+      {
+        "id": "d",
+        "text": "The API stops until redeployed"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The standby becomes the primary behind the same DNS name."
+  },
+  {
+    "id": "ar-15",
+    "topic": "architecture",
+    "lesson": "project-cafe-in-production",
+    "type": "single-choice",
+    "prompt": "Why does cafe-deploy-role pass cafe-cfn-role to CloudFormation instead of holding every permission itself?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudFormation requires it"
+      },
+      {
+        "id": "b",
+        "text": "The pipeline's role stays small: it can deploy one stack and pass one role"
+      },
+      {
+        "id": "c",
+        "text": "Service roles are cheaper"
+      },
+      {
+        "id": "d",
+        "text": "GitHub can't assume roles"
+      }
+    ],
+    "answer": "b",
+    "explanation": "CloudFormation creates the resources with the service role; a service role also outlasts long instance refreshes."
+  },
+  {
+    "id": "ar-16",
+    "topic": "architecture",
+    "lesson": "project-cafe-in-production",
+    "type": "single-choice",
+    "prompt": "During clean-up, why must cafe-prod be deleted before cafe-github?",
+    "options": [
+      {
+        "id": "a",
+        "text": "cafe-github holds the photos"
+      },
+      {
+        "id": "b",
+        "text": "CloudFormation deletes cafe-prod with cafe-cfn-role, which cafe-github creates"
+      },
+      {
+        "id": "c",
+        "text": "Stacks must be deleted alphabetically"
+      },
+      {
+        "id": "d",
+        "text": "cafe-github depends on cafe-prod's outputs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A stack with a service role uses that role for every operation, deletion included."
+  },
+  {
+    "id": "ar-17",
+    "topic": "architecture",
+    "lesson": "project-cafe-in-production",
+    "type": "multiple-choice",
+    "prompt": "Which resources outlive the cafe-prod stack and need their own clean-up? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The final DB snapshot from DeletionPolicy: Snapshot"
+      },
+      {
+        "id": "b",
+        "text": "The vault with DeletionPolicy: Retain"
+      },
+      {
+        "id": "c",
+        "text": "The vault in Frankfurt created by the CLI"
+      },
+      {
+        "id": "d",
+        "text": "The CloudWatch alarm"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "The alarm is deleted with the stack; retained and outside resources are not."
+  },
+  {
+    "id": "ar-18",
+    "topic": "architecture",
+    "lesson": "project-cafe-in-production",
+    "type": "single-choice",
+    "prompt": "How does CloudFront read the photos while the bucket stays private?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The bucket is made public"
+      },
+      {
+        "id": "b",
+        "text": "Origin access control signs CloudFront's requests, and the bucket policy allows only that distribution"
+      },
+      {
+        "id": "c",
+        "text": "Through the ALB"
+      },
+      {
+        "id": "d",
+        "text": "With an access key in the distribution"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The bucket's own address still answers 403."
   }
 ]

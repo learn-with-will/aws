@@ -297,6 +297,7 @@
     "lessons": [
       "aws-well-architected-framework",
       "cloud-adoption-and-migration",
+      "project-production-infrastructure",
       "project-cafe-in-production"
     ]
   }

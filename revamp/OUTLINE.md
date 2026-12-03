@@ -163,10 +163,10 @@ _Images in Amazon ECR, running them on ECS and Fargate, and where EKS fits._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 14.1 | **Containers on AWS** | `containers-on-aws` | Concept | ECS vs. EKS; Fargate vs. EC2 capacity; ECS Express Mode; App Runner's status; Lightsail containers in one line; which fits the café image from the Docker course. | *(new)* | L23 | ⬜ |
-| 14.2 | **Amazon ECR** | `amazon-ecr` | How-to | A private repository for the café image; signing Docker in with `aws ecr get-login-password`; pushing; lifecycle policies; basic and enhanced scanning. | `containers-on-aws-and-ecr` | L23 | ⬜ |
-| 14.3 | **Amazon ECS and Fargate** | `amazon-ecs-and-fargate` | How-to | Cluster, task definition, service; the task execution role vs. the task role; the café API on Fargate behind an ALB; Express Mode as the short path. | `amazon-ecs-and-fargate` | L23 | ⬜ |
-| 14.4 | **Amazon EKS** | `amazon-eks` | Concept | What EKS runs for you (control plane) and what is yours (nodes, upgrades); managed node groups, Fargate and EKS Auto Mode; version support; links to the Kubernetes course. | `amazon-eks-kubernetes` | L23 | ⬜ |
+| 14.1 | **Containers on AWS** | `containers-on-aws` | Concept | ECS vs. EKS; Fargate vs. EC2 capacity; ECS Express Mode; App Runner's status; Lightsail containers in one line; which fits the café image from the Docker course. | *(new)* | L23 | ✅ |
+| 14.2 | **Amazon ECR** | `amazon-ecr` | How-to | A private repository for the café image; signing Docker in with `aws ecr get-login-password`; pushing; lifecycle policies; basic and enhanced scanning. | `containers-on-aws-and-ecr` | L23 | ✅ |
+| 14.3 | **Amazon ECS and Fargate** | `amazon-ecs-and-fargate` | How-to | Cluster, task definition, service; the task execution role vs. the task role; the café API on Fargate behind an ALB; Express Mode as the short path. | `amazon-ecs-and-fargate` | L23 | ✅ |
+| 14.4 | **Amazon EKS** | `amazon-eks` | Concept | What EKS runs for you (control plane) and what is yours (nodes, upgrades); managed node groups, Fargate and EKS Auto Mode; version support; links to the Kubernetes course. | `amazon-eks-kubernetes` | L23 | ✅ |
 
 ### 15. Amazon DynamoDB
 
@@ -174,8 +174,8 @@ _A NoSQL database with no servers: tables, keys and when to pick it over RDS._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 15.1 | **Amazon DynamoDB** | `amazon-dynamodb` | Concept | Tables, items and attributes; partition and sort keys; on-demand vs. provisioned capacity; designing from access patterns; when the café uses DynamoDB (loyalty stamps) and when RDS. | `amazon-dynamodb-essentials`, `choosing-rds-vs-dynamodb` | L13 | ⬜ |
-| 15.2 | **DynamoDB tables** | `dynamodb-tables` | How-to | The loyalty table: `create-table`, `put-item`, `get-item`, `query`, a conditional write, a global secondary index, TTL; run for real against DynamoDB local. | *(new)* |  | ⬜ |
+| 15.1 | **Amazon DynamoDB** | `amazon-dynamodb` | Concept | Tables, items and attributes; partition and sort keys; on-demand vs. provisioned capacity; designing from access patterns; when the café uses DynamoDB (loyalty stamps) and when RDS. | `amazon-dynamodb-essentials`, `choosing-rds-vs-dynamodb` | L13 | ✅ |
+| 15.2 | **DynamoDB tables** | `dynamodb-tables` | How-to | The loyalty table: `create-table`, `put-item`, `get-item`, `query`, a conditional write, a global secondary index, TTL; run for real against DynamoDB local. | *(new)* |  | ✅ |
 
 ### 16. Messaging and events
 
@@ -183,10 +183,10 @@ _Queues, topics and events that let parts of the café work without waiting for 
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 16.1 | **Loose coupling** | `loose-coupling` | Concept | Why the order form shouldn't wait for the kitchen printer; queues, topics and event buses; the café's order flow (stepped diagram). | `loosely-coupled-architectures` | L18 | ⬜ |
-| 16.2 | **Amazon SQS** | `amazon-sqs` | How-to | A queue for new orders: send, receive, delete; visibility timeout; a dead-letter queue; standard vs. FIFO; a Lambda function that reads the queue. | `amazon-sqs-queues` | L18 | ⬜ |
-| 16.3 | **Amazon SNS** | `amazon-sns` | How-to | A topic for "order placed": an e-mail subscription for the owner, fan-out to SQS, message filtering. | `amazon-sns-pubsub` | L18 | ⬜ |
-| 16.4 | **Amazon EventBridge** | `amazon-eventbridge` | How-to | Event buses, rules and event patterns; AWS events (an instance stopped) and the café's own events; schedules (recap of 8.3); Pipes in brief. | `amazon-eventbridge-event-bus` | L18 | ⬜ |
+| 16.1 | **Loose coupling** | `loose-coupling` | Concept | Why the order form shouldn't wait for the kitchen printer; queues, topics and event buses; the café's order flow (stepped diagram). | `loosely-coupled-architectures` | L18 | ✅ |
+| 16.2 | **Amazon SQS** | `amazon-sqs` | How-to | A queue for new orders: send, receive, delete; visibility timeout; a dead-letter queue; standard vs. FIFO; a Lambda function that reads the queue. | `amazon-sqs-queues` | L18 | ✅ |
+| 16.3 | **Amazon SNS** | `amazon-sns` | How-to | A topic for "order placed": an e-mail subscription for the owner, fan-out to SQS, message filtering. | `amazon-sns-pubsub` | L18 | ✅ |
+| 16.4 | **Amazon EventBridge** | `amazon-eventbridge` | How-to | Event buses, rules and event patterns; AWS events (an instance stopped) and the café's own events; schedules (recap of 8.3); Pipes in brief. | `amazon-eventbridge-event-bus` | L18 | ✅ |
 
 ### 17. Monitoring
 
@@ -194,11 +194,11 @@ _Metrics, logs, alarms, traces and an audit trail: knowing what the café is doi
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 17.1 | **CloudWatch metrics** | `cloudwatch-metrics` | How-to | Metrics, namespaces, dimensions and statistics; the ALB's and the database's metrics; a custom metric for orders; a dashboard. | `cloudwatch-metrics-and-dashboards` | L15 | ⬜ |
-| 17.2 | **CloudWatch Logs** | `cloudwatch-logs` | How-to | Log groups and streams; retention (the default keeps logs forever); the CloudWatch agent on the café's instances; Logs Insights queries. | `cloudwatch-logs-and-insights` | L15 | ⬜ |
-| 17.3 | **CloudWatch alarms** | `cloudwatch-alarms` | How-to | Alarm states; thresholds that matter (5xx from the ALB, failed orders) instead of CPU spikes; SNS notifications; composite alarms; avoiding alert fatigue. | `cloudwatch-alarms-and-notifications` | L15 | ⬜ |
-| 17.4 | **Tracing** | `tracing` | How-to | Following one order through the ALB, the API and the database; OpenTelemetry for Node.js and X-Ray; the X-Ray SDKs and daemon in maintenance mode since 25 February 2026 (security fixes only). | `tracing-an-end-to-end-request` | L24 | ⬜ |
-| 17.5 | **AWS CloudTrail** | `aws-cloudtrail` | How-to | Who did what: event history, a trail to S3, finding who deleted a bucket; CloudTrail Lake and AWS Config in brief. | `aws-cloudtrail-auditing` | L15 | ⬜ |
+| 17.1 | **CloudWatch metrics** | `cloudwatch-metrics` | How-to | Metrics, namespaces, dimensions and statistics; the ALB's and the database's metrics; a custom metric for orders; a dashboard. | `cloudwatch-metrics-and-dashboards` | L15 | ✅ |
+| 17.2 | **CloudWatch Logs** | `cloudwatch-logs` | How-to | Log groups and streams; retention (the default keeps logs forever); the CloudWatch agent on the café's instances; Logs Insights queries. | `cloudwatch-logs-and-insights` | L15 | ✅ |
+| 17.3 | **CloudWatch alarms** | `cloudwatch-alarms` | How-to | Alarm states; thresholds that matter (5xx from the ALB, failed orders) instead of CPU spikes; SNS notifications; composite alarms; avoiding alert fatigue. | `cloudwatch-alarms-and-notifications` | L15 | ✅ |
+| 17.4 | **Tracing** | `tracing` | How-to | Following one order through the ALB, the API and the database; OpenTelemetry for Node.js and X-Ray; the X-Ray SDKs and daemon in maintenance mode since 25 February 2026 (security fixes only). | `tracing-an-end-to-end-request` | L24 | ✅ |
+| 17.5 | **AWS CloudTrail** | `aws-cloudtrail` | How-to | Who did what: event history, a trail to S3, finding who deleted a bucket; CloudTrail Lake and AWS Config in brief. | `aws-cloudtrail-auditing` | L15 | ✅ |
 
 ### 18. Infrastructure as code
 
@@ -206,10 +206,10 @@ _The café described in files: CloudFormation templates and stacks, and the AWS 
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 18.1 | **Infrastructure as code** | `infrastructure-as-code` | Concept | Declarative files instead of clicks; idempotent deployments and drift; CloudFormation, the CDK, SAM and Terraform compared. | `iac-principles-and-benefits`, `comparing-iac-tools` | L16 | ⬜ |
-| 18.2 | **CloudFormation templates** | `cloudformation-templates` | How-to | Sections (only `Resources` is required), parameters, `!Ref`, `!GetAtt`, `!Sub`, outputs: the café's bucket and table in YAML; checking with cfn-lint. | `cloudformation-templates` | L16 | ⬜ |
-| 18.3 | **CloudFormation stacks** | `cloudformation-stacks` | How-to | `aws cloudformation deploy`; change sets before every change; rollback; drift detection; `DeletionPolicy`; outputs and exports; nested stacks in brief. | `cloudformation-stacks-and-changesets` | L16 | ⬜ |
-| 18.4 | **AWS CDK** | `aws-cdk` | How-to | The same infrastructure in TypeScript: an app, stacks and constructs (L1, L2, patterns); `cdk synth` and the template it writes; `cdk diff`, `cdk deploy`, bootstrapping. | *(new)* |  | ⬜ |
+| 18.1 | **Infrastructure as code** | `infrastructure-as-code` | Concept | Declarative files instead of clicks; idempotent deployments and drift; CloudFormation, the CDK, SAM and Terraform compared. | `iac-principles-and-benefits`, `comparing-iac-tools` | L16 | ✅ |
+| 18.2 | **CloudFormation templates** | `cloudformation-templates` | How-to | Sections (only `Resources` is required), parameters, `!Ref`, `!GetAtt`, `!Sub`, outputs: the café's bucket and table in YAML; checking with cfn-lint. | `cloudformation-templates` | L16 | ✅ |
+| 18.3 | **CloudFormation stacks** | `cloudformation-stacks` | How-to | `aws cloudformation deploy`; change sets before every change; rollback; drift detection; `DeletionPolicy`; outputs and exports; nested stacks in brief. | `cloudformation-stacks-and-changesets` | L16 | ✅ |
+| 18.4 | **AWS CDK** | `aws-cdk` | How-to | The same infrastructure in TypeScript: an app, stacks and constructs (L1, L2, patterns); `cdk synth` and the template it writes; `cdk diff`, `cdk deploy`, bootstrapping. | *(new)* |  | ✅ |
 
 ### 19. CI/CD
 
@@ -217,8 +217,8 @@ _Deploying from GitHub without stored keys, with reviews before production._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 19.1 | **GitHub Actions and AWS** | `github-actions-and-aws` | How-to | Build, test, deploy on GitHub Actions or AWS CodePipeline; signing in without stored keys: an IAM OIDC identity provider, a role whose trust policy names the repository and branch, `permissions: id-token: write`, `aws-actions/configure-aws-credentials`. | *(new)* |  | ⬜ |
-| 19.2 | **Deployment workflows** | `deployment-workflows` | How-to | A workflow that deploys the CloudFormation stack and then the café API; GitHub environments with required reviewers for production; links to the CI/CD Pipelines course. | *(new)* |  | ⬜ |
+| 19.1 | **GitHub Actions and AWS** | `github-actions-and-aws` | How-to | Build, test, deploy on GitHub Actions or AWS CodePipeline; signing in without stored keys: an IAM OIDC identity provider, a role whose trust policy names the repository and branch, `permissions: id-token: write`, `aws-actions/configure-aws-credentials`. | *(new)* |  | ✅ |
+| 19.2 | **Deployment workflows** | `deployment-workflows` | How-to | A workflow that deploys the CloudFormation stack and then the café API; GitHub environments with required reviewers for production; links to the CI/CD Pipelines course. | *(new)* |  | ✅ |
 
 ### 20. DNS and content delivery
 
@@ -226,8 +226,8 @@ _The café's domain name in Route 53 and a CloudFront distribution in front._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 20.1 | **Amazon Route 53** | `amazon-route-53` | How-to | Hosted zones and records; alias records to an ALB or CloudFront; routing policies (simple, weighted, latency, failover, geolocation) and health checks; registering a domain (it costs money). | `route-53-hosted-zones-and-records`, `route-53-routing-policies` | L17 | ⬜ |
-| 20.2 | **Amazon CloudFront** | `amazon-cloudfront` | How-to | A distribution in front of the café: the menu bucket made private again with origin access control, the ALB as a second origin, cache behaviours and TTLs, invalidations, HTTPS with an ACM certificate (issued in us-east-1). | `cloudfront-cdn-and-caching`, `cloudfront-security-and-certificates` | L17 | ⬜ |
+| 20.1 | **Amazon Route 53** | `amazon-route-53` | How-to | Hosted zones and records; alias records to an ALB or CloudFront; routing policies (simple, weighted, latency, failover, geolocation) and health checks; registering a domain (it costs money). | `route-53-hosted-zones-and-records`, `route-53-routing-policies` | L17 | ✅ |
+| 20.2 | **Amazon CloudFront** | `amazon-cloudfront` | How-to | A distribution in front of the café: the menu bucket made private again with origin access control, the ALB as a second origin, cache behaviours and TTLs, invalidations, HTTPS with an ACM certificate (issued in us-east-1). | `cloudfront-cdn-and-caching`, `cloudfront-security-and-certificates` | L17 | ✅ |
 
 ### 21. Security
 
@@ -235,9 +235,9 @@ _Layers of defense, encryption with AWS KMS, and the services that watch for thr
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 21.1 | **Defense in depth** | `defense-in-depth` | Concept | Layers from the edge to the data, mapped to what the café already has; Zero Trust ideas in brief. | `defense-in-depth-on-aws` | L20 | ⬜ |
-| 21.2 | **Encryption and AWS KMS** | `encryption-and-aws-kms` | Concept | Encryption at rest (S3 by default, EBS, RDS) and in transit (TLS); AWS managed vs. customer managed keys; envelope encryption; key policies. | `aws-kms-and-envelope-encryption` | L20 | ⬜ |
-| 21.3 | **Threat detection and protection** | `threat-detection-and-protection` | Concept | GuardDuty, Inspector, Security Hub, Macie and Detective in one table; AWS WAF on the ALB or CloudFront; Shield Standard vs. Shield Advanced. | `security-services-guardduty-waf-shield` | L20 | ⬜ |
+| 21.1 | **Defense in depth** | `defense-in-depth` | Concept | Layers from the edge to the data, mapped to what the café already has; Zero Trust ideas in brief. | `defense-in-depth-on-aws` | L20 | ✅ |
+| 21.2 | **Encryption and AWS KMS** | `encryption-and-aws-kms` | Concept | Encryption at rest (S3 by default, EBS, RDS) and in transit (TLS); AWS managed vs. customer managed keys; envelope encryption; key policies. | `aws-kms-and-envelope-encryption` | L20 | ✅ |
+| 21.3 | **Threat detection and protection** | `threat-detection-and-protection` | Concept | GuardDuty, Inspector, Security Hub, Macie and Detective in one table; AWS WAF on the ALB or CloudFront; Shield Standard vs. Shield Advanced. | `security-services-guardduty-waf-shield` | L20 | ✅ |
 
 ### 22. Governance and cost
 
@@ -245,8 +245,8 @@ _Many accounts under one organization, and keeping the bill down._
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 22.1 | **AWS Organizations** | `aws-organizations` | Concept | One account per environment; organizational units; service control and resource control policies; consolidated billing; Control Tower landing zones; IAM Identity Center for people (and why creating an organization ends the free plan). | *(new)* |  | ⬜ |
-| 22.2 | **Cost optimization** | `cost-optimization` | Concept | Cost Explorer and cost allocation tags; rightsizing with Compute Optimizer; Savings Plans vs. Reserved Instances; Spot for batch work; Trusted Advisor and Cost Optimization Hub; turning things off at night. | `cost-optimization-levers` | L22 | ⬜ |
+| 22.1 | **AWS Organizations** | `aws-organizations` | Concept | One account per environment; organizational units; service control and resource control policies; consolidated billing; Control Tower landing zones; IAM Identity Center for people (and why creating an organization ends the free plan). | *(new)* |  | ✅ |
+| 22.2 | **Cost optimization** | `cost-optimization` | Concept | Cost Explorer and cost allocation tags; rightsizing with Compute Optimizer; Savings Plans vs. Reserved Instances; Spot for batch work; Trusted Advisor and Cost Optimization Hub; turning things off at night. | `cost-optimization-levers` | L22 | ✅ |
 
 ### 23. Reliability
 
@@ -254,9 +254,9 @@ _Staying up when a server or a zone fails, backups, and recovering from disaster
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 23.1 | **High availability** | `high-availability` | Concept | High availability vs. fault tolerance; the café's single points of failure and the Multi-AZ fix for each; what an AWS SLA promises. | `ha-fault-tolerance-redundancy`, `multi-az-resilience-patterns` | L19 | ⬜ |
-| 23.2 | **Backups and recovery objectives** | `backups-and-recovery-objectives` | How-to | RTO and RPO for the café; AWS Backup (backup plan, vault, rules, a copy in another Region); a restore drill. | `rto-and-rpo-metrics` | L19 | ⬜ |
-| 23.3 | **Disaster recovery strategies** | `disaster-recovery-strategies` | Concept | Backup and restore, pilot light, warm standby, multi-site active/active: cost vs. recovery time; what a whole Region going down looks like (AWS's own post-event summaries). | `disaster-recovery-strategies` | L19 | ⬜ |
+| 23.1 | **High availability** | `high-availability` | Concept | High availability vs. fault tolerance; the café's single points of failure and the Multi-AZ fix for each; what an AWS SLA promises. | `ha-fault-tolerance-redundancy`, `multi-az-resilience-patterns` | L19 | ✅ |
+| 23.2 | **Backups and recovery objectives** | `backups-and-recovery-objectives` | How-to | RTO and RPO for the café; AWS Backup (backup plan, vault, rules, a copy in another Region); a restore drill. | `rto-and-rpo-metrics` | L19 | ✅ |
+| 23.3 | **Disaster recovery strategies** | `disaster-recovery-strategies` | Concept | Backup and restore, pilot light, warm standby, multi-site active/active: cost vs. recovery time; what a whole Region going down looks like (AWS's own post-event summaries). | `disaster-recovery-strategies` | L19 | ✅ |
 
 ### 24. Architecture
 
@@ -264,9 +264,10 @@ _The Well-Architected Framework, moving to the cloud, and the café in productio
 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
-| 24.1 | **AWS Well-Architected Framework** | `aws-well-architected-framework` | Concept | The six pillars as questions to ask about the café; design principles; trade-offs between pillars; the Well-Architected Tool and lenses. | `well-architected-framework-overview`, `the-six-pillars-of-architecture`, `architectural-trade-offs` | L21, L24 | ⬜ |
-| 24.2 | **Cloud adoption and migration** | `cloud-adoption-and-migration` | Concept | The AWS Cloud Adoption Framework's perspectives; migration strategies (the 7 Rs) for the café's old server; Application Migration Service and DMS in brief. | *(new)* |  | ⬜ |
-| 24.3 | **Project: the café in production** | `project-cafe-in-production` | Project | The whole app from CloudFormation: VPC, ALB and Auto Scaling group, RDS Multi-AZ with Secrets Manager, S3 and CloudFront, alarms, a budget, a backup plan, and a GitHub workflow with OIDC; a Well-Architected review of the result. May be split in two when written (as Azure's was). | `three-tier-web-architecture`, `verifying-against-the-six-pillars` | L24 | ⬜ |
+| 24.1 | **AWS Well-Architected Framework** | `aws-well-architected-framework` | Concept | The six pillars as questions to ask about the café; design principles; trade-offs between pillars; the Well-Architected Tool and lenses. | `well-architected-framework-overview`, `the-six-pillars-of-architecture`, `architectural-trade-offs` | L21, L24 | ✅ |
+| 24.2 | **Cloud adoption and migration** | `cloud-adoption-and-migration` | Concept | The AWS Cloud Adoption Framework's six perspectives and four phases; the 7 Rs for the café's old systems; AWS Transform MGN, DMS, DataSync and AWS Transform in brief. | *(new)* |  | ✅ |
+| 24.3 | **Project: the café's production infrastructure** | `project-production-infrastructure` | Project | Part 1: lesson 13.3's app as one CloudFormation stack, cafe-prod, of nested network, data and app stacks; RDS Multi-AZ with a managed secret; a deploy script; a failover test and a rolling release by instance refresh. | *(new)* | L24 | ✅ |
+| 24.4 | **Project: the café in production** | `project-cafe-in-production` | Project | Part 2: CloudFront with origin access control, an alarm, a budget and AWS Backup with a copy in Frankfurt as nested stacks; a GitHub pipeline through a CloudFormation service role; a Well-Architected review; the full clean-up. | `three-tier-web-architecture`, `verifying-against-the-six-pillars` | L24 | ✅ |
 
 ## Old React lessons
 
@@ -297,4 +298,4 @@ _The Well-Architected Framework, moving to the cloud, and the café in productio
 | L23 | `containers-on-aws` | containers-on-aws, amazon-ecr, amazon-ecs-and-fargate, amazon-eks, compute-options |
 | L24 | `capstone-well-architected-web-app` | project-cafe-in-production, aws-well-architected-framework, tracing |
 
-**24 chapters, 85 lessons**, 51 written.
+**24 chapters, 86 lessons**, 86 written.

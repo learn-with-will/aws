@@ -1,5 +1,13 @@
 [
   {
+    "term": "7 Rs",
+    "aliases": [
+      "migration strategies"
+    ],
+    "definition": "The seven migration strategies: retire, retain, rehost, relocate, repurchase, replatform and refactor.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
     "term": "abstracted service",
     "aliases": [
       "abstracted services"
@@ -14,6 +22,14 @@
     ],
     "definition": "A long-term credential, a key ID plus a secret, for the CLI and SDKs. This course never creates one for a person.",
     "definedIn": "aws-accounts"
+  },
+  {
+    "term": "access pattern",
+    "aliases": [
+      "access patterns"
+    ],
+    "definition": "A question the app asks its data, such as \"recent visits of a customer\".",
+    "definedIn": "amazon-dynamodb"
   },
   {
     "term": "AccessDenied",
@@ -59,6 +75,28 @@
     "definedIn": "administrative-user"
   },
   {
+    "term": "alarm state",
+    "aliases": [
+      "alarm states"
+    ],
+    "definition": "An alarm's condition: OK, ALARM or INSUFFICIENT_DATA.",
+    "definedIn": "cloudwatch-alarms"
+  },
+  {
+    "term": "alias record",
+    "aliases": [
+      "alias records"
+    ],
+    "definition": "A Route 53 record that points a name, even the zone apex, at an AWS resource; its queries to AWS resources are free.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "alternate domain name",
+    "aliases": [],
+    "definition": "A custom name, such as www.cornercafe.example, that a CloudFront distribution answers to.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
     "term": "Amazon Aurora",
     "aliases": [
       "Aurora"
@@ -74,6 +112,38 @@
     ],
     "definition": "A serverless, distributed, PostgreSQL-compatible relational database with active-active availability.",
     "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "Amazon CloudFront",
+    "aliases": [
+      "CloudFront"
+    ],
+    "definition": "AWS's content delivery network, which serves content from edge locations near users.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "Amazon CloudWatch",
+    "aliases": [
+      "CloudWatch"
+    ],
+    "definition": "AWS's monitoring service for metrics, logs, alarms, dashboards and traces.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "Amazon Detective",
+    "aliases": [
+      "Detective"
+    ],
+    "definition": "A service that helps investigate findings with linked log data and history.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "Amazon DynamoDB",
+    "aliases": [
+      "DynamoDB"
+    ],
+    "definition": "A serverless NoSQL key-value and document database with single-digit millisecond responses at any scale.",
+    "definedIn": "amazon-dynamodb"
   },
   {
     "term": "Amazon EBS",
@@ -103,6 +173,24 @@
     "definedIn": "auto-scaling-groups"
   },
   {
+    "term": "Amazon ECR",
+    "aliases": [
+      "ECR",
+      "Amazon Elastic Container Registry"
+    ],
+    "definition": "Amazon Elastic Container Registry: a private container registry in your AWS account.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "Amazon ECS",
+    "aliases": [
+      "ECS",
+      "Amazon Elastic Container Service"
+    ],
+    "definition": "Amazon Elastic Container Service: AWS's own container orchestrator, with no charge for the orchestration itself.",
+    "definedIn": "containers-on-aws"
+  },
+  {
     "term": "Amazon ECS Express Mode",
     "aliases": [
       "ECS Express Mode"
@@ -120,12 +208,29 @@
     "definedIn": "storage-on-aws"
   },
   {
+    "term": "Amazon EKS",
+    "aliases": [
+      "EKS",
+      "Amazon Elastic Kubernetes Service"
+    ],
+    "definition": "Amazon Elastic Kubernetes Service: AWS runs a Kubernetes control plane for you.",
+    "definedIn": "containers-on-aws"
+  },
+  {
     "term": "Amazon ElastiCache",
     "aliases": [
       "ElastiCache"
     ],
     "definition": "An in-memory data store that answers repeated reads faster, for example in front of a database.",
     "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "Amazon EventBridge",
+    "aliases": [
+      "EventBridge"
+    ],
+    "definition": "A service that routes events from AWS services and your own code to targets, by rules that match their content.",
+    "definedIn": "amazon-eventbridge"
   },
   {
     "term": "Amazon EventBridge Scheduler",
@@ -145,6 +250,22 @@
     "definedIn": "storage-on-aws"
   },
   {
+    "term": "Amazon GuardDuty",
+    "aliases": [
+      "GuardDuty"
+    ],
+    "definition": "A threat detection service that analyzes CloudTrail events, VPC flow logs and DNS logs for malicious activity.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "Amazon Inspector",
+    "aliases": [
+      "Inspector"
+    ],
+    "definition": "A service that scans EC2 instances, ECR images and Lambda functions for vulnerabilities.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
     "term": "Amazon Lightsail",
     "aliases": [
       "Lightsail"
@@ -161,6 +282,14 @@
     "definedIn": "ec2-instances"
   },
   {
+    "term": "Amazon Macie",
+    "aliases": [
+      "Macie"
+    ],
+    "definition": "A service that finds sensitive data in S3 and flags buckets that become exposed.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
     "term": "Amazon RDS",
     "aliases": [
       "RDS",
@@ -170,6 +299,14 @@
     "definedIn": "databases-on-aws"
   },
   {
+    "term": "Amazon Route 53",
+    "aliases": [
+      "Route 53"
+    ],
+    "definition": "AWS's DNS service: it registers domains, answers DNS queries and checks the health of resources.",
+    "definedIn": "amazon-route-53"
+  },
+  {
     "term": "Amazon S3",
     "aliases": [
       "S3",
@@ -177,6 +314,24 @@
     ],
     "definition": "Amazon Simple Storage Service: object storage for any number of objects, up to 50 TB each.",
     "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "Amazon SNS",
+    "aliases": [
+      "SNS",
+      "Amazon Simple Notification Service"
+    ],
+    "definition": "Amazon Simple Notification Service: topics that push a copy of each message to every subscription.",
+    "definedIn": "amazon-sns"
+  },
+  {
+    "term": "Amazon SQS",
+    "aliases": [
+      "SQS",
+      "Amazon Simple Queue Service"
+    ],
+    "definition": "Amazon Simple Queue Service: managed message queues that hold work until a consumer finishes it.",
+    "definedIn": "amazon-sqs"
   },
   {
     "term": "Amazon Web Services",
@@ -213,12 +368,26 @@
     "definedIn": "elastic-load-balancing"
   },
   {
+    "term": "Application Signals",
+    "aliases": [
+      "CloudWatch Application Signals"
+    ],
+    "definition": "A CloudWatch feature that shows services' request rates, errors and latency from traces and metrics.",
+    "definedIn": "tracing"
+  },
+  {
     "term": "ARN",
     "aliases": [
       "Amazon Resource Name"
     ],
     "definition": "Amazon Resource Name: the full name of an AWS resource, such as arn:aws:s3:::cafe-photos-7f3a.",
     "definedIn": "iam-policies"
+  },
+  {
+    "term": "AssumeRoleWithWebIdentity",
+    "aliases": [],
+    "definition": "The AWS STS operation that exchanges an OIDC ID token for temporary credentials of a role.",
+    "definedIn": "github-actions-and-aws"
   },
   {
     "term": "asynchronous invocation",
@@ -233,6 +402,30 @@
     ],
     "definition": "Copying writes to another copy after they finish, so the copy can lag slightly behind.",
     "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "at-least-once delivery",
+    "aliases": [],
+    "definition": "A promise that every message arrives, occasionally more than once.",
+    "definedIn": "loose-coupling"
+  },
+  {
+    "term": "attribute",
+    "aliases": [
+      "attributes",
+      "DynamoDB attribute"
+    ],
+    "definition": "In DynamoDB, one named value of an item, such as stamps.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "aud claim",
+    "aliases": [
+      "audience claim",
+      "aud"
+    ],
+    "definition": "The audience claim of an ID token: who the token is meant for, sts.amazonaws.com for AWS.",
+    "definedIn": "github-actions-and-aws"
   },
   {
     "term": "Aurora capacity unit",
@@ -297,6 +490,20 @@
     "definedIn": "rds-availability-and-backups"
   },
   {
+    "term": "automatic key rotation",
+    "aliases": [
+      "key rotation"
+    ],
+    "definition": "KMS creating new key material for a key every rotation period, 365 days by default.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "availability",
+    "aliases": [],
+    "definition": "The share of time a workload performs its agreed function when required, often written in nines.",
+    "definedIn": "high-availability"
+  },
+  {
     "term": "Availability Zone",
     "aliases": [
       "Availability Zones",
@@ -316,12 +523,34 @@
     "definedIn": "aws-accounts"
   },
   {
+    "term": "AWS App Runner",
+    "aliases": [
+      "App Runner"
+    ],
+    "definition": "A service that ran a web app from an image; closed to new customers, with ECS Express Mode recommended instead.",
+    "definedIn": "containers-on-aws"
+  },
+  {
     "term": "AWS Artifact",
     "aliases": [
       "Artifact"
     ],
     "definition": "A console page for downloading AWS's security and compliance reports, such as ISO certifications and SOC reports.",
     "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "AWS Backup",
+    "aliases": [],
+    "definition": "A service that backs up resources of many AWS services from one place, with plans and vaults.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "AWS Backup Vault Lock",
+    "aliases": [
+      "Vault Lock"
+    ],
+    "definition": "A setting that stops anyone deleting recovery points early, in governance or compliance mode.",
+    "definedIn": "backups-and-recovery-objectives"
   },
   {
     "term": "AWS Billing and Cost Management",
@@ -337,6 +566,23 @@
     "aliases": [],
     "definition": "The service that tracks costs or usage against amounts you set and sends alerts by email or Amazon SNS.",
     "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "AWS CDK",
+    "aliases": [
+      "CDK",
+      "Cloud Development Kit"
+    ],
+    "definition": "The AWS Cloud Development Kit: write infrastructure in a programming language and synthesize CloudFormation.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "AWS Certificate Manager",
+    "aliases": [
+      "ACM"
+    ],
+    "definition": "AWS's service for TLS certificates; certificates for CloudFront must come from us-east-1.",
+    "definedIn": "amazon-cloudfront"
   },
   {
     "term": "AWS CLI",
@@ -356,12 +602,77 @@
     "definedIn": "vpc-endpoints-and-connections"
   },
   {
+    "term": "AWS Cloud Adoption Framework",
+    "aliases": [
+      "AWS CAF",
+      "CAF"
+    ],
+    "definition": "AWS's guidance for adopting the cloud, organized in six perspectives and four phases.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "AWS CloudFormation",
+    "aliases": [
+      "CloudFormation"
+    ],
+    "definition": "The AWS service that creates and manages resources from templates, as stacks.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
     "term": "AWS CloudShell",
     "aliases": [
       "CloudShell"
     ],
     "definition": "A browser-based terminal opened from the console, already signed in, with the AWS CLI installed and 1 GB of persistent home directory per Region.",
     "definedIn": "aws-management-console"
+  },
+  {
+    "term": "AWS CloudTrail",
+    "aliases": [
+      "CloudTrail"
+    ],
+    "definition": "The service that records actions taken in an AWS account as events.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "AWS CodeBuild",
+    "aliases": [
+      "CodeBuild"
+    ],
+    "definition": "A managed build service that compiles code and runs tests without build servers to manage.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "AWS CodePipeline",
+    "aliases": [
+      "CodePipeline"
+    ],
+    "definition": "AWS's continuous delivery service, which models and runs the stages of a release.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "AWS Compute Optimizer",
+    "aliases": [
+      "Compute Optimizer"
+    ],
+    "definition": "An opt-in service that recommends better sizes for resources from their recent metrics.",
+    "definedIn": "cost-optimization"
+  },
+  {
+    "term": "AWS Config",
+    "aliases": [
+      "Config"
+    ],
+    "definition": "A service that records resources' configurations over time and checks them against rules.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "AWS Control Tower",
+    "aliases": [
+      "Control Tower"
+    ],
+    "definition": "A service that sets up and governs a multi-account landing zone with controls and Account Factory.",
+    "definedIn": "aws-organizations"
   },
   {
     "term": "AWS Cost Explorer",
@@ -380,6 +691,15 @@
     "definedIn": "aws-accounts"
   },
   {
+    "term": "AWS Database Migration Service",
+    "aliases": [
+      "AWS DMS",
+      "DMS"
+    ],
+    "definition": "A service that migrates databases into AWS or between engines, once or continuously.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
     "term": "AWS DataSync",
     "aliases": [
       "DataSync"
@@ -396,6 +716,14 @@
     "definedIn": "vpc-endpoints-and-connections"
   },
   {
+    "term": "AWS Distro for OpenTelemetry",
+    "aliases": [
+      "ADOT"
+    ],
+    "definition": "AWS's distribution of OpenTelemetry, configured to send to X-Ray and CloudWatch.",
+    "definedIn": "tracing"
+  },
+  {
     "term": "AWS Elastic Beanstalk",
     "aliases": [
       "Elastic Beanstalk",
@@ -403,6 +731,14 @@
     ],
     "definition": "A managed platform that builds EC2 instances, load balancing and scaling around your application code.",
     "definedIn": "compute-options"
+  },
+  {
+    "term": "AWS Elastic Disaster Recovery",
+    "aliases": [
+      "Elastic Disaster Recovery"
+    ],
+    "definition": "A service that replicates whole servers into an AWS Region, ready to launch after a disaster.",
+    "definedIn": "disaster-recovery-strategies"
   },
   {
     "term": "AWS European Sovereign Cloud",
@@ -460,6 +796,14 @@
     "definedIn": "aws-cli"
   },
   {
+    "term": "AWS managed key",
+    "aliases": [
+      "AWS managed keys"
+    ],
+    "definition": "A KMS key that an AWS service creates in your account and uses for you, such as aws/ebs.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
     "term": "AWS managed policy",
     "aliases": [
       "AWS managed policies"
@@ -477,6 +821,15 @@
     "definedIn": "aws-management-console"
   },
   {
+    "term": "AWS Organizations",
+    "aliases": [
+      "Organizations",
+      "organization"
+    ],
+    "definition": "A service that manages many AWS accounts centrally, with policies and one bill.",
+    "definedIn": "aws-organizations"
+  },
+  {
     "term": "AWS Outposts",
     "aliases": [
       "Outposts",
@@ -484,6 +837,14 @@
     ],
     "definition": "AWS compute and storage capacity installed at a customer's site and managed by AWS as part of a Region.",
     "definedIn": "edge-locations"
+  },
+  {
+    "term": "AWS owned key",
+    "aliases": [
+      "AWS owned keys"
+    ],
+    "definition": "A KMS key that an AWS service keeps in its own account to encrypt your data by default.",
+    "definedIn": "encryption-and-aws-kms"
   },
   {
     "term": "AWS Pricing Calculator",
@@ -511,6 +872,23 @@
     "definedIn": "regions"
   },
   {
+    "term": "AWS Resilience Hub",
+    "aliases": [
+      "Resilience Hub"
+    ],
+    "definition": "A service that tracks whether a workload is likely to meet its RTO and RPO.",
+    "definedIn": "disaster-recovery-strategies"
+  },
+  {
+    "term": "AWS SAM",
+    "aliases": [
+      "SAM",
+      "Serverless Application Model"
+    ],
+    "definition": "The AWS Serverless Application Model: a CloudFormation extension and CLI for serverless apps.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
     "term": "AWS SDK",
     "aliases": [
       "SDK",
@@ -529,12 +907,44 @@
     "definedIn": "secrets-manager-and-parameter-store"
   },
   {
+    "term": "AWS Security Hub",
+    "aliases": [
+      "Security Hub"
+    ],
+    "definition": "A service that correlates findings from GuardDuty, Inspector, Macie and Security Hub CSPM and ranks them by risk.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "AWS Security Hub CSPM",
+    "aliases": [
+      "Security Hub CSPM"
+    ],
+    "definition": "The original Security Hub: it checks account settings against security standards such as CIS and PCI DSS.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
     "term": "AWS service",
     "aliases": [
       "service"
     ],
     "definition": "One AWS product with its own name, console page and API, such as Amazon EC2 or Amazon S3.",
     "definedIn": "amazon-web-services"
+  },
+  {
+    "term": "AWS Shield Advanced",
+    "aliases": [
+      "Shield Advanced"
+    ],
+    "definition": "A paid subscription with more DDoS protection, application layer mitigation and the Shield Response Team.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "AWS Shield Standard",
+    "aliases": [
+      "Shield Standard"
+    ],
+    "definition": "Automatic, no-extra-charge protection for all AWS customers against common network and transport layer attacks.",
+    "definedIn": "threat-detection-and-protection"
   },
   {
     "term": "AWS Site-to-Site VPN",
@@ -580,12 +990,76 @@
     "definedIn": "storage-on-aws"
   },
   {
+    "term": "AWS Transform",
+    "aliases": [],
+    "definition": "An AWS service that plans and runs migrations and modernization with AI agents.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "AWS Transform MGN",
+    "aliases": [
+      "AWS Application Migration Service",
+      "MGN"
+    ],
+    "definition": "A service that rehosts servers on EC2 by continuous block-level replication; formerly AWS Application Migration Service.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
     "term": "AWS Transit Gateway",
     "aliases": [
       "Transit Gateway"
     ],
     "definition": "A regional hub that connects many VPCs and on-premises networks.",
     "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "AWS Trusted Advisor",
+    "aliases": [
+      "Trusted Advisor"
+    ],
+    "definition": "A service that checks an account and recommends changes for cost, security, reliability, performance and limits.",
+    "definedIn": "cost-optimization"
+  },
+  {
+    "term": "AWS Verified Access",
+    "aliases": [
+      "Verified Access"
+    ],
+    "definition": "A service that gives people access to internal apps without a VPN, checking identity and device on each request.",
+    "definedIn": "defense-in-depth"
+  },
+  {
+    "term": "AWS WAF",
+    "aliases": [
+      "WAF"
+    ],
+    "definition": "A web application firewall that checks HTTP requests against rules for CloudFront, ALBs and other resources.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "AWS Well-Architected Framework",
+    "aliases": [
+      "Well-Architected Framework"
+    ],
+    "definition": "AWS's set of best practices and questions for evaluating a workload, in six pillars.",
+    "definedIn": "aws-well-architected-framework"
+  },
+  {
+    "term": "AWS Well-Architected Tool",
+    "aliases": [
+      "Well-Architected Tool",
+      "WA Tool"
+    ],
+    "definition": "A console service that reviews a workload against the framework and lists risks and an improvement plan.",
+    "definedIn": "aws-well-architected-framework"
+  },
+  {
+    "term": "AWS X-Ray",
+    "aliases": [
+      "X-Ray"
+    ],
+    "definition": "The AWS service that stores traces and shows them as timelines and service maps.",
+    "definedIn": "tracing"
   },
   {
     "term": "AWS_LAMBDA_HTTP_ENDPOINT",
@@ -614,6 +1088,14 @@
     "definedIn": "lambda-functions"
   },
   {
+    "term": "awsvpc network mode",
+    "aliases": [
+      "awsvpc"
+    ],
+    "definition": "ECS networking where each task gets its own network interface and private IP address; Fargate requires it.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
     "term": "AZ ID",
     "aliases": [
       "AZ IDs"
@@ -622,10 +1104,33 @@
     "definedIn": "availability-zones"
   },
   {
+    "term": "backup plan",
+    "aliases": [
+      "backup plans"
+    ],
+    "definition": "An AWS Backup policy whose rules set when to back up, where to, for how long and where to copy.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
     "term": "backup retention period",
     "aliases": [],
     "definition": "How many days RDS keeps automated backups: 0 to 35, where 0 turns them off.",
     "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "backup vault",
+    "aliases": [
+      "backup vaults",
+      "vault"
+    ],
+    "definition": "An AWS Backup container that stores recovery points, encrypted with a KMS key.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "blast radius",
+    "aliases": [],
+    "definition": "How much an attacker or a failure can reach from where it starts.",
+    "definedIn": "defense-in-depth"
   },
   {
     "term": "Block Public Access",
@@ -640,6 +1145,15 @@
     "aliases": [],
     "definition": "Storage that a server uses as a disk, split into blocks managed by its operating system, such as EBS.",
     "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "bootstrapping",
+    "aliases": [
+      "cdk bootstrap",
+      "CDKToolkit"
+    ],
+    "definition": "Preparing an account and Region for the CDK with the CDKToolkit stack.",
+    "definedIn": "aws-cdk"
   },
   {
     "term": "bucket",
@@ -676,6 +1190,29 @@
     "definedIn": "instance-types-and-ebs-volumes"
   },
   {
+    "term": "cache behavior",
+    "aliases": [
+      "cache behaviors",
+      "default behavior"
+    ],
+    "definition": "A CloudFront rule that matches a path pattern to an origin and to caching settings.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "cache key",
+    "aliases": [],
+    "definition": "The parts of a request that make CloudFront treat it as a different object.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "cache policy",
+    "aliases": [
+      "cache policies"
+    ],
+    "definition": "CloudFront settings for the TTLs and the cache key, such as the managed CachingOptimized policy.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
     "term": "capital expenditure",
     "aliases": [
       "CapEx"
@@ -684,12 +1221,43 @@
     "definedIn": "cloud-computing"
   },
   {
+    "term": "cdk.out",
+    "aliases": [
+      "cloud assembly"
+    ],
+    "definition": "The folder where cdk synth writes the templates and assets, the cloud assembly.",
+    "definedIn": "aws-cdk"
+  },
+  {
     "term": "certificate bundle",
     "aliases": [
       "CA bundle"
     ],
     "definition": "AWS's file of RDS certificate authorities that clients use to verify the server, such as eu-west-1-bundle.pem.",
     "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "cfn-lint",
+    "aliases": [],
+    "definition": "AWS's open-source linter that checks CloudFormation templates against resource specifications.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "change set",
+    "aliases": [
+      "change sets"
+    ],
+    "definition": "A preview of what an update will add, modify, remove or replace.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "CI/CD",
+    "aliases": [
+      "continuous integration",
+      "continuous delivery"
+    ],
+    "definition": "Continuous integration and continuous delivery: building and testing every change automatically, then deploying it.",
+    "definedIn": "github-actions-and-aws"
   },
   {
     "term": "CIDR block",
@@ -719,12 +1287,67 @@
     "definedIn": "cloud-computing"
   },
   {
+    "term": "CloudFormation service role",
+    "aliases": [
+      "service role"
+    ],
+    "definition": "An IAM role that CloudFormation assumes to create, update and delete a stack's resources.",
+    "definedIn": "project-cafe-in-production"
+  },
+  {
     "term": "CloudTrail event history",
     "aliases": [
       "event history"
     ],
     "definition": "The record of the last 90 days of management events in a Region, searchable without setting up a trail.",
     "definedIn": "a-leaked-access-key"
+  },
+  {
+    "term": "CloudTrail Lake",
+    "aliases": [],
+    "definition": "A CloudTrail feature for SQL queries over stored events, closed to new customers since 31 May 2026.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "CloudWatch agent",
+    "aliases": [
+      "amazon-cloudwatch-agent"
+    ],
+    "definition": "Software on an instance that sends its logs, in-guest metrics and traces to CloudWatch.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "CloudWatch alarm",
+    "aliases": [
+      "alarm",
+      "alarms",
+      "metric alarm"
+    ],
+    "definition": "A watcher on a metric that changes state when it crosses a threshold and acts on the change.",
+    "definedIn": "cloudwatch-alarms"
+  },
+  {
+    "term": "CloudWatch dashboard",
+    "aliases": [
+      "dashboard",
+      "dashboards"
+    ],
+    "definition": "A page of CloudWatch graphs and text, defined as JSON.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "CloudWatch Logs",
+    "aliases": [],
+    "definition": "The part of CloudWatch that stores, searches and queries log events.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "CloudWatch Logs Insights",
+    "aliases": [
+      "Logs Insights"
+    ],
+    "definition": "A query language and console page for searching and aggregating log events, charged per GB scanned.",
+    "definedIn": "cloudwatch-logs"
   },
   {
     "term": "cluster endpoint",
@@ -753,6 +1376,14 @@
     "definedIn": "versioning-and-object-lock"
   },
   {
+    "term": "composite alarm",
+    "aliases": [
+      "composite alarms"
+    ],
+    "definition": "An alarm whose rule combines other alarms' states with AND, OR and NOT.",
+    "definedIn": "cloudwatch-alarms"
+  },
+  {
     "term": "compute",
     "aliases": [
       "compute service",
@@ -768,12 +1399,51 @@
     "definedIn": "aws-lambda"
   },
   {
+    "term": "condition expression",
+    "aliases": [
+      "conditional write",
+      "ConditionalCheckFailedException"
+    ],
+    "definition": "A test a DynamoDB write must pass, or it fails with ConditionalCheckFailedException.",
+    "definedIn": "dynamodb-tables"
+  },
+  {
     "term": "condition key",
     "aliases": [
       "condition keys"
     ],
     "definition": "A fact about a request, such as aws:RequestedRegion or a resource's tag, that a policy's Condition element can test.",
     "definedIn": "least-privilege"
+  },
+  {
+    "term": "Config rule",
+    "aliases": [
+      "Config rules"
+    ],
+    "definition": "An AWS Config check that marks resources as compliant or not with a setting you want.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "consolidated billing",
+    "aliases": [],
+    "definition": "One bill for all accounts in an organization, with usage combined for discounts.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "construct",
+    "aliases": [
+      "constructs"
+    ],
+    "definition": "A CDK building block that becomes one or more CloudFormation resources.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "consumer",
+    "aliases": [
+      "consumers"
+    ],
+    "definition": "The part of an app that receives and processes messages.",
+    "definedIn": "loose-coupling"
   },
   {
     "term": "container",
@@ -785,12 +1455,41 @@
     "definedIn": "compute-options"
   },
   {
+    "term": "container orchestration",
+    "aliases": [
+      "container orchestrator",
+      "orchestration"
+    ],
+    "definition": "Starting containers, placing them on capacity, replacing failed ones and connecting them to load balancers, all automatically.",
+    "definedIn": "containers-on-aws"
+  },
+  {
+    "term": "container registry",
+    "aliases": [
+      "registry"
+    ],
+    "definition": "A service that stores container images in repositories so that others can pull them.",
+    "definedIn": "amazon-ecr"
+  },
+  {
     "term": "content delivery network",
     "aliases": [
       "CDN"
     ],
     "definition": "A network of servers around the world that delivers copies of web content from near the user; CloudFront is AWS's.",
     "definedIn": "edge-locations"
+  },
+  {
+    "term": "context propagation",
+    "aliases": [],
+    "definition": "Passing the trace ID and parent span to the next service, in headers such as traceparent.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "control plane",
+    "aliases": [],
+    "definition": "In Kubernetes, the parts that store the cluster's state and decide where pods run; EKS runs it for you.",
+    "definedIn": "amazon-eks"
   },
   {
     "term": "CORS",
@@ -815,6 +1514,12 @@
     ],
     "definition": "A budget that compares actual or forecasted costs with an amount for a period, such as a month.",
     "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "Cost Optimization Hub",
+    "aliases": [],
+    "definition": "A place that gathers cost-saving recommendations across accounts and Regions.",
+    "definedIn": "cost-optimization"
   },
   {
     "term": "CPU credit",
@@ -845,10 +1550,46 @@
     "definedIn": "elastic-load-balancing"
   },
   {
+    "term": "custom event bus",
+    "aliases": [
+      "custom bus"
+    ],
+    "definition": "An event bus you create for your own events, such as cafe-events.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
+    "term": "custom metric",
+    "aliases": [
+      "custom metrics"
+    ],
+    "definition": "A metric you publish yourself, such as OrdersPlaced, rather than one an AWS service sends.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "customer managed key",
+    "aliases": [
+      "customer managed keys"
+    ],
+    "definition": "A KMS key you create and control: its key policy, rotation and deletion.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
     "term": "customer managed policy",
     "aliases": [],
     "definition": "A reusable policy you write and maintain in your own account.",
     "definedIn": "iam-policies"
+  },
+  {
+    "term": "cutover",
+    "aliases": [],
+    "definition": "The final switch from the old system to the migrated one.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "CVE",
+    "aliases": [],
+    "definition": "Common Vulnerabilities and Exposures: a public ID for one known software vulnerability.",
+    "definedIn": "amazon-ecr"
   },
   {
     "term": "data center",
@@ -860,12 +1601,40 @@
     "definedIn": "availability-zones"
   },
   {
+    "term": "data event",
+    "aliases": [
+      "data events"
+    ],
+    "definition": "A CloudTrail event for an operation in a resource, such as reading an S3 object; off by default and charged.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "data key",
+    "aliases": [
+      "data keys"
+    ],
+    "definition": "A key that KMS generates for encrypting data outside KMS, returned in plain and encrypted form.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "data plane",
+    "aliases": [],
+    "definition": "In Kubernetes, the nodes where pods run.",
+    "definedIn": "amazon-eks"
+  },
+  {
     "term": "database",
     "aliases": [
       "databases"
     ],
     "definition": "An organized store of data that many programs can share and query, kept safe beyond the life of any one server.",
     "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "datapoints to alarm",
+    "aliases": [],
+    "definition": "How many of the evaluated periods must breach for an alarm to go to ALARM: the M in \"M out of N\".",
+    "definedIn": "cloudwatch-alarms"
   },
   {
     "term": "DB cluster",
@@ -924,12 +1693,43 @@
     "definedIn": "amazon-rds-for-postgresql"
   },
   {
+    "term": "DDoS attack",
+    "aliases": [
+      "DDoS"
+    ],
+    "definition": "A distributed denial of service: a flood of traffic from many machines that keeps real users out.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "dead-letter queue",
+    "aliases": [
+      "DLQ",
+      "DLQs"
+    ],
+    "definition": "A queue that receives messages that failed too many times, for a person to inspect.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "declarative",
+    "aliases": [],
+    "definition": "Describing what should exist and letting a tool work out the steps.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
     "term": "Dedicated Host",
     "aliases": [
       "Dedicated Hosts"
     ],
     "definition": "A physical server fully dedicated to you, often used to bring existing software licenses.",
     "definedIn": "ec2-costs"
+  },
+  {
+    "term": "default event bus",
+    "aliases": [
+      "default bus"
+    ],
+    "definition": "The event bus in each account and Region that receives events from AWS services.",
+    "definedIn": "amazon-eventbridge"
   },
   {
     "term": "default network ACL",
@@ -944,12 +1744,38 @@
     "definedIn": "ec2-instances"
   },
   {
+    "term": "defense in depth",
+    "aliases": [],
+    "definition": "Security with several independent controls at every layer, so one failure doesn't expose everything.",
+    "definedIn": "defense-in-depth"
+  },
+  {
+    "term": "delegation",
+    "aliases": [],
+    "definition": "Pointing a domain at a hosted zone's name servers at the registrar, so the zone's records are used.",
+    "definedIn": "amazon-route-53"
+  },
+  {
     "term": "delete marker",
     "aliases": [
       "delete markers"
     ],
     "definition": "A placeholder that becomes an object's current version when it's deleted without a version ID in a versioned bucket.",
     "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "DeletionPolicy",
+    "aliases": [
+      "deletion policy"
+    ],
+    "definition": "A resource attribute that decides what deleting the stack does: Delete, Retain or Snapshot.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "deployment branches",
+    "aliases": [],
+    "definition": "An environment protection rule that limits which branches or tags may deploy to it.",
+    "definedIn": "deployment-workflows"
   },
   {
     "term": "deployment model",
@@ -972,10 +1798,131 @@
     "definedIn": "auto-scaling-groups"
   },
   {
+    "term": "detail-type",
+    "aliases": [
+      "DetailType"
+    ],
+    "definition": "The EventBridge event field that says what kind of event it is, such as OrderPlaced.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
+    "term": "detailed monitoring",
+    "aliases": [
+      "basic monitoring"
+    ],
+    "definition": "Charged EC2 monitoring that sends metrics every minute instead of every 5 minutes.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "dimension",
+    "aliases": [
+      "dimensions"
+    ],
+    "definition": "A name/value pair that's part of a metric's identity, such as InstanceId=i-0abc.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "disaster recovery",
+    "aliases": [
+      "DR"
+    ],
+    "definition": "Preparing for and recovering from an event that takes out a workload, such as losing a Region.",
+    "definedIn": "disaster-recovery-strategies"
+  },
+  {
+    "term": "distribution",
+    "aliases": [
+      "distributions"
+    ],
+    "definition": "One CloudFront configuration with its own domain name, origins and cache behaviors.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "DNS",
+    "aliases": [
+      "Domain Name System"
+    ],
+    "definition": "The Domain Name System: the internet's directory that turns names such as cornercafe.example into addresses.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "DNS record",
+    "aliases": [
+      "DNS records"
+    ],
+    "definition": "One entry in a hosted zone, such as an A or CNAME record, with a name, a type, a value and a TTL.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "DNS resolver",
+    "aliases": [
+      "resolver",
+      "resolvers"
+    ],
+    "definition": "A server, often run by a network provider, that looks up names on behalf of devices and caches the answers.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "domain name",
+    "aliases": [
+      "domain names"
+    ],
+    "definition": "A name such as cornercafe.example, registered through a registrar.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "drift",
+    "aliases": [
+      "configuration drift"
+    ],
+    "definition": "A difference between a resource's actual configuration and the template that manages it.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
+    "term": "drift detection",
+    "aliases": [],
+    "definition": "Comparing a stack's resources with its template and listing properties changed outside CloudFormation.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "drift-aware change set",
+    "aliases": [
+      "REVERT_DRIFT"
+    ],
+    "definition": "A change set that compares with resources' actual state and reverts drifted properties.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
     "term": "durability",
     "aliases": [],
     "definition": "How unlikely it is that stored data is lost; S3 Standard is designed for 99.999999999 % over a year.",
     "definedIn": "s3-buckets-and-objects"
+  },
+  {
+    "term": "DynamoDB local",
+    "aliases": [],
+    "definition": "A downloadable version of DynamoDB for development on your computer, on port 8000 by default.",
+    "definedIn": "dynamodb-tables"
+  },
+  {
+    "term": "DynamoDB partition",
+    "aliases": [],
+    "definition": "A slice of a DynamoDB table's storage, chosen by the partition key.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "DynamoDB TTL",
+    "aliases": [
+      "DynamoDB time to live"
+    ],
+    "definition": "Time to Live: DynamoDB deletes items whose expiry attribute, in epoch seconds, has passed, usually within days.",
+    "definedIn": "dynamodb-tables"
+  },
+  {
+    "term": "EBS encryption by default",
+    "aliases": [],
+    "definition": "A per-Region setting that encrypts every new EBS volume.",
+    "definedIn": "encryption-and-aws-kms"
   },
   {
     "term": "EBS snapshot",
@@ -1003,6 +1950,28 @@
     "definedIn": "ec2-instances"
   },
   {
+    "term": "ECS cluster",
+    "aliases": [
+      "Amazon ECS cluster"
+    ],
+    "definition": "The logical group that ECS tasks and services run in.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "ECS Managed Instances",
+    "aliases": [],
+    "definition": "An ECS capacity option where AWS manages the EC2 instances that run your tasks.",
+    "definedIn": "containers-on-aws"
+  },
+  {
+    "term": "ECS service",
+    "aliases": [
+      "service (ECS)"
+    ],
+    "definition": "Keeps a set number of ECS tasks running, replaces failed ones and registers them with a target group.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
     "term": "edge location",
     "aliases": [
       "edge locations"
@@ -1015,6 +1984,20 @@
     "aliases": [],
     "definition": "A VPC component that allows outbound IPv6 connections only, the IPv6 counterpart of a NAT gateway.",
     "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "EKS Auto Mode",
+    "aliases": [
+      "Auto Mode"
+    ],
+    "definition": "An EKS option that manages the nodes completely, including updates, with its own pricing.",
+    "definedIn": "amazon-eks"
+  },
+  {
+    "term": "EKS extended support",
+    "aliases": [],
+    "definition": "12 months of paid support for a Kubernetes version after its 14 months of standard support.",
+    "definedIn": "amazon-eks"
   },
   {
     "term": "Elastic IP address",
@@ -1048,12 +2031,30 @@
     "definedIn": "access-denied"
   },
   {
+    "term": "encryption at rest",
+    "aliases": [],
+    "definition": "Protecting stored data on disks, in buckets and in databases.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "encryption in transit",
+    "aliases": [],
+    "definition": "Protecting data while it moves between two points, usually with TLS.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
     "term": "endpoint policy",
     "aliases": [
       "VPC endpoint policy"
     ],
     "definition": "A policy on a VPC endpoint that limits what can be accessed through it.",
     "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "envelope encryption",
+    "aliases": [],
+    "definition": "Encrypting data with a data key and protecting that data key with a KMS key.",
+    "definedIn": "encryption-and-aws-kms"
   },
   {
     "term": "ephemeral port",
@@ -1064,12 +2065,26 @@
     "definedIn": "security-groups-and-network-acls"
   },
   {
+    "term": "evaluation periods",
+    "aliases": [],
+    "definition": "How many recent periods an alarm looks at: the N in \"M out of N\".",
+    "definedIn": "cloudwatch-alarms"
+  },
+  {
     "term": "event",
     "aliases": [
       "events"
     ],
     "definition": "A JSON document describing what happened, such as a schedule firing or a file upload, passed to a function's handler.",
     "definedIn": "aws-lambda"
+  },
+  {
+    "term": "event bus",
+    "aliases": [
+      "event buses"
+    ],
+    "definition": "In EventBridge, the receiver of events; rules on it decide where each event goes.",
+    "definedIn": "amazon-eventbridge"
   },
   {
     "term": "event function",
@@ -1081,12 +2096,43 @@
     "definedIn": "aws-lambda"
   },
   {
+    "term": "event pattern",
+    "aliases": [
+      "event patterns"
+    ],
+    "definition": "JSON listing the fields and allowed values an event must have to match a rule.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
     "term": "event source mapping",
     "aliases": [
       "event source mappings"
     ],
     "definition": "A Lambda resource that reads batches of records from a queue or stream and invokes a function with them.",
     "definedIn": "lambda-triggers"
+  },
+  {
+    "term": "EventBridge Pipes",
+    "aliases": [
+      "pipe",
+      "pipes"
+    ],
+    "definition": "Point-to-point connections from one source to one target, with optional filtering, enrichment and transformation.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
+    "term": "EventBridge rule",
+    "aliases": [
+      "rule"
+    ],
+    "definition": "An event pattern and up to five targets on one event bus.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
+    "term": "eventually consistent read",
+    "aliases": [],
+    "definition": "A DynamoDB read that may miss a very recent write; the default, at half the cost.",
+    "definedIn": "amazon-dynamodb"
   },
   {
     "term": "execution environment",
@@ -1117,6 +2163,15 @@
     "definedIn": "iam-policies"
   },
   {
+    "term": "export",
+    "aliases": [
+      "exports",
+      "!ImportValue"
+    ],
+    "definition": "A stack output shared by name with other stacks in the same account and Region.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
     "term": "fail open",
     "aliases": [],
     "definition": "An ALB's behavior when every target is unhealthy: it sends requests to all of them anyway.",
@@ -1132,10 +2187,52 @@
     "definedIn": "rds-availability-and-backups"
   },
   {
+    "term": "failover routing",
+    "aliases": [],
+    "definition": "A routing policy that answers with a primary record while it's healthy and a secondary one otherwise.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "fan-out",
+    "aliases": [],
+    "definition": "Sending one message to many endpoints at once.",
+    "definedIn": "amazon-sns"
+  },
+  {
+    "term": "fault tolerance",
+    "aliases": [
+      "fault tolerant"
+    ],
+    "definition": "A design that keeps working through a failure with no interruption.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "FIFO queue",
+    "aliases": [],
+    "definition": "An SQS queue that keeps order per message group and processes each message exactly once; its name ends in .fifo.",
+    "definedIn": "amazon-sqs"
+  },
+  {
     "term": "file storage",
     "aliases": [],
     "definition": "Shared folders and files that several servers open over a network file protocol, such as EFS or FSx.",
     "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "filter policy",
+    "aliases": [
+      "subscription filter policy"
+    ],
+    "definition": "A JSON policy on an SNS subscription that lets only matching messages through, by attributes or body.",
+    "definedIn": "amazon-sns"
+  },
+  {
+    "term": "finding",
+    "aliases": [
+      "findings"
+    ],
+    "definition": "A report from a security service about a threat, vulnerability or weak setting.",
+    "definedIn": "threat-detection-and-protection"
   },
   {
     "term": "free plan",
@@ -1175,6 +2272,27 @@
     "aliases": [],
     "definition": "A load balancer for running virtual network appliances such as firewalls.",
     "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "GitHub Actions",
+    "aliases": [],
+    "definition": "GitHub's automation service, which runs workflows on runners when events such as a push happen.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "GitHub environment",
+    "aliases": [],
+    "definition": "A named deployment target in a repository, such as production, with its own protection rules.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "global secondary index",
+    "aliases": [
+      "GSI",
+      "GSIs"
+    ],
+    "definition": "A DynamoDB index with a different key than the table, kept up to date for you, eventually consistent.",
+    "definedIn": "amazon-dynamodb"
   },
   {
     "term": "global service",
@@ -1221,6 +2339,24 @@
     "definedIn": "auto-scaling-groups"
   },
   {
+    "term": "high availability",
+    "aliases": [
+      "highly available"
+    ],
+    "definition": "A design that recovers quickly from a failure, with only a short interruption.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "high risk issue",
+    "aliases": [
+      "HRI",
+      "HRIs",
+      "high risk issues"
+    ],
+    "definition": "A best practice missing from a workload that the Well-Architected Tool rates as high risk.",
+    "definedIn": "aws-well-architected-framework"
+  },
+  {
     "term": "hop limit",
     "aliases": [],
     "definition": "How many network hops the metadata service's token response may travel; 2 lets containers on the instance reach it.",
@@ -1233,6 +2369,16 @@
     ],
     "definition": "Adding capacity by adding more computers that share the work.",
     "definedIn": "cloud-computing"
+  },
+  {
+    "term": "hosted zone",
+    "aliases": [
+      "hosted zones",
+      "public hosted zone",
+      "private hosted zone"
+    ],
+    "definition": "A container for one domain's DNS records in Route 53; public zones answer on the internet, private ones inside VPCs.",
+    "definedIn": "amazon-route-53"
   },
   {
     "term": "hybrid cloud",
@@ -1267,6 +2413,15 @@
     "definedIn": "administrative-user"
   },
   {
+    "term": "IAM OIDC identity provider",
+    "aliases": [
+      "OIDC identity provider",
+      "OIDC provider"
+    ],
+    "definition": "An IAM resource that tells AWS to trust tokens from an OIDC provider, such as GitHub's.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
     "term": "IAM role",
     "aliases": [
       "role",
@@ -1294,16 +2449,73 @@
     "definedIn": "iam-users-and-groups"
   },
   {
+    "term": "ID token",
+    "aliases": [
+      "OIDC token"
+    ],
+    "definition": "A signed, short-lived token that states who someone is, with claims such as aud and sub.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "idempotence",
+    "aliases": [],
+    "definition": "The property that applying the same thing again leaves the same result.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
+    "term": "idempotent consumer",
+    "aliases": [
+      "idempotent"
+    ],
+    "definition": "A consumer for which handling the same message twice has the same effect as handling it once.",
+    "definedIn": "loose-coupling"
+  },
+  {
     "term": "identity-based policy",
     "aliases": [],
     "definition": "A policy attached to a user, group or role that says what that identity may do.",
     "definedIn": "iam-policies"
   },
   {
+    "term": "image scanning",
+    "aliases": [
+      "basic scanning",
+      "enhanced scanning"
+    ],
+    "definition": "Checking an image's packages for known vulnerabilities; ECR offers basic and enhanced scanning.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "image tag",
+    "aliases": [],
+    "definition": "A name for one image in a repository, such as 1.0.0.",
+    "definedIn": "amazon-ecr"
+  },
+  {
     "term": "IMDSv2",
     "aliases": [],
     "definition": "The token-based version of the instance metadata service: a PUT request returns a session token that every GET must carry.",
     "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "immutable subject claim",
+    "aliases": [],
+    "definition": "GitHub's sub format with numeric owner and repository IDs, default for repositories created after 15 July 2026.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "immutable tags",
+    "aliases": [
+      "tag immutability"
+    ],
+    "definition": "A repository setting that stops a pushed tag from being overwritten by another image.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "imperative",
+    "aliases": [],
+    "definition": "Giving step-by-step instructions, such as a script of CLI commands.",
+    "definedIn": "infrastructure-as-code"
   },
   {
     "term": "implicit deny",
@@ -1320,6 +2532,14 @@
     "definedIn": "cloud-service-models"
   },
   {
+    "term": "infrastructure as code",
+    "aliases": [
+      "IaC"
+    ],
+    "definition": "Describing infrastructure in files, kept in version control, that a tool deploys.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
     "term": "inherited control",
     "aliases": [
       "inherited controls"
@@ -1332,6 +2552,15 @@
     "aliases": [],
     "definition": "A policy written into one user, group or role, and deleted with it.",
     "definedIn": "iam-policies"
+  },
+  {
+    "term": "Insights event",
+    "aliases": [
+      "Insights events",
+      "CloudTrail Insights"
+    ],
+    "definition": "A CloudTrail event that flags unusual API activity; off by default and charged.",
+    "definedIn": "aws-cloudtrail"
   },
   {
     "term": "instance",
@@ -1411,10 +2640,46 @@
     "definedIn": "elastic-load-balancing"
   },
   {
+    "term": "intrinsic function",
+    "aliases": [
+      "intrinsic functions",
+      "!Ref",
+      "!GetAtt",
+      "!Sub"
+    ],
+    "definition": "A built-in template function such as Ref, Fn::GetAtt or Fn::Sub.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "invalidation",
+    "aliases": [
+      "invalidations"
+    ],
+    "definition": "A request that removes objects from CloudFront's caches before their TTL ends.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
+    "term": "item",
+    "aliases": [
+      "items",
+      "DynamoDB item"
+    ],
+    "definition": "In DynamoDB, one record in a table, made of attributes; up to 400 KB.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
     "term": "JMESPath",
     "aliases": [],
     "definition": "The query language for JSON used by the AWS CLI's --query option.",
     "definedIn": "aws-cli"
+  },
+  {
+    "term": "job",
+    "aliases": [
+      "jobs"
+    ],
+    "definition": "A set of steps in a workflow that runs on one runner; jobs can depend on each other.",
+    "definedIn": "github-actions-and-aws"
   },
   {
     "term": "key",
@@ -1426,12 +2691,58 @@
     "definedIn": "s3-buckets-and-objects"
   },
   {
+    "term": "key condition expression",
+    "aliases": [],
+    "definition": "The part of a DynamoDB query that names the partition key value and, optionally, a sort key test.",
+    "definedIn": "dynamodb-tables"
+  },
+  {
     "term": "key pair",
     "aliases": [
       "key pairs"
     ],
     "definition": "A public key stored by EC2 and a private key you keep, used to sign in with SSH.",
     "definedIn": "ec2-instances"
+  },
+  {
+    "term": "key policy",
+    "aliases": [
+      "key policies"
+    ],
+    "definition": "The resource-based policy on a KMS key, the primary way to control who may use it.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "Kubernetes",
+    "aliases": [
+      "K8s"
+    ],
+    "definition": "An open-source container orchestrator, run on many clouds and on premises.",
+    "definedIn": "containers-on-aws"
+  },
+  {
+    "term": "L1 construct",
+    "aliases": [
+      "L1"
+    ],
+    "definition": "A CDK construct generated from a CloudFormation resource type, such as CfnBucket.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "L2 construct",
+    "aliases": [
+      "L2"
+    ],
+    "definition": "A CDK construct for one resource with defaults and helper methods, such as s3.Bucket.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "L3 construct",
+    "aliases": [
+      "L3"
+    ],
+    "definition": "A CDK pattern that combines several resources for one purpose.",
+    "definedIn": "aws-cdk"
   },
   {
     "term": "Lambda function",
@@ -1441,6 +2752,14 @@
     ],
     "definition": "Code plus settings, such as runtime, memory and timeout, that Lambda runs when it's invoked.",
     "definedIn": "aws-lambda"
+  },
+  {
+    "term": "landing zone",
+    "aliases": [
+      "landing zones"
+    ],
+    "definition": "A multi-account AWS environment set up according to AWS's best practices.",
+    "definedIn": "aws-organizations"
   },
   {
     "term": "last-accessed information",
@@ -1481,6 +2800,23 @@
     "aliases": [],
     "definition": "An Object Lock setting that protects an object version with no end date until it's removed.",
     "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "lens",
+    "aliases": [
+      "lenses",
+      "custom lens"
+    ],
+    "definition": "A set of Well-Architected questions for a kind of workload, from the Lens Catalog or custom.",
+    "definedIn": "aws-well-architected-framework"
+  },
+  {
+    "term": "lifecycle policy",
+    "aliases": [
+      "ECR lifecycle policy"
+    ],
+    "definition": "ECR rules that expire images by age or count, applied within 24 hours.",
+    "definedIn": "amazon-ecr"
   },
   {
     "term": "lifecycle rule",
@@ -1531,6 +2867,69 @@
     "definedIn": "project-menu-page"
   },
   {
+    "term": "log class",
+    "aliases": [
+      "log classes"
+    ],
+    "definition": "A log group's tier, Standard or Essentials, which sets its features and price; chosen at creation.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "log event",
+    "aliases": [
+      "log events"
+    ],
+    "definition": "One record in CloudWatch Logs: a timestamp and a message.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "log file integrity validation",
+    "aliases": [
+      "digest file",
+      "digest files"
+    ],
+    "definition": "A trail setting that writes signed digest files, so you can prove log files weren't changed or deleted.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "log group",
+    "aliases": [
+      "log groups"
+    ],
+    "definition": "A set of log streams for one application, with shared retention and permissions.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "log stream",
+    "aliases": [
+      "log streams"
+    ],
+    "definition": "A sequence of log events from one source, such as one instance.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "logical ID",
+    "aliases": [
+      "logical IDs"
+    ],
+    "definition": "A resource's name inside a template, used to refer to it.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "long polling",
+    "aliases": [],
+    "definition": "An SQS receive that waits up to 20 seconds for a message instead of returning empty at once.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "loose coupling",
+    "aliases": [
+      "loosely coupled"
+    ],
+    "definition": "Parts that communicate through a queue, topic or event bus instead of waiting for each other.",
+    "definedIn": "loose-coupling"
+  },
+  {
     "term": "main route table",
     "aliases": [],
     "definition": "The route table that comes with a VPC and serves every subnet not explicitly associated with another one.",
@@ -1545,6 +2944,22 @@
     "definedIn": "databases-on-aws"
   },
   {
+    "term": "managed node group",
+    "aliases": [
+      "managed node groups"
+    ],
+    "definition": "EC2 nodes that EKS creates, updates and drains for you, with no extra EKS charge.",
+    "definedIn": "amazon-eks"
+  },
+  {
+    "term": "managed rule group",
+    "aliases": [
+      "managed rule groups"
+    ],
+    "definition": "A set of AWS WAF rules maintained by AWS or a seller, such as the core rule set.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
     "term": "managed secret",
     "aliases": [
       "managed secrets"
@@ -1553,12 +2968,73 @@
     "definedIn": "secrets-manager-and-parameter-store"
   },
   {
+    "term": "management account",
+    "aliases": [
+      "management accounts"
+    ],
+    "definition": "The account that creates an organization, sets its policies and pays its bill.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "management event",
+    "aliases": [
+      "management events"
+    ],
+    "definition": "A CloudTrail event for an operation on a resource, such as creating an instance; recorded by default.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
     "term": "master user",
     "aliases": [
       "master username"
     ],
     "definition": "The first database user of a DB instance, with full rights in the database.",
     "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "maxReceiveCount",
+    "aliases": [],
+    "definition": "How many times an SQS message may be received without being deleted before it moves to the dead-letter queue.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "member account",
+    "aliases": [
+      "member accounts"
+    ],
+    "definition": "An AWS account in an organization other than the management account.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "message",
+    "aliases": [
+      "messages"
+    ],
+    "definition": "A piece of data one part of an app sends to another through a queue or topic.",
+    "definedIn": "loose-coupling"
+  },
+  {
+    "term": "message group ID",
+    "aliases": [],
+    "definition": "The value a FIFO queue keeps order within.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "metric",
+    "aliases": [
+      "metrics",
+      "CloudWatch metric"
+    ],
+    "definition": "A time-ordered set of data points, identified by a namespace, a name and its dimensions.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "milestone",
+    "aliases": [
+      "milestones"
+    ],
+    "definition": "A saved snapshot of a Well-Architected review, to compare with later.",
+    "definedIn": "aws-well-architected-framework"
   },
   {
     "term": "minimum storage duration",
@@ -1590,6 +3066,14 @@
     "definedIn": "aws-accounts"
   },
   {
+    "term": "multi-site active/active",
+    "aliases": [
+      "active/active"
+    ],
+    "definition": "A DR strategy where several Regions serve traffic all the time.",
+    "definedIn": "disaster-recovery-strategies"
+  },
+  {
     "term": "multicloud",
     "aliases": [
       "multi-cloud"
@@ -1598,12 +3082,36 @@
     "definedIn": "cloud-deployment-models"
   },
   {
+    "term": "name server",
+    "aliases": [
+      "name servers"
+    ],
+    "definition": "A server that holds a domain's records and answers queries for them.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "namespace",
+    "aliases": [
+      "metric namespace"
+    ],
+    "definition": "A container for CloudWatch metrics, such as AWS/EC2 or the café's Cafe.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
     "term": "NAT gateway",
     "aliases": [
       "NAT gateways"
     ],
     "definition": "A managed service that lets instances in private subnets start outbound connections; charged per hour and per GB.",
     "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "nested stack",
+    "aliases": [
+      "nested stacks"
+    ],
+    "definition": "A stack created as a resource of another stack, from its own template.",
+    "definedIn": "cloudformation-stacks"
   },
   {
     "term": "network ACL",
@@ -1631,6 +3139,15 @@
     ],
     "definition": "A load balancer for TCP, UDP and TLS connections at very high volume, with a static IP per zone.",
     "definedIn": "elastic-load-balancing"
+  },
+  {
+    "term": "node",
+    "aliases": [
+      "nodes",
+      "worker node"
+    ],
+    "definition": "A machine that runs Kubernetes pods.",
+    "definedIn": "amazon-eks"
   },
   {
     "term": "noncurrent version",
@@ -1668,6 +3185,15 @@
     "definedIn": "storage-on-aws"
   },
   {
+    "term": "on-demand capacity mode",
+    "aliases": [
+      "on-demand mode",
+      "PAY_PER_REQUEST"
+    ],
+    "definition": "DynamoDB billing per read and write request, scaling automatically; the default and recommended mode.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
     "term": "On-Demand Instance",
     "aliases": [
       "On-Demand",
@@ -1684,6 +3210,22 @@
     ],
     "definition": "Running your own servers in your own building, instead of in a cloud provider's data centers.",
     "definedIn": "cloud-computing"
+  },
+  {
+    "term": "OpenID Connect",
+    "aliases": [
+      "OIDC"
+    ],
+    "definition": "A standard way for one system to prove an identity to another with signed tokens.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "OpenTelemetry",
+    "aliases": [
+      "OTel"
+    ],
+    "definition": "An open-source standard and set of tools for producing traces, metrics and logs.",
+    "definedIn": "tracing"
   },
   {
     "term": "operating system",
@@ -1710,10 +3252,28 @@
     "definedIn": "regions"
   },
   {
+    "term": "organizational unit",
+    "aliases": [
+      "OU",
+      "OUs",
+      "organizational units"
+    ],
+    "definition": "A folder of accounts in an organization, so policies can apply to all of them.",
+    "definedIn": "aws-organizations"
+  },
+  {
     "term": "origin",
     "aliases": [],
     "definition": "The place where CloudFront gets the real version of a file, such as an S3 bucket or a web server.",
     "definedIn": "edge-locations"
+  },
+  {
+    "term": "origin access control",
+    "aliases": [
+      "OAC"
+    ],
+    "definition": "A CloudFront setting that signs requests to a private S3 bucket, which allows only that distribution.",
+    "definedIn": "amazon-cloudfront"
   },
   {
     "term": "outbound data transfer",
@@ -1722,6 +3282,14 @@
     ],
     "definition": "Data sent from AWS to the internet, such as pages sent to visitors. It's charged; data coming in usually isn't.",
     "definedIn": "aws-pricing"
+  },
+  {
+    "term": "output",
+    "aliases": [
+      "outputs"
+    ],
+    "definition": "A value a stack shows after deployment and can export to other stacks.",
+    "definedIn": "cloudformation-templates"
   },
   {
     "term": "paid plan",
@@ -1756,12 +3324,43 @@
     "definedIn": "regions"
   },
   {
+    "term": "partition key",
+    "aliases": [
+      "hash key"
+    ],
+    "definition": "The part of a DynamoDB primary key whose hashed value picks the partition that stores the item.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
     "term": "pay-as-you-go",
     "aliases": [
       "pay as you go"
     ],
     "definition": "Paying for the time and amount of resources you use, with nothing up front and nothing after you stop.",
     "definedIn": "cloud-computing"
+  },
+  {
+    "term": "percentile",
+    "aliases": [
+      "p95",
+      "percentiles"
+    ],
+    "definition": "A statistic such as p95: the value below which that share of data points fall.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "period",
+    "aliases": [],
+    "definition": "The length of time a statistic is calculated over, such as 60 seconds.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "permission set",
+    "aliases": [
+      "permission sets"
+    ],
+    "definition": "A set of permissions defined once in IAM Identity Center and assigned to people in accounts.",
+    "definedIn": "aws-organizations"
   },
   {
     "term": "permissions boundary",
@@ -1772,12 +3371,50 @@
     "definedIn": "least-privilege"
   },
   {
+    "term": "physical name",
+    "aliases": [
+      "physical ID"
+    ],
+    "definition": "A resource's real name or ID in AWS, which CloudFormation can generate.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "pillar",
+    "aliases": [
+      "pillars"
+    ],
+    "definition": "One of the six areas of the Well-Architected Framework, such as reliability or cost optimization.",
+    "definedIn": "aws-well-architected-framework"
+  },
+  {
+    "term": "pilot light",
+    "aliases": [],
+    "definition": "A DR strategy that keeps data live in a second Region and the servers switched off until needed.",
+    "definedIn": "disaster-recovery-strategies"
+  },
+  {
+    "term": "pipeline",
+    "aliases": [
+      "pipelines"
+    ],
+    "definition": "The automated steps that take a change from a push to a deployment.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
     "term": "platform as a service",
     "aliases": [
       "PaaS"
     ],
     "definition": "A cloud service model where the provider also runs the operating system and runtime; you deploy and manage your app and data.",
     "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "pod",
+    "aliases": [
+      "pods"
+    ],
+    "definition": "Kubernetes' smallest unit: one or more containers scheduled together.",
+    "definedIn": "amazon-eks"
   },
   {
     "term": "point of presence",
@@ -1797,6 +3434,12 @@
     ],
     "definition": "Creating a new DB instance with the data as it was at a chosen moment.",
     "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "poison message",
+    "aliases": [],
+    "definition": "A message that can never be processed successfully, such as a garbled order.",
+    "definedIn": "amazon-sqs"
   },
   {
     "term": "policy",
@@ -1833,6 +3476,12 @@
     "definedIn": "s3-access"
   },
   {
+    "term": "primary key",
+    "aliases": [],
+    "definition": "The attribute or attributes that identify each item in a DynamoDB table: a partition key, optionally with a sort key.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
     "term": "principal",
     "aliases": [
       "principals"
@@ -1865,6 +3514,14 @@
     "definedIn": "vpcs-and-subnets"
   },
   {
+    "term": "producer",
+    "aliases": [
+      "publisher"
+    ],
+    "definition": "The part of an app that sends messages.",
+    "definedIn": "loose-coupling"
+  },
+  {
     "term": "profile",
     "aliases": [
       "profiles",
@@ -1874,10 +3531,26 @@
     "definedIn": "aws-cli"
   },
   {
+    "term": "provisioned capacity mode",
+    "aliases": [
+      "provisioned mode"
+    ],
+    "definition": "DynamoDB billing per hour for the reads and writes per second you reserve.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
     "term": "provisioned concurrency",
     "aliases": [],
     "definition": "Execution environments that Lambda keeps initialized for a function, avoiding cold starts, for an extra charge.",
     "definedIn": "memory-timeouts-and-concurrency"
+  },
+  {
+    "term": "pseudo parameter",
+    "aliases": [
+      "pseudo parameters"
+    ],
+    "definition": "A value CloudFormation provides, such as AWS::AccountId or AWS::Region.",
+    "definedIn": "cloudformation-templates"
   },
   {
     "term": "public cloud",
@@ -1909,10 +3582,52 @@
     "definedIn": "amazon-rds-for-postgresql"
   },
   {
+    "term": "publish/subscribe",
+    "aliases": [
+      "pub/sub",
+      "pub-sub"
+    ],
+    "definition": "A pattern where senders publish to a topic and every subscriber gets a copy.",
+    "definedIn": "amazon-sns"
+  },
+  {
     "term": "push protection",
     "aliases": [],
     "definition": "A GitHub feature that blocks a push containing a recognized secret before it lands.",
     "definedIn": "a-leaked-access-key"
+  },
+  {
+    "term": "query",
+    "aliases": [
+      "Query operation"
+    ],
+    "definition": "A DynamoDB read of the items with one partition key value, optionally narrowed by the sort key.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "queue",
+    "aliases": [
+      "queues",
+      "message queue"
+    ],
+    "definition": "A place that holds messages until one consumer takes and finishes each of them.",
+    "definedIn": "loose-coupling"
+  },
+  {
+    "term": "rate-based rule",
+    "aliases": [
+      "rate-based rules"
+    ],
+    "definition": "An AWS WAF rule that blocks sources sending more requests than a limit in a time window.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "raw message delivery",
+    "aliases": [
+      "RawMessageDelivery"
+    ],
+    "definition": "An SNS subscription setting that sends the message body as is, without SNS's JSON envelope.",
+    "definedIn": "amazon-sns"
   },
   {
     "term": "RDS Extended Support",
@@ -1953,6 +3668,58 @@
     "definedIn": "unhealthy-targets"
   },
   {
+    "term": "receipt handle",
+    "aliases": [],
+    "definition": "The value an SQS receive returns with a message, needed to delete it.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "recovery point",
+    "aliases": [
+      "recovery points"
+    ],
+    "definition": "A backup stored in an AWS Backup vault.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "recovery point objective",
+    "aliases": [
+      "RPO"
+    ],
+    "definition": "The maximum acceptable time since the last recovery point: how much data you can lose.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "recovery time objective",
+    "aliases": [
+      "RTO"
+    ],
+    "definition": "The maximum acceptable delay between an interruption and the service's restoration.",
+    "definedIn": "backups-and-recovery-objectives"
+  },
+  {
+    "term": "redrive policy",
+    "aliases": [
+      "RedrivePolicy"
+    ],
+    "definition": "An SQS queue setting naming its dead-letter queue and maxReceiveCount.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "redundancy",
+    "aliases": [],
+    "definition": "Having more than one of each important part, in places that don't fail together.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "refactor",
+    "aliases": [
+      "re-architect"
+    ],
+    "definition": "A migration strategy that changes the architecture to use cloud-native features.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
     "term": "Region code",
     "aliases": [],
     "definition": "The short name of a Region used in commands and APIs, such as eu-west-1 for Europe (Ireland).",
@@ -1975,12 +3742,81 @@
     "definedIn": "regions"
   },
   {
+    "term": "registrar",
+    "aliases": [
+      "domain registrar"
+    ],
+    "definition": "A company that registers domain names; it must list the domain's name servers.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "rehost",
+    "aliases": [
+      "lift and shift"
+    ],
+    "definition": "A migration strategy that moves an application to AWS without changing it; lift and shift.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
     "term": "relational database",
     "aliases": [
       "relational databases"
     ],
     "definition": "A database that stores rows in tables with fixed columns, links tables with keys, and is queried with SQL.",
     "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "removal policy",
+    "aliases": [
+      "RemovalPolicy"
+    ],
+    "definition": "The CDK setting that becomes DeletionPolicy; RETAIN by default for stateful resources.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "replacement",
+    "aliases": [],
+    "definition": "An update that creates a new resource and deletes the old one.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "replatform",
+    "aliases": [
+      "lift, tinker and shift"
+    ],
+    "definition": "A migration strategy that moves an application with some optimization, such as a managed database.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "ReportBatchItemFailures",
+    "aliases": [
+      "batchItemFailures",
+      "partial batch response"
+    ],
+    "definition": "An event source mapping setting that lets a function report only the failed messages of a batch.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "repository",
+    "aliases": [
+      "image repository"
+    ],
+    "definition": "In a container registry, the images of one app, told apart by tags.",
+    "definedIn": "amazon-ecr"
+  },
+  {
+    "term": "repurchase",
+    "aliases": [
+      "drop and shop"
+    ],
+    "definition": "A migration strategy that replaces an application with another product, often SaaS.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "required reviewers",
+    "aliases": [],
+    "definition": "An environment protection rule: a listed person or team must approve before the job runs.",
+    "definedIn": "deployment-workflows"
   },
   {
     "term": "reserved concurrency",
@@ -1995,6 +3831,24 @@
     ],
     "definition": "A discount for committing to a specific instance configuration for one or three years.",
     "definedIn": "ec2-costs"
+  },
+  {
+    "term": "resiliency",
+    "aliases": [
+      "resilience"
+    ],
+    "definition": "The ability of a workload to recover from disruptions, get the capacity it needs and limit damage.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "resource control policy",
+    "aliases": [
+      "RCP",
+      "RCPs",
+      "resource control policies"
+    ],
+    "definition": "An organization policy that sets the maximum permissions on resources in member accounts.",
+    "definedIn": "aws-organizations"
   },
   {
     "term": "resource-based policy",
@@ -2023,6 +3877,23 @@
     "aliases": [],
     "definition": "An endpoint setting that splits a web function's traffic between one or two revisions.",
     "definedIn": "lambda-web-functions"
+  },
+  {
+    "term": "rightsizing",
+    "aliases": [
+      "rightsize"
+    ],
+    "definition": "Changing a resource to the size its real usage needs.",
+    "definedIn": "cost-optimization"
+  },
+  {
+    "term": "rollback",
+    "aliases": [
+      "roll back",
+      "rolls back"
+    ],
+    "definition": "Returning a stack to its last working state after a failed operation.",
+    "definedIn": "cloudformation-stacks"
   },
   {
     "term": "root user",
@@ -2056,6 +3927,12 @@
     "definedIn": "route-tables-and-gateways"
   },
   {
+    "term": "Route 53 health check",
+    "aliases": [],
+    "definition": "Automated requests Route 53 sends to an endpoint to decide whether it's healthy.",
+    "definedIn": "amazon-route-53"
+  },
+  {
     "term": "route table",
     "aliases": [
       "route tables"
@@ -2064,10 +3941,26 @@
     "definedIn": "route-tables-and-gateways"
   },
   {
+    "term": "routing policy",
+    "aliases": [
+      "routing policies"
+    ],
+    "definition": "The rule a Route 53 record uses to choose an answer: simple, weighted, failover, latency and others.",
+    "definedIn": "amazon-route-53"
+  },
+  {
     "term": "runtime",
     "aliases": [],
     "definition": "The software an app needs in order to run, such as Node.js.",
     "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "S3 Bucket Key",
+    "aliases": [
+      "Bucket Key"
+    ],
+    "definition": "A short-lived bucket-level key that S3 uses for many objects, cutting requests to KMS.",
+    "definedIn": "encryption-and-aws-kms"
   },
   {
     "term": "S3 Glacier Deep Archive",
@@ -2111,6 +4004,12 @@
     "definedIn": "storage-classes-and-lifecycle"
   },
   {
+    "term": "sampling",
+    "aliases": [],
+    "definition": "Recording only some requests as traces, to keep volume and cost down.",
+    "definedIn": "tracing"
+  },
+  {
     "term": "Savings Plans",
     "aliases": [
       "Savings Plan",
@@ -2128,12 +4027,26 @@
     "definedIn": "cloud-computing"
   },
   {
+    "term": "scan",
+    "aliases": [
+      "Scan operation"
+    ],
+    "definition": "A DynamoDB read of every item in a table or index, filtered afterwards.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
     "term": "scheduled action",
     "aliases": [
       "scheduled actions"
     ],
     "definition": "An Auto Scaling action that changes capacity at a set time, once or on a cron schedule.",
     "definedIn": "auto-scaling-groups"
+  },
+  {
+    "term": "schemaless",
+    "aliases": [],
+    "definition": "Having no fixed set of columns: in DynamoDB, items can carry different attributes.",
+    "definedIn": "amazon-dynamodb"
   },
   {
     "term": "secret",
@@ -2180,6 +4093,33 @@
     "aliases": [],
     "definition": "Running code or storing data without managing any servers, with automatic scaling and paying only while it runs.",
     "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "service control policy",
+    "aliases": [
+      "SCP",
+      "SCPs",
+      "service control policies"
+    ],
+    "definition": "An organization policy that sets the maximum permissions of IAM users and roles in member accounts.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "service credit",
+    "aliases": [
+      "service credits"
+    ],
+    "definition": "A percentage off a month's bill that AWS gives, when claimed, for a missed SLA.",
+    "definedIn": "high-availability"
+  },
+  {
+    "term": "service level agreement",
+    "aliases": [
+      "SLA",
+      "SLAs"
+    ],
+    "definition": "A provider's published promise of a service's availability, with service credits when it's missed.",
+    "definedIn": "high-availability"
   },
   {
     "term": "service model",
@@ -2256,6 +4196,28 @@
     "definedIn": "cloud-service-models"
   },
   {
+    "term": "sort key",
+    "aliases": [
+      "range key"
+    ],
+    "definition": "The optional part of a DynamoDB primary key that orders items sharing a partition key.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "span",
+    "aliases": [
+      "spans"
+    ],
+    "definition": "One timed step of a request, such as an HTTP call or database query.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "sparse index",
+    "aliases": [],
+    "definition": "A secondary index that holds only the items that have its key attribute.",
+    "definedIn": "dynamodb-tables"
+  },
+  {
     "term": "spend limit",
     "aliases": [],
     "definition": "A monthly cap for a project in AWS's newer sign-up experience; reaching it pauses the project. Not available to advanced sign-up accounts.",
@@ -2277,6 +4239,12 @@
     "definedIn": "databases-on-aws"
   },
   {
+    "term": "SSE-KMS",
+    "aliases": [],
+    "definition": "S3 server-side encryption with an AWS KMS key that you can control.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
     "term": "SSE-S3",
     "aliases": [],
     "definition": "Server-side encryption with keys that S3 manages, applied to every new object by default.",
@@ -2287,6 +4255,21 @@
     "aliases": [],
     "definition": "The Systems Manager agent on an instance, preinstalled on Amazon Linux 2023, that Session Manager connects through.",
     "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "stack",
+    "aliases": [
+      "stacks",
+      "CloudFormation stack"
+    ],
+    "definition": "The set of resources one CloudFormation template created, managed as one unit.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "standard queue",
+    "aliases": [],
+    "definition": "An SQS queue with nearly unlimited throughput, best-effort order and at-least-once delivery.",
+    "definedIn": "amazon-sqs"
   },
   {
     "term": "standby replica",
@@ -2325,6 +4308,14 @@
     "definedIn": "project-menu-page"
   },
   {
+    "term": "statistic",
+    "aliases": [
+      "statistics"
+    ],
+    "definition": "An aggregation of a metric's data points over a period, such as Sum, Average or Maximum.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
     "term": "storage class",
     "aliases": [
       "storage classes"
@@ -2339,12 +4330,37 @@
     "definedIn": "s3-buckets-and-objects"
   },
   {
+    "term": "strongly consistent read",
+    "aliases": [
+      "ConsistentRead"
+    ],
+    "definition": "A DynamoDB read that returns all writes made before it, requested with ConsistentRead.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "sub claim",
+    "aliases": [
+      "subject claim",
+      "sub"
+    ],
+    "definition": "The subject claim of an ID token; for GitHub, it names the repository and the environment, branch or tag.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
     "term": "subnet",
     "aliases": [
       "subnets"
     ],
     "definition": "A slice of a VPC's address range in one Availability Zone.",
     "definedIn": "vpcs-and-subnets"
+  },
+  {
+    "term": "subscription",
+    "aliases": [
+      "subscriptions"
+    ],
+    "definition": "In SNS, the link from a topic to one endpoint, with a protocol such as sqs, lambda or email.",
+    "definedIn": "amazon-sns"
   },
   {
     "term": "synchronous invocation",
@@ -2359,6 +4375,15 @@
     ],
     "definition": "Copying each write to another copy before the write counts as finished.",
     "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "synthesis",
+    "aliases": [
+      "cdk synth",
+      "synthesize"
+    ],
+    "definition": "Running a CDK app to produce CloudFormation templates.",
+    "definedIn": "aws-cdk"
   },
   {
     "term": "tag",
@@ -2393,12 +4418,73 @@
     "definedIn": "auto-scaling-groups"
   },
   {
+    "term": "task",
+    "aliases": [
+      "ECS task",
+      "tasks"
+    ],
+    "definition": "One running copy of an ECS task definition.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "task definition",
+    "aliases": [
+      "task definitions"
+    ],
+    "definition": "A versioned JSON description of an ECS task's containers: image, CPU, memory, ports, roles and logging.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "task execution role",
+    "aliases": [],
+    "definition": "The IAM role ECS uses to start a task: pull its image and write its logs.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "task role",
+    "aliases": [],
+    "definition": "The IAM role your containers' code uses to call AWS services.",
+    "definedIn": "amazon-ecs-and-fargate"
+  },
+  {
+    "term": "template",
+    "aliases": [
+      "templates",
+      "CloudFormation template"
+    ],
+    "definition": "A YAML or JSON file that tells CloudFormation which resources to create.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "template parameter",
+    "aliases": [
+      "template parameters"
+    ],
+    "definition": "An input value a template accepts at deployment, such as Env.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
     "term": "temporary security credentials",
     "aliases": [
       "temporary credentials"
     ],
     "definition": "Credentials that AWS generates on request and that expire, after minutes to hours.",
     "definedIn": "iam-roles"
+  },
+  {
+    "term": "termination protection",
+    "aliases": [],
+    "definition": "A stack setting that makes deletion fail until it's turned off.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "Terraform",
+    "aliases": [
+      "HashiCorp Terraform",
+      "HCL"
+    ],
+    "definition": "HashiCorp's infrastructure-as-code tool, with its own language (HCL), engine and state file.",
+    "definedIn": "infrastructure-as-code"
   },
   {
     "term": "throttling",
@@ -2410,10 +4496,59 @@
     "definedIn": "memory-timeouts-and-concurrency"
   },
   {
+    "term": "tight coupling",
+    "aliases": [
+      "tightly coupled"
+    ],
+    "definition": "Parts of an app that call each other directly and wait, so one part's failure or slowness spreads to the others.",
+    "definedIn": "loose-coupling"
+  },
+  {
     "term": "timeout",
     "aliases": [],
     "definition": "The longest one Lambda invocation may run before Lambda stops it: 3 seconds by default.",
     "definedIn": "memory-timeouts-and-concurrency"
+  },
+  {
+    "term": "TLS",
+    "aliases": [
+      "Transport Layer Security"
+    ],
+    "definition": "Transport Layer Security, the protocol behind HTTPS that encrypts data in transit.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "topic",
+    "aliases": [
+      "SNS topic",
+      "topics"
+    ],
+    "definition": "In SNS, a named channel that publishers send to and subscriptions receive from.",
+    "definedIn": "amazon-sns"
+  },
+  {
+    "term": "trace",
+    "aliases": [
+      "traces",
+      "distributed trace"
+    ],
+    "definition": "The record of one request across every service it touched: a tree of spans with one trace ID.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "trace ID",
+    "aliases": [],
+    "definition": "The identifier that every span of one trace shares.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "trail",
+    "aliases": [
+      "trails",
+      "multi-Region trail"
+    ],
+    "definition": "A CloudTrail configuration that delivers events to an S3 bucket and optionally CloudWatch Logs.",
+    "definedIn": "aws-cloudtrail"
   },
   {
     "term": "transaction",
@@ -2440,6 +4575,14 @@
     "definedIn": "iam-roles"
   },
   {
+    "term": "TTL",
+    "aliases": [
+      "time to live"
+    ],
+    "definition": "Time to live: how long a resolver or a cache may keep an answer or object before fetching it again.",
+    "definedIn": "amazon-route-53"
+  },
+  {
     "term": "UnauthorizedOperation",
     "aliases": [],
     "definition": "The error code EC2 returns when a principal may not perform an action; its message can be encoded.",
@@ -2456,6 +4599,18 @@
     "aliases": [],
     "definition": "A burstable credit mode that keeps bursting after the credits run out and charges for the surplus.",
     "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "update expression",
+    "aliases": [],
+    "definition": "Instructions such as SET or ADD that change attributes of a DynamoDB item in one request.",
+    "definedIn": "dynamodb-tables"
+  },
+  {
+    "term": "UpdateReplacePolicy",
+    "aliases": [],
+    "definition": "A resource attribute that decides what happens to the old resource when an update replaces it.",
+    "definedIn": "cloudformation-stacks"
   },
   {
     "term": "user data",
@@ -2480,6 +4635,12 @@
     "definedIn": "cloud-computing"
   },
   {
+    "term": "viewer protocol policy",
+    "aliases": [],
+    "definition": "A cache behavior setting that allows HTTP, redirects it to HTTPS, or requires HTTPS.",
+    "definedIn": "amazon-cloudfront"
+  },
+  {
     "term": "ViewOnlyAccess",
     "aliases": [],
     "definition": "An AWS managed policy that shows lists of resources and their basic metadata without reading their contents.",
@@ -2499,6 +4660,12 @@
     "aliases": [],
     "definition": "Software that splits one physical computer into several virtual ones.",
     "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "visibility timeout",
+    "aliases": [],
+    "definition": "How long a received SQS message stays hidden from other consumers: 30 seconds by default, up to 12 hours.",
+    "definedIn": "amazon-sqs"
   },
   {
     "term": "VPC",
@@ -2529,6 +4696,12 @@
     "definedIn": "vpc-endpoints-and-connections"
   },
   {
+    "term": "warm standby",
+    "aliases": [],
+    "definition": "A DR strategy that runs a scaled-down but working copy in a second Region.",
+    "definedIn": "disaster-recovery-strategies"
+  },
+  {
     "term": "warm start",
     "aliases": [],
     "definition": "A request served by a frozen execution environment that Lambda reuses, without the init phase.",
@@ -2542,6 +4715,15 @@
     ],
     "definition": "An AWS zone inside a telecommunication carrier's 5G network, tied to a Region, for low latency to mobile devices.",
     "definedIn": "edge-locations"
+  },
+  {
+    "term": "web ACL",
+    "aliases": [
+      "web ACLs",
+      "protection pack"
+    ],
+    "definition": "An AWS WAF set of rules with a default action, attached to resources; the console calls it a protection pack.",
+    "definedIn": "threat-detection-and-protection"
   },
   {
     "term": "web function",
@@ -2559,15 +4741,41 @@
     "definedIn": "project-menu-page"
   },
   {
+    "term": "weighted routing",
+    "aliases": [],
+    "definition": "A routing policy that splits queries between records in proportion to their weights.",
+    "definedIn": "amazon-route-53"
+  },
+  {
+    "term": "workflow",
+    "aliases": [
+      "workflows"
+    ],
+    "definition": "A YAML file in .github/workflows that defines when GitHub Actions runs and which jobs it runs.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
     "term": "zero spend budget",
     "aliases": [],
     "definition": "A budget template that alerts you once spending goes beyond the free tier.",
     "definedIn": "budgets-and-billing-alerts"
   },
   {
+    "term": "zero trust",
+    "aliases": [],
+    "definition": "A security model that grants access by verified identity and fine-grained authorization, not by network location.",
+    "definedIn": "defense-in-depth"
+  },
+  {
     "term": "zonal service",
     "aliases": [],
     "definition": "A service whose resources live in one Availability Zone, such as EC2 instances and EBS volumes.",
     "definedIn": "availability-zones"
+  },
+  {
+    "term": "zone apex",
+    "aliases": [],
+    "definition": "The domain name itself, such as cornercafe.example, without any subdomain in front.",
+    "definedIn": "amazon-route-53"
   }
 ]
