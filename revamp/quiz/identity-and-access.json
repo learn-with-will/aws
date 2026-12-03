@@ -1,0 +1,413 @@
+[
+  {
+    "id": "ia-01",
+    "topic": "identity-and-access",
+    "lesson": "shared-responsibility-model",
+    "type": "single-choice",
+    "prompt": "Under the shared responsibility model, which of these is AWS's job?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Updating the operating system inside the café's EC2 instance"
+      },
+      {
+        "id": "b",
+        "text": "The physical security of the data centers"
+      },
+      {
+        "id": "c",
+        "text": "Deciding who may read the café's S3 bucket"
+      },
+      {
+        "id": "d",
+        "text": "Encrypting the café's customer data"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS secures the cloud itself: hardware, software, networking and facilities. What you put in it, including data, access and the guest OS on EC2, is yours."
+  },
+  {
+    "id": "ia-02",
+    "topic": "identity-and-access",
+    "lesson": "shared-responsibility-model",
+    "type": "ordering",
+    "prompt": "Order these services from the MOST security work left to the café to the LEAST.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Amazon RDS"
+      },
+      {
+        "id": "s1",
+        "text": "Amazon EC2 (IaaS)"
+      },
+      {
+        "id": "s3",
+        "text": "Amazon S3 (an abstracted service)"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "explanation": "On EC2 you manage the guest operating system and everything above it. RDS patches the OS and database engine for you. S3 leaves you only your data, its encryption options and access."
+  },
+  {
+    "id": "ia-03",
+    "topic": "identity-and-access",
+    "lesson": "shared-responsibility-model",
+    "type": "match-pair",
+    "prompt": "Match each control to its kind.",
+    "pairs": [
+      {
+        "left": "Locked data center doors and power",
+        "right": "Inherited"
+      },
+      {
+        "left": "Patching: AWS its infrastructure, you your guest OS",
+        "right": "Shared"
+      },
+      {
+        "left": "Keeping certain data inside specific parts of your network",
+        "right": "Customer-specific"
+      }
+    ],
+    "explanation": "Physical and environmental controls are inherited from AWS; patching, configuration and training are shared; some controls depend only on what you build."
+  },
+  {
+    "id": "ia-04",
+    "topic": "identity-and-access",
+    "lesson": "shared-responsibility-model",
+    "type": "single-choice",
+    "prompt": "An auditor asks the café for AWS's SOC report. Where can the café download it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "b",
+        "text": "AWS CloudShell"
+      },
+      {
+        "id": "c",
+        "text": "The IAM console"
+      },
+      {
+        "id": "d",
+        "text": "It must ask AWS Support by post"
+      }
+    ],
+    "answer": "a",
+    "explanation": "AWS Artifact provides on-demand downloads of AWS's security and compliance documents. The café's own compliance is still its responsibility."
+  },
+  {
+    "id": "ia-05",
+    "topic": "identity-and-access",
+    "lesson": "iam-users-and-groups",
+    "type": "single-choice",
+    "prompt": "What does IAM check first when a request arrives?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Authorization: whether the action is allowed"
+      },
+      {
+        "id": "b",
+        "text": "Authentication: whether the credentials match a principal"
+      },
+      {
+        "id": "c",
+        "text": "The bill"
+      },
+      {
+        "id": "d",
+        "text": "The Region"
+      }
+    ],
+    "answer": "b",
+    "explanation": "IAM first authenticates the principal from its credentials, then authorizes each action against its policies."
+  },
+  {
+    "id": "ia-06",
+    "topic": "identity-and-access",
+    "lesson": "iam-users-and-groups",
+    "type": "multiple-choice",
+    "prompt": "Which statements about IAM user groups are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A user can belong to several groups"
+      },
+      {
+        "id": "b",
+        "text": "A group can contain other groups"
+      },
+      {
+        "id": "c",
+        "text": "Policies attached to a group apply to its users"
+      },
+      {
+        "id": "d",
+        "text": "You can name a group as the Principal in a bucket policy"
+      }
+    ],
+    "answer": [
+      "a",
+      "c"
+    ],
+    "explanation": "Groups collect users and carry policies. They can't be nested, and they aren't principals, because nobody signs in as a group."
+  },
+  {
+    "id": "ia-07",
+    "topic": "identity-and-access",
+    "lesson": "iam-users-and-groups",
+    "type": "single-choice",
+    "prompt": "The café's manager should see which resources exist but not read the files inside buckets. Which AWS managed policy fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AdministratorAccess"
+      },
+      {
+        "id": "b",
+        "text": "ReadOnlyAccess"
+      },
+      {
+        "id": "c",
+        "text": "ViewOnlyAccess"
+      },
+      {
+        "id": "d",
+        "text": "IAMUserChangePassword"
+      }
+    ],
+    "answer": "c",
+    "explanation": "ViewOnlyAccess shows lists and basic metadata without reading resource contents. ReadOnlyAccess also includes actions such as s3:Get*."
+  },
+  {
+    "id": "ia-08",
+    "topic": "identity-and-access",
+    "lesson": "iam-users-and-groups",
+    "type": "single-choice",
+    "prompt": "According to AWS's best practices, how should people ideally sign in to AWS?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As the root user"
+      },
+      {
+        "id": "b",
+        "text": "With an IAM user and an access key"
+      },
+      {
+        "id": "c",
+        "text": "Through federation with an identity provider, using temporary credentials"
+      },
+      {
+        "id": "d",
+        "text": "With one shared IAM user per team"
+      }
+    ],
+    "answer": "c",
+    "explanation": "AWS recommends federation (for example IAM Identity Center) with temporary credentials. This course starts with IAM users because the free plan has no organization; lesson 22.1 moves on."
+  },
+  {
+    "id": "ia-09",
+    "topic": "identity-and-access",
+    "lesson": "iam-policies",
+    "type": "match-pair",
+    "prompt": "Match each policy element to what it says.",
+    "pairs": [
+      {
+        "left": "Effect",
+        "right": "Allow or Deny"
+      },
+      {
+        "left": "Action",
+        "right": "Which API operations, such as s3:PutObject"
+      },
+      {
+        "left": "Resource",
+        "right": "Which resources, by ARN"
+      },
+      {
+        "left": "Condition",
+        "right": "Only when something about the request is true"
+      }
+    ],
+    "explanation": "A statement reads: Allow or Deny these actions on these resources, under these conditions."
+  },
+  {
+    "id": "ia-10",
+    "topic": "identity-and-access",
+    "lesson": "iam-policies",
+    "type": "single-choice",
+    "prompt": "A user's group policy allows s3:DeleteObject, and another policy attached to the user denies it. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The delete is allowed, because an Allow exists"
+      },
+      {
+        "id": "b",
+        "text": "The delete is denied, because an explicit deny always wins"
+      },
+      {
+        "id": "c",
+        "text": "AWS uses whichever policy was attached last"
+      },
+      {
+        "id": "d",
+        "text": "AWS asks the user to choose"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An explicit Deny overrides every Allow, in any policy that applies."
+  },
+  {
+    "id": "ia-11",
+    "topic": "identity-and-access",
+    "lesson": "iam-policies",
+    "type": "single-choice",
+    "prompt": "Nothing in any policy mentions iam:CreateUser. What does AWS decide when an IAM user tries it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Allowed, because nothing denies it"
+      },
+      {
+        "id": "b",
+        "text": "Denied: an implicit deny"
+      },
+      {
+        "id": "c",
+        "text": "Denied: an explicit deny"
+      },
+      {
+        "id": "d",
+        "text": "It depends on the Region"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Every request starts denied. Without a matching Allow, the result is an implicit deny."
+  },
+  {
+    "id": "ia-12",
+    "topic": "identity-and-access",
+    "lesson": "iam-policies",
+    "type": "fill-blank",
+    "prompt": "The policy language version to put in every new policy's Version element is ____.",
+    "answer": [
+      "2012-10-17"
+    ],
+    "explanation": "2012-10-17 is the current version of the policy language; without it, features such as policy variables don't work."
+  },
+  {
+    "id": "ia-13",
+    "topic": "identity-and-access",
+    "lesson": "iam-policies",
+    "type": "multiple-choice",
+    "prompt": "Which are resource-based policies? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "An S3 bucket policy"
+      },
+      {
+        "id": "b",
+        "text": "A role's trust policy"
+      },
+      {
+        "id": "c",
+        "text": "The AWS managed policy ViewOnlyAccess"
+      },
+      {
+        "id": "d",
+        "text": "An inline policy on a user"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "Resource-based policies sit on the resource and name a Principal. Bucket policies and role trust policies are examples; policies on users, groups and roles are identity-based."
+  },
+  {
+    "id": "ia-14",
+    "topic": "identity-and-access",
+    "lesson": "iam-roles",
+    "type": "single-choice",
+    "prompt": "What does a role give you when you assume it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A new password"
+      },
+      {
+        "id": "b",
+        "text": "Long-term access keys"
+      },
+      {
+        "id": "c",
+        "text": "Temporary security credentials from AWS STS"
+      },
+      {
+        "id": "d",
+        "text": "Membership of the admins group"
+      }
+    ],
+    "answer": "c",
+    "explanation": "A role has no long-term credentials. Assuming it returns temporary credentials that expire on their own."
+  },
+  {
+    "id": "ia-15",
+    "topic": "identity-and-access",
+    "lesson": "iam-roles",
+    "type": "match-pair",
+    "prompt": "Match each part of a role to its job.",
+    "pairs": [
+      {
+        "left": "Trust policy",
+        "right": "Who may assume the role"
+      },
+      {
+        "left": "Permissions policy",
+        "right": "What the role may do"
+      },
+      {
+        "left": "AWS STS",
+        "right": "Issues the temporary credentials"
+      }
+    ],
+    "explanation": "Both policies are needed: one to become the role, one to act as it."
+  },
+  {
+    "id": "ia-16",
+    "topic": "identity-and-access",
+    "lesson": "iam-roles",
+    "type": "single-choice",
+    "prompt": "In a trust policy, what is ec2.amazonaws.com?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An S3 bucket"
+      },
+      {
+        "id": "b",
+        "text": "A service principal: the name of the EC2 service"
+      },
+      {
+        "id": "c",
+        "text": "A Region"
+      },
+      {
+        "id": "d",
+        "text": "An IAM user"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Service principals name AWS services. This one lets EC2 assume the role on behalf of instances."
+  }
+]

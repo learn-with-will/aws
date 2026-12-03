@@ -1,0 +1,224 @@
+[
+  {
+    "term": "shared responsibility model",
+    "aliases": [],
+    "definition": "AWS's split of security work: AWS secures the cloud itself, the customer secures what they put in it.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "security of the cloud",
+    "aliases": [],
+    "definition": "AWS's part: protecting the hardware, software, networking and facilities that run AWS services.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "security in the cloud",
+    "aliases": [],
+    "definition": "The customer's part: data, users and permissions, configuration, and, depending on the service, operating systems and apps.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "guest operating system",
+    "aliases": [
+      "guest OS"
+    ],
+    "definition": "The operating system running inside your EC2 instance. You keep it updated, not AWS.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "abstracted service",
+    "aliases": [
+      "abstracted services"
+    ],
+    "definition": "A service such as Amazon S3 where AWS runs the infrastructure, operating system and platform, and you only use its endpoints.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "inherited control",
+    "aliases": [
+      "inherited controls"
+    ],
+    "definition": "A security control the customer takes over fully from AWS, such as physical and environmental controls.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "shared control",
+    "aliases": [
+      "shared controls"
+    ],
+    "definition": "A control both sides apply in their own layer, such as patching, configuration management and training.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "AWS Artifact",
+    "aliases": [
+      "Artifact"
+    ],
+    "definition": "A console page for downloading AWS's security and compliance reports, such as ISO certifications and SOC reports.",
+    "definedIn": "shared-responsibility-model"
+  },
+  {
+    "term": "principal",
+    "aliases": [
+      "principals"
+    ],
+    "definition": "The person or application behind a request, acting through an IAM user, a role or another trusted identity.",
+    "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "authentication",
+    "aliases": [],
+    "definition": "Checking who is making a request, by matching its credentials to a principal.",
+    "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "authorization",
+    "aliases": [],
+    "definition": "Deciding whether an authenticated principal may perform an action on a resource.",
+    "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "IAM user group",
+    "aliases": [
+      "IAM group",
+      "user group",
+      "group"
+    ],
+    "definition": "A collection of IAM users whose attached policies apply to every member. Groups can't be nested.",
+    "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "ViewOnlyAccess",
+    "aliases": [],
+    "definition": "An AWS managed policy that shows lists of resources and their basic metadata without reading their contents.",
+    "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "IAM Identity Center",
+    "aliases": [
+      "Identity Center"
+    ],
+    "definition": "AWS's service for people's sign-in through federation with temporary credentials across accounts; it needs an AWS organization.",
+    "definedIn": "iam-users-and-groups"
+  },
+  {
+    "term": "policy",
+    "aliases": [
+      "IAM policy",
+      "policies",
+      "permissions policy"
+    ],
+    "definition": "A JSON document that allows or denies actions on resources; AWS evaluates it for every request.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "statement",
+    "aliases": [
+      "statements"
+    ],
+    "definition": "One rule inside a policy: Effect, Action, Resource and an optional Condition.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "ARN",
+    "aliases": [
+      "Amazon Resource Name"
+    ],
+    "definition": "Amazon Resource Name: the full name of an AWS resource, such as arn:aws:s3:::cafe-photos-7f3a.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "AWS managed policy",
+    "aliases": [
+      "AWS managed policies"
+    ],
+    "definition": "A reusable policy written and updated by AWS, such as AdministratorAccess.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "customer managed policy",
+    "aliases": [],
+    "definition": "A reusable policy you write and maintain in your own account.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "inline policy",
+    "aliases": [],
+    "definition": "A policy written into one user, group or role, and deleted with it.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "identity-based policy",
+    "aliases": [],
+    "definition": "A policy attached to a user, group or role that says what that identity may do.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "resource-based policy",
+    "aliases": [
+      "resource-based policies"
+    ],
+    "definition": "A policy attached to a resource, such as an S3 bucket policy, that names who may use it in its Principal element.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "implicit deny",
+    "aliases": [],
+    "definition": "The default result when no policy allows a request.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "explicit deny",
+    "aliases": [],
+    "definition": "A matching Deny statement; it overrides every Allow.",
+    "definedIn": "iam-policies"
+  },
+  {
+    "term": "IAM role",
+    "aliases": [
+      "role",
+      "roles"
+    ],
+    "definition": "An identity with permissions and no long-term credentials; whoever may assume it gets temporary credentials.",
+    "definedIn": "iam-roles"
+  },
+  {
+    "term": "trust policy",
+    "aliases": [
+      "role trust policy"
+    ],
+    "definition": "The resource-based policy on a role that names who may assume it.",
+    "definedIn": "iam-roles"
+  },
+  {
+    "term": "AWS STS",
+    "aliases": [
+      "STS",
+      "Security Token Service"
+    ],
+    "definition": "AWS Security Token Service, which issues temporary security credentials, for example when a role is assumed.",
+    "definedIn": "iam-roles"
+  },
+  {
+    "term": "temporary security credentials",
+    "aliases": [
+      "temporary credentials"
+    ],
+    "definition": "Credentials that AWS generates on request and that expire, after minutes to hours.",
+    "definedIn": "iam-roles"
+  },
+  {
+    "term": "service principal",
+    "aliases": [],
+    "definition": "The name AWS uses for a service in policies, such as ec2.amazonaws.com.",
+    "definedIn": "iam-roles"
+  },
+  {
+    "term": "service-linked role",
+    "aliases": [
+      "service-linked roles"
+    ],
+    "definition": "A role that an AWS service creates and owns; you can view but not edit its permissions.",
+    "definedIn": "iam-roles"
+  }
+]
