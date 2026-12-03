@@ -1,0 +1,493 @@
+[
+  {
+    "id": "ic-01",
+    "topic": "infrastructure-as-code",
+    "lesson": "infrastructure-as-code",
+    "type": "single-choice",
+    "prompt": "What makes a CloudFormation template declarative?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's written in YAML"
+      },
+      {
+        "id": "b",
+        "text": "It lists what should exist; the tool works out the steps"
+      },
+      {
+        "id": "c",
+        "text": "It runs commands in order"
+      },
+      {
+        "id": "d",
+        "text": "It can only create resources"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A declarative file describes the desired result; CloudFormation compares it with what exists and decides what to create, change or remove."
+  },
+  {
+    "id": "ic-02",
+    "topic": "infrastructure-as-code",
+    "lesson": "infrastructure-as-code",
+    "type": "single-choice",
+    "prompt": "You deploy the same unchanged template twice. What happens the second time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A second copy of every resource"
+      },
+      {
+        "id": "b",
+        "text": "An error: the resources exist"
+      },
+      {
+        "id": "c",
+        "text": "Nothing changes"
+      },
+      {
+        "id": "d",
+        "text": "Every resource is replaced"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Deploying is idempotent: the same file leaves the same result."
+  },
+  {
+    "id": "ic-03",
+    "topic": "infrastructure-as-code",
+    "lesson": "infrastructure-as-code",
+    "type": "single-choice",
+    "prompt": "Someone opened port 22 in the console on a security group a template manages. What's that called?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rollback"
+      },
+      {
+        "id": "b",
+        "text": "Drift"
+      },
+      {
+        "id": "c",
+        "text": "Replacement"
+      },
+      {
+        "id": "d",
+        "text": "An export"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Drift is any difference between the file and reality, usually from a change made by hand."
+  },
+  {
+    "id": "ic-04",
+    "topic": "infrastructure-as-code",
+    "lesson": "infrastructure-as-code",
+    "type": "match-pair",
+    "prompt": "Match each tool to what you write.",
+    "pairs": [
+      {
+        "left": "AWS CloudFormation",
+        "right": "YAML or JSON templates"
+      },
+      {
+        "left": "AWS CDK",
+        "right": "TypeScript, Python and other languages"
+      },
+      {
+        "left": "Terraform",
+        "right": "HCL"
+      }
+    ],
+    "explanation": "CloudFormation reads templates; the CDK synthesizes them from code; Terraform has its own language and engine."
+  },
+  {
+    "id": "ic-05",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-templates",
+    "type": "single-choice",
+    "prompt": "Which is the only required section of a CloudFormation template?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Parameters"
+      },
+      {
+        "id": "b",
+        "text": "Outputs"
+      },
+      {
+        "id": "c",
+        "text": "Resources"
+      },
+      {
+        "id": "d",
+        "text": "AWSTemplateFormatVersion"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Only Resources is required; the other sections make the template reusable and useful."
+  },
+  {
+    "id": "ic-06",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-templates",
+    "type": "match-pair",
+    "prompt": "Match each intrinsic function to what it returns here.",
+    "pairs": [
+      {
+        "left": "!Ref PhotosBucket",
+        "right": "The bucket's name"
+      },
+      {
+        "left": "!GetAtt PhotosBucket.Arn",
+        "right": "The bucket's ARN"
+      },
+      {
+        "left": "!Sub cafe-loyalty-${Env}",
+        "right": "cafe-loyalty-dev"
+      }
+    ],
+    "explanation": "Ref on a bucket returns its name, GetAtt returns another attribute, and Sub substitutes values into a string."
+  },
+  {
+    "id": "ic-07",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-templates",
+    "type": "single-choice",
+    "prompt": "Why does cafe-storage.yaml leave out BucketName?",
+    "options": [
+      {
+        "id": "a",
+        "text": "S3 doesn't allow names in templates"
+      },
+      {
+        "id": "b",
+        "text": "So CloudFormation generates unique names and can replace the bucket if needed"
+      },
+      {
+        "id": "c",
+        "text": "To make the bucket public"
+      },
+      {
+        "id": "d",
+        "text": "Names cost extra"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Generated names let dev and prod copies coexist; with a fixed name, updates that require replacement aren't possible."
+  },
+  {
+    "id": "ic-08",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-templates",
+    "type": "single-choice",
+    "prompt": "BillingMode says ON_DEMAND. Which check catches it before deployment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "validate-template"
+      },
+      {
+        "id": "b",
+        "text": "cfn-lint"
+      },
+      {
+        "id": "c",
+        "text": "Drift detection"
+      },
+      {
+        "id": "d",
+        "text": "describe-stacks"
+      }
+    ],
+    "answer": "b",
+    "explanation": "cfn-lint checks values against the resource specifications (E3030); validate-template checks only the template's shape."
+  },
+  {
+    "id": "ic-09",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-templates",
+    "type": "fill-blank",
+    "prompt": "The pseudo parameter ${AWS::____} returns the current account's ID.",
+    "answer": [
+      "AccountId"
+    ],
+    "explanation": "Pseudo parameters such as AWS::AccountId, AWS::Region and AWS::StackName avoid hard-coding."
+  },
+  {
+    "id": "ic-10",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-stacks",
+    "type": "single-choice",
+    "prompt": "Before executing an update, which field of a change set shows that a table will be recreated empty?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Action: Add"
+      },
+      {
+        "id": "b",
+        "text": "Replacement: True"
+      },
+      {
+        "id": "c",
+        "text": "Scope: Tags"
+      },
+      {
+        "id": "d",
+        "text": "Status: CREATE_COMPLETE"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Replacement True means CloudFormation creates a new resource and deletes the old one."
+  },
+  {
+    "id": "ic-11",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-stacks",
+    "type": "single-choice",
+    "prompt": "A stack's first creation failed and it's in ROLLBACK_COMPLETE. What now?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run deploy again"
+      },
+      {
+        "id": "b",
+        "text": "Delete the stack, fix the template, deploy again"
+      },
+      {
+        "id": "c",
+        "text": "Detect drift"
+      },
+      {
+        "id": "d",
+        "text": "Execute the last change set"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A stack in ROLLBACK_COMPLETE can only be deleted."
+  },
+  {
+    "id": "ic-12",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-stacks",
+    "type": "single-choice",
+    "prompt": "Versioning was suspended by hand. A plain deploy of the unchanged template reports no changes. What sets it back?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Termination protection"
+      },
+      {
+        "id": "b",
+        "text": "A drift-aware change set with --deployment-mode REVERT_DRIFT"
+      },
+      {
+        "id": "c",
+        "text": "An export"
+      },
+      {
+        "id": "d",
+        "text": "DeletionPolicy: Retain"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Ordinary change sets compare templates; a drift-aware change set compares with the actual state and reverts drifted properties."
+  },
+  {
+    "id": "ic-13",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-stacks",
+    "type": "match-pair",
+    "prompt": "Match each DeletionPolicy to what deleting the stack does.",
+    "pairs": [
+      {
+        "left": "Delete",
+        "right": "Removes the resource"
+      },
+      {
+        "left": "Retain",
+        "right": "Keeps it outside the stack"
+      },
+      {
+        "left": "Snapshot",
+        "right": "Takes a snapshot, then deletes it"
+      }
+    ],
+    "explanation": "Delete is CloudFormation's usual default; Snapshot is the default for RDS DB instances."
+  },
+  {
+    "id": "ic-14",
+    "topic": "infrastructure-as-code",
+    "lesson": "cloudformation-stacks",
+    "type": "multiple-choice",
+    "prompt": "Which are true of exports? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "They work within one account and Region"
+      },
+      {
+        "id": "b",
+        "text": "An imported value can't change while it's imported"
+      },
+      {
+        "id": "c",
+        "text": "They copy resources between stacks"
+      },
+      {
+        "id": "d",
+        "text": "Another stack reads them with !ImportValue"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Exports share values, not resources; for other accounts or Regions there's Fn::GetStackOutput."
+  },
+  {
+    "id": "ic-15",
+    "topic": "infrastructure-as-code",
+    "lesson": "aws-cdk",
+    "type": "single-choice",
+    "prompt": "What does cdk synth produce?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A running stack"
+      },
+      {
+        "id": "b",
+        "text": "A CloudFormation template in cdk.out"
+      },
+      {
+        "id": "c",
+        "text": "A Docker image"
+      },
+      {
+        "id": "d",
+        "text": "A change set"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Synthesis runs the app and writes the template; it needs no AWS account."
+  },
+  {
+    "id": "ic-16",
+    "topic": "infrastructure-as-code",
+    "lesson": "aws-cdk",
+    "type": "match-pair",
+    "prompt": "Match each construct level to an example.",
+    "pairs": [
+      {
+        "left": "L1",
+        "right": "CfnBucket"
+      },
+      {
+        "left": "L2",
+        "right": "s3.Bucket"
+      },
+      {
+        "left": "L3",
+        "right": "ApplicationLoadBalancedFargateService"
+      }
+    ],
+    "explanation": "L1 maps one to one to CloudFormation; L2 adds defaults and helpers; L3 patterns combine many resources."
+  },
+  {
+    "id": "ic-17",
+    "topic": "infrastructure-as-code",
+    "lesson": "aws-cdk",
+    "type": "single-choice",
+    "prompt": "A CDK table has no removalPolicy. What happens to it on cdk destroy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's deleted"
+      },
+      {
+        "id": "b",
+        "text": "It's retained"
+      },
+      {
+        "id": "c",
+        "text": "It's snapshotted"
+      },
+      {
+        "id": "d",
+        "text": "The destroy fails"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The CDK's default removal policy for stateful resources is RETAIN, the opposite of CloudFormation's default."
+  },
+  {
+    "id": "ic-18",
+    "topic": "infrastructure-as-code",
+    "lesson": "aws-cdk",
+    "type": "single-choice",
+    "prompt": "What does cdk bootstrap create?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The app's stacks"
+      },
+      {
+        "id": "b",
+        "text": "A CDKToolkit stack with a bucket, an ECR repository and deployment roles"
+      },
+      {
+        "id": "c",
+        "text": "A Git repository"
+      },
+      {
+        "id": "d",
+        "text": "A VPC"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each environment (account and Region) is bootstrapped once before CDK deployments."
+  },
+  {
+    "id": "ic-19",
+    "topic": "infrastructure-as-code",
+    "lesson": "aws-cdk",
+    "type": "ordering",
+    "prompt": "Order the steps for a new CDK stack.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "cdk synth"
+      },
+      {
+        "id": "s4",
+        "text": "cdk diff"
+      },
+      {
+        "id": "s1",
+        "text": "cdk init"
+      },
+      {
+        "id": "s3",
+        "text": "cdk bootstrap"
+      },
+      {
+        "id": "s5",
+        "text": "cdk deploy"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "Create the app, read the template, prepare the environment once, preview, then deploy."
+  }
+]

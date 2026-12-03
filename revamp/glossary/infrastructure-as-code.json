@@ -1,0 +1,286 @@
+[
+  {
+    "term": "infrastructure as code",
+    "aliases": [
+      "IaC"
+    ],
+    "definition": "Describing infrastructure in files, kept in version control, that a tool deploys.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
+    "term": "declarative",
+    "aliases": [],
+    "definition": "Describing what should exist and letting a tool work out the steps.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
+    "term": "imperative",
+    "aliases": [],
+    "definition": "Giving step-by-step instructions, such as a script of CLI commands.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
+    "term": "idempotence",
+    "aliases": [],
+    "definition": "The property that applying the same thing again leaves the same result.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
+    "term": "drift",
+    "aliases": [
+      "configuration drift"
+    ],
+    "definition": "A difference between a resource's actual configuration and the template that manages it.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
+    "term": "AWS CloudFormation",
+    "aliases": [
+      "CloudFormation"
+    ],
+    "definition": "The AWS service that creates and manages resources from templates, as stacks.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
+    "term": "AWS SAM",
+    "aliases": [
+      "SAM",
+      "Serverless Application Model"
+    ],
+    "definition": "The AWS Serverless Application Model: a CloudFormation extension and CLI for serverless apps.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
+    "term": "Terraform",
+    "aliases": [
+      "HashiCorp Terraform",
+      "HCL"
+    ],
+    "definition": "HashiCorp's infrastructure-as-code tool, with its own language (HCL), engine and state file.",
+    "definedIn": "infrastructure-as-code"
+  },
+  {
+    "term": "template",
+    "aliases": [
+      "templates",
+      "CloudFormation template"
+    ],
+    "definition": "A YAML or JSON file that tells CloudFormation which resources to create.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "logical ID",
+    "aliases": [
+      "logical IDs"
+    ],
+    "definition": "A resource's name inside a template, used to refer to it.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "physical name",
+    "aliases": [
+      "physical ID"
+    ],
+    "definition": "A resource's real name or ID in AWS, which CloudFormation can generate.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "intrinsic function",
+    "aliases": [
+      "intrinsic functions",
+      "!Ref",
+      "!GetAtt",
+      "!Sub"
+    ],
+    "definition": "A built-in template function such as Ref, Fn::GetAtt or Fn::Sub.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "pseudo parameter",
+    "aliases": [
+      "pseudo parameters"
+    ],
+    "definition": "A value CloudFormation provides, such as AWS::AccountId or AWS::Region.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "template parameter",
+    "aliases": [
+      "template parameters"
+    ],
+    "definition": "An input value a template accepts at deployment, such as Env.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "output",
+    "aliases": [
+      "outputs"
+    ],
+    "definition": "A value a stack shows after deployment and can export to other stacks.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "cfn-lint",
+    "aliases": [],
+    "definition": "AWS's open-source linter that checks CloudFormation templates against resource specifications.",
+    "definedIn": "cloudformation-templates"
+  },
+  {
+    "term": "stack",
+    "aliases": [
+      "stacks",
+      "CloudFormation stack"
+    ],
+    "definition": "The set of resources one CloudFormation template created, managed as one unit.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "change set",
+    "aliases": [
+      "change sets"
+    ],
+    "definition": "A preview of what an update will add, modify, remove or replace.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "replacement",
+    "aliases": [],
+    "definition": "An update that creates a new resource and deletes the old one.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "rollback",
+    "aliases": [
+      "roll back",
+      "rolls back"
+    ],
+    "definition": "Returning a stack to its last working state after a failed operation.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "drift detection",
+    "aliases": [],
+    "definition": "Comparing a stack's resources with its template and listing properties changed outside CloudFormation.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "drift-aware change set",
+    "aliases": [
+      "REVERT_DRIFT"
+    ],
+    "definition": "A change set that compares with resources' actual state and reverts drifted properties.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "DeletionPolicy",
+    "aliases": [
+      "deletion policy"
+    ],
+    "definition": "A resource attribute that decides what deleting the stack does: Delete, Retain or Snapshot.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "UpdateReplacePolicy",
+    "aliases": [],
+    "definition": "A resource attribute that decides what happens to the old resource when an update replaces it.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "termination protection",
+    "aliases": [],
+    "definition": "A stack setting that makes deletion fail until it's turned off.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "export",
+    "aliases": [
+      "exports",
+      "!ImportValue"
+    ],
+    "definition": "A stack output shared by name with other stacks in the same account and Region.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "nested stack",
+    "aliases": [
+      "nested stacks"
+    ],
+    "definition": "A stack created as a resource of another stack, from its own template.",
+    "definedIn": "cloudformation-stacks"
+  },
+  {
+    "term": "AWS CDK",
+    "aliases": [
+      "CDK",
+      "Cloud Development Kit"
+    ],
+    "definition": "The AWS Cloud Development Kit: write infrastructure in a programming language and synthesize CloudFormation.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "construct",
+    "aliases": [
+      "constructs"
+    ],
+    "definition": "A CDK building block that becomes one or more CloudFormation resources.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "L1 construct",
+    "aliases": [
+      "L1"
+    ],
+    "definition": "A CDK construct generated from a CloudFormation resource type, such as CfnBucket.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "L2 construct",
+    "aliases": [
+      "L2"
+    ],
+    "definition": "A CDK construct for one resource with defaults and helper methods, such as s3.Bucket.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "L3 construct",
+    "aliases": [
+      "L3"
+    ],
+    "definition": "A CDK pattern that combines several resources for one purpose.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "synthesis",
+    "aliases": [
+      "cdk synth",
+      "synthesize"
+    ],
+    "definition": "Running a CDK app to produce CloudFormation templates.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "cdk.out",
+    "aliases": [
+      "cloud assembly"
+    ],
+    "definition": "The folder where cdk synth writes the templates and assets, the cloud assembly.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "bootstrapping",
+    "aliases": [
+      "cdk bootstrap",
+      "CDKToolkit"
+    ],
+    "definition": "Preparing an account and Region for the CDK with the CDKToolkit stack.",
+    "definedIn": "aws-cdk"
+  },
+  {
+    "term": "removal policy",
+    "aliases": [
+      "RemovalPolicy"
+    ],
+    "definition": "The CDK setting that becomes DeletionPolicy; RETAIN by default for stateful resources.",
+    "definedIn": "aws-cdk"
+  }
+]
