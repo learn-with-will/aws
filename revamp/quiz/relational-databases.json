@@ -1,0 +1,376 @@
+[
+  {
+    "id": "rd-01",
+    "topic": "relational-databases",
+    "lesson": "databases-on-aws",
+    "type": "single-choice",
+    "prompt": "Compared with running PostgreSQL on an EC2 instance, what does Amazon RDS take off the café's hands?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Designing the tables and writing the queries"
+      },
+      {
+        "id": "b",
+        "text": "Deciding who may connect to the database"
+      },
+      {
+        "id": "c",
+        "text": "Patching the database software, backups and failure recovery"
+      },
+      {
+        "id": "d",
+        "text": "Owning the data"
+      }
+    ],
+    "answer": "c",
+    "explanation": "RDS manages backups, software patching, automatic failure detection and recovery. The schema, the data and access stay yours."
+  },
+  {
+    "id": "rd-02",
+    "topic": "relational-databases",
+    "lesson": "databases-on-aws",
+    "type": "match-pair",
+    "prompt": "Match each kind of data to the AWS service built for it.",
+    "pairs": [
+      {
+        "left": "Orders linked to menu items, saved in transactions",
+        "right": "Amazon RDS"
+      },
+      {
+        "left": "Huge traffic looked up by key",
+        "right": "Amazon DynamoDB"
+      },
+      {
+        "left": "A cache in front of a database",
+        "right": "Amazon ElastiCache"
+      },
+      {
+        "left": "Highly connected data, such as fraud detection",
+        "right": "Amazon Neptune"
+      }
+    ],
+    "explanation": "AWS sorts its databases by data shape: relational, key-value, in-memory, document, wide column, graph and time series."
+  },
+  {
+    "id": "rd-03",
+    "topic": "relational-databases",
+    "lesson": "databases-on-aws",
+    "type": "single-choice",
+    "prompt": "Why does the café choose a relational database for its orders?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Relational databases never need backups"
+      },
+      {
+        "id": "b",
+        "text": "Orders, items and tables are related and must be saved together in transactions"
+      },
+      {
+        "id": "c",
+        "text": "NoSQL databases can't store numbers"
+      },
+      {
+        "id": "d",
+        "text": "Only relational databases run in eu-west-1"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Related rows and transactions that save all or nothing are what relational databases are built for."
+  },
+  {
+    "id": "rd-04",
+    "topic": "relational-databases",
+    "lesson": "amazon-rds-for-postgresql",
+    "type": "single-choice",
+    "prompt": "The café creates a DB instance with the CLI and doesn't name a DB subnet group. What happens to public access if it also leaves out --no-publicly-accessible?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's private, as always"
+      },
+      {
+        "id": "b",
+        "text": "It's publicly accessible: the endpoint resolves to a public IP address"
+      },
+      {
+        "id": "c",
+        "text": "The command fails"
+      },
+      {
+        "id": "d",
+        "text": "RDS asks which one you want"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without a DB subnet group, a non-Aurora DB instance defaults to publicly accessible. Pass --no-publicly-accessible."
+  },
+  {
+    "id": "rd-05",
+    "topic": "relational-databases",
+    "lesson": "amazon-rds-for-postgresql",
+    "type": "single-choice",
+    "prompt": "What does --manage-master-user-password do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prompts you for a password"
+      },
+      {
+        "id": "b",
+        "text": "Generates the master password and stores it in AWS Secrets Manager, rotating it every seven days by default"
+      },
+      {
+        "id": "c",
+        "text": "Turns off the master user"
+      },
+      {
+        "id": "d",
+        "text": "Stores the password in the instance's tags"
+      }
+    ],
+    "answer": "b",
+    "explanation": "RDS generates the password, keeps it as a secret in Secrets Manager, rotates it by default every seven days and deletes it with the DB instance."
+  },
+  {
+    "id": "rd-06",
+    "topic": "relational-databases",
+    "lesson": "amazon-rds-for-postgresql",
+    "type": "single-choice",
+    "prompt": "Which inbound rule should cafe-db-sg have?",
+    "options": [
+      {
+        "id": "a",
+        "text": "TCP 5432 from 0.0.0.0/0"
+      },
+      {
+        "id": "b",
+        "text": "TCP 5432 from the security group cafe-api-sg"
+      },
+      {
+        "id": "c",
+        "text": "All traffic from the VPC"
+      },
+      {
+        "id": "d",
+        "text": "TCP 22 from your IP"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Only the API may reach the database, and naming its security group as the source keeps that true as instances come and go."
+  },
+  {
+    "id": "rd-07",
+    "topic": "relational-databases",
+    "lesson": "amazon-rds-for-postgresql",
+    "type": "fill-blank",
+    "prompt": "To make psql check both the encryption and the server's certificate and name, use sslmode=____.",
+    "answer": [
+      "verify-full"
+    ],
+    "explanation": "verify-full checks the certificate against the RDS bundle and the host name; require only encrypts."
+  },
+  {
+    "id": "rd-08",
+    "topic": "relational-databases",
+    "lesson": "rds-availability-and-backups",
+    "type": "multiple-choice",
+    "prompt": "Which statements about a Multi-AZ DB instance deployment are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The standby is in a different Availability Zone"
+      },
+      {
+        "id": "b",
+        "text": "Writes are replicated to the standby synchronously"
+      },
+      {
+        "id": "c",
+        "text": "The standby serves read queries"
+      },
+      {
+        "id": "d",
+        "text": "On failover, the endpoint's DNS record points to the standby"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "The standby exists only to take over; it serves no reads. Failover changes the DNS record, typically within 60 to 120 seconds."
+  },
+  {
+    "id": "rd-09",
+    "topic": "relational-databases",
+    "lesson": "rds-availability-and-backups",
+    "type": "match-pair",
+    "prompt": "Match each feature to what it's for.",
+    "pairs": [
+      {
+        "left": "Multi-AZ standby",
+        "right": "Surviving a failed zone"
+      },
+      {
+        "left": "Read replica",
+        "right": "Scaling reads and copies elsewhere"
+      },
+      {
+        "left": "Point-in-time restore",
+        "right": "Undoing a mistaken DELETE"
+      },
+      {
+        "left": "Manual DB snapshot",
+        "right": "A backup before a planned change"
+      }
+    ],
+    "explanation": "Copies protect against failures; backups protect against mistakes in the data."
+  },
+  {
+    "id": "rd-10",
+    "topic": "relational-databases",
+    "lesson": "rds-availability-and-backups",
+    "type": "single-choice",
+    "prompt": "An admin page deleted every order at 09:15. What does a point-in-time restore to 09:14 do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rewinds cafe-db in place"
+      },
+      {
+        "id": "b",
+        "text": "Creates a new DB instance with the data as it was at 09:14"
+      },
+      {
+        "id": "c",
+        "text": "Copies the standby over the primary"
+      },
+      {
+        "id": "d",
+        "text": "Restores only the orders table"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A restore never overwrites the source; you get a new DB instance beside it and copy the rows back or switch over."
+  },
+  {
+    "id": "rd-11",
+    "topic": "relational-databases",
+    "lesson": "rds-availability-and-backups",
+    "type": "fill-blank",
+    "prompt": "The automated backup retention period can be set from 0 to ____ days.",
+    "answer": [
+      "35"
+    ],
+    "explanation": "0 turns automated backups off; the CLI's default is 1 day and the console's 7."
+  },
+  {
+    "id": "rd-12",
+    "topic": "relational-databases",
+    "lesson": "rds-availability-and-backups",
+    "type": "single-choice",
+    "prompt": "How do read replicas receive changes from the primary?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Synchronously, before each commit finishes"
+      },
+      {
+        "id": "b",
+        "text": "Asynchronously, so they can lag slightly behind"
+      },
+      {
+        "id": "c",
+        "text": "Once a day from the backup"
+      },
+      {
+        "id": "d",
+        "text": "Only when you promote them"
+      }
+    ],
+    "answer": "b",
+    "explanation": "RDS copies changes asynchronously to read replicas; a promoted replica becomes a standalone DB instance."
+  },
+  {
+    "id": "rd-13",
+    "topic": "relational-databases",
+    "lesson": "amazon-aurora",
+    "type": "single-choice",
+    "prompt": "How does Aurora store a cluster's data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Each DB instance keeps its own full copy"
+      },
+      {
+        "id": "b",
+        "text": "In a cluster volume copied six ways across three Availability Zones"
+      },
+      {
+        "id": "c",
+        "text": "In one EBS volume in one zone"
+      },
+      {
+        "id": "d",
+        "text": "In S3 buckets you create"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The cluster volume is shared by all DB instances; each 10 GiB segment is copied six ways across three zones."
+  },
+  {
+    "id": "rd-14",
+    "topic": "relational-databases",
+    "lesson": "amazon-aurora",
+    "type": "match-pair",
+    "prompt": "Match each Aurora term to its meaning.",
+    "pairs": [
+      {
+        "left": "Cluster endpoint",
+        "right": "Always points to the current writer"
+      },
+      {
+        "left": "Reader endpoint",
+        "right": "Spreads connections across the Aurora Replicas"
+      },
+      {
+        "left": "ACU",
+        "right": "About 2 GiB of memory with matching CPU"
+      },
+      {
+        "left": "Global Database",
+        "right": "Read-only secondary clusters in other Regions"
+      }
+    ],
+    "explanation": "Endpoints hide which instance is which; Serverless v2 measures capacity in ACUs."
+  },
+  {
+    "id": "rd-15",
+    "topic": "relational-databases",
+    "lesson": "amazon-aurora",
+    "type": "single-choice",
+    "prompt": "An Aurora cluster has only a writer, no replicas. What happens when the writer fails?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A replica is promoted in under 30 seconds"
+      },
+      {
+        "id": "b",
+        "text": "Aurora recovers the writer in the same zone, typically in less than 10 minutes"
+      },
+      {
+        "id": "c",
+        "text": "The data is lost"
+      },
+      {
+        "id": "d",
+        "text": "Traffic moves to another Region"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without a replica there's nothing to promote. AWS recommends at least one Aurora Replica in another zone for high availability."
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "term": "database",
+    "aliases": [
+      "databases"
+    ],
+    "definition": "An organized store of data that many programs can share and query, kept safe beyond the life of any one server.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "managed database",
+    "aliases": [
+      "managed databases"
+    ],
+    "definition": "A database service where the provider patches, backs up and recovers the database for you, such as Amazon RDS.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "relational database",
+    "aliases": [
+      "relational databases"
+    ],
+    "definition": "A database that stores rows in tables with fixed columns, links tables with keys, and is queried with SQL.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "SQL",
+    "aliases": [],
+    "definition": "Structured Query Language: the language for querying and changing relational databases.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "transaction",
+    "aliases": [
+      "transactions"
+    ],
+    "definition": "A group of database changes that are saved all together or not at all.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "NoSQL",
+    "aliases": [],
+    "definition": "A name for databases that aren't relational, such as key-value, document and graph databases.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "Amazon RDS",
+    "aliases": [
+      "RDS",
+      "Relational Database Service"
+    ],
+    "definition": "Amazon Relational Database Service: AWS runs relational database engines such as PostgreSQL for you.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "DB engine",
+    "aliases": [
+      "engine",
+      "database engine"
+    ],
+    "definition": "The database software an RDS DB instance runs, such as PostgreSQL or MySQL.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "DB instance",
+    "aliases": [
+      "DB instances"
+    ],
+    "definition": "A database server that RDS runs: an engine on a DB instance class with storage attached.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "DB instance class",
+    "aliases": [
+      "instance class"
+    ],
+    "definition": "The CPU and memory size of a DB instance, such as db.t4g.micro.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "Amazon ElastiCache",
+    "aliases": [
+      "ElastiCache"
+    ],
+    "definition": "An in-memory data store that answers repeated reads faster, for example in front of a database.",
+    "definedIn": "databases-on-aws"
+  },
+  {
+    "term": "master user",
+    "aliases": [
+      "master username"
+    ],
+    "definition": "The first database user of a DB instance, with full rights in the database.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "DB subnet group",
+    "aliases": [
+      "DB subnet groups"
+    ],
+    "definition": "A list of subnets in a VPC where RDS may place a DB instance.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "publicly accessible",
+    "aliases": [],
+    "definition": "An RDS setting: when on, the DB instance's endpoint resolves to a public IP address from outside the VPC.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "DB endpoint",
+    "aliases": [],
+    "definition": "The DNS name and port that clients use to connect to a DB instance or cluster.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "certificate bundle",
+    "aliases": [
+      "CA bundle"
+    ],
+    "definition": "AWS's file of RDS certificate authorities that clients use to verify the server, such as eu-west-1-bundle.pem.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "RDS Extended Support",
+    "aliases": [
+      "Extended Support"
+    ],
+    "definition": "A charged option that keeps a database major version running after the end of RDS standard support.",
+    "definedIn": "amazon-rds-for-postgresql"
+  },
+  {
+    "term": "Multi-AZ DB instance deployment",
+    "aliases": [
+      "Multi-AZ",
+      "Multi-AZ deployment"
+    ],
+    "definition": "An RDS DB instance with a synchronous standby replica in another Availability Zone for automatic failover.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "standby replica",
+    "aliases": [
+      "standby"
+    ],
+    "definition": "The copy in a Multi-AZ deployment that only takes over on failover and serves no traffic.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "failover",
+    "aliases": [
+      "fail over",
+      "fails over"
+    ],
+    "definition": "Switching automatically from a failed primary to a standby or replica.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "Multi-AZ DB cluster",
+    "aliases": [],
+    "definition": "An RDS deployment with a writer and two readable standbys in three Availability Zones.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "read replica",
+    "aliases": [
+      "read replicas"
+    ],
+    "definition": "A read-only copy of a DB instance, updated asynchronously, that can be promoted to a standalone instance.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "synchronous replication",
+    "aliases": [
+      "synchronously"
+    ],
+    "definition": "Copying each write to another copy before the write counts as finished.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "asynchronous replication",
+    "aliases": [
+      "asynchronously"
+    ],
+    "definition": "Copying writes to another copy after they finish, so the copy can lag slightly behind.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "automated backups",
+    "aliases": [
+      "automated backup"
+    ],
+    "definition": "RDS's daily storage snapshots plus transaction logs, kept for the retention period.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "backup retention period",
+    "aliases": [],
+    "definition": "How many days RDS keeps automated backups: 0 to 35, where 0 turns them off.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "point-in-time restore",
+    "aliases": [
+      "point-in-time recovery",
+      "PITR"
+    ],
+    "definition": "Creating a new DB instance with the data as it was at a chosen moment.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "latest restorable time",
+    "aliases": [],
+    "definition": "The most recent moment a point-in-time restore can reach, usually a few minutes ago.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "DB snapshot",
+    "aliases": [
+      "DB snapshots",
+      "manual snapshot"
+    ],
+    "definition": "A backup of a DB instance's storage; manual snapshots stay until you delete them.",
+    "definedIn": "rds-availability-and-backups"
+  },
+  {
+    "term": "Amazon Aurora",
+    "aliases": [
+      "Aurora"
+    ],
+    "definition": "AWS's own MySQL- and PostgreSQL-compatible relational engine with storage shared across three zones.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "DB cluster",
+    "aliases": [
+      "Aurora DB cluster"
+    ],
+    "definition": "An Aurora database: one or more DB instances that share one cluster volume.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "cluster volume",
+    "aliases": [],
+    "definition": "Aurora's shared storage, copied six ways across three Availability Zones and growing by itself.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "Aurora Replica",
+    "aliases": [
+      "Aurora Replicas"
+    ],
+    "definition": "A read-only DB instance in an Aurora cluster that reads the shared cluster volume.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "cluster endpoint",
+    "aliases": [],
+    "definition": "The Aurora endpoint that always points to the cluster's current writer.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "reader endpoint",
+    "aliases": [],
+    "definition": "The Aurora endpoint that spreads read-only connections across the Aurora Replicas.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "Aurora Serverless v2",
+    "aliases": [
+      "Serverless v2"
+    ],
+    "definition": "An Aurora option that scales each DB instance's capacity automatically between a minimum and maximum.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "Aurora capacity unit",
+    "aliases": [
+      "ACU",
+      "ACUs"
+    ],
+    "definition": "The unit of Aurora Serverless capacity: about 2 GiB of memory with matching CPU and networking.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "Aurora Global Database",
+    "aliases": [
+      "Global Database"
+    ],
+    "definition": "An Aurora database with a primary Region for writes and read-only secondary clusters in other Regions.",
+    "definedIn": "amazon-aurora"
+  },
+  {
+    "term": "Amazon Aurora DSQL",
+    "aliases": [
+      "Aurora DSQL",
+      "DSQL"
+    ],
+    "definition": "A serverless, distributed, PostgreSQL-compatible relational database with active-active availability.",
+    "definedIn": "amazon-aurora"
+  }
+]
