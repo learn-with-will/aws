@@ -119,6 +119,21 @@ The plans changed recently. **Developer** and **Business** Support end on **1 Ja
 (except in AWS GovCloud), and so does Enterprise On-Ramp; their customers can move to Business
 Support+ or Enterprise Support before then. Older guides and exam material still mention them. The café stays on Basic, which costs nothing.
 
+Much of the help is free, whatever the plan:
+
+- **Documentation, whitepapers and blogs** on AWS's websites, and **AWS Prescriptive Guidance**
+  for tested patterns and migration advice.
+- **AWS re:Post**, AWS's question-and-answer community, and its **Knowledge Center** of answers to
+  common questions.
+- The **AWS Health Dashboard** and the **AWS Health API**, which report events that affect your
+  account, such as planned maintenance or, in lesson 13.2, a leaked access key.
+- **AWS Trust and Safety**, to report abuse coming from AWS resources, such as spam.
+
+For more, there are people: **AWS Partners**, which are independent software vendors (ISVs) and
+system integrators, many selling through **AWS Marketplace**, a catalog of third-party software you
+buy and are billed for through AWS; **AWS Professional Services**; and AWS **solutions
+architects**.
+
 ## Common mistakes
 
 - **Forgetting data transfer.** Data going out to customers is charged; put it in the estimate.

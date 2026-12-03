@@ -55,6 +55,11 @@ aws ce get-cost-and-usage \
 
 Tags apply only from activation onwards; costs from before are reported without them.
 
+`Project` is a **user-defined** tag. AWS also offers **AWS-generated** tags, such as
+`aws:createdBy`, which records who created a resource; you activate those separately. Activated
+tags also appear as columns in the **Cost and Usage Report** (CUR 2.0), the most detailed billing
+data, which **Data Exports** delivers to an S3 bucket on a schedule.
+
 ## Remove and resize
 
 > **Key idea:** the cheapest resource is one you **delete**; the next cheapest is one the **right size**.
@@ -102,8 +107,11 @@ for **one or three years**, paid all upfront, partly upfront or not upfront. The
 | SageMaker AI | SageMaker AI instances |
 
 The more flexible the plan, the smaller the discount. **Reserved Instances** are the older model:
-a commitment to specific instances, still used for services such as RDS. Neither can be bought on
-the free plan, and the terms can't be changed after purchase. Cost Explorer recommends a
+a commitment to specific instances, still used for services such as RDS. A **regional** EC2
+Reserved Instance applies in any zone of its Region and, for Linux/Unix with default tenancy, to
+any size in its family. A **Standard** Reserved Instance gives the bigger discount; a
+**Convertible** one can be exchanged for other instance types during its term. Neither Savings
+Plans nor Reserved Instances can be bought on the free plan. Cost Explorer recommends a
 commitment from your past usage. Commit only to the steady part: the café's two always-on
 instances, not the lunch peak.
 

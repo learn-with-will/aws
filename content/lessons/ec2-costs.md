@@ -111,8 +111,9 @@ You pay the commitment whether you use it or not, with all, part or nothing paid
 suggests Savings Plans when you can commit to an amount but not to a configuration. The free plan
 leaves these purchases out (lesson 2.2); lesson 22.2 helps the café choose when the time comes.
 
-Two more options, in one line each: **Dedicated Hosts** give you a whole physical server, mainly so
-you can bring software licenses that count sockets or cores; **Capacity Reservations** reserve
+Three more options, in one line each: **Dedicated Hosts** give you a whole physical server, mainly so
+you can bring software licenses that count sockets or cores; **Dedicated Instances** run on
+hardware used by your account alone, without choosing the server; **Capacity Reservations** reserve
 capacity in one Availability Zone, billed whether you use it or not.
 
 ## Common mistakes

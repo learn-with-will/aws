@@ -59,8 +59,23 @@ this course:
 | Management and governance | Amazon CloudWatch, AWS CloudTrail |
 | Cloud Financial Management | AWS Budgets, AWS Cost Explorer |
 
-There are many more groups, from analytics to media and satellite services, and AWS keeps adding
-services. Nobody uses all of them. A small business like the café needs a server or a function to
+Other groups matter to other businesses. You should recognize them, even though the café doesn't
+use them (the Cloud Practitioner exam asks about them too):
+
+- **AI and machine learning:** Amazon SageMaker AI builds and trains your own models; Amazon Lex
+  builds chatbots; Amazon Bedrock offers ready-made foundation models.
+- **Analytics:** Amazon Athena queries files in S3 with SQL; Amazon Kinesis handles streams of
+  data; AWS Glue prepares and catalogs data; Quick Sight, formerly Amazon QuickSight, builds
+  dashboards.
+- **Business applications:** Amazon Connect runs a contact center; Amazon SES sends e-mail.
+- **End-user computing:** Amazon WorkSpaces and Amazon AppStream 2.0 stream desktops and apps to
+  people's own computers; WorkSpaces Secure Browser streams a web browser.
+- **Frontend and mobile:** AWS Amplify builds and hosts web and mobile apps.
+- **Internet of Things:** AWS IoT Core connects devices such as sensors.
+- **Developer tools:** AWS CodeBuild and AWS CodePipeline build and deploy code (lesson 19.1).
+
+There are many more groups, from media to satellite services, and AWS keeps adding services.
+Nobody uses all of them. A small business like the café needs a server or a function to
 run its code, somewhere to store files and data, a network, access control, monitoring and a way
 to watch the bill. That's the path this course follows.
 

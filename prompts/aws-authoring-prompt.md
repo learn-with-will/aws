@@ -1,195 +1,90 @@
-# AWS Course — Authoring Prompt & No-Hallucination Contract
+# AWS Learn: Authoring Contract (guided format)
 
-This file is the contract for writing and maintaining the **Amazon Web Services (AWS)** course in
-this repo. Every lesson and quiz must obey it. The goal: a beginner-friendly, **source-verified**
-course on AWS fundamentals and hands-on cloud skills — cloud concepts, the global infrastructure,
-identity and security, the core services (EC2, S3, VPC, RDS, DynamoDB, Lambda), monitoring and
-infrastructure as code, and production architecture — with **zero invented facts**.
+Every lesson and quiz question in this course follows this contract. Facts were checked on
+**2026-12-03** against the AWS documentation (read as Markdown, `.md` URLs), the **AWS CLI 2.43.2**
+help, **cfn-lint 1.61.0**, **aws-cdk-lib 2.278.0** (`cdk synth`) and **Node.js 24**. Re-check a fact
+before editing a lesson that states it, and update the date here.
 
-## Audience & voice
+## Audience and format
 
-- **Suitable for everyone.** Assume the reader is new to AWS and may be new to the cloud entirely.
-  Define every term the first time it appears (Region, AZ, IAM, ARN, VPC, subnet, EBS…). Prefer
-  short sentences and concrete examples.
-- Explain the *why*, not just the *how*. Use **one plain-language analogy per lesson**.
-- Be honest about limits, cost, and security. The cloud is full of claims that sound reassuring but
-  are wrong — never oversell ("AWS secures everything", "serverless means no servers", "the cloud is
-  always cheaper"). Qualify claims and name the assumptions.
-- Keep code **minimal and runnable**. Prefer the **AWS CLI** (`aws ...`) for hands-on steps, small
-  **JSON** for IAM policies, small **YAML** for CloudFormation, and short **Python (boto3 / Lambda)**
-  where a service is code-driven. Show console output as `text`. Use placeholders like
-  `123456789012` for account IDs and `us-east-1` for Regions, and say they are placeholders.
+- Beginners who can use a terminal and read a little JavaScript. Every term is explained the first
+  time it appears; a term taught later gets a pointer to its lesson.
+- Guided format of the shared course shell: `content/topics.json` (chapters with `track`), one
+  Markdown file per lesson, `content/glossary.json`, `quiz/questions.json` (at least 8 per chapter),
+  `content/legacy.json` (the 24 lessons of the old React app).
+- **Generated files** come from `revamp/outline.json`, `revamp/quiz/<chapter>.json` and
+  `revamp/glossary/<chapter>.json`; run `python revamp/build.py` after editing them. The 96 old
+  bite slugs are `aliases` in front matter and must match the outline (the build script checks).
+  A glossary term is defined in one chapter only.
+- Front matter: `slug`, `title` (a noun), `topic`, `kind` (`concept`, `task`, `build`,
+  `troubleshoot`), `summary` and `goal` (≤160 chars), `requires`, `api` (≤3 items, ≤40 chars each),
+  `aliases`, `tags`, `related` (≤4).
+- Sections: concept = `## Why you need it` … noun headings … `## Common mistakes` … `## Recap`; task
+  adds `## Try it`; build = `What you'll build / Steps / Check your work / Recap`; troubleshoot =
+  `What you see / Why it happens / How to fix it / Recap`.
+- Each section opens with `> **Key idea:** … **bold word** …`; myths as `> **You might think:**` /
+  `> **Actually:**`; close with "**You now know …** Next, lesson X …".
+- Code blocks ≤25 lines; the first line names the file where there is one (`// trust-policy.json`,
+  `# cafe-ec2/user-data.sh`). Commands are Bash (CloudShell or local); PowerShell only where it
+  differs (line breaks, lesson 2.5).
+- At 375 px: tables of ≤3 short columns (each cell has 1rem of padding on each side and inline code
+  doesn't wrap); long ARNs, policy names, URLs and one-liners go in a `text` block, not inline;
+  sequence diagrams start with `@steps`, have ≤3 actors and no self-arrows.
+- No prices. No output that wasn't produced locally or shown by AWS's docs.
 
-## Currency & honesty (verified 2026-08-26)
+## Running example
 
-- AWS changes constantly — new services, new defaults, new Region counts. Do **not** hard-code exact
-  prices, the exact number of Regions/AZs/services, or "fastest/cheapest/best" claims as fixed facts.
-  Say **"as of writing"** and link the current docs. Defaults that *have* changed and must be stated
-  correctly (all current as of writing):
-  - **S3 Block Public Access is ON by default** for new buckets, and **S3 encrypts new objects at
-    rest by default** (SSE-S3). New buckets are **private** by default.
-  - **S3 provides strong read-after-write consistency** for all operations (the old "eventual
-    consistency" caveat is obsolete).
-  - The **Well-Architected Framework has six pillars** (Sustainability was added in 2021).
-- Prices vary by Region and change often. **Never quote a specific dollar figure as a fact** — point
-  to <https://aws.amazon.com/pricing/> and the per-service pricing pages, and to the AWS Pricing
-  Calculator. The **Free Tier** exists but is easy to exceed; always pair it with a budget/alarm.
-- When you show a CLI command, IAM action, or API name, it must match the **current** documented
-  spelling (e.g. `s3api`, `ec2 run-instances`, `iam create-role`, `logs:PutLogEvents`).
+**Corner Café's ordering app** moves to AWS, Region `eu-west-1`, every resource tagged
+`Project=cafe`: the menu page as an S3 static website (5.3), the Node.js API on EC2 (6.2) behind
+`cafe-alb` with `cafe-api-asg` (7.2–7.3), the nightly report `cafe-nightly-report` on Lambda (8.2–8.3),
+photos in `cafe-photos-7f3a` (9.2), orders in RDS for PostgreSQL `cafe-db` with its password in
+Secrets Manager (10.2, 13.1), the network `cafe-vpc` (11.x) with the security-group chain
+`cafe-alb-sg` → `cafe-api-sg` → `cafe-db-sg`, the instance role `cafe-api-role` (4.4, 12.2), all
+together in 13.3. Track 3 adds containers (`cafe-cluster`), DynamoDB (`cafe-loyalty`), messaging
+(`cafe-orders`, `cafe-order-placed`, `cafe-events`), monitoring (`cafe-alerts`, `cafe-alb-5xx`),
+CloudFormation and the CDK, GitHub Actions with OIDC (`cafe-deploy-role`), Route 53 and CloudFront,
+KMS (`alias/cafe`), governance, reliability and the final project (`cafe-prod`, 24.3 and 24.4).
+Learners sign in as an IAM user with `aws login` (2.3, 2.5), not IAM Identity Center, because
+creating an organization ends the free plan (22.1).
 
-## Authoritative sources (cite these; do not invent)
+## Verification contract (local lab + docs)
 
-- **AWS Documentation (home)** — https://docs.aws.amazon.com/ (the primary reference for every
-  service; each service has a User Guide / Developer Guide / API Reference)
-- **AWS General Reference** — https://docs.aws.amazon.com/general/latest/gr/ (Regions & endpoints,
-  ARNs, service quotas)
-- **Shared Responsibility Model** — https://aws.amazon.com/compliance/shared-responsibility-model/
-- **AWS Well-Architected Framework** —
-  https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html (the six pillars)
-- **IAM User Guide** — https://docs.aws.amazon.com/IAM/latest/UserGuide/
-- **Amazon EC2 User Guide** — https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/
-- **Amazon S3 User Guide** — https://docs.aws.amazon.com/AmazonS3/latest/userguide/
-- **Amazon VPC User Guide** — https://docs.aws.amazon.com/vpc/latest/userguide/
-- **AWS Lambda Developer Guide** — https://docs.aws.amazon.com/lambda/latest/dg/
-- **Amazon RDS User Guide** — https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/ ·
-  **Amazon DynamoDB Developer Guide** — https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/
-- **Amazon CloudWatch User Guide** — https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/
-  · **AWS CloudTrail** — https://docs.aws.amazon.com/awscloudtrail/latest/userguide/
-- **AWS CloudFormation User Guide** — https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/
-- **Amazon Route 53** — https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/ ·
-  **Amazon CloudFront** — https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/
-- **AWS KMS** — https://docs.aws.amazon.com/kms/latest/developerguide/ ·
-  **Amazon SQS / SNS / EventBridge** — the respective Developer Guides on docs.aws.amazon.com
-- **AWS CLI Command Reference** — https://docs.aws.amazon.com/cli/latest/reference/
-- **AWS Free Tier** — https://aws.amazon.com/free/ · **AWS Pricing** — https://aws.amazon.com/pricing/
+No AWS account was used, so:
 
-If a claim isn't backed by one of these (or another primary AWS source), don't write it. If unsure,
-qualify it or leave it out.
+- Every `aws` command and option is checked against `aws <service> <command> help` of the AWS CLI
+  installed from AWS's signed MSI. The CLI accepts abbreviated options, so option names are compared
+  exactly. Each command is then run against an unreachable endpoint (`--endpoint-url
+  http://127.0.0.1:9`): a well-formed command fails only with "Could not connect".
+- Every CloudFormation template passes cfn-lint; the CDK app synthesizes with `cdk synth`; GitHub
+  workflows parse as YAML and use the current major version of each action.
+- The café's Node.js code (API, Lambda handlers, SDK v3 calls, OpenTelemetry example) runs locally.
+  Lesson 15.2's DynamoDB commands were checked against the dead endpoint, not DynamoDB Local; its
+  outputs come from the docs.
+- Output from commands that talk to AWS appears only where the docs show it.
+- A behaviour claim needs a sentence in AWS's docs (or GitHub's docs for GitHub features); if none
+  is found, the lesson leaves it out.
 
-## High-risk facts to get right (anti-hallucination checklist)
+## Where volatile facts live
 
-These are the classic places AWS material goes wrong. Getting them right is the point of the course.
-
-1. **Shared Responsibility Model.** AWS secures the **cloud itself** (hardware, the global
-   infrastructure, and the software of managed services); the customer secures what they put **in**
-   the cloud (their data, IAM configuration, OS and application patching on EC2, security-group and
-   firewall rules, and their encryption choices). The line **shifts by service**: with EC2 (IaaS)
-   the customer patches the OS; with managed/serverless services (S3, Lambda, DynamoDB) AWS handles
-   more. Never say "AWS secures everything."
-2. **Region vs Availability Zone vs edge location.** A **Region** is a separate geographic area
-   containing multiple (generally three or more) **Availability Zones (AZs)**. An AZ is one or more
-   discrete data centers with redundant power and networking, isolated so a failure in one AZ does
-   not take down another. **Edge locations** serve CloudFront/Route 53, not compute. Data is **not**
-   automatically copied across Regions — cross-Region replication is something you set up.
-3. **Global vs Regional services.** **IAM, Route 53, CloudFront, and AWS Organizations are global.**
-   Most services (EC2, VPC, RDS, Lambda, DynamoDB, and S3 **data**) are **Regional**. **S3 bucket
-   names are globally unique**, but the objects live in the Region you chose.
-4. **IAM.** IAM is **global**. The **root user** has full power and should be locked down (enable
-   MFA, don't use it for daily work, avoid root access keys). Prefer **roles** (temporary
-   credentials via STS) over long-term **access keys**. Policies are **deny by default**; you need an
-   explicit **Allow**, and an explicit **Deny always wins**. IAM controls **who can call the AWS
-   API** — it is *not* a network firewall (that's security groups / NACLs). Apply **least
-   privilege**. (AWS now recommends **IAM Identity Center** for human sign-in, but IAM users, roles,
-   and policies remain the foundation.)
-5. **S3 is object storage.** Not a filesystem and not a block device. Objects can be up to **5 TB**;
-   a bucket holds unlimited objects; bucket names are **globally unique** and DNS-compliant. S3 is
-   designed for **11 nines (99.999999999%) of durability** — **durability is not the same as
-   availability** (Standard targets 99.99% availability). New buckets are **private**, **Block Public
-   Access is on**, and **new objects are encrypted at rest by default** (SSE-S3). S3 has **strong
-   read-after-write consistency**.
-6. **EC2.** EC2 is **virtual servers (IaaS)** — you manage the OS and patching. An **AMI** is the
-   template; the **instance type** is the hardware sizing. A **key pair** is for SSH: AWS keeps the
-   public key, **you keep the private key** (lose it and you can't SSH in the normal way). Pricing
-   models: **On-Demand**, **Savings Plans / Reserved Instances**, **Spot** (large discount but can be
-   interrupted with a two-minute warning — for fault-tolerant work), and **Dedicated Hosts**.
-7. **Storage: EBS vs instance store.** **EBS** is network-attached **block** storage that persists
-   independently of the instance's life and is tied to **one AZ** (snapshot to S3 to move it).
-   **Instance store** is **ephemeral** local disk — its data is lost when the instance stops or
-   terminates.
-8. **Security groups vs network ACLs.** **Security groups** are **stateful**, act at the
-   instance/ENI level, and are **allow-only** (return traffic is automatically permitted). **Network
-   ACLs** are **stateless**, act at the **subnet** level, support **allow and deny** rules evaluated
-   in number order, and you must allow return traffic explicitly.
-9. **VPC.** A VPC is **Regional** and spans all AZs in the Region; **subnets live in a single AZ**. A
-   **public subnet** has a route to an **internet gateway**; a **private subnet** does not. A **NAT
-   gateway** lets private-subnet resources make **outbound** internet connections without being
-   reachable from the internet.
-10. **High availability vs durability vs DR.** Spread workloads across **multiple AZs** — a single AZ
-    is a single point of failure. **RDS Multi-AZ** is a **synchronous standby for failover
-    (availability)**, *not* read scaling; **read replicas** are **asynchronous** and for **read
-    scaling**. Cross-Region **disaster recovery** must be designed on purpose; know RTO/RPO.
-11. **Serverless / Lambda.** "Serverless" means **you don't provision or patch servers**, not that
-    there are none. Lambda is **event-driven** and **stateless**, billed by **requests + duration
-    (GB-seconds)**, with a **15-minute maximum** execution time and configurable memory (**up to
-    10,240 MB**, with CPU scaling alongside memory). It's the wrong tool for long-running or stateful
-    jobs; mind **cold starts**.
-12. **RDS vs DynamoDB.** **RDS** is **managed relational** (MySQL, PostgreSQL, MariaDB, Oracle, SQL
-    Server, plus **Aurora**) — AWS handles patching/backups/Multi-AZ, but you pick an instance size
-    and get **no OS access**. **DynamoDB** is a **managed NoSQL** key-value/document store with
-    single-digit-millisecond latency that scales automatically; you **design around access
-    patterns** (no SQL joins). Choose by **data model**, not by "NoSQL is newer/better."
-13. **Cost realities.** Pay-as-you-go; commitments (Savings Plans / RIs) trade flexibility for a
-    discount. **Data transfer**: **inbound is generally free**, **outbound to the internet and
-    cross-Region transfer cost money** — a frequent surprise. **Stopping** an EC2 instance stops
-    compute charges but the **EBS volume still costs**; an **Elastic IP** costs while it's not
-    associated with a running instance. **Set an AWS Budget and billing alarm.** Do **not** quote
-    specific prices.
-14. **Encryption.** **At rest** (SSE-S3, SSE-KMS, EBS encryption) vs **in transit** (TLS/HTTPS).
-    **AWS KMS** manages the keys; distinguish **AWS managed keys**, **customer managed keys**, and
-    **AWS owned keys**. Encryption at rest does **not** protect data in transit, and vice versa.
-15. **Scaling terms.** **Vertical scaling** = a bigger instance; **horizontal scaling** = more
-    instances. An **Auto Scaling group** maintains a desired count across AZs; an **Elastic Load
-    Balancer** distributes incoming traffic. **Elasticity** (scale out and back in with demand) is
-    not the same as raw capacity.
-16. **Credentials hygiene.** **Never hardcode or commit access keys.** On EC2 use an **instance
-    role** (instance profile); in general prefer **roles and temporary STS credentials** over
-    long-term keys. `aws configure` stores a profile locally.
-17. **The Well-Architected Framework has six pillars:** **Operational Excellence, Security,
-    Reliability, Performance Efficiency, Cost Optimization, and Sustainability.** Get the count and
-    names right.
-18. **Service names.** Use the correct product name (Amazon S3, Amazon EC2, AWS Lambda, Amazon RDS,
-    Amazon VPC, AWS IAM, Amazon CloudWatch, AWS CloudFormation, Amazon Route 53, Amazon CloudFront,
-    Amazon DynamoDB, Amazon ECS/EKS, AWS Fargate, AWS KMS, Amazon SQS/SNS/EventBridge). Don't invent
-    services, ARNs, or API actions.
-
-## Lesson structure (match the shell + the other courses)
-
-Front-matter (YAML): `id` (`lesson-NN`), `slug`, `title`, `level` (`beginner|intermediate|advanced`),
-`order` (1–24), `duration` (minutes), `tags` (exactly 5), `summary` (one sentence — used to generate
-the manifest). Then these H1 sections, in order:
-
-`Learning Objectives` · `Why It Matters` · `Concept Explanation` (use `###` subsections) ·
-`Key Terminology` · `Options and Trade-offs` (a table) · `Worked Example` · `Real World Analogy` ·
-`Examples` (`## Example 1/2/3`: basic, real-world, pitfall) · `Common Mistakes` · `Best Practices` ·
-`Summary` · `Flash Cards` (≥5 `Q:`/`A:` pairs; put 6) · `Exercises` (`### Easy/Medium/Challenging`) ·
-`Further Reading` (links to the sources above).
-
-## Code fences (only these languages — enforced by the validator)
-
-`bash` (the AWS CLI and shell — **primary**), `json` (IAM policies, CLI output, config), `yaml`
-(CloudFormation templates and declarative config), `python` (Lambda handlers and the boto3 SDK), and
-`text` (console output, ARNs, region/AZ diagrams, tables). **No other fence languages.**
-
-## Curriculum (24 lessons, 8/8/8)
-
-Beginner: 01 what-is-aws-and-cloud · 02 aws-global-infrastructure · 03 aws-accounts-and-free-tier ·
-04 shared-responsibility-model · 05 iam-fundamentals · 06 interacting-with-aws · 07 ec2-fundamentals
-· 08 s3-fundamentals.
-
-Intermediate: 09 vpc-and-networking · 10 ec2-in-depth · 11 load-balancing-and-auto-scaling · 12
-s3-in-depth · 13 databases-on-aws · 14 lambda-and-serverless · 15 monitoring-with-cloudwatch · 16
-infrastructure-as-code.
-
-Advanced: 17 dns-and-content-delivery · 18 decoupling-with-messaging · 19 high-availability-and-dr ·
-20 security-in-depth · 21 well-architected-framework · 22 cost-optimization · 23
-containers-on-aws · 24 capstone-well-architected-web-app.
-
-## Quizzes
-
-One per lesson: `public/quizzes/lesson-NN.json`, `id` `quiz-lesson-NN`, `lessonId` `lesson-NN`,
-`passingScore` 60, 5–6 questions spanning the five types (`single-choice`, `multiple-choice`,
-`fill-blank`, `ordering`, `match-pair`). Every answer must be traceable to the lesson text; add an
-`explanation` to each. Keep `fill-blank` answers short and provide case/spelling variants (e.g.
-`"IAM"`, `"iam"`). Use the quiz to reinforce the anti-hallucination points above (especially the
-shared responsibility split, Region vs AZ, stateful vs stateless firewalls, durability vs
-availability, Multi-AZ vs read replica, and the six pillars).
+| Fact | Lessons |
+|---|---|
+| Two sign-up paths ("new" vs. "advanced"); free plan credits; account closes when the plan ends | 2.2, 5.1 |
+| `aws login` (CLI ≥ 2.32.0) | 2.5 |
+| European Sovereign Cloud partition; opt-in Regions | 3.1 |
+| Budgets include credits by default (`IncludeCredit`) | 5.2 |
+| Support plans: Developer, Business and Enterprise On-Ramp end 1 January 2027 | 5.1 |
+| Amazon Linux 2 end of support; AL2023 `nodejs24`; free-plan instance types | 6.2, 6.3 |
+| Public IPv4 charged hourly; free plan excludes Savings Plans and Reserved Instances | 6.4, 22.2 |
+| App Runner closed to new customers; ECS Express Mode; Elastic Beanstalk AL2 retirement | 6.1, 14.1, 14.3 |
+| Lambda Event Functions, Web Functions and MicroVMs; 1,800 s timeout | 8.1, 8.4, 8.5 |
+| S3 50 TB objects; account regional namespace; Snow devices closed to new customers | 9.1, 9.2 |
+| RDS free-plan classes; PostgreSQL 18 availability; no read replica with a managed password | 10.2, 10.3 |
+| SQS 1 MiB messages; EventBridge Custom Event Bus vs. Classic | 16.2, 16.4 |
+| X-Ray SDKs and daemon in maintenance mode (25 February 2026); CloudTrail Lake closed to new customers | 17.4, 17.5 |
+| CloudWatch Logs Essentials class; drift-aware change sets; CDK default removal policy | 17.2, 18.3, 18.4 |
+| GitHub OIDC `sub` format for repositories created after 15 July 2026; no thumbprint | 19.1 |
+| Route 53 AZ-affinity routing; CloudFront flat-rate plans | 20.1, 20.2 |
+| New Security Hub (GA 2 December 2025) and Security Hub CSPM; WAF protection packs | 21.3 |
+| Organizations ends the free plan and its credits | 22.1 |
+| AI/ML and analytics names (SageMaker AI, Quick Sight) | 2.1 |
+| CLF-C02 task statements (checked 3 December 2026) | README |

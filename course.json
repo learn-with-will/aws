@@ -85,25 +85,25 @@
       " one clear step at a time."
     ],
     "searchExamples": [
-      "IAM policy",
+      "IAM role",
       "EC2",
       "S3 bucket"
     ],
-    "featuredLesson": "cloud-computing",
+    "featuredLesson": "ec2-instances",
     "featuredCode": {
       "lang": "bash",
-      "code": "# Launch a secured EC2 instance with user data\naws ec2 run-instances \\\n  --image-id ami-0c55b159cbfafe1f0 \\\n  --instance-type t4g.micro \\\n  --key-name prod-key \\\n  --security-group-ids sg-0123456789abcdef0 \\\n  --subnet-id subnet-0123456789abcdef0 \\\n  --user-data file://bootstrap.sh"
+      "code": "# Launch the café API on Amazon Linux 2023\nID=$(aws ec2 run-instances \\\n  --image-id resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 \\\n  --instance-type t3.micro \\\n  --security-group-ids \"$SG\" \\\n  --user-data file://user-data.sh \\\n  --query 'Instances[0].InstanceId' --output text)\naws ec2 wait instance-running --instance-ids \"$ID\""
     },
     "quizPreview": {
-      "topic": "cloud-foundations",
-      "prompt": "Under the AWS Shared Responsibility Model, which security task is always the customer's responsibility?",
+      "topic": "Cloud computing",
+      "prompt": "With IaaS, who updates the operating system of the virtual server?",
       "options": [
-        "Patching the physical hypervisor hardware",
-        "Disposing of decommissioned storage drives",
-        "Configuring IAM policies and user access controls",
-        "Securing the physical perimeter of the data center"
+        "AWS",
+        "You",
+        "Nobody: it never needs updates",
+        "The software vendor"
       ],
-      "selected": 2
+      "selected": 1
     }
   },
   "codeLanguages": [
