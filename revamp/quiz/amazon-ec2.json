@@ -1,0 +1,450 @@
+[
+  {
+    "id": "ec-01",
+    "topic": "amazon-ec2",
+    "lesson": "compute-options",
+    "type": "match-pair",
+    "prompt": "Match each compute service to what it's best at.",
+    "pairs": [
+      {
+        "left": "Amazon EC2",
+        "right": "Whole virtual servers you manage"
+      },
+      {
+        "left": "AWS Lambda event functions",
+        "right": "Code that runs when an event arrives"
+      },
+      {
+        "left": "Amazon ECS on AWS Fargate",
+        "right": "Containers without servers to manage"
+      },
+      {
+        "left": "AWS Elastic Beanstalk",
+        "right": "App code deployed onto environments it builds for you"
+      }
+    ],
+    "explanation": "EC2 gives the most control; Lambda runs code on demand; Fargate runs containers; Beanstalk builds the infrastructure around your code."
+  },
+  {
+    "id": "ec-02",
+    "topic": "amazon-ec2",
+    "lesson": "compute-options",
+    "type": "single-choice",
+    "prompt": "A new customer wants to run a container image with a load balancer and auto scaling, with the least setup. What does AWS point them to now?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS App Runner"
+      },
+      {
+        "id": "b",
+        "text": "Amazon ECS Express Mode"
+      },
+      {
+        "id": "c",
+        "text": "Amazon Lightsail"
+      },
+      {
+        "id": "d",
+        "text": "EC2 Image Builder"
+      }
+    ],
+    "answer": "b",
+    "explanation": "App Runner stopped accepting new customers in 2026; ECS Express Mode creates a Fargate service, load balancer and scaling from an image."
+  },
+  {
+    "id": "ec-03",
+    "topic": "amazon-ec2",
+    "lesson": "compute-options",
+    "type": "single-choice",
+    "prompt": "Which Lambda form runs an ordinary web server, such as the café's node:http API, without Lambda-specific code?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Event functions"
+      },
+      {
+        "id": "b",
+        "text": "Web functions"
+      },
+      {
+        "id": "c",
+        "text": "MicroVMs"
+      },
+      {
+        "id": "d",
+        "text": "Lambda layers"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Web functions run a standard web server listening on a port, and one environment can serve several requests at once."
+  },
+  {
+    "id": "ec-04",
+    "topic": "amazon-ec2",
+    "lesson": "compute-options",
+    "type": "multiple-choice",
+    "prompt": "On which of these is patching the guest operating system the café's job? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Amazon EC2 instances"
+      },
+      {
+        "id": "b",
+        "text": "AWS Lambda functions"
+      },
+      {
+        "id": "c",
+        "text": "AWS Fargate tasks"
+      },
+      {
+        "id": "d",
+        "text": "Amazon Lightsail instances"
+      }
+    ],
+    "answer": [
+      "a",
+      "d"
+    ],
+    "explanation": "EC2 and Lightsail instances are servers you run. Lambda and Fargate manage the operating system for you."
+  },
+  {
+    "id": "ec-05",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-instances",
+    "type": "single-choice",
+    "prompt": "Why does lesson 6.2 launch from resolve:ssm:/aws/service/ami-amazon-linux-latest/... instead of an AMI ID?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SSM parameters are cheaper"
+      },
+      {
+        "id": "b",
+        "text": "AMI IDs differ by Region and change with each release; the parameter points at the latest image"
+      },
+      {
+        "id": "c",
+        "text": "AMI IDs can't be used with the CLI"
+      },
+      {
+        "id": "d",
+        "text": "It makes the instance boot faster"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A copied AMI ID points at an old image or fails in another Region. The public parameter resolves to the latest AMI in the current Region."
+  },
+  {
+    "id": "ec-06",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-instances",
+    "type": "single-choice",
+    "prompt": "When does an instance's user data script run by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "On every boot, as ec2-user"
+      },
+      {
+        "id": "b",
+        "text": "Once, as root, on the first boot"
+      },
+      {
+        "id": "c",
+        "text": "Only when you connect with SSH"
+      },
+      {
+        "id": "d",
+        "text": "Every hour"
+      }
+    ],
+    "answer": "b",
+    "explanation": "User data runs once, as root, when the instance first boots, which is when lesson 6.2 installs Node.js."
+  },
+  {
+    "id": "ec-07",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-instances",
+    "type": "single-choice",
+    "prompt": "You lost the private key of an EC2 key pair. What can AWS do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Email it to the root user"
+      },
+      {
+        "id": "b",
+        "text": "Let you download it again from the console"
+      },
+      {
+        "id": "c",
+        "text": "Nothing: EC2 keeps only the public key"
+      },
+      {
+        "id": "d",
+        "text": "Restore it from a snapshot"
+      }
+    ],
+    "answer": "c",
+    "explanation": "EC2 stores the public key only. Use another way in, such as EC2 Instance Connect."
+  },
+  {
+    "id": "ec-08",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-instances",
+    "type": "fill-blank",
+    "prompt": "EC2 Instance Connect pushes a temporary public key that is valid for ____ seconds.",
+    "answer": [
+      "60",
+      "sixty"
+    ],
+    "explanation": "Each connection gets a fresh key that expires after 60 seconds, so there's no long-lived key to lose."
+  },
+  {
+    "id": "ec-09",
+    "topic": "amazon-ec2",
+    "lesson": "instance-types-and-ebs-volumes",
+    "type": "single-choice",
+    "prompt": "In the instance type t4g.micro, what does the g mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "General purpose"
+      },
+      {
+        "id": "b",
+        "text": "AWS Graviton (Arm) processor"
+      },
+      {
+        "id": "c",
+        "text": "GPU"
+      },
+      {
+        "id": "d",
+        "text": "Generation"
+      }
+    ],
+    "answer": "b",
+    "explanation": "t is the series (burstable), 4 the generation, g the option for AWS Graviton processors, micro the size."
+  },
+  {
+    "id": "ec-10",
+    "topic": "amazon-ec2",
+    "lesson": "instance-types-and-ebs-volumes",
+    "type": "single-choice",
+    "prompt": "You launch a t4g.micro from the al2023-ami-kernel-default-x86_64 image. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It works but runs slowly"
+      },
+      {
+        "id": "b",
+        "text": "The launch fails: the image and the type must have the same architecture"
+      },
+      {
+        "id": "c",
+        "text": "EC2 converts the image to Arm"
+      },
+      {
+        "id": "d",
+        "text": "It works only in unlimited mode"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Graviton types need arm64 images; x86 types need x86_64 images."
+  },
+  {
+    "id": "ec-11",
+    "topic": "amazon-ec2",
+    "lesson": "instance-types-and-ebs-volumes",
+    "type": "single-choice",
+    "prompt": "A T3 instance in its default credit mode runs above its CPU baseline all day. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It slows to the baseline"
+      },
+      {
+        "id": "b",
+        "text": "It's stopped"
+      },
+      {
+        "id": "c",
+        "text": "It keeps bursting and the surplus is charged per vCPU-hour"
+      },
+      {
+        "id": "d",
+        "text": "Nothing changes"
+      }
+    ],
+    "answer": "c",
+    "explanation": "T3 and newer T types launch in unlimited mode by default. If the 24-hour average stays above the baseline, the surplus is charged."
+  },
+  {
+    "id": "ec-12",
+    "topic": "amazon-ec2",
+    "lesson": "instance-types-and-ebs-volumes",
+    "type": "match-pair",
+    "prompt": "Match each kind of disk to how it behaves.",
+    "pairs": [
+      {
+        "left": "EBS volume",
+        "right": "Network disk in one zone that survives a stop"
+      },
+      {
+        "left": "Instance store",
+        "right": "Local disk erased when the instance stops"
+      },
+      {
+        "left": "EBS snapshot",
+        "right": "Incremental backup kept in the Region"
+      },
+      {
+        "left": "AMI",
+        "right": "Image you launch new instances from"
+      }
+    ],
+    "explanation": "EBS volumes persist; instance store is temporary; snapshots back volumes up; AMIs are snapshots plus launch settings."
+  },
+  {
+    "id": "ec-13",
+    "topic": "amazon-ec2",
+    "lesson": "instance-types-and-ebs-volumes",
+    "type": "single-choice",
+    "prompt": "Which EBS volume type is the general default for boot volumes and most workloads?",
+    "options": [
+      {
+        "id": "a",
+        "text": "sc1"
+      },
+      {
+        "id": "b",
+        "text": "st1"
+      },
+      {
+        "id": "c",
+        "text": "gp3"
+      },
+      {
+        "id": "d",
+        "text": "io2"
+      }
+    ],
+    "answer": "c",
+    "explanation": "gp3 is General Purpose SSD. The HDD types st1 and sc1 can't be boot volumes; io2 is for databases that need steady, fast I/O."
+  },
+  {
+    "id": "ec-14",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-costs",
+    "type": "single-choice",
+    "prompt": "How are On-Demand Instances billed while running?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Per hour, rounded up"
+      },
+      {
+        "id": "b",
+        "text": "Per second, with a 60-second minimum"
+      },
+      {
+        "id": "c",
+        "text": "Per day"
+      },
+      {
+        "id": "d",
+        "text": "Per request"
+      }
+    ],
+    "answer": "b",
+    "explanation": "You pay for the seconds the instance is in the running state, with a minimum of 60 seconds each time it starts."
+  },
+  {
+    "id": "ec-15",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-costs",
+    "type": "multiple-choice",
+    "prompt": "The café stops an instance overnight. What still costs money? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its EBS volumes"
+      },
+      {
+        "id": "b",
+        "text": "An Elastic IP address it holds"
+      },
+      {
+        "id": "c",
+        "text": "Its compute time"
+      },
+      {
+        "id": "d",
+        "text": "Snapshots taken of it"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "A stopped instance has no compute charge, but volumes, Elastic IP addresses and snapshots are charged while they exist."
+  },
+  {
+    "id": "ec-16",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-costs",
+    "type": "single-choice",
+    "prompt": "How much warning does a Spot Instance get before EC2 interrupts it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "None"
+      },
+      {
+        "id": "b",
+        "text": "Two minutes"
+      },
+      {
+        "id": "c",
+        "text": "One hour"
+      },
+      {
+        "id": "d",
+        "text": "One day"
+      }
+    ],
+    "answer": "b",
+    "explanation": "EC2 emits an interruption notice two minutes before, visible through EventBridge or the instance metadata."
+  },
+  {
+    "id": "ec-17",
+    "topic": "amazon-ec2",
+    "lesson": "ec2-costs",
+    "type": "match-pair",
+    "prompt": "Match each purchase option to what you commit to.",
+    "pairs": [
+      {
+        "left": "Compute Savings Plans",
+        "right": "An hourly amount, across families and Regions"
+      },
+      {
+        "left": "EC2 Instance Savings Plans",
+        "right": "An hourly amount for one family in one Region"
+      },
+      {
+        "left": "Reserved Instances",
+        "right": "A specific instance configuration"
+      },
+      {
+        "left": "On-Demand",
+        "right": "Nothing at all"
+      }
+    ],
+    "explanation": "Commitments run for one or three years; the more specific the commitment, the less flexible it is."
+  }
+]

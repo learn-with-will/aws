@@ -1,0 +1,270 @@
+[
+  {
+    "term": "compute",
+    "aliases": [
+      "compute service",
+      "compute services"
+    ],
+    "definition": "AWS's word for services that run your code, such as EC2, Lambda and Fargate.",
+    "definedIn": "compute-options"
+  },
+  {
+    "term": "Amazon EC2",
+    "aliases": [
+      "EC2",
+      "Elastic Compute Cloud"
+    ],
+    "definition": "Elastic Compute Cloud: AWS's service for renting virtual servers, called instances.",
+    "definedIn": "compute-options"
+  },
+  {
+    "term": "container",
+    "aliases": [
+      "containers",
+      "container image"
+    ],
+    "definition": "An app packaged with everything it needs to run, started from a container image.",
+    "definedIn": "compute-options"
+  },
+  {
+    "term": "AWS Fargate",
+    "aliases": [
+      "Fargate"
+    ],
+    "definition": "Serverless compute for containers: runs ECS or EKS containers without EC2 instances to manage.",
+    "definedIn": "compute-options"
+  },
+  {
+    "term": "Amazon ECS Express Mode",
+    "aliases": [
+      "ECS Express Mode"
+    ],
+    "definition": "A way to deploy a container image with a Fargate service, a load balancer and auto scaling in one step.",
+    "definedIn": "compute-options"
+  },
+  {
+    "term": "AWS Elastic Beanstalk",
+    "aliases": [
+      "Elastic Beanstalk",
+      "Beanstalk"
+    ],
+    "definition": "A managed platform that builds EC2 instances, load balancing and scaling around your application code.",
+    "definedIn": "compute-options"
+  },
+  {
+    "term": "Amazon Lightsail",
+    "aliases": [
+      "Lightsail"
+    ],
+    "definition": "A simplified service that bundles a small server, storage, DNS and load balancing.",
+    "definedIn": "compute-options"
+  },
+  {
+    "term": "instance",
+    "aliases": [
+      "instances",
+      "EC2 instance"
+    ],
+    "definition": "A virtual server in Amazon EC2.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "AMI",
+    "aliases": [
+      "Amazon Machine Image",
+      "AMIs"
+    ],
+    "definition": "Amazon Machine Image: the template for an instance's disks, including the operating system.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "Amazon Linux 2023",
+    "aliases": [
+      "AL2023"
+    ],
+    "definition": "AWS's own Linux distribution for EC2, supported until 30 June 2029.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "public parameter",
+    "aliases": [
+      "public parameters",
+      "SSM parameter"
+    ],
+    "definition": "A value AWS publishes in Systems Manager Parameter Store, such as the latest AMI ID for an image.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "security group",
+    "aliases": [
+      "security groups"
+    ],
+    "definition": "A stateful firewall around an instance that admits only the traffic its rules allow.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "user data",
+    "aliases": [],
+    "definition": "A script passed at launch that runs once, as root, on the instance's first boot.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "default VPC",
+    "aliases": [],
+    "definition": "The network AWS creates in each Region for your account, with a default subnet in each Availability Zone.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "EC2 Instance Connect",
+    "aliases": [
+      "Instance Connect"
+    ],
+    "definition": "A way to connect with SSH by pushing a temporary public key, valid for 60 seconds, to the instance.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "key pair",
+    "aliases": [
+      "key pairs"
+    ],
+    "definition": "A public key stored by EC2 and a private key you keep, used to sign in with SSH.",
+    "definedIn": "ec2-instances"
+  },
+  {
+    "term": "instance type",
+    "aliases": [
+      "instance types"
+    ],
+    "definition": "The name that sets an instance's CPU, memory, storage and network, such as t3.micro.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "instance family",
+    "aliases": [
+      "instance families"
+    ],
+    "definition": "The part of an instance type before the dot, such as t4g: series, generation and options.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "burstable performance instance",
+    "aliases": [
+      "burstable instance",
+      "T instance"
+    ],
+    "definition": "A T instance that earns CPU credits below its baseline and spends them to burst above it.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "CPU credit",
+    "aliases": [
+      "CPU credits"
+    ],
+    "definition": "The unit a burstable instance earns while below its baseline and spends to run above it.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "unlimited mode",
+    "aliases": [],
+    "definition": "A burstable credit mode that keeps bursting after the credits run out and charges for the surplus.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "AWS Graviton",
+    "aliases": [
+      "Graviton"
+    ],
+    "definition": "AWS's own Arm-based processors, used by instance types with g in their options.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "Amazon EBS",
+    "aliases": [
+      "EBS",
+      "Elastic Block Store"
+    ],
+    "definition": "Elastic Block Store: network disks, called volumes, for EC2 instances.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "EBS volume",
+    "aliases": [
+      "EBS volumes"
+    ],
+    "definition": "A block storage disk in one Availability Zone that attaches to an instance and survives stops.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "root volume",
+    "aliases": [],
+    "definition": "The volume an instance boots from.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "EBS snapshot",
+    "aliases": [
+      "snapshot",
+      "snapshots"
+    ],
+    "definition": "An incremental, point-in-time backup of an EBS volume.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "instance store",
+    "aliases": [],
+    "definition": "Temporary local disks on the host computer; their data is erased when the instance stops or terminates.",
+    "definedIn": "instance-types-and-ebs-volumes"
+  },
+  {
+    "term": "On-Demand Instance",
+    "aliases": [
+      "On-Demand",
+      "On-Demand Instances"
+    ],
+    "definition": "An instance with no commitment, billed per second while running.",
+    "definedIn": "ec2-costs"
+  },
+  {
+    "term": "Elastic IP address",
+    "aliases": [
+      "Elastic IP",
+      "Elastic IP addresses"
+    ],
+    "definition": "A public IPv4 address you keep until you release it; charged whether attached or not.",
+    "definedIn": "ec2-costs"
+  },
+  {
+    "term": "Spot Instance",
+    "aliases": [
+      "Spot",
+      "Spot Instances"
+    ],
+    "definition": "An instance on spare EC2 capacity at a discount, which EC2 can interrupt with two minutes' notice.",
+    "definedIn": "ec2-costs"
+  },
+  {
+    "term": "Savings Plans",
+    "aliases": [
+      "Savings Plan",
+      "Compute Savings Plans"
+    ],
+    "definition": "A discount for committing to an hourly amount of compute spend for one or three years.",
+    "definedIn": "ec2-costs"
+  },
+  {
+    "term": "Reserved Instance",
+    "aliases": [
+      "Reserved Instances"
+    ],
+    "definition": "A discount for committing to a specific instance configuration for one or three years.",
+    "definedIn": "ec2-costs"
+  },
+  {
+    "term": "Dedicated Host",
+    "aliases": [
+      "Dedicated Hosts"
+    ],
+    "definition": "A physical server fully dedicated to you, often used to bring existing software licenses.",
+    "definedIn": "ec2-costs"
+  }
+]
