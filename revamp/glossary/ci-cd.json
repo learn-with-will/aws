@@ -1,0 +1,130 @@
+[
+  {
+    "term": "CI/CD",
+    "aliases": [
+      "continuous integration",
+      "continuous delivery"
+    ],
+    "definition": "Continuous integration and continuous delivery: building and testing every change automatically, then deploying it.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "pipeline",
+    "aliases": [
+      "pipelines"
+    ],
+    "definition": "The automated steps that take a change from a push to a deployment.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "GitHub Actions",
+    "aliases": [],
+    "definition": "GitHub's automation service, which runs workflows on runners when events such as a push happen.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "workflow",
+    "aliases": [
+      "workflows"
+    ],
+    "definition": "A YAML file in .github/workflows that defines when GitHub Actions runs and which jobs it runs.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "job",
+    "aliases": [
+      "jobs"
+    ],
+    "definition": "A set of steps in a workflow that runs on one runner; jobs can depend on each other.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "AWS CodePipeline",
+    "aliases": [
+      "CodePipeline"
+    ],
+    "definition": "AWS's continuous delivery service, which models and runs the stages of a release.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "AWS CodeBuild",
+    "aliases": [
+      "CodeBuild"
+    ],
+    "definition": "A managed build service that compiles code and runs tests without build servers to manage.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "OpenID Connect",
+    "aliases": [
+      "OIDC"
+    ],
+    "definition": "A standard way for one system to prove an identity to another with signed tokens.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "IAM OIDC identity provider",
+    "aliases": [
+      "OIDC identity provider",
+      "OIDC provider"
+    ],
+    "definition": "An IAM resource that tells AWS to trust tokens from an OIDC provider, such as GitHub's.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "ID token",
+    "aliases": [
+      "OIDC token"
+    ],
+    "definition": "A signed, short-lived token that states who someone is, with claims such as aud and sub.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "AssumeRoleWithWebIdentity",
+    "aliases": [],
+    "definition": "The AWS STS operation that exchanges an OIDC ID token for temporary credentials of a role.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "sub claim",
+    "aliases": [
+      "subject claim",
+      "sub"
+    ],
+    "definition": "The subject claim of an ID token; for GitHub, it names the repository and the environment, branch or tag.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "aud claim",
+    "aliases": [
+      "audience claim",
+      "aud"
+    ],
+    "definition": "The audience claim of an ID token: who the token is meant for, sts.amazonaws.com for AWS.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "immutable subject claim",
+    "aliases": [],
+    "definition": "GitHub's sub format with numeric owner and repository IDs, default for repositories created after 15 July 2026.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "GitHub environment",
+    "aliases": [],
+    "definition": "A named deployment target in a repository, such as production, with its own protection rules.",
+    "definedIn": "github-actions-and-aws"
+  },
+  {
+    "term": "required reviewers",
+    "aliases": [],
+    "definition": "An environment protection rule: a listed person or team must approve before the job runs.",
+    "definedIn": "deployment-workflows"
+  },
+  {
+    "term": "deployment branches",
+    "aliases": [],
+    "definition": "An environment protection rule that limits which branches or tags may deploy to it.",
+    "definedIn": "deployment-workflows"
+  }
+]

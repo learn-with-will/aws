@@ -1,0 +1,372 @@
+[
+  {
+    "id": "cd-01",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "match-pair",
+    "prompt": "Match each term to what it means.",
+    "pairs": [
+      {
+        "left": "Continuous integration",
+        "right": "Build and test every change automatically"
+      },
+      {
+        "left": "Continuous delivery",
+        "right": "Deploy the tested change to an environment"
+      },
+      {
+        "left": "Workflow",
+        "right": "A YAML file of jobs in .github/workflows"
+      }
+    ],
+    "explanation": "CI catches broken changes early; CD delivers tested ones; GitHub Actions runs workflows made of jobs and steps."
+  },
+  {
+    "id": "cd-02",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "single-choice",
+    "prompt": "Why shouldn't the café's workflow use an IAM user's access key saved as a GitHub secret?",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub can't store secrets"
+      },
+      {
+        "id": "b",
+        "text": "The key is long-lived and can leak; an OIDC role gives one-hour credentials instead"
+      },
+      {
+        "id": "c",
+        "text": "Access keys don't work with the AWS CLI"
+      },
+      {
+        "id": "d",
+        "text": "Secrets make workflows slower"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An access key never expires on its own. With OIDC, each job swaps a short-lived token for temporary role credentials, and nothing is stored."
+  },
+  {
+    "id": "cd-03",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "single-choice",
+    "prompt": "Which AWS STS operation does a GitHub Actions job call with its ID token?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AssumeRole"
+      },
+      {
+        "id": "b",
+        "text": "GetSessionToken"
+      },
+      {
+        "id": "c",
+        "text": "AssumeRoleWithWebIdentity"
+      },
+      {
+        "id": "d",
+        "text": "GetCallerIdentity"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The job presents GitHub's OIDC token to AssumeRoleWithWebIdentity; STS checks the role's trust policy and returns temporary credentials."
+  },
+  {
+    "id": "cd-04",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "single-choice",
+    "prompt": "Which workflow setting lets a job request an OIDC ID token from GitHub?",
+    "options": [
+      {
+        "id": "a",
+        "text": "permissions: id-token: write"
+      },
+      {
+        "id": "b",
+        "text": "permissions: contents: write"
+      },
+      {
+        "id": "c",
+        "text": "environment: production"
+      },
+      {
+        "id": "d",
+        "text": "runs-on: ubuntu-latest"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Without id-token: write, the job can't request a token and the AWS credentials action can't use OIDC."
+  },
+  {
+    "id": "cd-05",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "single-choice",
+    "prompt": "A job references the environment production in repository cornercafe/cafe-api (created before 15 July 2026). What is its sub claim?",
+    "options": [
+      {
+        "id": "a",
+        "text": "repo:cornercafe/cafe-api:ref:refs/heads/main"
+      },
+      {
+        "id": "b",
+        "text": "repo:cornercafe/cafe-api:environment:production"
+      },
+      {
+        "id": "c",
+        "text": "cornercafe/cafe-api"
+      },
+      {
+        "id": "d",
+        "text": "environment:production"
+      }
+    ],
+    "answer": "b",
+    "explanation": "When a job references an environment, GitHub's default subject is repo:OWNER/REPO:environment:NAME; otherwise it names the branch or tag."
+  },
+  {
+    "id": "cd-06",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "multiple-choice",
+    "prompt": "Which statements about the role's trust policy for GitHub are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It should check the aud claim is sts.amazonaws.com"
+      },
+      {
+        "id": "b",
+        "text": "IAM refuses a GitHub trust policy whose sub condition is missing or only a wildcard"
+      },
+      {
+        "id": "c",
+        "text": "Repositories created after 15 July 2026 use a sub with numeric owner and repository IDs"
+      },
+      {
+        "id": "d",
+        "text": "It must contain a certificate thumbprint"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "aud and sub are the key conditions. New repositories use the immutable subject format. AWS verifies GitHub's certificate with trusted CAs, so you don't supply a thumbprint."
+  },
+  {
+    "id": "cd-07",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "fill-blank",
+    "prompt": "The URL of GitHub's OIDC provider, registered in IAM, is https://____",
+    "answer": [
+      "token.actions.githubusercontent.com"
+    ],
+    "explanation": "The IAM OIDC identity provider for GitHub Actions uses https://token.actions.githubusercontent.com with the client ID sts.amazonaws.com."
+  },
+  {
+    "id": "cd-08",
+    "topic": "ci-cd",
+    "lesson": "github-actions-and-aws",
+    "type": "ordering",
+    "prompt": "Order the steps of a GitHub job signing in to AWS.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "The job calls AssumeRoleWithWebIdentity with the token"
+      },
+      {
+        "id": "s4",
+        "text": "STS returns temporary credentials for the role"
+      },
+      {
+        "id": "s1",
+        "text": "The job requests an ID token from GitHub"
+      },
+      {
+        "id": "s3",
+        "text": "STS checks the trust policy's aud and sub conditions"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Token from GitHub, exchange with STS, trust policy check, then one hour of role credentials by default."
+  },
+  {
+    "id": "cd-09",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "single-choice",
+    "prompt": "In the café's workflow, why does only the deploy job reference the production environment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Environments slow down tests"
+      },
+      {
+        "id": "b",
+        "text": "So only the deploy job's token matches the role's sub condition, and it waits for a reviewer"
+      },
+      {
+        "id": "c",
+        "text": "GitHub allows one environment per workflow"
+      },
+      {
+        "id": "d",
+        "text": "The test job runs on Windows"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The environment name is part of the sub claim. The test job's token doesn't match, so it can't assume the role, and only the deploy job waits for approval."
+  },
+  {
+    "id": "cd-10",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "single-choice",
+    "prompt": "Why does the deploy script run aws cloudformation deploy before uploading the API release?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudFormation deletes old releases"
+      },
+      {
+        "id": "b",
+        "text": "A new release may depend on a new resource, so infrastructure goes first"
+      },
+      {
+        "id": "c",
+        "text": "S3 uploads need a change set"
+      },
+      {
+        "id": "d",
+        "text": "It doesn't matter"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Updating the stack first means any bucket, queue or setting the new code needs already exists."
+  },
+  {
+    "id": "cd-11",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "single-choice",
+    "prompt": "The deploy role has only cloudformation:* on its stack. The stack creates an S3 bucket and fails with AccessDenied. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudFormation never creates buckets"
+      },
+      {
+        "id": "b",
+        "text": "Without a service role, CloudFormation creates resources with the deployer's permissions, so the role needs S3 actions too"
+      },
+      {
+        "id": "c",
+        "text": "The stack name is wrong"
+      },
+      {
+        "id": "d",
+        "text": "S3 needs a separate GitHub environment"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Users who create stacks need permissions for the services their templates describe, unless CloudFormation has its own service role."
+  },
+  {
+    "id": "cd-12",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "multiple-choice",
+    "prompt": "Which protections can the production environment have? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Required reviewers, up to six people or teams"
+      },
+      {
+        "id": "b",
+        "text": "Prevent self-review"
+      },
+      {
+        "id": "c",
+        "text": "Deployment branches, such as only main"
+      },
+      {
+        "id": "d",
+        "text": "An IAM policy"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "These are GitHub environment protection rules. IAM policies live in AWS, on the role."
+  },
+  {
+    "id": "cd-13",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "single-choice",
+    "prompt": "On GitHub's Free plan, where do required reviewers work?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In every repository"
+      },
+      {
+        "id": "b",
+        "text": "Only in public repositories"
+      },
+      {
+        "id": "c",
+        "text": "Only in private repositories"
+      },
+      {
+        "id": "d",
+        "text": "Nowhere"
+      }
+    ],
+    "answer": "b",
+    "explanation": "On the Free, Pro and Team plans, required reviewers are available only for public repositories."
+  },
+  {
+    "id": "cd-14",
+    "topic": "ci-cd",
+    "lesson": "deployment-workflows",
+    "type": "single-choice",
+    "prompt": "What does --no-fail-on-empty-changeset do in aws cloudformation deploy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deletes the stack when the template is empty"
+      },
+      {
+        "id": "b",
+        "text": "Lets the command succeed when the template hasn't changed"
+      },
+      {
+        "id": "c",
+        "text": "Skips the change set and updates directly"
+      },
+      {
+        "id": "d",
+        "text": "Ignores AccessDenied errors"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without it, a push that doesn't change the template would fail the deploy step."
+  }
+]
