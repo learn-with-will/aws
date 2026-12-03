@@ -1,0 +1,254 @@
+[
+  {
+    "term": "block storage",
+    "aliases": [],
+    "definition": "Storage that a server uses as a disk, split into blocks managed by its operating system, such as EBS.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "file storage",
+    "aliases": [],
+    "definition": "Shared folders and files that several servers open over a network file protocol, such as EFS or FSx.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "object storage",
+    "aliases": [],
+    "definition": "Storage that keeps each file whole, with a key and metadata, reached over HTTPS, such as S3.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "Amazon S3",
+    "aliases": [
+      "S3",
+      "Simple Storage Service"
+    ],
+    "definition": "Amazon Simple Storage Service: object storage for any number of objects, up to 50 TB each.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "Amazon EFS",
+    "aliases": [
+      "EFS",
+      "Elastic File System"
+    ],
+    "definition": "Amazon Elastic File System: a shared, automatically growing file system for Linux, reached over NFS.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "Amazon FSx",
+    "aliases": [
+      "FSx"
+    ],
+    "definition": "Managed file systems such as Windows File Server, NetApp ONTAP, OpenZFS and Lustre.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "AWS DataSync",
+    "aliases": [
+      "DataSync"
+    ],
+    "definition": "A service that copies large amounts of data over the network into and between AWS storage services.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "AWS Transfer Family",
+    "aliases": [
+      "Transfer Family"
+    ],
+    "definition": "Managed SFTP, FTPS, FTP and AS2 servers that store files in S3 or EFS.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "AWS Storage Gateway",
+    "aliases": [
+      "Storage Gateway"
+    ],
+    "definition": "A service that connects servers in your own building to cloud storage, for example as a file share backed by S3.",
+    "definedIn": "storage-on-aws"
+  },
+  {
+    "term": "key",
+    "aliases": [
+      "object key",
+      "keys"
+    ],
+    "definition": "An object's full name in its bucket, such as menu/latte.jpg.",
+    "definedIn": "s3-buckets-and-objects"
+  },
+  {
+    "term": "prefix",
+    "aliases": [
+      "prefixes"
+    ],
+    "definition": "The start of a key, such as menu/, used to list or select a group of objects.",
+    "definedIn": "s3-buckets-and-objects"
+  },
+  {
+    "term": "account regional namespace",
+    "aliases": [],
+    "definition": "A part of the S3 bucket namespace where names end in your account ID, Region and -an, and only your account can create them.",
+    "definedIn": "s3-buckets-and-objects"
+  },
+  {
+    "term": "durability",
+    "aliases": [],
+    "definition": "How unlikely it is that stored data is lost; S3 Standard is designed for 99.999999999 % over a year.",
+    "definedIn": "s3-buckets-and-objects"
+  },
+  {
+    "term": "strong read-after-write consistency",
+    "aliases": [],
+    "definition": "S3's promise that every read and list after a successful write or delete sees it.",
+    "definedIn": "s3-buckets-and-objects"
+  },
+  {
+    "term": "storage class",
+    "aliases": [
+      "storage classes"
+    ],
+    "definition": "An S3 object's tier of storage, trading storage price against retrieval fees, minimum durations and access speed.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "S3 Intelligent-Tiering",
+    "aliases": [
+      "Intelligent-Tiering"
+    ],
+    "definition": "A storage class that moves each object between access tiers by itself, based on how often it's read.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "S3 Standard-IA",
+    "aliases": [
+      "Standard-IA"
+    ],
+    "definition": "S3 Standard-Infrequent Access: millisecond access with a retrieval fee and a 30-day minimum, across at least three zones.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "S3 Glacier Deep Archive",
+    "aliases": [
+      "Deep Archive"
+    ],
+    "definition": "The lowest-cost S3 storage class for data read less than once a year; reads need a restore that takes hours.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "minimum storage duration",
+    "aliases": [],
+    "definition": "The number of days an object in some storage classes is charged for, even if it's removed sooner.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "lifecycle rule",
+    "aliases": [
+      "lifecycle rules",
+      "lifecycle configuration"
+    ],
+    "definition": "A bucket rule that transitions objects to other storage classes and expires them, by prefix and age.",
+    "definedIn": "storage-classes-and-lifecycle"
+  },
+  {
+    "term": "versioning",
+    "aliases": [
+      "S3 Versioning"
+    ],
+    "definition": "An S3 bucket setting that keeps every version of every object, so overwrites and deletes can be undone.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "delete marker",
+    "aliases": [
+      "delete markers"
+    ],
+    "definition": "A placeholder that becomes an object's current version when it's deleted without a version ID in a versioned bucket.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "noncurrent version",
+    "aliases": [
+      "noncurrent versions"
+    ],
+    "definition": "An older version of an object in a versioned bucket, kept after a newer version or a delete marker.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "S3 Object Lock",
+    "aliases": [
+      "Object Lock"
+    ],
+    "definition": "An S3 feature that stores object versions write-once-read-many, so they can't be deleted or overwritten for a time.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "retention period",
+    "aliases": [],
+    "definition": "An Object Lock setting that protects an object version until its retain-until date.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "legal hold",
+    "aliases": [],
+    "definition": "An Object Lock setting that protects an object version with no end date until it's removed.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "governance mode",
+    "aliases": [],
+    "definition": "An Object Lock retention mode that users with special permission can bypass.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "compliance mode",
+    "aliases": [],
+    "definition": "An Object Lock retention mode that nobody, not even the root user, can shorten or bypass.",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "S3 Replication",
+    "aliases": [
+      "Cross-Region Replication",
+      "Same-Region Replication"
+    ],
+    "definition": "Automatic copying of new objects to another bucket, in another Region (CRR) or the same one (SRR).",
+    "definedIn": "versioning-and-object-lock"
+  },
+  {
+    "term": "ACL",
+    "aliases": [
+      "ACLs",
+      "access control list"
+    ],
+    "definition": "Access control list: S3's older per-object permission system, disabled by default for new buckets.",
+    "definedIn": "s3-access"
+  },
+  {
+    "term": "Object Ownership",
+    "aliases": [],
+    "definition": "An S3 bucket setting; Bucket owner enforced disables ACLs so only policies decide access.",
+    "definedIn": "s3-access"
+  },
+  {
+    "term": "SSE-S3",
+    "aliases": [],
+    "definition": "Server-side encryption with keys that S3 manages, applied to every new object by default.",
+    "definedIn": "s3-access"
+  },
+  {
+    "term": "presigned URL",
+    "aliases": [
+      "presigned URLs"
+    ],
+    "definition": "An HTTPS address signed with your credentials that lets anyone holding it perform one action, such as reading an object, until it expires.",
+    "definedIn": "s3-access"
+  },
+  {
+    "term": "CORS",
+    "aliases": [
+      "cross-origin resource sharing"
+    ],
+    "definition": "Cross-origin resource sharing: rules that tell browsers which other websites' scripts may read a server's responses.",
+    "definedIn": "s3-access"
+  }
+]

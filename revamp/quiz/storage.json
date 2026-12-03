@@ -1,0 +1,551 @@
+[
+  {
+    "id": "st-01",
+    "topic": "storage",
+    "lesson": "storage-on-aws",
+    "type": "match-pair",
+    "prompt": "Match each storage service to its shape.",
+    "pairs": [
+      {
+        "left": "Amazon EBS",
+        "right": "Block: a disk for one instance"
+      },
+      {
+        "left": "Amazon EFS",
+        "right": "File: a shared Linux file system"
+      },
+      {
+        "left": "Amazon S3",
+        "right": "Object: whole objects reached over HTTPS"
+      }
+    ],
+    "explanation": "EBS is block storage, EFS and FSx are file storage, and S3 is object storage."
+  },
+  {
+    "id": "st-02",
+    "topic": "storage",
+    "lesson": "storage-on-aws",
+    "type": "single-choice",
+    "prompt": "Several API instances must share uploaded menu photos. Where should the photos go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "On each instance's EBS root volume"
+      },
+      {
+        "id": "b",
+        "text": "In the instance store"
+      },
+      {
+        "id": "c",
+        "text": "In an S3 bucket"
+      },
+      {
+        "id": "d",
+        "text": "In the Lambda /tmp folder"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Any instance, function or browser can reach S3, and there's one copy. Disks belong to one instance, and instance store loses data."
+  },
+  {
+    "id": "st-03",
+    "topic": "storage",
+    "lesson": "storage-on-aws",
+    "type": "single-choice",
+    "prompt": "A supplier sends invoices by SFTP. Which service accepts them straight into S3 without running a server?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS DataSync"
+      },
+      {
+        "id": "b",
+        "text": "AWS Transfer Family"
+      },
+      {
+        "id": "c",
+        "text": "AWS Storage Gateway"
+      },
+      {
+        "id": "d",
+        "text": "Amazon FSx for Lustre"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Transfer Family runs managed SFTP, FTPS, FTP and AS2 servers that store files in S3 or EFS."
+  },
+  {
+    "id": "st-04",
+    "topic": "storage",
+    "lesson": "storage-on-aws",
+    "type": "single-choice",
+    "prompt": "A new customer needs to move a large amount of data from its office to S3. Which service does AWS now point to first for online transfers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS Snowball Edge"
+      },
+      {
+        "id": "b",
+        "text": "AWS DataSync"
+      },
+      {
+        "id": "c",
+        "text": "Amazon EFS"
+      },
+      {
+        "id": "d",
+        "text": "S3 Express One Zone"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Snow devices are no longer available to new customers; AWS recommends DataSync for online transfers and Data Transfer Terminal for physical ones."
+  },
+  {
+    "id": "st-05",
+    "topic": "storage",
+    "lesson": "s3-buckets-and-objects",
+    "type": "single-choice",
+    "prompt": "Why is the course's bucket name cafe-photos-7f3a followed by 'pick your own characters'?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bucket names must contain a random part"
+      },
+      {
+        "id": "b",
+        "text": "Bucket names in the shared namespace are unique across all accounts in a partition"
+      },
+      {
+        "id": "c",
+        "text": "S3 rejects names without numbers"
+      },
+      {
+        "id": "d",
+        "text": "Each Region allows only one bucket per name prefix"
+      }
+    ],
+    "answer": "b",
+    "explanation": "In the shared global namespace, a name can belong to only one account in the partition at a time."
+  },
+  {
+    "id": "st-06",
+    "topic": "storage",
+    "lesson": "s3-buckets-and-objects",
+    "type": "single-choice",
+    "prompt": "What does the key menu/latte.jpg tell you about folders in S3?",
+    "options": [
+      {
+        "id": "a",
+        "text": "S3 created a folder named menu"
+      },
+      {
+        "id": "b",
+        "text": "Nothing: menu/ is just a prefix of the key that tools display as a folder"
+      },
+      {
+        "id": "c",
+        "text": "The object is stored in a separate bucket called menu"
+      },
+      {
+        "id": "d",
+        "text": "The object is in the menu storage class"
+      }
+    ],
+    "answer": "b",
+    "explanation": "S3 has no real folders. Prefixes and the / delimiter make keys look like folders."
+  },
+  {
+    "id": "st-07",
+    "topic": "storage",
+    "lesson": "s3-buckets-and-objects",
+    "type": "single-choice",
+    "prompt": "A photo upload succeeds. When does a following GET return the new photo?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Immediately: S3 has strong read-after-write consistency"
+      },
+      {
+        "id": "b",
+        "text": "After about a minute"
+      },
+      {
+        "id": "c",
+        "text": "After the next lifecycle run"
+      },
+      {
+        "id": "d",
+        "text": "Only in the same Availability Zone"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Once a write or delete succeeds, every following read and list sees it, in all Regions."
+  },
+  {
+    "id": "st-08",
+    "topic": "storage",
+    "lesson": "s3-buckets-and-objects",
+    "type": "match-pair",
+    "prompt": "Match each command to what it does.",
+    "pairs": [
+      {
+        "left": "aws s3 sync",
+        "right": "Uploads only new or changed files"
+      },
+      {
+        "left": "aws s3api head-object",
+        "right": "Shows one object's metadata as JSON"
+      },
+      {
+        "left": "aws s3 mb",
+        "right": "Creates a bucket"
+      },
+      {
+        "left": "aws s3api list-objects-v2",
+        "right": "Lists objects through the API, filterable with --query"
+      }
+    ],
+    "explanation": "aws s3 works like a file system; aws s3api maps one to one to API operations."
+  },
+  {
+    "id": "st-09",
+    "topic": "storage",
+    "lesson": "storage-classes-and-lifecycle",
+    "type": "single-choice",
+    "prompt": "A receipt is moved to S3 Standard-IA and deleted 10 days later. What is it charged?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10 days in Standard-IA"
+      },
+      {
+        "id": "b",
+        "text": "30 days in Standard-IA"
+      },
+      {
+        "id": "c",
+        "text": "Nothing"
+      },
+      {
+        "id": "d",
+        "text": "90 days"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Standard-IA has a 30-day minimum storage duration: an object removed earlier is charged for the rest of the 30 days."
+  },
+  {
+    "id": "st-10",
+    "topic": "storage",
+    "lesson": "storage-classes-and-lifecycle",
+    "type": "single-choice",
+    "prompt": "The accountant needs an archived receipt right now. In which class can it NOT be read directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "S3 Standard-IA"
+      },
+      {
+        "id": "b",
+        "text": "S3 Glacier Instant Retrieval"
+      },
+      {
+        "id": "c",
+        "text": "S3 Glacier Deep Archive"
+      },
+      {
+        "id": "d",
+        "text": "S3 Intelligent-Tiering"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Glacier Flexible Retrieval and Deep Archive objects must be restored first, which takes minutes to hours (hours for Deep Archive)."
+  },
+  {
+    "id": "st-11",
+    "topic": "storage",
+    "lesson": "storage-classes-and-lifecycle",
+    "type": "ordering",
+    "prompt": "Order these classes from the shortest minimum storage duration to the longest.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "S3 Standard-IA (30 days)"
+      },
+      {
+        "id": "s4",
+        "text": "S3 Glacier Deep Archive (180 days)"
+      },
+      {
+        "id": "s1",
+        "text": "S3 Standard (none)"
+      },
+      {
+        "id": "s3",
+        "text": "S3 Glacier Flexible Retrieval (90 days)"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Standard has none, the IA classes 30 days, Glacier Instant and Flexible Retrieval 90, Deep Archive 180."
+  },
+  {
+    "id": "st-12",
+    "topic": "storage",
+    "lesson": "storage-classes-and-lifecycle",
+    "type": "single-choice",
+    "prompt": "A lifecycle rule should move thousands of 20 KB receipt files to Glacier. What happens by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They move as planned"
+      },
+      {
+        "id": "b",
+        "text": "They aren't transitioned, because objects under 128 KB are skipped by default"
+      },
+      {
+        "id": "c",
+        "text": "They're deleted instead"
+      },
+      {
+        "id": "d",
+        "text": "The rule is rejected"
+      }
+    ],
+    "answer": "b",
+    "explanation": "By default, lifecycle rules don't transition objects smaller than 128 KB; bundling them into larger files avoids that."
+  },
+  {
+    "id": "st-13",
+    "topic": "storage",
+    "lesson": "storage-classes-and-lifecycle",
+    "type": "fill-blank",
+    "prompt": "In a lifecycle rule, the StorageClass value for S3 Glacier Flexible Retrieval is ____.",
+    "answer": [
+      "GLACIER"
+    ],
+    "explanation": "The API name GLACIER means S3 Glacier Flexible Retrieval; Deep Archive is DEEP_ARCHIVE."
+  },
+  {
+    "id": "st-14",
+    "topic": "storage",
+    "lesson": "versioning-and-object-lock",
+    "type": "single-choice",
+    "prompt": "In a versioned bucket, you run aws s3 rm on menu/latte.jpg. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "All versions are deleted"
+      },
+      {
+        "id": "b",
+        "text": "S3 adds a delete marker; the versions stay"
+      },
+      {
+        "id": "c",
+        "text": "The command fails"
+      },
+      {
+        "id": "d",
+        "text": "The newest version is deleted for good"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A delete without a version ID adds a delete marker. Removing the marker brings the object back."
+  },
+  {
+    "id": "st-15",
+    "topic": "storage",
+    "lesson": "versioning-and-object-lock",
+    "type": "single-choice",
+    "prompt": "How do you bring back an object that was hidden by a delete marker?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn versioning off"
+      },
+      {
+        "id": "b",
+        "text": "Delete the delete marker by its version ID"
+      },
+      {
+        "id": "c",
+        "text": "Restore it from Glacier"
+      },
+      {
+        "id": "d",
+        "text": "Suspend Object Lock"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Deleting the delete marker makes the previous version current again."
+  },
+  {
+    "id": "st-16",
+    "topic": "storage",
+    "lesson": "versioning-and-object-lock",
+    "type": "match-pair",
+    "prompt": "Match each Object Lock setting to its behaviour.",
+    "pairs": [
+      {
+        "left": "Governance mode",
+        "right": "Users with s3:BypassGovernanceRetention can delete early"
+      },
+      {
+        "left": "Compliance mode",
+        "right": "Nobody can delete early, not even the root user"
+      },
+      {
+        "left": "Legal hold",
+        "right": "Protection with no end date until removed"
+      }
+    ],
+    "explanation": "Test retention in governance mode; compliance mode can't be shortened or removed."
+  },
+  {
+    "id": "st-17",
+    "topic": "storage",
+    "lesson": "versioning-and-object-lock",
+    "type": "multiple-choice",
+    "prompt": "Which statements are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Object Lock requires versioning"
+      },
+      {
+        "id": "b",
+        "text": "A versioning-enabled bucket can return to unversioned"
+      },
+      {
+        "id": "c",
+        "text": "S3 Replication needs versioning on both buckets"
+      },
+      {
+        "id": "d",
+        "text": "Once Object Lock is on, you can't turn it off"
+      }
+    ],
+    "answer": [
+      "a",
+      "c",
+      "d"
+    ],
+    "explanation": "A versioned bucket can only be suspended, never unversioned; Object Lock and replication both depend on versioning."
+  },
+  {
+    "id": "st-18",
+    "topic": "storage",
+    "lesson": "s3-access",
+    "type": "single-choice",
+    "prompt": "Which protection does a new S3 bucket have without any setup?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Public read access for objects"
+      },
+      {
+        "id": "b",
+        "text": "ACLs enabled for every object"
+      },
+      {
+        "id": "c",
+        "text": "Block Public Access, ACLs disabled and SSE-S3 encryption"
+      },
+      {
+        "id": "d",
+        "text": "MFA delete"
+      }
+    ],
+    "answer": "c",
+    "explanation": "New buckets block public access, use Bucket owner enforced (ACLs disabled), and encrypt objects with SSE-S3."
+  },
+  {
+    "id": "st-19",
+    "topic": "storage",
+    "lesson": "s3-access",
+    "type": "single-choice",
+    "prompt": "In the same account, the café API's role has no IAM permission for the bucket, but the bucket policy allows the role to read. Can it read?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes: within one account an allow in either policy is enough"
+      },
+      {
+        "id": "b",
+        "text": "No: both policies must allow"
+      },
+      {
+        "id": "c",
+        "text": "Only with a presigned URL"
+      },
+      {
+        "id": "d",
+        "text": "Only if ACLs are enabled"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Within an account, AWS takes the union of identity-based and resource-based policies; an explicit deny in either still wins. Across accounts both must allow."
+  },
+  {
+    "id": "st-20",
+    "topic": "storage",
+    "lesson": "s3-access",
+    "type": "single-choice",
+    "prompt": "You create a presigned URL for 7 days while signed in with aws login. Why might it stop working sooner?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Presigned URLs always last one hour"
+      },
+      {
+        "id": "b",
+        "text": "It can't outlive the temporary credentials that signed it"
+      },
+      {
+        "id": "c",
+        "text": "CORS blocks it"
+      },
+      {
+        "id": "d",
+        "text": "Block Public Access cancels it"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A presigned URL expires when the signing credentials expire, even if you asked for longer."
+  },
+  {
+    "id": "st-21",
+    "topic": "storage",
+    "lesson": "s3-access",
+    "type": "single-choice",
+    "prompt": "What does a bucket's CORS configuration do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Grants anonymous read access"
+      },
+      {
+        "id": "b",
+        "text": "Tells browsers which other websites' scripts may read responses"
+      },
+      {
+        "id": "c",
+        "text": "Encrypts objects in transit"
+      },
+      {
+        "id": "d",
+        "text": "Blocks plain HTTP requests"
+      }
+    ],
+    "answer": "b",
+    "explanation": "CORS only guides browsers; requests still need a policy or a presigned URL. Blocking HTTP is done with aws:SecureTransport in a bucket policy."
+  }
+]
