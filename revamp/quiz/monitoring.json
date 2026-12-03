@@ -1,0 +1,525 @@
+[
+  {
+    "id": "mo-01",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-metrics",
+    "type": "single-choice",
+    "prompt": "The café publishes OrdersPlaced once with a dimension Shop=main and once without. How many metrics does CloudWatch have?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One: the name is the same"
+      },
+      {
+        "id": "b",
+        "text": "Two: different dimensions make a different metric"
+      },
+      {
+        "id": "c",
+        "text": "None until a dashboard uses them"
+      },
+      {
+        "id": "d",
+        "text": "One per data point"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A metric is identified by its namespace, name and dimensions together; change any of them and it's a different metric."
+  },
+  {
+    "id": "mo-02",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-metrics",
+    "type": "single-choice",
+    "prompt": "Which statistic should a graph of orders per minute use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Average"
+      },
+      {
+        "id": "b",
+        "text": "Maximum"
+      },
+      {
+        "id": "c",
+        "text": "Sum"
+      },
+      {
+        "id": "d",
+        "text": "p95"
+      }
+    ],
+    "answer": "c",
+    "explanation": "For things you count, such as orders or requests, use Sum (or SampleCount); an average of counts says little."
+  },
+  {
+    "id": "mo-03",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-metrics",
+    "type": "single-choice",
+    "prompt": "Where does an EC2 instance's memory use come from in CloudWatch?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The AWS/EC2 namespace, every 5 minutes"
+      },
+      {
+        "id": "b",
+        "text": "Detailed monitoring"
+      },
+      {
+        "id": "c",
+        "text": "The CloudWatch agent running on the instance"
+      },
+      {
+        "id": "d",
+        "text": "AWS Health"
+      }
+    ],
+    "answer": "c",
+    "explanation": "EC2 sees the instance from outside: CPU, network and disk. Memory and disk space are inside the guest, so the CloudWatch agent publishes them."
+  },
+  {
+    "id": "mo-04",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-metrics",
+    "type": "match-pair",
+    "prompt": "Match each metric to its namespace.",
+    "pairs": [
+      {
+        "left": "TargetResponseTime",
+        "right": "AWS/ApplicationELB"
+      },
+      {
+        "left": "FreeStorageSpace",
+        "right": "AWS/RDS"
+      },
+      {
+        "left": "OrdersPlaced",
+        "right": "Cafe"
+      }
+    ],
+    "explanation": "AWS services publish into AWS/ namespaces; the café's own business metrics live in its custom namespace, Cafe."
+  },
+  {
+    "id": "mo-05",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-metrics",
+    "type": "fill-blank",
+    "prompt": "With EC2's default (basic) monitoring, CPUUtilization arrives every ____ minutes.",
+    "answer": [
+      "5",
+      "five"
+    ],
+    "explanation": "Basic monitoring sends data every 5 minutes at no charge; detailed monitoring sends it every minute and is charged."
+  },
+  {
+    "id": "mo-06",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-logs",
+    "type": "single-choice",
+    "prompt": "What is a new log group's retention unless you set one?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1 day"
+      },
+      {
+        "id": "b",
+        "text": "30 days"
+      },
+      {
+        "id": "c",
+        "text": "90 days"
+      },
+      {
+        "id": "d",
+        "text": "Never expire"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Log groups keep events forever by default, and you pay to store them; set a retention such as 30 days."
+  },
+  {
+    "id": "mo-07",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-logs",
+    "type": "ordering",
+    "prompt": "Order these from largest to smallest.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Log stream"
+      },
+      {
+        "id": "s1",
+        "text": "Log group"
+      },
+      {
+        "id": "s3",
+        "text": "Log event"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "explanation": "A log group holds the streams of one application; each stream is a sequence of events from one source."
+  },
+  {
+    "id": "mo-08",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-logs",
+    "type": "single-choice",
+    "prompt": "The CloudWatch agent is running on an instance, but nothing reaches /cafe/api. What's the likeliest cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The log group has no retention"
+      },
+      {
+        "id": "b",
+        "text": "The instance role lacks CloudWatchAgentServerPolicy"
+      },
+      {
+        "id": "c",
+        "text": "Logs Insights isn't enabled"
+      },
+      {
+        "id": "d",
+        "text": "The instance uses Graviton"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The agent writes with the instance's role; without the permissions in CloudWatchAgentServerPolicy it runs but can't write."
+  },
+  {
+    "id": "mo-09",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-logs",
+    "type": "single-choice",
+    "prompt": "What does a Logs Insights query cost depend on?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The number of results"
+      },
+      {
+        "id": "b",
+        "text": "The amount of log data scanned"
+      },
+      {
+        "id": "c",
+        "text": "The number of log groups"
+      },
+      {
+        "id": "d",
+        "text": "Nothing: queries are free"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Logs Insights charges per GB scanned, so narrow the time range and the log groups."
+  },
+  {
+    "id": "mo-10",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-alarms",
+    "type": "single-choice",
+    "prompt": "An alarm has period 60 s, 5 evaluation periods and 3 datapoints to alarm. When does it go to ALARM?",
+    "options": [
+      {
+        "id": "a",
+        "text": "After 3 breaching minutes in a row only"
+      },
+      {
+        "id": "b",
+        "text": "When 3 of the last 5 one-minute periods breach"
+      },
+      {
+        "id": "c",
+        "text": "After 5 breaching minutes"
+      },
+      {
+        "id": "d",
+        "text": "When the 3rd data point arrives"
+      }
+    ],
+    "answer": "b",
+    "explanation": "\"M out of N\": the alarm looks at the last N periods and goes to ALARM when M of them breach, in any order."
+  },
+  {
+    "id": "mo-11",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-alarms",
+    "type": "multiple-choice",
+    "prompt": "Which are alarm states? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "OK"
+      },
+      {
+        "id": "b",
+        "text": "ALARM"
+      },
+      {
+        "id": "c",
+        "text": "INSUFFICIENT_DATA"
+      },
+      {
+        "id": "d",
+        "text": "WARNING"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "CloudWatch alarms have three states; there is no WARNING state."
+  },
+  {
+    "id": "mo-12",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-alarms",
+    "type": "single-choice",
+    "prompt": "cafe-alb-5xx counts 5XX errors. At night there are no requests and no data points. Which missing-data setting fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "breaching"
+      },
+      {
+        "id": "b",
+        "text": "notBreaching"
+      },
+      {
+        "id": "c",
+        "text": "missing (the default)"
+      },
+      {
+        "id": "d",
+        "text": "ignore"
+      }
+    ],
+    "answer": "b",
+    "explanation": "No requests means no errors, so missing data should count as good: notBreaching."
+  },
+  {
+    "id": "mo-13",
+    "topic": "monitoring",
+    "lesson": "cloudwatch-alarms",
+    "type": "single-choice",
+    "prompt": "What can a composite alarm do that a metric alarm can't?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stop an EC2 instance"
+      },
+      {
+        "id": "b",
+        "text": "Combine other alarms' states with AND, OR and NOT"
+      },
+      {
+        "id": "c",
+        "text": "Read logs directly"
+      },
+      {
+        "id": "d",
+        "text": "Scale an Auto Scaling group"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A composite alarm's rule combines other alarms, so one incident sends one message. It can notify SNS but takes no EC2 or Auto Scaling actions."
+  },
+  {
+    "id": "mo-14",
+    "topic": "monitoring",
+    "lesson": "tracing",
+    "type": "single-choice",
+    "prompt": "What is a span?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One timed step of a request, such as a database query"
+      },
+      {
+        "id": "b",
+        "text": "The time between two requests"
+      },
+      {
+        "id": "c",
+        "text": "A log line with a trace ID"
+      },
+      {
+        "id": "d",
+        "text": "The sampling rate"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A span is one timed step; a trace is the tree of spans that share one trace ID."
+  },
+  {
+    "id": "mo-15",
+    "topic": "monitoring",
+    "lesson": "tracing",
+    "type": "single-choice",
+    "prompt": "Which should new code on AWS use to produce traces?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The AWS X-Ray SDK"
+      },
+      {
+        "id": "b",
+        "text": "OpenTelemetry, for example AWS Distro for OpenTelemetry"
+      },
+      {
+        "id": "c",
+        "text": "CloudTrail data events"
+      },
+      {
+        "id": "d",
+        "text": "VPC Flow Logs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The X-Ray SDKs are in maintenance mode; AWS recommends OpenTelemetry, which sends spans to X-Ray and Application Signals."
+  },
+  {
+    "id": "mo-16",
+    "topic": "monitoring",
+    "lesson": "tracing",
+    "type": "single-choice",
+    "prompt": "The kitchen service's spans start new traces instead of joining the API's. What's missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sampling"
+      },
+      {
+        "id": "b",
+        "text": "Context propagation in the request headers"
+      },
+      {
+        "id": "c",
+        "text": "A log group"
+      },
+      {
+        "id": "d",
+        "text": "A CloudWatch alarm"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The trace ID travels in headers such as traceparent; a service that doesn't propagate it breaks the tree."
+  },
+  {
+    "id": "mo-17",
+    "topic": "monitoring",
+    "lesson": "aws-cloudtrail",
+    "type": "single-choice",
+    "prompt": "Who deleted a bucket 10 days ago? Where can you look with nothing set up beforehand?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudWatch Logs"
+      },
+      {
+        "id": "b",
+        "text": "CloudTrail event history"
+      },
+      {
+        "id": "c",
+        "text": "AWS Config"
+      },
+      {
+        "id": "d",
+        "text": "S3 server access logs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Event history keeps 90 days of management events per Region, free and always on."
+  },
+  {
+    "id": "mo-18",
+    "topic": "monitoring",
+    "lesson": "aws-cloudtrail",
+    "type": "match-pair",
+    "prompt": "Match each CloudTrail event kind to an example.",
+    "pairs": [
+      {
+        "left": "Management event",
+        "right": "DeleteBucket"
+      },
+      {
+        "left": "Data event",
+        "right": "Reading an S3 object"
+      },
+      {
+        "left": "Insights event",
+        "right": "A burst of TerminateInstances calls"
+      }
+    ],
+    "explanation": "Management events are operations on resources; data events are operations in them; Insights events flag unusual activity."
+  },
+  {
+    "id": "mo-19",
+    "topic": "monitoring",
+    "lesson": "aws-cloudtrail",
+    "type": "multiple-choice",
+    "prompt": "Which are true of a trail? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It delivers log files to an S3 bucket"
+      },
+      {
+        "id": "b",
+        "text": "AWS recommends making it multi-Region"
+      },
+      {
+        "id": "c",
+        "text": "It keeps events for only 90 days"
+      },
+      {
+        "id": "d",
+        "text": "Integrity validation writes digest files"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "A trail keeps events as long as the bucket does; event history is the one limited to 90 days."
+  },
+  {
+    "id": "mo-20",
+    "topic": "monitoring",
+    "lesson": "aws-cloudtrail",
+    "type": "single-choice",
+    "prompt": "What does AWS Config record that CloudTrail doesn't?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Who made each API call"
+      },
+      {
+        "id": "b",
+        "text": "What each resource's configuration looked like over time"
+      },
+      {
+        "id": "c",
+        "text": "Application logs"
+      },
+      {
+        "id": "d",
+        "text": "Request traces"
+      }
+    ],
+    "answer": "b",
+    "explanation": "CloudTrail records calls; Config records configurations and checks them with rules."
+  }
+]

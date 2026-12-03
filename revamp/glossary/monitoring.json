@@ -1,0 +1,315 @@
+[
+  {
+    "term": "Amazon CloudWatch",
+    "aliases": [
+      "CloudWatch"
+    ],
+    "definition": "AWS's monitoring service for metrics, logs, alarms, dashboards and traces.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "metric",
+    "aliases": [
+      "metrics",
+      "CloudWatch metric"
+    ],
+    "definition": "A time-ordered set of data points, identified by a namespace, a name and its dimensions.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "namespace",
+    "aliases": [
+      "metric namespace"
+    ],
+    "definition": "A container for CloudWatch metrics, such as AWS/EC2 or the café's Cafe.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "dimension",
+    "aliases": [
+      "dimensions"
+    ],
+    "definition": "A name/value pair that's part of a metric's identity, such as InstanceId=i-0abc.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "statistic",
+    "aliases": [
+      "statistics"
+    ],
+    "definition": "An aggregation of a metric's data points over a period, such as Sum, Average or Maximum.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "period",
+    "aliases": [],
+    "definition": "The length of time a statistic is calculated over, such as 60 seconds.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "percentile",
+    "aliases": [
+      "p95",
+      "percentiles"
+    ],
+    "definition": "A statistic such as p95: the value below which that share of data points fall.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "custom metric",
+    "aliases": [
+      "custom metrics"
+    ],
+    "definition": "A metric you publish yourself, such as OrdersPlaced, rather than one an AWS service sends.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "CloudWatch dashboard",
+    "aliases": [
+      "dashboard",
+      "dashboards"
+    ],
+    "definition": "A page of CloudWatch graphs and text, defined as JSON.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "detailed monitoring",
+    "aliases": [
+      "basic monitoring"
+    ],
+    "definition": "Charged EC2 monitoring that sends metrics every minute instead of every 5 minutes.",
+    "definedIn": "cloudwatch-metrics"
+  },
+  {
+    "term": "CloudWatch Logs",
+    "aliases": [],
+    "definition": "The part of CloudWatch that stores, searches and queries log events.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "log group",
+    "aliases": [
+      "log groups"
+    ],
+    "definition": "A set of log streams for one application, with shared retention and permissions.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "log stream",
+    "aliases": [
+      "log streams"
+    ],
+    "definition": "A sequence of log events from one source, such as one instance.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "log event",
+    "aliases": [
+      "log events"
+    ],
+    "definition": "One record in CloudWatch Logs: a timestamp and a message.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "log class",
+    "aliases": [
+      "log classes"
+    ],
+    "definition": "A log group's tier, Standard or Essentials, which sets its features and price; chosen at creation.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "CloudWatch agent",
+    "aliases": [
+      "amazon-cloudwatch-agent"
+    ],
+    "definition": "Software on an instance that sends its logs, in-guest metrics and traces to CloudWatch.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "CloudWatch Logs Insights",
+    "aliases": [
+      "Logs Insights"
+    ],
+    "definition": "A query language and console page for searching and aggregating log events, charged per GB scanned.",
+    "definedIn": "cloudwatch-logs"
+  },
+  {
+    "term": "CloudWatch alarm",
+    "aliases": [
+      "alarm",
+      "alarms",
+      "metric alarm"
+    ],
+    "definition": "A watcher on a metric that changes state when it crosses a threshold and acts on the change.",
+    "definedIn": "cloudwatch-alarms"
+  },
+  {
+    "term": "alarm state",
+    "aliases": [
+      "alarm states"
+    ],
+    "definition": "An alarm's condition: OK, ALARM or INSUFFICIENT_DATA.",
+    "definedIn": "cloudwatch-alarms"
+  },
+  {
+    "term": "evaluation periods",
+    "aliases": [],
+    "definition": "How many recent periods an alarm looks at: the N in \"M out of N\".",
+    "definedIn": "cloudwatch-alarms"
+  },
+  {
+    "term": "datapoints to alarm",
+    "aliases": [],
+    "definition": "How many of the evaluated periods must breach for an alarm to go to ALARM: the M in \"M out of N\".",
+    "definedIn": "cloudwatch-alarms"
+  },
+  {
+    "term": "composite alarm",
+    "aliases": [
+      "composite alarms"
+    ],
+    "definition": "An alarm whose rule combines other alarms' states with AND, OR and NOT.",
+    "definedIn": "cloudwatch-alarms"
+  },
+  {
+    "term": "trace",
+    "aliases": [
+      "traces",
+      "distributed trace"
+    ],
+    "definition": "The record of one request across every service it touched: a tree of spans with one trace ID.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "span",
+    "aliases": [
+      "spans"
+    ],
+    "definition": "One timed step of a request, such as an HTTP call or database query.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "trace ID",
+    "aliases": [],
+    "definition": "The identifier that every span of one trace shares.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "context propagation",
+    "aliases": [],
+    "definition": "Passing the trace ID and parent span to the next service, in headers such as traceparent.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "OpenTelemetry",
+    "aliases": [
+      "OTel"
+    ],
+    "definition": "An open-source standard and set of tools for producing traces, metrics and logs.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "AWS Distro for OpenTelemetry",
+    "aliases": [
+      "ADOT"
+    ],
+    "definition": "AWS's distribution of OpenTelemetry, configured to send to X-Ray and CloudWatch.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "AWS X-Ray",
+    "aliases": [
+      "X-Ray"
+    ],
+    "definition": "The AWS service that stores traces and shows them as timelines and service maps.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "Application Signals",
+    "aliases": [
+      "CloudWatch Application Signals"
+    ],
+    "definition": "A CloudWatch feature that shows services' request rates, errors and latency from traces and metrics.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "sampling",
+    "aliases": [],
+    "definition": "Recording only some requests as traces, to keep volume and cost down.",
+    "definedIn": "tracing"
+  },
+  {
+    "term": "AWS CloudTrail",
+    "aliases": [
+      "CloudTrail"
+    ],
+    "definition": "The service that records actions taken in an AWS account as events.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "management event",
+    "aliases": [
+      "management events"
+    ],
+    "definition": "A CloudTrail event for an operation on a resource, such as creating an instance; recorded by default.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "data event",
+    "aliases": [
+      "data events"
+    ],
+    "definition": "A CloudTrail event for an operation in a resource, such as reading an S3 object; off by default and charged.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "Insights event",
+    "aliases": [
+      "Insights events",
+      "CloudTrail Insights"
+    ],
+    "definition": "A CloudTrail event that flags unusual API activity; off by default and charged.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "trail",
+    "aliases": [
+      "trails",
+      "multi-Region trail"
+    ],
+    "definition": "A CloudTrail configuration that delivers events to an S3 bucket and optionally CloudWatch Logs.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "log file integrity validation",
+    "aliases": [
+      "digest file",
+      "digest files"
+    ],
+    "definition": "A trail setting that writes signed digest files, so you can prove log files weren't changed or deleted.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "CloudTrail Lake",
+    "aliases": [],
+    "definition": "A CloudTrail feature for SQL queries over stored events, closed to new customers since 31 May 2026.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "AWS Config",
+    "aliases": [
+      "Config"
+    ],
+    "definition": "A service that records resources' configurations over time and checks them against rules.",
+    "definedIn": "aws-cloudtrail"
+  },
+  {
+    "term": "Config rule",
+    "aliases": [
+      "Config rules"
+    ],
+    "definition": "An AWS Config check that marks resources as compliant or not with a setting you want.",
+    "definedIn": "aws-cloudtrail"
+  }
+]
