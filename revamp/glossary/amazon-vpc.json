@@ -1,0 +1,257 @@
+[
+  {
+    "term": "VPC",
+    "aliases": [
+      "VPCs",
+      "virtual private cloud",
+      "Amazon VPC"
+    ],
+    "definition": "Virtual private cloud: a virtual network dedicated to your account in one Region, isolated from other networks.",
+    "definedIn": "vpcs-and-subnets"
+  },
+  {
+    "term": "CIDR block",
+    "aliases": [
+      "CIDR",
+      "CIDR blocks"
+    ],
+    "definition": "A range of IP addresses written as an address and a prefix length, such as 10.0.0.0/16.",
+    "definedIn": "vpcs-and-subnets"
+  },
+  {
+    "term": "private IP address range",
+    "aliases": [
+      "RFC 1918"
+    ],
+    "definition": "Addresses reserved by RFC 1918 for private networks, such as 10.0.0.0/8, never used on the public internet.",
+    "definedIn": "vpcs-and-subnets"
+  },
+  {
+    "term": "subnet",
+    "aliases": [
+      "subnets"
+    ],
+    "definition": "A slice of a VPC's address range in one Availability Zone.",
+    "definedIn": "vpcs-and-subnets"
+  },
+  {
+    "term": "public subnet",
+    "aliases": [
+      "public subnets"
+    ],
+    "definition": "A subnet whose route table has a route to an internet gateway.",
+    "definedIn": "vpcs-and-subnets"
+  },
+  {
+    "term": "private subnet",
+    "aliases": [
+      "private subnets"
+    ],
+    "definition": "A subnet without a route to an internet gateway.",
+    "definedIn": "vpcs-and-subnets"
+  },
+  {
+    "term": "route table",
+    "aliases": [
+      "route tables"
+    ],
+    "definition": "A list of routes that decides where traffic from its associated subnets goes next.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "route",
+    "aliases": [
+      "routes"
+    ],
+    "definition": "A rule in a route table: a destination CIDR block and a target such as an internet gateway.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "local route",
+    "aliases": [],
+    "definition": "The route in every VPC route table that lets all subnets in the VPC reach each other.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "main route table",
+    "aliases": [],
+    "definition": "The route table that comes with a VPC and serves every subnet not explicitly associated with another one.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "internet gateway",
+    "aliases": [
+      "internet gateways",
+      "IGW"
+    ],
+    "definition": "A highly available VPC component that connects the VPC to the internet and translates public IPv4 addresses.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "network address translation",
+    "aliases": [
+      "NAT"
+    ],
+    "definition": "Rewriting addresses on packets, for example between an instance's private and public IPv4 address.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "NAT gateway",
+    "aliases": [
+      "NAT gateways"
+    ],
+    "definition": "A managed service that lets instances in private subnets start outbound connections; charged per hour and per GB.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "egress-only internet gateway",
+    "aliases": [],
+    "definition": "A VPC component that allows outbound IPv6 connections only, the IPv6 counterpart of a NAT gateway.",
+    "definedIn": "route-tables-and-gateways"
+  },
+  {
+    "term": "stateful",
+    "aliases": [],
+    "definition": "Remembering connections, so responses to allowed traffic are allowed automatically, as in security groups.",
+    "definedIn": "security-groups-and-network-acls"
+  },
+  {
+    "term": "stateless",
+    "aliases": [],
+    "definition": "Checking every packet on its own, so responses need their own rules, as in network ACLs.",
+    "definedIn": "security-groups-and-network-acls"
+  },
+  {
+    "term": "network ACL",
+    "aliases": [
+      "network ACLs",
+      "NACL",
+      "NACLs",
+      "network access control list"
+    ],
+    "definition": "A subnet-level firewall with numbered allow and deny rules, evaluated from the lowest number.",
+    "definedIn": "security-groups-and-network-acls"
+  },
+  {
+    "term": "default network ACL",
+    "aliases": [],
+    "definition": "The network ACL that comes with a VPC; it allows all inbound and outbound traffic.",
+    "definedIn": "security-groups-and-network-acls"
+  },
+  {
+    "term": "ephemeral port",
+    "aliases": [
+      "ephemeral ports"
+    ],
+    "definition": "A temporary port a client picks for its side of a connection, where responses are sent.",
+    "definedIn": "security-groups-and-network-acls"
+  },
+  {
+    "term": "Reachability Analyzer",
+    "aliases": [
+      "VPC Reachability Analyzer"
+    ],
+    "definition": "A VPC tool that checks whether a network path exists by analyzing configuration, without sending packets.",
+    "definedIn": "traffic-that-doesnt-arrive"
+  },
+  {
+    "term": "explanation code",
+    "aliases": [
+      "explanation codes"
+    ],
+    "definition": "Reachability Analyzer's name for why a path is blocked, such as ENI_SG_RULES_MISMATCH.",
+    "definedIn": "traffic-that-doesnt-arrive"
+  },
+  {
+    "term": "VPC Flow Logs",
+    "aliases": [
+      "flow log",
+      "flow logs"
+    ],
+    "definition": "A feature that records IP traffic through network interfaces, subnets or VPCs to CloudWatch Logs or S3.",
+    "definedIn": "traffic-that-doesnt-arrive"
+  },
+  {
+    "term": "gateway endpoint",
+    "aliases": [
+      "gateway endpoints",
+      "gateway VPC endpoint"
+    ],
+    "definition": "A free VPC endpoint that adds a route to S3 or DynamoDB in the same Region.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "prefix list",
+    "aliases": [
+      "prefix lists"
+    ],
+    "definition": "A named set of CIDR blocks, such as the AWS-managed list of S3's addresses in a Region.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "endpoint policy",
+    "aliases": [
+      "VPC endpoint policy"
+    ],
+    "definition": "A policy on a VPC endpoint that limits what can be accessed through it.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "interface endpoint",
+    "aliases": [
+      "interface endpoints",
+      "interface VPC endpoint"
+    ],
+    "definition": "A VPC endpoint that puts network interfaces for an AWS service in your subnets; charged per hour per zone and per GB.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "AWS PrivateLink",
+    "aliases": [
+      "PrivateLink"
+    ],
+    "definition": "The technology behind interface endpoints: private access to services through network interfaces in your VPC.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "VPC peering",
+    "aliases": [
+      "peering connection",
+      "VPC peering connection"
+    ],
+    "definition": "A connection between two VPCs so they route to each other's private addresses; it isn't transitive.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "AWS Transit Gateway",
+    "aliases": [
+      "Transit Gateway"
+    ],
+    "definition": "A regional hub that connects many VPCs and on-premises networks.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "AWS Site-to-Site VPN",
+    "aliases": [
+      "Site-to-Site VPN"
+    ],
+    "definition": "An IPsec VPN connection between a VPC and your own network.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "AWS Client VPN",
+    "aliases": [
+      "Client VPN"
+    ],
+    "definition": "A managed VPN that individual users connect to with an OpenVPN-based client.",
+    "definedIn": "vpc-endpoints-and-connections"
+  },
+  {
+    "term": "AWS Direct Connect",
+    "aliases": [
+      "Direct Connect"
+    ],
+    "definition": "A dedicated network connection from your premises to AWS through a Direct Connect location.",
+    "definedIn": "vpc-endpoints-and-connections"
+  }
+]

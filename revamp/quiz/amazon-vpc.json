@@ -1,0 +1,442 @@
+[
+  {
+    "id": "vp-01",
+    "topic": "amazon-vpc",
+    "lesson": "vpcs-and-subnets",
+    "type": "single-choice",
+    "prompt": "How many IPv4 addresses does the CIDR block 10.0.1.0/24 contain?",
+    "options": [
+      {
+        "id": "a",
+        "text": "16"
+      },
+      {
+        "id": "b",
+        "text": "24"
+      },
+      {
+        "id": "c",
+        "text": "256"
+      },
+      {
+        "id": "d",
+        "text": "65,536"
+      }
+    ],
+    "answer": "c",
+    "explanation": "24 bits are fixed, leaving 8 bits: 2 to the power of 8 is 256 addresses, from 10.0.1.0 to 10.0.1.255."
+  },
+  {
+    "id": "vp-02",
+    "topic": "amazon-vpc",
+    "lesson": "vpcs-and-subnets",
+    "type": "fill-blank",
+    "prompt": "In every subnet, AWS reserves the first four addresses and the last one, so a /24 subnet has ____ usable addresses.",
+    "answer": [
+      "251"
+    ],
+    "explanation": "256 minus the network address, the VPC router, the DNS server, one for future use and the broadcast address."
+  },
+  {
+    "id": "vp-03",
+    "topic": "amazon-vpc",
+    "lesson": "vpcs-and-subnets",
+    "type": "multiple-choice",
+    "prompt": "Which statements about subnets are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A subnet lives entirely in one Availability Zone"
+      },
+      {
+        "id": "b",
+        "text": "A subnet's range is part of its VPC's range"
+      },
+      {
+        "id": "c",
+        "text": "A subnet named 'public' is public"
+      },
+      {
+        "id": "d",
+        "text": "You can change a subnet's range after creating it"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "Subnets can't span zones, and their range is fixed. Only a route to an internet gateway makes a subnet public."
+  },
+  {
+    "id": "vp-04",
+    "topic": "amazon-vpc",
+    "lesson": "vpcs-and-subnets",
+    "type": "single-choice",
+    "prompt": "Why did lesson 6.2's instance get a public IPv4 address without asking?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every EC2 instance gets one"
+      },
+      {
+        "id": "b",
+        "text": "It ran in a default subnet of the default VPC, which assigns one"
+      },
+      {
+        "id": "c",
+        "text": "The security group added it"
+      },
+      {
+        "id": "d",
+        "text": "t3.micro instances always have one"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Instances in default subnets get public IPv4 addresses; subnets in a VPC you create don't, unless you change that."
+  },
+  {
+    "id": "vp-05",
+    "topic": "amazon-vpc",
+    "lesson": "route-tables-and-gateways",
+    "type": "single-choice",
+    "prompt": "What makes a subnet public?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its name"
+      },
+      {
+        "id": "b",
+        "text": "Its route table has a route to an internet gateway"
+      },
+      {
+        "id": "c",
+        "text": "Its network ACL allows all traffic"
+      },
+      {
+        "id": "d",
+        "text": "It's in the first Availability Zone"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS defines a public subnet as one with a direct route to an internet gateway. Resources still need a public IPv4 address."
+  },
+  {
+    "id": "vp-06",
+    "topic": "amazon-vpc",
+    "lesson": "route-tables-and-gateways",
+    "type": "single-choice",
+    "prompt": "A subnet isn't explicitly associated with any route table. Which one does it use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "None: it has no routes"
+      },
+      {
+        "id": "b",
+        "text": "The VPC's main route table"
+      },
+      {
+        "id": "c",
+        "text": "The route table created most recently"
+      },
+      {
+        "id": "d",
+        "text": "The default VPC's"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Subnets without an explicit association use the main route table, so editing it changes all of them."
+  },
+  {
+    "id": "vp-07",
+    "topic": "amazon-vpc",
+    "lesson": "route-tables-and-gateways",
+    "type": "single-choice",
+    "prompt": "Private API instances need to reach the internet only outbound. Which component allows that, and how is it charged?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An internet gateway, free"
+      },
+      {
+        "id": "b",
+        "text": "A NAT gateway, per hour and per GB processed"
+      },
+      {
+        "id": "c",
+        "text": "An egress-only internet gateway, for IPv4"
+      },
+      {
+        "id": "d",
+        "text": "A second VPC, per hour"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A NAT gateway lets private instances start connections out but never in, and is charged for each hour and each GB."
+  },
+  {
+    "id": "vp-08",
+    "topic": "amazon-vpc",
+    "lesson": "route-tables-and-gateways",
+    "type": "ordering",
+    "prompt": "Order the steps to give two public subnets internet access.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Attach it to the VPC"
+      },
+      {
+        "id": "s4",
+        "text": "Associate the route table with both public subnets"
+      },
+      {
+        "id": "s1",
+        "text": "Create an internet gateway"
+      },
+      {
+        "id": "s3",
+        "text": "Create a route table with 0.0.0.0/0 to the gateway"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "The gateway must exist and be attached before a route can target it; the subnets use the route only once associated."
+  },
+  {
+    "id": "vp-09",
+    "topic": "amazon-vpc",
+    "lesson": "security-groups-and-network-acls",
+    "type": "match-pair",
+    "prompt": "Match each property to the right firewall.",
+    "pairs": [
+      {
+        "left": "Stateful, allow rules only",
+        "right": "Security group"
+      },
+      {
+        "left": "Stateless, numbered allow and deny rules",
+        "right": "Network ACL"
+      },
+      {
+        "left": "Applies to network interfaces",
+        "right": "Security group rules"
+      },
+      {
+        "left": "Applies to whole subnets",
+        "right": "Network ACL rules"
+      }
+    ],
+    "explanation": "Security groups protect network interfaces and remember connections; network ACLs filter at the subnet edge and remember nothing."
+  },
+  {
+    "id": "vp-10",
+    "topic": "amazon-vpc",
+    "lesson": "security-groups-and-network-acls",
+    "type": "single-choice",
+    "prompt": "cafe-api-sg allows TCP 80 with cafe-alb-sg as the source. What does that rule allow?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Traffic from anywhere on the internet"
+      },
+      {
+        "id": "b",
+        "text": "Traffic from resources that have cafe-alb-sg, using their private addresses"
+      },
+      {
+        "id": "c",
+        "text": "Traffic to the load balancer"
+      },
+      {
+        "id": "d",
+        "text": "Copying cafe-alb-sg's rules into cafe-api-sg"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A security group as a source means every resource associated with it; no rules are copied."
+  },
+  {
+    "id": "vp-11",
+    "topic": "amazon-vpc",
+    "lesson": "security-groups-and-network-acls",
+    "type": "single-choice",
+    "prompt": "A custom network ACL allows inbound TCP 80 but has no outbound rules except the final deny. What happens to web requests?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They work, because network ACLs are stateful"
+      },
+      {
+        "id": "b",
+        "text": "Requests arrive but the responses to the clients' ephemeral ports are denied"
+      },
+      {
+        "id": "c",
+        "text": "The instance's security group fixes it"
+      },
+      {
+        "id": "d",
+        "text": "They're redirected to port 443"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Network ACLs are stateless, so responses need their own outbound rule for the clients' ephemeral ports."
+  },
+  {
+    "id": "vp-12",
+    "topic": "amazon-vpc",
+    "lesson": "traffic-that-doesnt-arrive",
+    "type": "single-choice",
+    "prompt": "The API's connection to the database times out instead of failing at once. What does that usually mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The password is wrong"
+      },
+      {
+        "id": "b",
+        "text": "Nothing is listening on the port"
+      },
+      {
+        "id": "c",
+        "text": "A security group or network ACL is dropping the packets"
+      },
+      {
+        "id": "d",
+        "text": "The database is full"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Firewalls drop silently, so the client waits. A refusal would mean the packets arrived and nothing listened."
+  },
+  {
+    "id": "vp-13",
+    "topic": "amazon-vpc",
+    "lesson": "traffic-that-doesnt-arrive",
+    "type": "match-pair",
+    "prompt": "Match each Reachability Analyzer explanation code to its cause.",
+    "pairs": [
+      {
+        "left": "ENI_SG_RULES_MISMATCH",
+        "right": "A security group doesn't allow the traffic"
+      },
+      {
+        "left": "SUBNET_ACL_RESTRICTION",
+        "right": "A network ACL doesn't admit the traffic"
+      }
+    ],
+    "explanation": "Reachability Analyzer models your configuration and names the component that blocks the path, without sending packets."
+  },
+  {
+    "id": "vp-14",
+    "topic": "amazon-vpc",
+    "lesson": "traffic-that-doesnt-arrive",
+    "type": "single-choice",
+    "prompt": "In a VPC flow log record, which field confirms that a security group or network ACL blocked the traffic?",
+    "options": [
+      {
+        "id": "a",
+        "text": "log-status NODATA"
+      },
+      {
+        "id": "b",
+        "text": "action REJECT"
+      },
+      {
+        "id": "c",
+        "text": "protocol 6"
+      },
+      {
+        "id": "d",
+        "text": "dstport 5432"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The action field is ACCEPT or REJECT; REJECT means the security groups or network ACLs didn't allow the traffic."
+  },
+  {
+    "id": "vp-15",
+    "topic": "amazon-vpc",
+    "lesson": "vpc-endpoints-and-connections",
+    "type": "single-choice",
+    "prompt": "The café's private subnets need to reach S3 in eu-west-1 with no internet access. What's the cheapest fit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A NAT gateway"
+      },
+      {
+        "id": "b",
+        "text": "A gateway endpoint for S3"
+      },
+      {
+        "id": "c",
+        "text": "An interface endpoint for S3 in each zone"
+      },
+      {
+        "id": "d",
+        "text": "A Site-to-Site VPN"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Gateway endpoints add a route to S3 or DynamoDB from the chosen route tables, and there's no additional charge for them."
+  },
+  {
+    "id": "vp-16",
+    "topic": "amazon-vpc",
+    "lesson": "vpc-endpoints-and-connections",
+    "type": "multiple-choice",
+    "prompt": "Which statements about VPC peering are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It connects exactly two VPCs"
+      },
+      {
+        "id": "b",
+        "text": "The VPCs' address ranges must not overlap"
+      },
+      {
+        "id": "c",
+        "text": "If A peers with B and B with C, A can reach C"
+      },
+      {
+        "id": "d",
+        "text": "It can connect VPCs in different Regions"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Peering isn't transitive; for many VPCs, a transit gateway acts as a hub."
+  },
+  {
+    "id": "vp-17",
+    "topic": "amazon-vpc",
+    "lesson": "vpc-endpoints-and-connections",
+    "type": "match-pair",
+    "prompt": "Match each connection to what it connects.",
+    "pairs": [
+      {
+        "left": "Site-to-Site VPN",
+        "right": "A shop's whole network, over an IPsec tunnel"
+      },
+      {
+        "left": "Client VPN",
+        "right": "One person's laptop, with an OpenVPN-based client"
+      },
+      {
+        "left": "Direct Connect",
+        "right": "A data center, over a dedicated fiber connection"
+      }
+    ],
+    "explanation": "VPNs travel over the internet, encrypted; Direct Connect bypasses internet providers."
+  }
+]
