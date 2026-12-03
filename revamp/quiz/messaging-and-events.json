@@ -1,0 +1,562 @@
+[
+  {
+    "id": "me-01",
+    "topic": "messaging-and-events",
+    "lesson": "loose-coupling",
+    "type": "single-choice",
+    "prompt": "The order API calls the kitchen printer directly and waits. The printer jams. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing; the API carries on"
+      },
+      {
+        "id": "b",
+        "text": "Orders fail or hang: the printer's failure becomes the API's failure"
+      },
+      {
+        "id": "c",
+        "text": "AWS restarts the printer"
+      },
+      {
+        "id": "d",
+        "text": "The orders are queued automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "That's tight coupling. With a queue in between, the API answers once the order is stored."
+  },
+  {
+    "id": "me-02",
+    "topic": "messaging-and-events",
+    "lesson": "loose-coupling",
+    "type": "match-pair",
+    "prompt": "Match each need to the building block.",
+    "pairs": [
+      {
+        "left": "Work for one worker",
+        "right": "A queue (SQS)"
+      },
+      {
+        "left": "News for many listeners",
+        "right": "A topic (SNS)"
+      },
+      {
+        "left": "Events routed by their content",
+        "right": "An event bus (EventBridge)"
+      }
+    ],
+    "explanation": "Each one decouples the sender from who receives the message."
+  },
+  {
+    "id": "me-03",
+    "topic": "messaging-and-events",
+    "lesson": "loose-coupling",
+    "type": "single-choice",
+    "prompt": "Why must the kitchen's consumer be idempotent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Queues reorder messages alphabetically"
+      },
+      {
+        "id": "b",
+        "text": "Delivery is at least once, so a message can occasionally arrive twice"
+      },
+      {
+        "id": "c",
+        "text": "Lambda runs every message twice on purpose"
+      },
+      {
+        "id": "d",
+        "text": "SQS deletes messages before they're read"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Handling the same order twice must have the same effect as once, for example by remembering printed order IDs."
+  },
+  {
+    "id": "me-04",
+    "topic": "messaging-and-events",
+    "lesson": "loose-coupling",
+    "type": "single-choice",
+    "prompt": "Which call should stay synchronous rather than go through a queue?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Printing a kitchen ticket"
+      },
+      {
+        "id": "b",
+        "text": "Showing the customer the menu and prices"
+      },
+      {
+        "id": "c",
+        "text": "Sending a receipt e-mail"
+      },
+      {
+        "id": "d",
+        "text": "Updating the loyalty stamps"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Keep synchronous calls for answers the customer must see now."
+  },
+  {
+    "id": "me-05",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "ordering",
+    "prompt": "Order a message's life in a standard SQS queue.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "A consumer receives it; it's hidden for the visibility timeout"
+      },
+      {
+        "id": "s4",
+        "text": "The consumer deletes it with the receipt handle"
+      },
+      {
+        "id": "s1",
+        "text": "A producer sends the message"
+      },
+      {
+        "id": "s3",
+        "text": "The consumer does the work"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "If the consumer doesn't delete it in time, the message becomes visible again and is retried."
+  },
+  {
+    "id": "me-06",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "single-choice",
+    "prompt": "A consumer receives a message and crashes before deleting it. What happens to the message?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's lost"
+      },
+      {
+        "id": "b",
+        "text": "It becomes visible again after the visibility timeout and is received again"
+      },
+      {
+        "id": "c",
+        "text": "It moves to the DLQ at once"
+      },
+      {
+        "id": "d",
+        "text": "SQS sends it back to the producer"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Receiving doesn't delete. That's what makes SQS safe against crashed consumers."
+  },
+  {
+    "id": "me-07",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "fill-blank",
+    "prompt": "With long polling, a receive waits up to ____ seconds for a message instead of returning empty at once.",
+    "answer": [
+      "20"
+    ],
+    "explanation": "The café's queue sets ReceiveMessageWaitTimeSeconds to 20, which saves empty requests."
+  },
+  {
+    "id": "me-08",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "single-choice",
+    "prompt": "cafe-orders has a redrive policy with maxReceiveCount 3. A garbled order fails every time. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's retried forever"
+      },
+      {
+        "id": "b",
+        "text": "After three receives without a delete, SQS moves it to cafe-orders-dlq"
+      },
+      {
+        "id": "c",
+        "text": "SQS deletes it after the first failure"
+      },
+      {
+        "id": "d",
+        "text": "It's sent to the owner's e-mail"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The dead-letter queue keeps poison messages for a person to inspect; a redrive moves them back once fixed."
+  },
+  {
+    "id": "me-09",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "multiple-choice",
+    "prompt": "Which statements about the café's dead-letter queue are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It must be in the same account and Region as cafe-orders"
+      },
+      {
+        "id": "b",
+        "text": "It must be the same type (standard) as cafe-orders"
+      },
+      {
+        "id": "c",
+        "text": "It should keep messages longer than the source queue"
+      },
+      {
+        "id": "d",
+        "text": "It must be a FIFO queue"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "For standard queues the moved message keeps its original timestamp, so a longer retention stops it expiring early."
+  },
+  {
+    "id": "me-10",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "match-pair",
+    "prompt": "Match each queue type to its behaviour.",
+    "pairs": [
+      {
+        "left": "Standard queue",
+        "right": "At least once, best-effort order"
+      },
+      {
+        "left": "FIFO queue",
+        "right": "Exactly-once processing, order per message group"
+      }
+    ],
+    "explanation": "A FIFO queue's name ends in .fifo, and every message needs a message group ID."
+  },
+  {
+    "id": "me-11",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sqs",
+    "type": "single-choice",
+    "prompt": "A batch of ten messages reaches the kitchen function and one is garbled. What lets the other nine be deleted?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Raising the batch size"
+      },
+      {
+        "id": "b",
+        "text": "Returning batchItemFailures with ReportBatchItemFailures turned on"
+      },
+      {
+        "id": "c",
+        "text": "A longer visibility timeout"
+      },
+      {
+        "id": "d",
+        "text": "Purging the queue"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without it, one failure fails the whole batch and all ten come back."
+  },
+  {
+    "id": "me-12",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sns",
+    "type": "single-choice",
+    "prompt": "How is a topic different from a queue?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A topic keeps messages for 14 days"
+      },
+      {
+        "id": "b",
+        "text": "A topic pushes a copy of each message to every subscription"
+      },
+      {
+        "id": "c",
+        "text": "A topic has only one consumer"
+      },
+      {
+        "id": "d",
+        "text": "A topic needs no permissions"
+      }
+    ],
+    "answer": "b",
+    "explanation": "SNS pushes right away and retries for a while; a queue holds work until one consumer takes it."
+  },
+  {
+    "id": "me-13",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sns",
+    "type": "single-choice",
+    "prompt": "The owner subscribes an e-mail address but gets no messages. What's the most likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "E-mail isn't a supported protocol"
+      },
+      {
+        "id": "b",
+        "text": "The subscription is still pending confirmation"
+      },
+      {
+        "id": "c",
+        "text": "Topics can't send e-mail in eu-west-1"
+      },
+      {
+        "id": "d",
+        "text": "The message was too small"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Someone must click the confirmation link, so nobody can subscribe a stranger's address."
+  },
+  {
+    "id": "me-14",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sns",
+    "type": "single-choice",
+    "prompt": "The owner's filter policy tests the body field total, but nothing ever matches. What's missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "RawMessageDelivery"
+      },
+      {
+        "id": "b",
+        "text": "FilterPolicyScope set to MessageBody"
+      },
+      {
+        "id": "c",
+        "text": "A dead-letter queue"
+      },
+      {
+        "id": "d",
+        "text": "A FIFO topic"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The default scope is MessageAttributes, which looks at message attributes, not the JSON body."
+  },
+  {
+    "id": "me-15",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sns",
+    "type": "single-choice",
+    "prompt": "Why does the queue's subscription turn on RawMessageDelivery?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To make delivery faster"
+      },
+      {
+        "id": "b",
+        "text": "So the queue receives the order itself, not SNS's JSON envelope around it"
+      },
+      {
+        "id": "c",
+        "text": "To encrypt the message"
+      },
+      {
+        "id": "d",
+        "text": "E-mail subscriptions need it"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without it, the order is a string in the envelope's Message field and the kitchen function can't read it."
+  },
+  {
+    "id": "me-16",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-sns",
+    "type": "multiple-choice",
+    "prompt": "What must be true for SNS to deliver to the cafe-orders queue? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The queue's policy allows sns.amazonaws.com to SendMessage"
+      },
+      {
+        "id": "b",
+        "text": "The policy's condition names the topic's ARN as aws:SourceArn"
+      },
+      {
+        "id": "c",
+        "text": "The topic and queue share a name"
+      },
+      {
+        "id": "d",
+        "text": "The queue is subscribed to the topic"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "A subscription without the queue policy exists, but nothing arrives."
+  },
+  {
+    "id": "me-17",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "single-choice",
+    "prompt": "In an EventBridge event, which field holds the sender's own data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "source"
+      },
+      {
+        "id": "b",
+        "text": "detail-type"
+      },
+      {
+        "id": "c",
+        "text": "detail"
+      },
+      {
+        "id": "d",
+        "text": "resources"
+      }
+    ],
+    "answer": "c",
+    "explanation": "source says who sent it, detail-type what kind of event it is, and detail holds the data."
+  },
+  {
+    "id": "me-18",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "single-choice",
+    "prompt": "Which events does this pattern match? {\"source\": [\"cornercafe.orders\"], \"detail\": {\"channel\": [\"web\", \"app\"]}}",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only events with both channel web and app"
+      },
+      {
+        "id": "b",
+        "text": "Events from cornercafe.orders whose channel is web or app"
+      },
+      {
+        "id": "c",
+        "text": "Every event from cornercafe.orders"
+      },
+      {
+        "id": "d",
+        "text": "Any event with a channel field"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Every field must match, and any one value in a list is enough."
+  },
+  {
+    "id": "me-19",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "single-choice",
+    "prompt": "A rule that matches EC2 instance state changes is on the cafe-events bus and never fires. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "EC2 sends no events"
+      },
+      {
+        "id": "b",
+        "text": "AWS service events arrive on the default bus, not on a custom bus"
+      },
+      {
+        "id": "c",
+        "text": "The pattern needs five targets"
+      },
+      {
+        "id": "d",
+        "text": "Rules only match custom events"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Put rules for AWS's own events on the default event bus."
+  },
+  {
+    "id": "me-20",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "multiple-choice",
+    "prompt": "Which statements about EventBridge rules are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A rule belongs to one event bus"
+      },
+      {
+        "id": "b",
+        "text": "A rule can have up to five targets"
+      },
+      {
+        "id": "c",
+        "text": "An event matching no rule is dropped without an error"
+      },
+      {
+        "id": "d",
+        "text": "A rule can only target Lambda functions"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Targets include Lambda, SQS, SNS, Step Functions and many more."
+  },
+  {
+    "id": "me-21",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "match-pair",
+    "prompt": "Match each EventBridge feature to what it does.",
+    "pairs": [
+      {
+        "left": "Event bus with rules",
+        "right": "Routes many sources to many targets by content"
+      },
+      {
+        "left": "EventBridge Scheduler",
+        "right": "Invokes a target at set times"
+      },
+      {
+        "left": "EventBridge Pipes",
+        "right": "Connects one source to one target, with optional enrichment"
+      }
+    ],
+    "explanation": "The café uses a bus for orders, Scheduler for its nightly report, and could use a pipe for table changes."
+  },
+  {
+    "id": "me-22",
+    "topic": "messaging-and-events",
+    "lesson": "amazon-eventbridge",
+    "type": "fill-blank",
+    "prompt": "To check a pattern against a sample event without creating anything, run aws events ____.",
+    "answer": [
+      "test-event-pattern"
+    ],
+    "explanation": "It prints \"Result\": true or false. The sample event needs id, account, source, time, region, resources and detail-type."
+  }
+]

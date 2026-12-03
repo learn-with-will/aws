@@ -1,0 +1,270 @@
+[
+  {
+    "term": "tight coupling",
+    "aliases": [
+      "tightly coupled"
+    ],
+    "definition": "Parts of an app that call each other directly and wait, so one part's failure or slowness spreads to the others.",
+    "definedIn": "loose-coupling"
+  },
+  {
+    "term": "loose coupling",
+    "aliases": [
+      "loosely coupled"
+    ],
+    "definition": "Parts that communicate through a queue, topic or event bus instead of waiting for each other.",
+    "definedIn": "loose-coupling"
+  },
+  {
+    "term": "message",
+    "aliases": [
+      "messages"
+    ],
+    "definition": "A piece of data one part of an app sends to another through a queue or topic.",
+    "definedIn": "loose-coupling"
+  },
+  {
+    "term": "producer",
+    "aliases": [
+      "publisher"
+    ],
+    "definition": "The part of an app that sends messages.",
+    "definedIn": "loose-coupling"
+  },
+  {
+    "term": "consumer",
+    "aliases": [
+      "consumers"
+    ],
+    "definition": "The part of an app that receives and processes messages.",
+    "definedIn": "loose-coupling"
+  },
+  {
+    "term": "at-least-once delivery",
+    "aliases": [],
+    "definition": "A promise that every message arrives, occasionally more than once.",
+    "definedIn": "loose-coupling"
+  },
+  {
+    "term": "idempotent consumer",
+    "aliases": [
+      "idempotent"
+    ],
+    "definition": "A consumer for which handling the same message twice has the same effect as handling it once.",
+    "definedIn": "loose-coupling"
+  },
+  {
+    "term": "Amazon SQS",
+    "aliases": [
+      "SQS",
+      "Amazon Simple Queue Service"
+    ],
+    "definition": "Amazon Simple Queue Service: managed message queues that hold work until a consumer finishes it.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "queue",
+    "aliases": [
+      "queues",
+      "message queue"
+    ],
+    "definition": "A place that holds messages until one consumer takes and finishes each of them.",
+    "definedIn": "loose-coupling"
+  },
+  {
+    "term": "visibility timeout",
+    "aliases": [],
+    "definition": "How long a received SQS message stays hidden from other consumers: 30 seconds by default, up to 12 hours.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "receipt handle",
+    "aliases": [],
+    "definition": "The value an SQS receive returns with a message, needed to delete it.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "long polling",
+    "aliases": [],
+    "definition": "An SQS receive that waits up to 20 seconds for a message instead of returning empty at once.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "dead-letter queue",
+    "aliases": [
+      "DLQ",
+      "DLQs"
+    ],
+    "definition": "A queue that receives messages that failed too many times, for a person to inspect.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "redrive policy",
+    "aliases": [
+      "RedrivePolicy"
+    ],
+    "definition": "An SQS queue setting naming its dead-letter queue and maxReceiveCount.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "maxReceiveCount",
+    "aliases": [],
+    "definition": "How many times an SQS message may be received without being deleted before it moves to the dead-letter queue.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "poison message",
+    "aliases": [],
+    "definition": "A message that can never be processed successfully, such as a garbled order.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "standard queue",
+    "aliases": [],
+    "definition": "An SQS queue with nearly unlimited throughput, best-effort order and at-least-once delivery.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "FIFO queue",
+    "aliases": [],
+    "definition": "An SQS queue that keeps order per message group and processes each message exactly once; its name ends in .fifo.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "message group ID",
+    "aliases": [],
+    "definition": "The value a FIFO queue keeps order within.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "ReportBatchItemFailures",
+    "aliases": [
+      "batchItemFailures",
+      "partial batch response"
+    ],
+    "definition": "An event source mapping setting that lets a function report only the failed messages of a batch.",
+    "definedIn": "amazon-sqs"
+  },
+  {
+    "term": "Amazon SNS",
+    "aliases": [
+      "SNS",
+      "Amazon Simple Notification Service"
+    ],
+    "definition": "Amazon Simple Notification Service: topics that push a copy of each message to every subscription.",
+    "definedIn": "amazon-sns"
+  },
+  {
+    "term": "topic",
+    "aliases": [
+      "SNS topic",
+      "topics"
+    ],
+    "definition": "In SNS, a named channel that publishers send to and subscriptions receive from.",
+    "definedIn": "amazon-sns"
+  },
+  {
+    "term": "subscription",
+    "aliases": [
+      "subscriptions"
+    ],
+    "definition": "In SNS, the link from a topic to one endpoint, with a protocol such as sqs, lambda or email.",
+    "definedIn": "amazon-sns"
+  },
+  {
+    "term": "publish/subscribe",
+    "aliases": [
+      "pub/sub",
+      "pub-sub"
+    ],
+    "definition": "A pattern where senders publish to a topic and every subscriber gets a copy.",
+    "definedIn": "amazon-sns"
+  },
+  {
+    "term": "fan-out",
+    "aliases": [],
+    "definition": "Sending one message to many endpoints at once.",
+    "definedIn": "amazon-sns"
+  },
+  {
+    "term": "filter policy",
+    "aliases": [
+      "subscription filter policy"
+    ],
+    "definition": "A JSON policy on an SNS subscription that lets only matching messages through, by attributes or body.",
+    "definedIn": "amazon-sns"
+  },
+  {
+    "term": "raw message delivery",
+    "aliases": [
+      "RawMessageDelivery"
+    ],
+    "definition": "An SNS subscription setting that sends the message body as is, without SNS's JSON envelope.",
+    "definedIn": "amazon-sns"
+  },
+  {
+    "term": "Amazon EventBridge",
+    "aliases": [
+      "EventBridge"
+    ],
+    "definition": "A service that routes events from AWS services and your own code to targets, by rules that match their content.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
+    "term": "event bus",
+    "aliases": [
+      "event buses"
+    ],
+    "definition": "In EventBridge, the receiver of events; rules on it decide where each event goes.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
+    "term": "default event bus",
+    "aliases": [
+      "default bus"
+    ],
+    "definition": "The event bus in each account and Region that receives events from AWS services.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
+    "term": "custom event bus",
+    "aliases": [
+      "custom bus"
+    ],
+    "definition": "An event bus you create for your own events, such as cafe-events.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
+    "term": "EventBridge rule",
+    "aliases": [
+      "rule"
+    ],
+    "definition": "An event pattern and up to five targets on one event bus.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
+    "term": "event pattern",
+    "aliases": [
+      "event patterns"
+    ],
+    "definition": "JSON listing the fields and allowed values an event must have to match a rule.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
+    "term": "detail-type",
+    "aliases": [
+      "DetailType"
+    ],
+    "definition": "The EventBridge event field that says what kind of event it is, such as OrderPlaced.",
+    "definedIn": "amazon-eventbridge"
+  },
+  {
+    "term": "EventBridge Pipes",
+    "aliases": [
+      "pipe",
+      "pipes"
+    ],
+    "definition": "Point-to-point connections from one source to one target, with optional filtering, enrichment and transformation.",
+    "definedIn": "amazon-eventbridge"
+  }
+]
