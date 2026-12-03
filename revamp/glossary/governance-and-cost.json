@@ -1,0 +1,117 @@
+[
+  {
+    "term": "AWS Organizations",
+    "aliases": [
+      "Organizations",
+      "organization"
+    ],
+    "definition": "A service that manages many AWS accounts centrally, with policies and one bill.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "management account",
+    "aliases": [
+      "management accounts"
+    ],
+    "definition": "The account that creates an organization, sets its policies and pays its bill.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "member account",
+    "aliases": [
+      "member accounts"
+    ],
+    "definition": "An AWS account in an organization other than the management account.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "organizational unit",
+    "aliases": [
+      "OU",
+      "OUs",
+      "organizational units"
+    ],
+    "definition": "A folder of accounts in an organization, so policies can apply to all of them.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "service control policy",
+    "aliases": [
+      "SCP",
+      "SCPs",
+      "service control policies"
+    ],
+    "definition": "An organization policy that sets the maximum permissions of IAM users and roles in member accounts.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "resource control policy",
+    "aliases": [
+      "RCP",
+      "RCPs",
+      "resource control policies"
+    ],
+    "definition": "An organization policy that sets the maximum permissions on resources in member accounts.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "consolidated billing",
+    "aliases": [],
+    "definition": "One bill for all accounts in an organization, with usage combined for discounts.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "AWS Control Tower",
+    "aliases": [
+      "Control Tower"
+    ],
+    "definition": "A service that sets up and governs a multi-account landing zone with controls and Account Factory.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "landing zone",
+    "aliases": [
+      "landing zones"
+    ],
+    "definition": "A multi-account AWS environment set up according to AWS's best practices.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "permission set",
+    "aliases": [
+      "permission sets"
+    ],
+    "definition": "A set of permissions defined once in IAM Identity Center and assigned to people in accounts.",
+    "definedIn": "aws-organizations"
+  },
+  {
+    "term": "AWS Compute Optimizer",
+    "aliases": [
+      "Compute Optimizer"
+    ],
+    "definition": "An opt-in service that recommends better sizes for resources from their recent metrics.",
+    "definedIn": "cost-optimization"
+  },
+  {
+    "term": "Cost Optimization Hub",
+    "aliases": [],
+    "definition": "A place that gathers cost-saving recommendations across accounts and Regions.",
+    "definedIn": "cost-optimization"
+  },
+  {
+    "term": "rightsizing",
+    "aliases": [
+      "rightsize"
+    ],
+    "definition": "Changing a resource to the size its real usage needs.",
+    "definedIn": "cost-optimization"
+  },
+  {
+    "term": "AWS Trusted Advisor",
+    "aliases": [
+      "Trusted Advisor"
+    ],
+    "definition": "A service that checks an account and recommends changes for cost, security, reliability, performance and limits.",
+    "definedIn": "cost-optimization"
+  }
+]

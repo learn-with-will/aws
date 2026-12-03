@@ -1,0 +1,394 @@
+[
+  {
+    "id": "gv-01",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "single-choice",
+    "prompt": "Why would the café put production in its own AWS account?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accounts are cheaper than VPCs"
+      },
+      {
+        "id": "b",
+        "text": "An account is the strongest boundary AWS has: a mistake in development can't touch production's resources"
+      },
+      {
+        "id": "c",
+        "text": "Production can only run in a separate account"
+      },
+      {
+        "id": "d",
+        "text": "To get a second free plan"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An account is a boundary for resources, permissions and billing. Separate accounts keep experiments away from production."
+  },
+  {
+    "id": "gv-02",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "match-pair",
+    "prompt": "Match each part of an organization to its role.",
+    "pairs": [
+      {
+        "left": "Management account",
+        "right": "Creates the organization, sets policies and pays"
+      },
+      {
+        "left": "Member account",
+        "right": "A full AWS account that holds a workload"
+      },
+      {
+        "left": "Organizational unit",
+        "right": "A folder of accounts that need the same rules"
+      }
+    ],
+    "explanation": "The root sits at the top of the tree; policies attached to an OU apply to every account under it."
+  },
+  {
+    "id": "gv-03",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "single-choice",
+    "prompt": "An SCP attached to the café's Workloads OU allows `s3:*`. A developer in cafe-dev has no IAM policy that allows S3. Can they read a bucket?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, the SCP allows it"
+      },
+      {
+        "id": "b",
+        "text": "No: SCPs never grant permissions; an IAM policy must also allow the action"
+      },
+      {
+        "id": "c",
+        "text": "Only in the management account"
+      },
+      {
+        "id": "d",
+        "text": "Only if the bucket is public"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An SCP sets the maximum permissions. The request still needs an Allow from an identity or resource policy."
+  },
+  {
+    "id": "gv-04",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "multiple-choice",
+    "prompt": "Which statements about SCPs and RCPs are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "They need an organization with all features enabled"
+      },
+      {
+        "id": "b",
+        "text": "They don't affect the management account"
+      },
+      {
+        "id": "c",
+        "text": "An RCP limits what can be done to resources in member accounts"
+      },
+      {
+        "id": "d",
+        "text": "They grant permissions to new roles automatically"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Both are guardrails that only limit, and only in member accounts."
+  },
+  {
+    "id": "gv-05",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "single-choice",
+    "prompt": "Which SCP does AWS recommend attaching at the root of every organization?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deny all S3 actions"
+      },
+      {
+        "id": "b",
+        "text": "Deny member accounts leaving the organization or closing themselves"
+      },
+      {
+        "id": "c",
+        "text": "Allow only eu-west-1"
+      },
+      {
+        "id": "d",
+        "text": "Deny the root user everything"
+      }
+    ],
+    "answer": "b",
+    "explanation": "It denies `organizations:LeaveOrganization` and `account:CloseAccount`, so accounts can't slip out of the organization's controls."
+  },
+  {
+    "id": "gv-06",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "single-choice",
+    "prompt": "What does consolidated billing give the café?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A separate bill per account"
+      },
+      {
+        "id": "b",
+        "text": "One bill paid by the management account, with usage combined across accounts for discounts"
+      },
+      {
+        "id": "c",
+        "text": "Free usage for member accounts"
+      },
+      {
+        "id": "d",
+        "text": "A monthly fee per account"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Consolidated billing is part of every organization at no extra cost; Savings Plans and Reserved Instances discounts are shared."
+  },
+  {
+    "id": "gv-07",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "match-pair",
+    "prompt": "Match each service or feature to what it does.",
+    "pairs": [
+      {
+        "left": "AWS Control Tower",
+        "right": "Sets up a governed multi-account landing zone"
+      },
+      {
+        "left": "IAM Identity Center",
+        "right": "One sign-in for people across all accounts"
+      },
+      {
+        "left": "Permission set",
+        "right": "A reusable set of permissions assigned per account"
+      },
+      {
+        "left": "Account Factory",
+        "right": "Creates new accounts that already follow the rules"
+      }
+    ],
+    "explanation": "Control Tower builds on Organizations and IAM Identity Center."
+  },
+  {
+    "id": "gv-08",
+    "topic": "governance-and-cost",
+    "lesson": "aws-organizations",
+    "type": "single-choice",
+    "prompt": "A learner on the free plan creates an organization to try SCPs. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing changes"
+      },
+      {
+        "id": "b",
+        "text": "The account moves to the paid plan, and its free-plan credits expire"
+      },
+      {
+        "id": "c",
+        "text": "The organization is deleted after 30 days"
+      },
+      {
+        "id": "d",
+        "text": "Only the SCP feature is disabled"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Joining Organizations upgrades a free-plan account; that's why this course used IAM users and no organization."
+  },
+  {
+    "id": "gv-09",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "single-choice",
+    "prompt": "The café tags every resource `Project=cafe`, but Cost Explorer can't group costs by it. What's missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The tag must be in upper case"
+      },
+      {
+        "id": "b",
+        "text": "The tag must be activated as a cost allocation tag"
+      },
+      {
+        "id": "c",
+        "text": "Cost Explorer can't group by tags"
+      },
+      {
+        "id": "d",
+        "text": "Tags only work in us-east-1"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Tags appear in billing only after activation, and only from then on."
+  },
+  {
+    "id": "gv-10",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "ordering",
+    "prompt": "Order the café's cost work as the lesson suggests.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Delete leftovers"
+      },
+      {
+        "id": "s4",
+        "text": "Commit to the steady part with a Savings Plan"
+      },
+      {
+        "id": "s1",
+        "text": "See the costs by service and tag"
+      },
+      {
+        "id": "s3",
+        "text": "Rightsize what remains"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Commit last: a Savings Plan bought before cleaning up pays for waste for one or three years."
+  },
+  {
+    "id": "gv-11",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "single-choice",
+    "prompt": "What does AWS Compute Optimizer need before it makes recommendations?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Business Support plan"
+      },
+      {
+        "id": "b",
+        "text": "You opt in; it then analyzes recent metrics"
+      },
+      {
+        "id": "c",
+        "text": "A Savings Plan"
+      },
+      {
+        "id": "d",
+        "text": "Nothing: it's always on"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Compute Optimizer is opt-in and looks at the last 14 days of CloudWatch metrics."
+  },
+  {
+    "id": "gv-12",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "match-pair",
+    "prompt": "Match each way to pay to the café's workload it suits best.",
+    "pairs": [
+      {
+        "left": "On-Demand with scheduled actions",
+        "right": "The development copy, off at night"
+      },
+      {
+        "left": "Compute Savings Plan",
+        "right": "The two always-on API instances"
+      },
+      {
+        "left": "Spot Instances",
+        "right": "A nightly batch job that can restart"
+      }
+    ],
+    "explanation": "Commit only to steady usage; Spot suits work that can be interrupted."
+  },
+  {
+    "id": "gv-13",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Savings Plans are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Terms are one or three years"
+      },
+      {
+        "id": "b",
+        "text": "A Compute Savings Plan also covers Fargate and Lambda"
+      },
+      {
+        "id": "c",
+        "text": "The terms can be changed after purchase"
+      },
+      {
+        "id": "d",
+        "text": "The free plan can't buy them"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "The more flexible the plan, the smaller the discount; the terms are fixed once bought."
+  },
+  {
+    "id": "gv-14",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "single-choice",
+    "prompt": "Which statement about Trusted Advisor is true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every account gets every check"
+      },
+      {
+        "id": "b",
+        "text": "Basic Support gets the service limit checks and some security and fault tolerance checks; all checks need a higher Support plan"
+      },
+      {
+        "id": "c",
+        "text": "It only checks costs"
+      },
+      {
+        "id": "d",
+        "text": "It changes resources automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Trusted Advisor recommends; the Support plan decides how many checks you see."
+  },
+  {
+    "id": "gv-15",
+    "topic": "governance-and-cost",
+    "lesson": "cost-optimization",
+    "type": "fill-blank",
+    "prompt": "Spot Instances use spare EC2 capacity, and EC2 can interrupt them with a ____-minute warning.",
+    "answer": [
+      "two",
+      "2"
+    ],
+    "explanation": "That's why Spot suits work that can stop and start again."
+  }
+]
