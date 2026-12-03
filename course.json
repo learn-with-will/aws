@@ -3,7 +3,54 @@
   "id": "aws",
   "name": "AWS Learn",
   "subject": "Amazon Web Services",
-  "description": "Learn Amazon Web Services in five-minute bites: cloud fundamentals, IAM, EC2, S3, VPC networking, databases, serverless, and production architecture.",
+  "format": "guided",
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "blurb": "From \"what is the cloud\" to the café's menu page live on AWS, with a budget watching the bill.",
+      "level": "beginner"
+    },
+    {
+      "id": "building",
+      "title": "Building on AWS",
+      "blurb": "Run the café's ordering app on AWS: compute, load balancing, serverless, storage, databases, networks, identity and secrets.",
+      "level": "intermediate"
+    },
+    {
+      "id": "production",
+      "title": "AWS in production",
+      "blurb": "Deep dives in any order, with chapter 24 last: containers, DynamoDB, messaging, monitoring, IaC, CI/CD, security, governance and reliability.",
+      "level": "advanced"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "concept",
+      "label": "Concept",
+      "hint": "What something is and why it exists",
+      "tone": "violet"
+    },
+    {
+      "id": "task",
+      "label": "How-to",
+      "hint": "Steps to get one job done",
+      "tone": "emerald"
+    },
+    {
+      "id": "build",
+      "label": "Project",
+      "hint": "Put a chapter together in a small project",
+      "tone": "orange"
+    },
+    {
+      "id": "troubleshoot",
+      "label": "Fix it",
+      "hint": "A symptom, its cause and the fix",
+      "tone": "blue"
+    }
+  ],
+  "description": "Learn Amazon Web Services step by step: cloud basics, your account, Regions, IAM and costs, then running a real app with EC2, load balancing, Lambda, S3, RDS, VPC networking and secrets, and taking it to production with containers, monitoring, CloudFormation, CI/CD, security and reliability, with one running example, quizzes and progress tracking.",
   "brand": {
     "color": "#b45f00",
     "scale": {
@@ -31,18 +78,18 @@
     ]
   },
   "home": {
-    "badge": "AWS Core Services & Production Architecture",
+    "badge": "Rebuilt as a clear path for beginners",
     "headline": [
-      "Master Amazon Web Services in ",
-      "five-minute bites",
-      "."
+      "Learn ",
+      "Amazon Web Services",
+      " one clear step at a time."
     ],
     "searchExamples": [
+      "IAM policy",
       "EC2",
-      "S3",
-      "VPC"
+      "S3 bucket"
     ],
-    "featuredLesson": "cloud-computing-essentials",
+    "featuredLesson": "cloud-computing",
     "featuredCode": {
       "lang": "bash",
       "code": "# Launch a secured EC2 instance with user data\naws ec2 run-instances \\\n  --image-id ami-0c55b159cbfafe1f0 \\\n  --instance-type t4g.micro \\\n  --key-name prod-key \\\n  --security-group-ids sg-0123456789abcdef0 \\\n  --subnet-id subnet-0123456789abcdef0 \\\n  --user-data file://bootstrap.sh"
@@ -61,8 +108,14 @@
   },
   "codeLanguages": [
     "bash",
+    "powershell",
     "json",
     "yaml",
-    "python"
+    "javascript",
+    "typescript",
+    "ini",
+    "sql",
+    "docker",
+    "html"
   ]
 }

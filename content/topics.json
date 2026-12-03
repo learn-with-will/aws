@@ -1,68 +1,303 @@
 [
   {
-    "id": "cloud-foundations",
-    "title": "Cloud Concepts & Infrastructure",
-    "blurb": "Understand on-demand cloud computing, CapEx versus OpEx, AWS Regions, Availability Zones, accounts, billing alarms, and the AWS CLI.",
-    "order": 1
+    "id": "cloud-computing",
+    "title": "Cloud computing",
+    "blurb": "What the cloud is, the ways to use it, and why a small business would.",
+    "order": 1,
+    "track": "foundations",
+    "lessons": [
+      "cloud-computing",
+      "cloud-service-models",
+      "cloud-deployment-models"
+    ]
   },
   {
-    "id": "security-and-iam",
-    "title": "Identity, Access & Shared Responsibility",
-    "blurb": "Master the Shared Responsibility Model, IAM identities, JSON policy evaluation, least privilege, and temporary credentials via STS.",
-    "order": 2
+    "id": "aws",
+    "title": "AWS",
+    "blurb": "What AWS is, your own account, a safe everyday sign-in, the console and the CLI.",
+    "order": 2,
+    "track": "foundations",
+    "lessons": [
+      "amazon-web-services",
+      "aws-accounts",
+      "administrative-user",
+      "aws-management-console",
+      "aws-cli"
+    ]
   },
   {
-    "id": "compute-ec2",
-    "title": "Amazon EC2 & Virtual Servers",
-    "blurb": "Launch and manage EC2 virtual instances, select instance families, bootstrap with user data, configure EBS volumes, and evaluate pricing models.",
-    "order": 3
+    "id": "global-infrastructure",
+    "title": "Global infrastructure",
+    "blurb": "Regions, Availability Zones and edge locations: where your resources actually run.",
+    "order": 3,
+    "track": "foundations",
+    "lessons": [
+      "regions",
+      "availability-zones",
+      "edge-locations"
+    ]
   },
   {
-    "id": "storage-s3",
-    "title": "Amazon S3 & Object Storage",
-    "blurb": "Store unlimited data in Amazon S3, understand 11 nines durability, configure Block Public Access, tier storage classes, and enforce lifecycle rules.",
-    "order": 4
+    "id": "identity-and-access",
+    "title": "Identity and access",
+    "blurb": "Who looks after what, and how AWS decides who may do what: users, groups, policies and roles.",
+    "order": 4,
+    "track": "foundations",
+    "lessons": [
+      "shared-responsibility-model",
+      "iam-users-and-groups",
+      "iam-policies",
+      "iam-roles"
+    ]
   },
   {
-    "id": "networking-vpc",
-    "title": "Amazon VPC & Cloud Networking",
-    "blurb": "Design isolated cloud networks with CIDR blocks, public and private subnets, route tables, internet gateways, NAT gateways, and security groups.",
-    "order": 5
+    "id": "costs",
+    "title": "Costs",
+    "blurb": "What makes the bill, a budget that warns you, and the café's first page on AWS.",
+    "order": 5,
+    "track": "foundations",
+    "lessons": [
+      "aws-pricing",
+      "budgets-and-billing-alerts",
+      "project-menu-page"
+    ]
   },
   {
-    "id": "scaling-and-resilience",
-    "title": "Elasticity, Load Balancing & High Availability",
-    "blurb": "Distribute incoming traffic with Application Load Balancers, scale dynamically with Auto Scaling groups, and design multi-AZ disaster recovery.",
-    "order": 6
+    "id": "amazon-ec2",
+    "title": "Amazon EC2",
+    "blurb": "Virtual servers: launching one for the café, choosing its size and disks, and what it costs.",
+    "order": 6,
+    "track": "building",
+    "lessons": [
+      "compute-options",
+      "ec2-instances",
+      "instance-types-and-ebs-volumes",
+      "ec2-costs"
+    ]
   },
   {
-    "id": "databases",
-    "title": "Relational & NoSQL Databases",
-    "blurb": "Run managed databases on AWS: deploy Multi-AZ Amazon RDS and Aurora clusters, and build single-digit millisecond NoSQL apps with DynamoDB.",
-    "order": 7
+    "id": "load-balancing-and-auto-scaling",
+    "title": "Load balancing and Auto Scaling",
+    "blurb": "More than one server: a load balancer in front, Auto Scaling behind, and health checks between.",
+    "order": 7,
+    "track": "building",
+    "lessons": [
+      "elastic-load-balancing",
+      "application-load-balancers",
+      "auto-scaling-groups",
+      "unhealthy-targets"
+    ]
   },
   {
-    "id": "serverless",
-    "title": "AWS Lambda & Serverless Compute",
-    "blurb": "Execute event-driven code without provisioning servers, configure execution timeouts and memory, handle event sources, and optimize cold starts.",
-    "order": 8
+    "id": "aws-lambda",
+    "title": "AWS Lambda",
+    "blurb": "Code that runs when something happens, without servers to manage.",
+    "order": 8,
+    "track": "building",
+    "lessons": [
+      "aws-lambda",
+      "lambda-functions",
+      "lambda-triggers",
+      "memory-timeouts-and-concurrency",
+      "lambda-web-functions"
+    ]
   },
   {
-    "id": "observability-and-iac",
-    "title": "Monitoring, Auditing & CloudFormation",
-    "blurb": "Collect operational metrics with CloudWatch, audit API activity with CloudTrail, and provision repeatable infrastructure with CloudFormation.",
-    "order": 9
+    "id": "storage",
+    "title": "Storage",
+    "blurb": "Amazon S3 and the other storage services: buckets, classes, versions and who may read what.",
+    "order": 9,
+    "track": "building",
+    "lessons": [
+      "storage-on-aws",
+      "s3-buckets-and-objects",
+      "storage-classes-and-lifecycle",
+      "versioning-and-object-lock",
+      "s3-access"
+    ]
   },
   {
-    "id": "integration-and-edge",
-    "title": "Messaging, Event Buses & Content Delivery",
-    "blurb": "Decouple microservices using SQS queues, SNS pub/sub topics, EventBridge event buses, Route 53 DNS routing, and CloudFront edge caching.",
-    "order": 10
+    "id": "relational-databases",
+    "title": "Relational databases",
+    "blurb": "Managed databases on AWS, with the café's PostgreSQL on Amazon RDS.",
+    "order": 10,
+    "track": "building",
+    "lessons": [
+      "databases-on-aws",
+      "amazon-rds-for-postgresql",
+      "rds-availability-and-backups",
+      "amazon-aurora"
+    ]
   },
   {
-    "id": "production-architecture",
-    "title": "Well-Architected Systems, Containers & Cost",
-    "blurb": "Harden workloads with KMS envelope encryption, implement the six Well-Architected pillars, orchestrate containers on ECS and EKS, and optimize cost.",
-    "order": 11
+    "id": "amazon-vpc",
+    "title": "Amazon VPC",
+    "blurb": "The café's own network: subnets, routes, gateways and the rules that let traffic in.",
+    "order": 11,
+    "track": "building",
+    "lessons": [
+      "vpcs-and-subnets",
+      "route-tables-and-gateways",
+      "security-groups-and-network-acls",
+      "traffic-that-doesnt-arrive",
+      "vpc-endpoints-and-connections"
+    ]
+  },
+  {
+    "id": "access-for-applications",
+    "title": "Access for applications",
+    "blurb": "Permissions for code instead of people: least privilege, roles for EC2 and reading Access Denied.",
+    "order": 12,
+    "track": "building",
+    "lessons": [
+      "least-privilege",
+      "roles-for-ec2",
+      "access-denied"
+    ]
+  },
+  {
+    "id": "secrets-and-configuration",
+    "title": "Secrets and configuration",
+    "blurb": "Passwords and settings out of the code, and the whole ordering app on AWS.",
+    "order": 13,
+    "track": "building",
+    "lessons": [
+      "secrets-manager-and-parameter-store",
+      "a-leaked-access-key",
+      "project-ordering-app"
+    ]
+  },
+  {
+    "id": "containers",
+    "title": "Containers",
+    "blurb": "Images in Amazon ECR, running them on ECS and Fargate, and where EKS fits.",
+    "order": 14,
+    "track": "production",
+    "lessons": [
+      "containers-on-aws",
+      "amazon-ecr",
+      "amazon-ecs-and-fargate",
+      "amazon-eks"
+    ]
+  },
+  {
+    "id": "amazon-dynamodb",
+    "title": "Amazon DynamoDB",
+    "blurb": "A NoSQL database with no servers: tables, keys and when to pick it over RDS.",
+    "order": 15,
+    "track": "production",
+    "lessons": [
+      "amazon-dynamodb",
+      "dynamodb-tables"
+    ]
+  },
+  {
+    "id": "messaging-and-events",
+    "title": "Messaging and events",
+    "blurb": "Queues, topics and events that let parts of the café work without waiting for each other.",
+    "order": 16,
+    "track": "production",
+    "lessons": [
+      "loose-coupling",
+      "amazon-sqs",
+      "amazon-sns",
+      "amazon-eventbridge"
+    ]
+  },
+  {
+    "id": "monitoring",
+    "title": "Monitoring",
+    "blurb": "Metrics, logs, alarms, traces and an audit trail: knowing what the café is doing.",
+    "order": 17,
+    "track": "production",
+    "lessons": [
+      "cloudwatch-metrics",
+      "cloudwatch-logs",
+      "cloudwatch-alarms",
+      "tracing",
+      "aws-cloudtrail"
+    ]
+  },
+  {
+    "id": "infrastructure-as-code",
+    "title": "Infrastructure as code",
+    "blurb": "The café described in files: CloudFormation templates and stacks, and the AWS CDK.",
+    "order": 18,
+    "track": "production",
+    "lessons": [
+      "infrastructure-as-code",
+      "cloudformation-templates",
+      "cloudformation-stacks",
+      "aws-cdk"
+    ]
+  },
+  {
+    "id": "ci-cd",
+    "title": "CI/CD",
+    "blurb": "Deploying from GitHub without stored keys, with reviews before production.",
+    "order": 19,
+    "track": "production",
+    "lessons": [
+      "github-actions-and-aws",
+      "deployment-workflows"
+    ]
+  },
+  {
+    "id": "dns-and-content-delivery",
+    "title": "DNS and content delivery",
+    "blurb": "The café's domain name in Route 53 and a CloudFront distribution in front.",
+    "order": 20,
+    "track": "production",
+    "lessons": [
+      "amazon-route-53",
+      "amazon-cloudfront"
+    ]
+  },
+  {
+    "id": "security",
+    "title": "Security",
+    "blurb": "Layers of defense, encryption with AWS KMS, and the services that watch for threats.",
+    "order": 21,
+    "track": "production",
+    "lessons": [
+      "defense-in-depth",
+      "encryption-and-aws-kms",
+      "threat-detection-and-protection"
+    ]
+  },
+  {
+    "id": "governance-and-cost",
+    "title": "Governance and cost",
+    "blurb": "Many accounts under one organization, and keeping the bill down.",
+    "order": 22,
+    "track": "production",
+    "lessons": [
+      "aws-organizations",
+      "cost-optimization"
+    ]
+  },
+  {
+    "id": "reliability",
+    "title": "Reliability",
+    "blurb": "Staying up when a server or a zone fails, backups, and recovering from disasters.",
+    "order": 23,
+    "track": "production",
+    "lessons": [
+      "high-availability",
+      "backups-and-recovery-objectives",
+      "disaster-recovery-strategies"
+    ]
+  },
+  {
+    "id": "architecture",
+    "title": "Architecture",
+    "blurb": "The Well-Architected Framework, moving to the cloud, and the café in production.",
+    "order": 24,
+    "track": "production",
+    "lessons": [
+      "aws-well-architected-framework",
+      "cloud-adoption-and-migration",
+      "project-cafe-in-production"
+    ]
   }
 ]

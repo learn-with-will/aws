@@ -1,0 +1,386 @@
+{
+ "amazon-aurora-storage": {
+  "title": "Amazon Aurora Distributed Storage",
+  "topic": "databases"
+ },
+ "amazon-dynamodb-essentials": {
+  "title": "Amazon DynamoDB Essentials",
+  "topic": "databases"
+ },
+ "amazon-ecs-and-fargate": {
+  "title": "Amazon ECS and Serverless Fargate",
+  "topic": "production-architecture"
+ },
+ "amazon-eks-kubernetes": {
+  "title": "Amazon EKS Managed Kubernetes",
+  "topic": "production-architecture"
+ },
+ "amazon-eventbridge-event-bus": {
+  "title": "Amazon EventBridge Serverless Event Bus",
+  "topic": "integration-and-edge"
+ },
+ "amazon-rds-architecture": {
+  "title": "Amazon RDS Architecture",
+  "topic": "databases"
+ },
+ "amazon-sns-pubsub": {
+  "title": "Amazon SNS Publish/Subscribe",
+  "topic": "integration-and-edge"
+ },
+ "amazon-sqs-queues": {
+  "title": "Amazon SQS Message Queuing",
+  "topic": "integration-and-edge"
+ },
+ "amis-and-bootstrapping": {
+  "title": "AMIs and User Data Bootstrapping",
+  "topic": "compute-ec2"
+ },
+ "architectural-trade-offs": {
+  "title": "Evaluating Architectural Trade-offs",
+  "topic": "production-architecture"
+ },
+ "asg-scaling-policies": {
+  "title": "Target Tracking and Scaling Policies",
+  "topic": "scaling-and-resilience"
+ },
+ "auto-scaling-groups": {
+  "title": "Auto Scaling Groups",
+  "topic": "scaling-and-resilience"
+ },
+ "aws-account-and-root-user": {
+  "title": "AWS Accounts and Root User Security",
+  "topic": "cloud-foundations"
+ },
+ "aws-budgets-and-billing-alarms": {
+  "title": "AWS Budgets and Billing Alarms",
+  "topic": "cloud-foundations"
+ },
+ "aws-cli-fundamentals": {
+  "title": "AWS CLI Setup and Configuration",
+  "topic": "cloud-foundations"
+ },
+ "aws-cloudtrail-auditing": {
+  "title": "AWS CloudTrail API Governance",
+  "topic": "observability-and-iac"
+ },
+ "aws-cost-tools": {
+  "title": "AWS Cost Explorer and Pricing Tools",
+  "topic": "production-architecture"
+ },
+ "aws-free-tier": {
+  "title": "Understanding the AWS Free Tier",
+  "topic": "cloud-foundations"
+ },
+ "aws-kms-and-envelope-encryption": {
+  "title": "AWS KMS and Envelope Encryption",
+  "topic": "production-architecture"
+ },
+ "aws-management-console-and-cloudshell": {
+  "title": "AWS Console and CloudShell",
+  "topic": "cloud-foundations"
+ },
+ "aws-pricing-fundamentals": {
+  "title": "AWS Pricing Fundamentals and Drivers",
+  "topic": "production-architecture"
+ },
+ "aws-sdks-and-programmatic-access": {
+  "title": "AWS SDKs and Boto3",
+  "topic": "cloud-foundations"
+ },
+ "capex-to-opex": {
+  "title": "CapEx to OpEx Cloud Financials",
+  "topic": "cloud-foundations"
+ },
+ "choosing-an-aws-region": {
+  "title": "Choosing an AWS Region",
+  "topic": "cloud-foundations"
+ },
+ "choosing-rds-vs-dynamodb": {
+  "title": "Choosing Between RDS and DynamoDB",
+  "topic": "databases"
+ },
+ "cloud-computing-essentials": {
+  "title": "What Is Cloud Computing?",
+  "topic": "cloud-foundations"
+ },
+ "cloud-deployment-models": {
+  "title": "Cloud Deployment Models",
+  "topic": "cloud-foundations"
+ },
+ "cloudformation-stacks-and-changesets": {
+  "title": "CloudFormation Stacks and Change Sets",
+  "topic": "observability-and-iac"
+ },
+ "cloudformation-templates": {
+  "title": "CloudFormation Template Structure",
+  "topic": "observability-and-iac"
+ },
+ "cloudfront-cdn-and-caching": {
+  "title": "Amazon CloudFront Edge Caching",
+  "topic": "integration-and-edge"
+ },
+ "cloudfront-security-and-certificates": {
+  "title": "CloudFront Security and Origin Access Control",
+  "topic": "integration-and-edge"
+ },
+ "cloudwatch-alarms-and-notifications": {
+  "title": "CloudWatch Alarms and Alerting",
+  "topic": "observability-and-iac"
+ },
+ "cloudwatch-logs-and-insights": {
+  "title": "CloudWatch Logs and Logs Insights",
+  "topic": "observability-and-iac"
+ },
+ "cloudwatch-metrics-and-dashboards": {
+  "title": "CloudWatch Metrics and Dashboards",
+  "topic": "observability-and-iac"
+ },
+ "cold-starts-and-concurrency": {
+  "title": "Cold Starts and Concurrency Control",
+  "topic": "serverless"
+ },
+ "comparing-iac-tools": {
+  "title": "Comparing CloudFormation, CDK, and Terraform",
+  "topic": "observability-and-iac"
+ },
+ "compute-decision-matrix": {
+  "title": "Compute Decision Matrix: EC2 vs Containers vs Lambda",
+  "topic": "production-architecture"
+ },
+ "containers-on-aws-and-ecr": {
+  "title": "Containers on AWS and Amazon ECR",
+  "topic": "production-architecture"
+ },
+ "cost-optimization-levers": {
+  "title": "Practical Cost Optimization Levers",
+  "topic": "production-architecture"
+ },
+ "defense-in-depth-on-aws": {
+  "title": "Defense in Depth on AWS",
+  "topic": "production-architecture"
+ },
+ "disaster-recovery-strategies": {
+  "title": "Four Cloud Disaster Recovery Strategies",
+  "topic": "scaling-and-resilience"
+ },
+ "ebs-volume-types-and-snapshots": {
+  "title": "EBS Volume Types and Snapshots",
+  "topic": "compute-ec2"
+ },
+ "ebs-vs-instance-store": {
+  "title": "EBS vs Instance Store Storage",
+  "topic": "compute-ec2"
+ },
+ "ec2-instance-profiles-and-metadata": {
+  "title": "Instance Profiles and IMDSv2",
+  "topic": "compute-ec2"
+ },
+ "ec2-instance-types": {
+  "title": "EC2 Instance Families and Types",
+  "topic": "compute-ec2"
+ },
+ "ec2-key-pairs-and-connecting": {
+  "title": "Key Pairs and Session Manager Access",
+  "topic": "compute-ec2"
+ },
+ "ec2-pricing-models": {
+  "title": "EC2 Pricing Models",
+  "topic": "compute-ec2"
+ },
+ "ec2-virtual-servers": {
+  "title": "Amazon EC2 Virtual Servers",
+  "topic": "compute-ec2"
+ },
+ "edge-locations-and-points-of-presence": {
+  "title": "Edge Locations and Points of Presence",
+  "topic": "cloud-foundations"
+ },
+ "elastic-load-balancing": {
+  "title": "Application and Network Load Balancers",
+  "topic": "scaling-and-resilience"
+ },
+ "global-vs-regional-services": {
+  "title": "Global vs Regional Services",
+  "topic": "cloud-foundations"
+ },
+ "ha-fault-tolerance-redundancy": {
+  "title": "High Availability vs Fault Tolerance",
+  "topic": "scaling-and-resilience"
+ },
+ "iaas-paas-saas": {
+  "title": "IaaS, PaaS, and SaaS Models",
+  "topic": "cloud-foundations"
+ },
+ "iac-principles-and-benefits": {
+  "title": "Infrastructure as Code Principles",
+  "topic": "observability-and-iac"
+ },
+ "iam-identities": {
+  "title": "IAM Users, Groups, and Roles",
+  "topic": "security-and-iam"
+ },
+ "iam-least-privilege": {
+  "title": "Least Privilege and Policy Evaluation",
+  "topic": "security-and-iam"
+ },
+ "iam-policies-and-json": {
+  "title": "IAM Policy Structure in JSON",
+  "topic": "security-and-iam"
+ },
+ "iam-roles-and-sts": {
+  "title": "IAM Roles and Temporary STS Credentials",
+  "topic": "security-and-iam"
+ },
+ "internet-and-nat-gateways": {
+  "title": "Internet Gateways and NAT Gateways",
+  "topic": "networking-vpc"
+ },
+ "lambda-configuration-and-limits": {
+  "title": "Lambda Memory and Timeout Limits",
+  "topic": "serverless"
+ },
+ "lambda-execution-and-lifecycle": {
+  "title": "AWS Lambda Execution Model",
+  "topic": "serverless"
+ },
+ "lambda-permissions-and-execution-roles": {
+  "title": "Lambda Execution Roles and Permissions",
+  "topic": "serverless"
+ },
+ "lambda-triggers-and-invocations": {
+  "title": "Lambda Triggers and Invocation Models",
+  "topic": "serverless"
+ },
+ "loosely-coupled-architectures": {
+  "title": "Loosely Coupled Cloud Architectures",
+  "topic": "integration-and-edge"
+ },
+ "managed-databases-overview": {
+  "title": "Managed Databases on AWS",
+  "topic": "databases"
+ },
+ "multi-az-resilience-patterns": {
+  "title": "Multi-AZ Resilience Patterns",
+  "topic": "scaling-and-resilience"
+ },
+ "rds-multi-az-vs-read-replicas": {
+  "title": "RDS Multi-AZ vs Read Replicas",
+  "topic": "databases"
+ },
+ "regions-and-availability-zones": {
+  "title": "Regions and Availability Zones",
+  "topic": "cloud-foundations"
+ },
+ "route-53-hosted-zones-and-records": {
+  "title": "Route 53 Hosted Zones and Records",
+  "topic": "integration-and-edge"
+ },
+ "route-53-routing-policies": {
+  "title": "Route 53 Routing Policies",
+  "topic": "integration-and-edge"
+ },
+ "rto-and-rpo-metrics": {
+  "title": "RTO and RPO in Business Continuity",
+  "topic": "scaling-and-resilience"
+ },
+ "s3-basic-operations-cli": {
+  "title": "S3 Operations with the AWS CLI",
+  "topic": "storage-s3"
+ },
+ "s3-bucket-policies-and-cors": {
+  "title": "S3 Bucket Policies and CORS",
+  "topic": "storage-s3"
+ },
+ "s3-buckets-and-objects": {
+  "title": "Amazon S3 Buckets and Objects",
+  "topic": "storage-s3"
+ },
+ "s3-durability-and-consistency": {
+  "title": "S3 Durability and Consistency",
+  "topic": "storage-s3"
+ },
+ "s3-lifecycle-management": {
+  "title": "S3 Lifecycle Management",
+  "topic": "storage-s3"
+ },
+ "s3-security-and-block-public-access": {
+  "title": "S3 Security and Block Public Access",
+  "topic": "storage-s3"
+ },
+ "s3-storage-classes": {
+  "title": "S3 Storage Classes",
+  "topic": "storage-s3"
+ },
+ "s3-versioning-and-object-lock": {
+  "title": "S3 Versioning and Object Lock",
+  "topic": "storage-s3"
+ },
+ "secrets-manager-vs-parameter-store": {
+  "title": "Secrets Manager vs Parameter Store",
+  "topic": "production-architecture"
+ },
+ "security-groups-vs-nacls": {
+  "title": "Security Groups vs Network ACLs",
+  "topic": "networking-vpc"
+ },
+ "security-services-guardduty-waf-shield": {
+  "title": "GuardDuty, AWS WAF, and Shield",
+  "topic": "production-architecture"
+ },
+ "serverless-computing-principles": {
+  "title": "Serverless Computing Principles",
+  "topic": "serverless"
+ },
+ "shared-controls-and-compliance": {
+  "title": "Shared Controls and Compliance",
+  "topic": "security-and-iam"
+ },
+ "shared-responsibility-by-service": {
+  "title": "Shared Responsibility Across Services",
+  "topic": "security-and-iam"
+ },
+ "shared-responsibility-model": {
+  "title": "The Shared Responsibility Model",
+  "topic": "security-and-iam"
+ },
+ "subnets-public-and-private": {
+  "title": "Public and Private Subnets",
+  "topic": "networking-vpc"
+ },
+ "target-groups-and-health-checks": {
+  "title": "Target Groups and Health Checks",
+  "topic": "scaling-and-resilience"
+ },
+ "the-six-pillars-of-architecture": {
+  "title": "The Six Well-Architected Pillars",
+  "topic": "production-architecture"
+ },
+ "three-tier-web-architecture": {
+  "title": "Three-Tier Production Web Architecture",
+  "topic": "production-architecture"
+ },
+ "tracing-an-end-to-end-request": {
+  "title": "Tracing an End-to-End Cloud Request",
+  "topic": "production-architecture"
+ },
+ "verifying-against-the-six-pillars": {
+  "title": "Verifying Architecture Against the Six Pillars",
+  "topic": "production-architecture"
+ },
+ "vpc-architecture-and-cidrs": {
+  "title": "VPC Architecture and CIDR Blocks",
+  "topic": "networking-vpc"
+ },
+ "vpc-flow-logs-and-troubleshooting": {
+  "title": "VPC Flow Logs and Network Troubleshooting",
+  "topic": "networking-vpc"
+ },
+ "vpc-peering-and-endpoints": {
+  "title": "VPC Peering and VPC Endpoints",
+  "topic": "networking-vpc"
+ },
+ "well-architected-framework-overview": {
+  "title": "The AWS Well-Architected Framework",
+  "topic": "production-architecture"
+ }
+}

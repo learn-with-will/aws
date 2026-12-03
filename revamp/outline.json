@@ -1,0 +1,1468 @@
+{
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "level": "beginner",
+      "blurb": "From \"what is the cloud\" to the café's menu page live on AWS, with a budget watching the bill."
+    },
+    {
+      "id": "building",
+      "title": "Building on AWS",
+      "level": "intermediate",
+      "blurb": "Run the café's ordering app on AWS: compute, load balancing, serverless, storage, databases, networks, identity and secrets."
+    },
+    {
+      "id": "production",
+      "title": "AWS in production",
+      "level": "advanced",
+      "blurb": "Deep dives in any order, with chapter 24 last: containers, DynamoDB, messaging, monitoring, IaC, CI/CD, security, governance and reliability."
+    }
+  ],
+  "chapters": [
+    {
+      "n": 1,
+      "id": "cloud-computing",
+      "track": "foundations",
+      "title": "Cloud computing",
+      "blurb": "What the cloud is, the ways to use it, and why a small business would.",
+      "lessons": [
+        {
+          "slug": "cloud-computing",
+          "title": "Cloud computing",
+          "kind": "concept",
+          "aliases": [
+            "cloud-computing-essentials",
+            "capex-to-opex"
+          ],
+          "from": [
+            1
+          ],
+          "content": "The café's back-office server and what goes wrong (it dies at lunch, the holiday rush, buying hardware up front); renting computing over the internet; on-demand, pay-as-you-go, elasticity; CapEx vs. OpEx; why the cloud isn't automatically cheaper."
+        },
+        {
+          "slug": "cloud-service-models",
+          "title": "Cloud service models",
+          "kind": "concept",
+          "aliases": [
+            "iaas-paas-saas"
+          ],
+          "from": [
+            1
+          ],
+          "content": "IaaS, PaaS and SaaS through one question: who looks after what? Serverless as the far end; where the café's ordering app could run."
+        },
+        {
+          "slug": "cloud-deployment-models",
+          "title": "Cloud deployment models",
+          "kind": "concept",
+          "aliases": [],
+          "from": [
+            1
+          ],
+          "content": "Public, private, hybrid and multicloud; when each makes sense; which one the café is choosing."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "id": "aws",
+      "track": "foundations",
+      "title": "AWS",
+      "blurb": "What AWS is, your own account, a safe everyday sign-in, the console and the CLI.",
+      "lessons": [
+        {
+          "slug": "amazon-web-services",
+          "title": "Amazon Web Services",
+          "kind": "concept",
+          "aliases": [],
+          "from": [
+            1
+          ],
+          "content": "What AWS is (Regions of data centers, a global network, many services behind one API); the main service groups; the six advantages of cloud computing from AWS's own overview; everything is an API call."
+        },
+        {
+          "slug": "aws-accounts",
+          "title": "AWS accounts",
+          "kind": "task",
+          "aliases": [
+            "aws-account-and-root-user",
+            "aws-free-tier"
+          ],
+          "from": [
+            3
+          ],
+          "content": "Signing up; the account as the boundary for resources, bills and access; the root user and why it stays locked away (MFA, no access keys); the free plan vs. the paid plan (credits, six months, what the free plan blocks, upgrading) and the legacy Free Tier for older accounts."
+        },
+        {
+          "slug": "administrative-user",
+          "title": "Administrative user",
+          "kind": "task",
+          "aliases": [],
+          "from": [
+            3
+          ],
+          "content": "An IAM user for yourself with console access, MFA and administrator rights through a group; signing in with the account's sign-in URL; why not root, and why not IAM Identity Center yet on a free-plan account (22.1). Only the steps here; chapter 4 explains users, groups and policies."
+        },
+        {
+          "slug": "aws-management-console",
+          "title": "The AWS Management Console and CloudShell",
+          "kind": "task",
+          "aliases": [
+            "aws-management-console-and-cloudshell"
+          ],
+          "from": [
+            6
+          ],
+          "content": "A tour: the Region selector, search, Unified Settings, the service consoles, Billing and Cost Management; AWS CloudShell (a browser terminal that is already signed in); the mobile app in brief; when to click and when to script."
+        },
+        {
+          "slug": "aws-cli",
+          "title": "The AWS CLI",
+          "kind": "task",
+          "aliases": [
+            "aws-cli-fundamentals"
+          ],
+          "from": [
+            6
+          ],
+          "content": "Install AWS CLI v2 (or use CloudShell); `aws login` with your console sign-in, no access keys; profiles; the shape of a command (service, operation, options); `--region`, `--output table`, `--query`, `help`; line breaks in Bash vs. PowerShell."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "id": "global-infrastructure",
+      "track": "foundations",
+      "title": "Global infrastructure",
+      "blurb": "Regions, Availability Zones and edge locations: where your resources actually run.",
+      "lessons": [
+        {
+          "slug": "regions",
+          "title": "Regions",
+          "kind": "concept",
+          "aliases": [
+            "choosing-an-aws-region",
+            "global-vs-regional-services"
+          ],
+          "from": [
+            2
+          ],
+          "content": "What a Region is; choosing one for the café (customers' distance, data rules, services offered, price); global vs. regional services (IAM, Route 53 and CloudFront vs. EC2, S3 data, RDS); Regions you must opt in to; the European Sovereign Cloud and GovCloud in brief."
+        },
+        {
+          "slug": "availability-zones",
+          "title": "Availability Zones",
+          "kind": "concept",
+          "aliases": [
+            "regions-and-availability-zones"
+          ],
+          "from": [
+            2
+          ],
+          "content": "Separate data centers inside a Region; AZ names vs. AZ IDs; why the café runs in two zones; what happens when one zone fails (stepped diagram); data transfer between zones."
+        },
+        {
+          "slug": "edge-locations",
+          "title": "Edge locations",
+          "kind": "concept",
+          "aliases": [
+            "edge-locations-and-points-of-presence"
+          ],
+          "from": [
+            2
+          ],
+          "content": "Points of presence for CloudFront and Route 53; Local Zones, Wavelength Zones and Outposts: AWS closer to users or inside your own building; which of them the café needs (one of them, later)."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "id": "identity-and-access",
+      "track": "foundations",
+      "title": "Identity and access",
+      "blurb": "Who looks after what, and how AWS decides who may do what: users, groups, policies and roles.",
+      "lessons": [
+        {
+          "slug": "shared-responsibility-model",
+          "title": "Shared responsibility model",
+          "kind": "concept",
+          "aliases": [
+            "shared-responsibility-by-service",
+            "shared-controls-and-compliance"
+          ],
+          "from": [
+            4
+          ],
+          "content": "Security *of* the cloud vs. security *in* the cloud; how the line moves from EC2 to RDS to Lambda to S3; shared controls (patching, configuration, training); compliance reports in AWS Artifact."
+        },
+        {
+          "slug": "iam-users-and-groups",
+          "title": "IAM users and groups",
+          "kind": "task",
+          "aliases": [
+            "iam-identities"
+          ],
+          "from": [
+            5
+          ],
+          "content": "Principals; authentication vs. authorization; users, groups and the user from 2.3; a read-only group for the café's manager; why people should not get access keys; where IAM Identity Center fits."
+        },
+        {
+          "slug": "iam-policies",
+          "title": "IAM policies",
+          "kind": "concept",
+          "aliases": [
+            "iam-policies-and-json"
+          ],
+          "from": [
+            5
+          ],
+          "content": "A policy as JSON (Version, Statement, Effect, Action, Resource, Condition); AWS managed vs. customer managed vs. inline; identity-based vs. resource-based; how AWS decides: denied unless allowed, an explicit deny always wins."
+        },
+        {
+          "slug": "iam-roles",
+          "title": "IAM roles",
+          "kind": "concept",
+          "aliases": [
+            "iam-roles-and-sts"
+          ],
+          "from": [
+            5
+          ],
+          "content": "Permissions without a person: a role, its trust policy and its permissions policy; temporary credentials from AWS STS; who assumes roles (EC2, Lambda, another account, GitHub); why roles replace stored keys."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "id": "costs",
+      "track": "foundations",
+      "title": "Costs",
+      "blurb": "What makes the bill, a budget that warns you, and the café's first page on AWS.",
+      "lessons": [
+        {
+          "slug": "aws-pricing",
+          "title": "AWS pricing",
+          "kind": "concept",
+          "aliases": [
+            "aws-pricing-fundamentals"
+          ],
+          "from": [
+            22
+          ],
+          "content": "What decides the bill (time running, size, storage, requests, data leaving AWS, Region); free plan credits and always-free offers; estimating the café with the Pricing Calculator; AWS Support plans in brief (Developer and Business Support end on 1 January 2027)."
+        },
+        {
+          "slug": "budgets-and-billing-alerts",
+          "title": "Budgets and billing alerts",
+          "kind": "task",
+          "aliases": [
+            "aws-budgets-and-billing-alarms",
+            "aws-cost-tools"
+          ],
+          "from": [
+            3,
+            22
+          ],
+          "content": "Billing and Cost Management: Free Tier alerts, a monthly cost budget with e-mail alerts for the café, Cost Explorer by service and tag; a budget warns, it doesn't stop spending (budget actions in brief)."
+        },
+        {
+          "slug": "project-menu-page",
+          "title": "Project: the café's menu page on AWS",
+          "kind": "build",
+          "aliases": [],
+          "from": [],
+          "content": "A tagged S3 bucket in the course Region, static website hosting, a bucket policy for public reads, upload `index.html`, open the page, look at its cost, delete the bucket. (Chapter 20 makes the bucket private again behind CloudFront.)"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "id": "amazon-ec2",
+      "track": "building",
+      "title": "Amazon EC2",
+      "blurb": "Virtual servers: launching one for the café, choosing its size and disks, and what it costs.",
+      "lessons": [
+        {
+          "slug": "compute-options",
+          "title": "Compute options",
+          "kind": "concept",
+          "aliases": [
+            "compute-decision-matrix"
+          ],
+          "from": [
+            23
+          ],
+          "content": "Where the café's API could run: EC2, Lambda (event and web functions), ECS and Fargate, EKS, Elastic Beanstalk, Lightsail (App Runner closed to new customers in 2026); a decision flow; the path this track takes."
+        },
+        {
+          "slug": "ec2-instances",
+          "title": "EC2 instances",
+          "kind": "task",
+          "aliases": [
+            "ec2-virtual-servers",
+            "amis-and-bootstrapping",
+            "ec2-key-pairs-and-connecting"
+          ],
+          "from": [
+            7
+          ],
+          "content": "`aws ec2 run-instances` for the café API in the default VPC: the Amazon Linux 2023 image from its public SSM parameter (never a hard-coded AMI ID), a free-plan instance type that matches the image's architecture, a security group for port 80, user data that installs Node.js and starts the API; connecting with EC2 Instance Connect or SSH and a key pair (Session Manager in 12.2); terminate."
+        },
+        {
+          "slug": "instance-types-and-ebs-volumes",
+          "title": "Instance types and EBS volumes",
+          "kind": "concept",
+          "aliases": [
+            "ec2-instance-types",
+            "ebs-vs-instance-store",
+            "ebs-volume-types-and-snapshots"
+          ],
+          "from": [
+            7,
+            10
+          ],
+          "content": "Reading `t4g.micro` (family, generation, processor, size); the families; burstable credits; Graviton (Arm) vs. x86; EBS volume types, root vs. data volumes, snapshots and your own AMIs; instance store and what it loses."
+        },
+        {
+          "slug": "ec2-costs",
+          "title": "EC2 costs",
+          "kind": "concept",
+          "aliases": [
+            "ec2-pricing-models"
+          ],
+          "from": [
+            10
+          ],
+          "content": "On-Demand by the second; stopped vs. terminated (attached EBS volumes and Elastic IP addresses still cost money); public IPv4 addresses are charged by the hour; Spot Instances and the two-minute warning; Savings Plans and Reserved Instances in brief (22.2); Dedicated Hosts in one line."
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "id": "load-balancing-and-auto-scaling",
+      "track": "building",
+      "title": "Load balancing and Auto Scaling",
+      "blurb": "More than one server: a load balancer in front, Auto Scaling behind, and health checks between.",
+      "lessons": [
+        {
+          "slug": "elastic-load-balancing",
+          "title": "Elastic Load Balancing",
+          "kind": "concept",
+          "aliases": [],
+          "from": [
+            11
+          ],
+          "content": "Why one server is not enough at lunchtime; Application, Network and Gateway Load Balancers; listeners, target groups and health checks; spreading across zones."
+        },
+        {
+          "slug": "application-load-balancers",
+          "title": "Application Load Balancers",
+          "kind": "task",
+          "aliases": [
+            "target-groups-and-health-checks"
+          ],
+          "from": [
+            11
+          ],
+          "content": "An ALB in front of two café instances in two zones: target group with `/health`, listener, the security-group chain (internet → ALB → instances), the ALB's DNS name."
+        },
+        {
+          "slug": "auto-scaling-groups",
+          "title": "Auto Scaling groups",
+          "kind": "task",
+          "aliases": [
+            "asg-scaling-policies"
+          ],
+          "from": [
+            11
+          ],
+          "content": "A launch template from 6.2's settings; minimum, maximum and desired capacity across zones; replacing unhealthy instances; a target tracking policy for the lunch rush and a scheduled action for opening hours; instance refresh in brief."
+        },
+        {
+          "slug": "unhealthy-targets",
+          "title": "Unhealthy targets",
+          "kind": "troubleshoot",
+          "aliases": [],
+          "from": [],
+          "content": "The ALB returns 502 or 503 and every target is unhealthy: the wrong health-check path or port, a security group that doesn't let the ALB in, user data that failed, a grace period that is too short."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "id": "aws-lambda",
+      "track": "building",
+      "title": "AWS Lambda",
+      "blurb": "Code that runs when something happens, without servers to manage.",
+      "lessons": [
+        {
+          "slug": "aws-lambda",
+          "title": "AWS Lambda",
+          "kind": "concept",
+          "aliases": [
+            "serverless-computing-principles",
+            "lambda-execution-and-lifecycle"
+          ],
+          "from": [
+            14
+          ],
+          "content": "Code that runs when something happens; functions, events and the execution environment (init, invoke, shutdown); event functions vs. web functions; paying per request and duration; the café's uses (nightly sales report, kitchen notices)."
+        },
+        {
+          "slug": "lambda-functions",
+          "title": "Lambda functions",
+          "kind": "task",
+          "aliases": [
+            "lambda-permissions-and-execution-roles"
+          ],
+          "from": [
+            14
+          ],
+          "content": "The nightly report as a Node.js 24 handler; an execution role (trust policy for Lambda, logging permissions); `aws lambda create-function`, `invoke`, logs in CloudWatch Logs; updating the code."
+        },
+        {
+          "slug": "lambda-triggers",
+          "title": "Lambda triggers",
+          "kind": "task",
+          "aliases": [
+            "lambda-triggers-and-invocations"
+          ],
+          "from": [
+            14
+          ],
+          "content": "Synchronous, asynchronous and polling (event source mappings); a schedule from EventBridge Scheduler for the nightly run; the function's resource-based policy; S3 events, function URLs and API Gateway in brief."
+        },
+        {
+          "slug": "memory-timeouts-and-concurrency",
+          "title": "Memory, timeouts and concurrency",
+          "kind": "concept",
+          "aliases": [
+            "lambda-configuration-and-limits",
+            "cold-starts-and-concurrency"
+          ],
+          "from": [
+            14
+          ],
+          "content": "Memory buys CPU; the timeout (default and maximum); `/tmp`; environment variables; cold starts; reserved and provisioned concurrency; SnapStart in one line."
+        },
+        {
+          "slug": "lambda-web-functions",
+          "title": "Lambda web functions",
+          "kind": "task",
+          "aliases": [],
+          "from": [],
+          "content": "The café API's own `node:http` server on Lambda without a handler: the endpoint variable, the HTTPS endpoint, revisions, several requests per environment; where web functions are available (decision 3)."
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "id": "storage",
+      "track": "building",
+      "title": "Storage",
+      "blurb": "Amazon S3 and the other storage services: buckets, classes, versions and who may read what.",
+      "lessons": [
+        {
+          "slug": "storage-on-aws",
+          "title": "Storage on AWS",
+          "kind": "concept",
+          "aliases": [],
+          "from": [],
+          "content": "Block, file and object storage: EBS (recap), EFS, FSx, S3; moving data in (DataSync, Transfer Family, Storage Gateway, Snow devices) in brief; what the café stores where."
+        },
+        {
+          "slug": "s3-buckets-and-objects",
+          "title": "S3 buckets and objects",
+          "kind": "task",
+          "aliases": [
+            "s3-durability-and-consistency",
+            "s3-basic-operations-cli"
+          ],
+          "from": [
+            8
+          ],
+          "content": "Bucket names and Regions, keys that look like folders, durability and strong consistency; `aws s3` (`mb`, `cp`, `ls`, `sync`) vs. `aws s3api`; the café's menu photos."
+        },
+        {
+          "slug": "storage-classes-and-lifecycle",
+          "title": "Storage classes and lifecycle",
+          "kind": "task",
+          "aliases": [
+            "s3-storage-classes",
+            "s3-lifecycle-management"
+          ],
+          "from": [
+            12
+          ],
+          "content": "Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, the Glacier classes and Express One Zone (storage price vs. retrieval, minimum days); a lifecycle rule that moves old receipts down and finally deletes them."
+        },
+        {
+          "slug": "versioning-and-object-lock",
+          "title": "Versioning and Object Lock",
+          "kind": "task",
+          "aliases": [
+            "s3-versioning-and-object-lock"
+          ],
+          "from": [
+            12
+          ],
+          "content": "Versioning and delete markers; getting a deleted photo back; Object Lock retention for receipts (governance vs. compliance mode); replication in brief."
+        },
+        {
+          "slug": "s3-access",
+          "title": "S3 access",
+          "kind": "task",
+          "aliases": [
+            "s3-security-and-block-public-access",
+            "s3-bucket-policies-and-cors"
+          ],
+          "from": [
+            8,
+            12
+          ],
+          "content": "Private by default (Block Public Access, Object Ownership with ACLs disabled, default encryption); bucket policies vs. IAM policies; a presigned URL for one photo; CORS for the order page."
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "id": "relational-databases",
+      "track": "building",
+      "title": "Relational databases",
+      "blurb": "Managed databases on AWS, with the café's PostgreSQL on Amazon RDS.",
+      "lessons": [
+        {
+          "slug": "databases-on-aws",
+          "title": "Databases on AWS",
+          "kind": "concept",
+          "aliases": [
+            "managed-databases-overview"
+          ],
+          "from": [
+            13
+          ],
+          "content": "Managed vs. running your own on EC2; relational vs. NoSQL; RDS engines, Aurora, DynamoDB, ElastiCache and the special-purpose databases in brief; what the café picks."
+        },
+        {
+          "slug": "amazon-rds-for-postgresql",
+          "title": "Amazon RDS for PostgreSQL",
+          "kind": "task",
+          "aliases": [
+            "amazon-rds-architecture"
+          ],
+          "from": [
+            13
+          ],
+          "content": "A DB instance for the café's orders: instance class, storage, `--manage-master-user-password`, not publicly accessible, a security group that admits only the API; the API's connection settings and TLS."
+        },
+        {
+          "slug": "rds-availability-and-backups",
+          "title": "RDS availability and backups",
+          "kind": "concept",
+          "aliases": [
+            "rds-multi-az-vs-read-replicas"
+          ],
+          "from": [
+            13
+          ],
+          "content": "Multi-AZ deployments and failover; read replicas (asynchronous, scaling reads, another Region); automated backups, point-in-time restore to a new instance, snapshots."
+        },
+        {
+          "slug": "amazon-aurora",
+          "title": "Amazon Aurora",
+          "kind": "concept",
+          "aliases": [
+            "amazon-aurora-storage"
+          ],
+          "from": [
+            13
+          ],
+          "content": "Aurora's shared storage across three zones; Aurora PostgreSQL-compatible; Serverless v2; Global Database and Aurora DSQL in brief; when the café would move."
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "id": "amazon-vpc",
+      "track": "building",
+      "title": "Amazon VPC",
+      "blurb": "The café's own network: subnets, routes, gateways and the rules that let traffic in.",
+      "lessons": [
+        {
+          "slug": "vpcs-and-subnets",
+          "title": "VPCs and subnets",
+          "kind": "task",
+          "aliases": [
+            "vpc-architecture-and-cidrs",
+            "subnets-public-and-private"
+          ],
+          "from": [
+            9
+          ],
+          "content": "Address ranges in plain words (CIDR); the default VPC vs. the café's own (`10.0.0.0/16`); public and private subnets in two zones; the addresses AWS keeps in every subnet."
+        },
+        {
+          "slug": "route-tables-and-gateways",
+          "title": "Route tables and gateways",
+          "kind": "task",
+          "aliases": [
+            "internet-and-nat-gateways"
+          ],
+          "from": [
+            9
+          ],
+          "content": "Route tables; the internet gateway (what makes a subnet public); a NAT gateway for private subnets and what it costs; egress-only gateways for IPv6 in brief."
+        },
+        {
+          "slug": "security-groups-and-network-acls",
+          "title": "Security groups and network ACLs",
+          "kind": "task",
+          "aliases": [
+            "security-groups-vs-nacls"
+          ],
+          "from": [
+            9
+          ],
+          "content": "Stateful vs. stateless; security groups that reference each other (ALB → API → database); network ACL rule order and ephemeral ports; the café's three groups."
+        },
+        {
+          "slug": "traffic-that-doesnt-arrive",
+          "title": "Traffic that doesn't arrive",
+          "kind": "troubleshoot",
+          "aliases": [
+            "vpc-flow-logs-and-troubleshooting"
+          ],
+          "from": [
+            9
+          ],
+          "content": "The API can't reach the database: the wrong security-group source, a network ACL, a missing route; Reachability Analyzer and VPC Flow Logs (`REJECT` records)."
+        },
+        {
+          "slug": "vpc-endpoints-and-connections",
+          "title": "VPC endpoints and connections",
+          "kind": "concept",
+          "aliases": [
+            "vpc-peering-and-endpoints"
+          ],
+          "from": [
+            9
+          ],
+          "content": "A gateway endpoint so private instances reach S3 without a NAT gateway; interface endpoints (PrivateLink); VPC peering and Transit Gateway; Site-to-Site VPN, Client VPN and Direct Connect for the café's shops."
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "id": "access-for-applications",
+      "track": "building",
+      "title": "Access for applications",
+      "blurb": "Permissions for code instead of people: least privilege, roles for EC2 and reading Access Denied.",
+      "lessons": [
+        {
+          "slug": "least-privilege",
+          "title": "Least privilege",
+          "kind": "task",
+          "aliases": [
+            "iam-least-privilege"
+          ],
+          "from": [
+            5
+          ],
+          "content": "Narrowing the developers' and the API's policies: conditions, the full evaluation order (identity and resource policies, permissions boundaries, SCPs in brief); IAM Access Analyzer and last-accessed information."
+        },
+        {
+          "slug": "roles-for-ec2",
+          "title": "Roles for EC2",
+          "kind": "task",
+          "aliases": [
+            "ec2-instance-profiles-and-metadata",
+            "aws-sdks-and-programmatic-access"
+          ],
+          "from": [
+            6,
+            10
+          ],
+          "content": "An instance profile for the café API; IMDSv2 and how the SDK finds credentials; the API reads menu photos from S3 with the AWS SDK for JavaScript v3 and no keys; Session Manager now works."
+        },
+        {
+          "slug": "access-denied",
+          "title": "Access denied",
+          "kind": "troubleshoot",
+          "aliases": [],
+          "from": [],
+          "content": "`AccessDenied` and `UnauthorizedOperation`: reading the message (which policy type denied), no allow, an explicit deny, a bucket policy, the wrong role (`aws sts get-caller-identity`), `decode-authorization-message`."
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "id": "secrets-and-configuration",
+      "track": "building",
+      "title": "Secrets and configuration",
+      "blurb": "Passwords and settings out of the code, and the whole ordering app on AWS.",
+      "lessons": [
+        {
+          "slug": "secrets-manager-and-parameter-store",
+          "title": "Secrets Manager and Parameter Store",
+          "kind": "task",
+          "aliases": [
+            "secrets-manager-vs-parameter-store"
+          ],
+          "from": [
+            20
+          ],
+          "content": "The database password RDS keeps in Secrets Manager; reading it from the API with the instance role; rotation; settings that aren't secret (`SHOP_NAME`) in Parameter Store; SecureString; when each fits."
+        },
+        {
+          "slug": "a-leaked-access-key",
+          "title": "A leaked access key",
+          "kind": "troubleshoot",
+          "aliases": [],
+          "from": [],
+          "content": "An access key pushed to GitHub: what AWS does (notification, quarantine policy), what you do first (deactivate, then delete), checking CloudTrail for misuse, replacing keys with roles and `aws login`; secret scanning."
+        },
+        {
+          "slug": "project-ordering-app",
+          "title": "Project: the café's ordering app on AWS",
+          "kind": "build",
+          "aliases": [],
+          "from": [],
+          "content": "The café's VPC; the API in an Auto Scaling group behind an ALB with an instance role; RDS for PostgreSQL in private subnets with its password in Secrets Manager; menu photos in S3 through a gateway endpoint; the nightly report as a scheduled Lambda function; tags and a budget; delete it all at the end."
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "id": "containers",
+      "track": "production",
+      "title": "Containers",
+      "blurb": "Images in Amazon ECR, running them on ECS and Fargate, and where EKS fits.",
+      "lessons": [
+        {
+          "slug": "containers-on-aws",
+          "title": "Containers on AWS",
+          "kind": "concept",
+          "aliases": [],
+          "from": [
+            23
+          ],
+          "content": "ECS vs. EKS; Fargate vs. EC2 capacity; ECS Express Mode; App Runner's status; Lightsail containers in one line; which fits the café image from the Docker course."
+        },
+        {
+          "slug": "amazon-ecr",
+          "title": "Amazon ECR",
+          "kind": "task",
+          "aliases": [
+            "containers-on-aws-and-ecr"
+          ],
+          "from": [
+            23
+          ],
+          "content": "A private repository for the café image; signing Docker in with `aws ecr get-login-password`; pushing; lifecycle policies; basic and enhanced scanning."
+        },
+        {
+          "slug": "amazon-ecs-and-fargate",
+          "title": "Amazon ECS and Fargate",
+          "kind": "task",
+          "aliases": [],
+          "from": [
+            23
+          ],
+          "content": "Cluster, task definition, service; the task execution role vs. the task role; the café API on Fargate behind an ALB; Express Mode as the short path."
+        },
+        {
+          "slug": "amazon-eks",
+          "title": "Amazon EKS",
+          "kind": "concept",
+          "aliases": [
+            "amazon-eks-kubernetes"
+          ],
+          "from": [
+            23
+          ],
+          "content": "What EKS runs for you (control plane) and what is yours (nodes, upgrades); managed node groups, Fargate and EKS Auto Mode; version support; links to the Kubernetes course."
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "id": "amazon-dynamodb",
+      "track": "production",
+      "title": "Amazon DynamoDB",
+      "blurb": "A NoSQL database with no servers: tables, keys and when to pick it over RDS.",
+      "lessons": [
+        {
+          "slug": "amazon-dynamodb",
+          "title": "Amazon DynamoDB",
+          "kind": "concept",
+          "aliases": [
+            "amazon-dynamodb-essentials",
+            "choosing-rds-vs-dynamodb"
+          ],
+          "from": [
+            13
+          ],
+          "content": "Tables, items and attributes; partition and sort keys; on-demand vs. provisioned capacity; designing from access patterns; when the café uses DynamoDB (loyalty stamps) and when RDS."
+        },
+        {
+          "slug": "dynamodb-tables",
+          "title": "DynamoDB tables",
+          "kind": "task",
+          "aliases": [],
+          "from": [],
+          "content": "The loyalty table: `create-table`, `put-item`, `get-item`, `query`, a conditional write, a global secondary index, TTL; run for real against DynamoDB local."
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "id": "messaging-and-events",
+      "track": "production",
+      "title": "Messaging and events",
+      "blurb": "Queues, topics and events that let parts of the café work without waiting for each other.",
+      "lessons": [
+        {
+          "slug": "loose-coupling",
+          "title": "Loose coupling",
+          "kind": "concept",
+          "aliases": [
+            "loosely-coupled-architectures"
+          ],
+          "from": [
+            18
+          ],
+          "content": "Why the order form shouldn't wait for the kitchen printer; queues, topics and event buses; the café's order flow (stepped diagram)."
+        },
+        {
+          "slug": "amazon-sqs",
+          "title": "Amazon SQS",
+          "kind": "task",
+          "aliases": [
+            "amazon-sqs-queues"
+          ],
+          "from": [
+            18
+          ],
+          "content": "A queue for new orders: send, receive, delete; visibility timeout; a dead-letter queue; standard vs. FIFO; a Lambda function that reads the queue."
+        },
+        {
+          "slug": "amazon-sns",
+          "title": "Amazon SNS",
+          "kind": "task",
+          "aliases": [
+            "amazon-sns-pubsub"
+          ],
+          "from": [
+            18
+          ],
+          "content": "A topic for \"order placed\": an e-mail subscription for the owner, fan-out to SQS, message filtering."
+        },
+        {
+          "slug": "amazon-eventbridge",
+          "title": "Amazon EventBridge",
+          "kind": "task",
+          "aliases": [
+            "amazon-eventbridge-event-bus"
+          ],
+          "from": [
+            18
+          ],
+          "content": "Event buses, rules and event patterns; AWS events (an instance stopped) and the café's own events; schedules (recap of 8.3); Pipes in brief."
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "id": "monitoring",
+      "track": "production",
+      "title": "Monitoring",
+      "blurb": "Metrics, logs, alarms, traces and an audit trail: knowing what the café is doing.",
+      "lessons": [
+        {
+          "slug": "cloudwatch-metrics",
+          "title": "CloudWatch metrics",
+          "kind": "task",
+          "aliases": [
+            "cloudwatch-metrics-and-dashboards"
+          ],
+          "from": [
+            15
+          ],
+          "content": "Metrics, namespaces, dimensions and statistics; the ALB's and the database's metrics; a custom metric for orders; a dashboard."
+        },
+        {
+          "slug": "cloudwatch-logs",
+          "title": "CloudWatch Logs",
+          "kind": "task",
+          "aliases": [
+            "cloudwatch-logs-and-insights"
+          ],
+          "from": [
+            15
+          ],
+          "content": "Log groups and streams; retention (the default keeps logs forever); the CloudWatch agent on the café's instances; Logs Insights queries."
+        },
+        {
+          "slug": "cloudwatch-alarms",
+          "title": "CloudWatch alarms",
+          "kind": "task",
+          "aliases": [
+            "cloudwatch-alarms-and-notifications"
+          ],
+          "from": [
+            15
+          ],
+          "content": "Alarm states; thresholds that matter (5xx from the ALB, failed orders) instead of CPU spikes; SNS notifications; composite alarms; avoiding alert fatigue."
+        },
+        {
+          "slug": "tracing",
+          "title": "Tracing",
+          "kind": "task",
+          "aliases": [
+            "tracing-an-end-to-end-request"
+          ],
+          "from": [
+            24
+          ],
+          "content": "Following one order through the ALB, the API and the database; OpenTelemetry for Node.js and X-Ray; the X-Ray SDKs and daemon in maintenance mode since 25 February 2026 (security fixes only)."
+        },
+        {
+          "slug": "aws-cloudtrail",
+          "title": "AWS CloudTrail",
+          "kind": "task",
+          "aliases": [
+            "aws-cloudtrail-auditing"
+          ],
+          "from": [
+            15
+          ],
+          "content": "Who did what: event history, a trail to S3, finding who deleted a bucket; CloudTrail Lake and AWS Config in brief."
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "id": "infrastructure-as-code",
+      "track": "production",
+      "title": "Infrastructure as code",
+      "blurb": "The café described in files: CloudFormation templates and stacks, and the AWS CDK.",
+      "lessons": [
+        {
+          "slug": "infrastructure-as-code",
+          "title": "Infrastructure as code",
+          "kind": "concept",
+          "aliases": [
+            "iac-principles-and-benefits",
+            "comparing-iac-tools"
+          ],
+          "from": [
+            16
+          ],
+          "content": "Declarative files instead of clicks; idempotent deployments and drift; CloudFormation, the CDK, SAM and Terraform compared."
+        },
+        {
+          "slug": "cloudformation-templates",
+          "title": "CloudFormation templates",
+          "kind": "task",
+          "aliases": [],
+          "from": [
+            16
+          ],
+          "content": "Sections (only `Resources` is required), parameters, `!Ref`, `!GetAtt`, `!Sub`, outputs: the café's bucket and table in YAML; checking with cfn-lint."
+        },
+        {
+          "slug": "cloudformation-stacks",
+          "title": "CloudFormation stacks",
+          "kind": "task",
+          "aliases": [
+            "cloudformation-stacks-and-changesets"
+          ],
+          "from": [
+            16
+          ],
+          "content": "`aws cloudformation deploy`; change sets before every change; rollback; drift detection; `DeletionPolicy`; outputs and exports; nested stacks in brief."
+        },
+        {
+          "slug": "aws-cdk",
+          "title": "AWS CDK",
+          "kind": "task",
+          "aliases": [],
+          "from": [],
+          "content": "The same infrastructure in TypeScript: an app, stacks and constructs (L1, L2, patterns); `cdk synth` and the template it writes; `cdk diff`, `cdk deploy`, bootstrapping."
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "id": "ci-cd",
+      "track": "production",
+      "title": "CI/CD",
+      "blurb": "Deploying from GitHub without stored keys, with reviews before production.",
+      "lessons": [
+        {
+          "slug": "github-actions-and-aws",
+          "title": "GitHub Actions and AWS",
+          "kind": "task",
+          "aliases": [],
+          "from": [],
+          "content": "Build, test, deploy on GitHub Actions or AWS CodePipeline; signing in without stored keys: an IAM OIDC identity provider, a role whose trust policy names the repository and branch, `permissions: id-token: write`, `aws-actions/configure-aws-credentials`."
+        },
+        {
+          "slug": "deployment-workflows",
+          "title": "Deployment workflows",
+          "kind": "task",
+          "aliases": [],
+          "from": [],
+          "content": "A workflow that deploys the CloudFormation stack and then the café API; GitHub environments with required reviewers for production; links to the CI/CD Pipelines course."
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "id": "dns-and-content-delivery",
+      "track": "production",
+      "title": "DNS and content delivery",
+      "blurb": "The café's domain name in Route 53 and a CloudFront distribution in front.",
+      "lessons": [
+        {
+          "slug": "amazon-route-53",
+          "title": "Amazon Route 53",
+          "kind": "task",
+          "aliases": [
+            "route-53-hosted-zones-and-records",
+            "route-53-routing-policies"
+          ],
+          "from": [
+            17
+          ],
+          "content": "Hosted zones and records; alias records to an ALB or CloudFront; routing policies (simple, weighted, latency, failover, geolocation) and health checks; registering a domain (it costs money)."
+        },
+        {
+          "slug": "amazon-cloudfront",
+          "title": "Amazon CloudFront",
+          "kind": "task",
+          "aliases": [
+            "cloudfront-cdn-and-caching",
+            "cloudfront-security-and-certificates"
+          ],
+          "from": [
+            17
+          ],
+          "content": "A distribution in front of the café: the menu bucket made private again with origin access control, the ALB as a second origin, cache behaviours and TTLs, invalidations, HTTPS with an ACM certificate (issued in us-east-1)."
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "id": "security",
+      "track": "production",
+      "title": "Security",
+      "blurb": "Layers of defense, encryption with AWS KMS, and the services that watch for threats.",
+      "lessons": [
+        {
+          "slug": "defense-in-depth",
+          "title": "Defense in depth",
+          "kind": "concept",
+          "aliases": [
+            "defense-in-depth-on-aws"
+          ],
+          "from": [
+            20
+          ],
+          "content": "Layers from the edge to the data, mapped to what the café already has; Zero Trust ideas in brief."
+        },
+        {
+          "slug": "encryption-and-aws-kms",
+          "title": "Encryption and AWS KMS",
+          "kind": "concept",
+          "aliases": [
+            "aws-kms-and-envelope-encryption"
+          ],
+          "from": [
+            20
+          ],
+          "content": "Encryption at rest (S3 by default, EBS, RDS) and in transit (TLS); AWS managed vs. customer managed keys; envelope encryption; key policies."
+        },
+        {
+          "slug": "threat-detection-and-protection",
+          "title": "Threat detection and protection",
+          "kind": "concept",
+          "aliases": [
+            "security-services-guardduty-waf-shield"
+          ],
+          "from": [
+            20
+          ],
+          "content": "GuardDuty, Inspector, Security Hub, Macie and Detective in one table; AWS WAF on the ALB or CloudFront; Shield Standard vs. Shield Advanced."
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "id": "governance-and-cost",
+      "track": "production",
+      "title": "Governance and cost",
+      "blurb": "Many accounts under one organization, and keeping the bill down.",
+      "lessons": [
+        {
+          "slug": "aws-organizations",
+          "title": "AWS Organizations",
+          "kind": "concept",
+          "aliases": [],
+          "from": [],
+          "content": "One account per environment; organizational units; service control and resource control policies; consolidated billing; Control Tower landing zones; IAM Identity Center for people (and why creating an organization ends the free plan)."
+        },
+        {
+          "slug": "cost-optimization",
+          "title": "Cost optimization",
+          "kind": "concept",
+          "aliases": [
+            "cost-optimization-levers"
+          ],
+          "from": [
+            22
+          ],
+          "content": "Cost Explorer and cost allocation tags; rightsizing with Compute Optimizer; Savings Plans vs. Reserved Instances; Spot for batch work; Trusted Advisor and Cost Optimization Hub; turning things off at night."
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "id": "reliability",
+      "track": "production",
+      "title": "Reliability",
+      "blurb": "Staying up when a server or a zone fails, backups, and recovering from disasters.",
+      "lessons": [
+        {
+          "slug": "high-availability",
+          "title": "High availability",
+          "kind": "concept",
+          "aliases": [
+            "ha-fault-tolerance-redundancy",
+            "multi-az-resilience-patterns"
+          ],
+          "from": [
+            19
+          ],
+          "content": "High availability vs. fault tolerance; the café's single points of failure and the Multi-AZ fix for each; what an AWS SLA promises."
+        },
+        {
+          "slug": "backups-and-recovery-objectives",
+          "title": "Backups and recovery objectives",
+          "kind": "task",
+          "aliases": [
+            "rto-and-rpo-metrics"
+          ],
+          "from": [
+            19
+          ],
+          "content": "RTO and RPO for the café; AWS Backup (backup plan, vault, rules, a copy in another Region); a restore drill."
+        },
+        {
+          "slug": "disaster-recovery-strategies",
+          "title": "Disaster recovery strategies",
+          "kind": "concept",
+          "aliases": [],
+          "from": [
+            19
+          ],
+          "content": "Backup and restore, pilot light, warm standby, multi-site active/active: cost vs. recovery time; what a whole Region going down looks like (AWS's own post-event summaries)."
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "id": "architecture",
+      "track": "production",
+      "title": "Architecture",
+      "blurb": "The Well-Architected Framework, moving to the cloud, and the café in production.",
+      "lessons": [
+        {
+          "slug": "aws-well-architected-framework",
+          "title": "AWS Well-Architected Framework",
+          "kind": "concept",
+          "aliases": [
+            "well-architected-framework-overview",
+            "the-six-pillars-of-architecture",
+            "architectural-trade-offs"
+          ],
+          "from": [
+            21,
+            24
+          ],
+          "content": "The six pillars as questions to ask about the café; design principles; trade-offs between pillars; the Well-Architected Tool and lenses."
+        },
+        {
+          "slug": "cloud-adoption-and-migration",
+          "title": "Cloud adoption and migration",
+          "kind": "concept",
+          "aliases": [],
+          "from": [],
+          "content": "The AWS Cloud Adoption Framework's perspectives; migration strategies (the 7 Rs) for the café's old server; Application Migration Service and DMS in brief."
+        },
+        {
+          "slug": "project-cafe-in-production",
+          "title": "Project: the café in production",
+          "kind": "build",
+          "aliases": [
+            "three-tier-web-architecture",
+            "verifying-against-the-six-pillars"
+          ],
+          "from": [
+            24
+          ],
+          "content": "The whole app from CloudFormation: VPC, ALB and Auto Scaling group, RDS Multi-AZ with Secrets Manager, S3 and CloudFront, alarms, a budget, a backup plan, and a GitHub workflow with OIDC; a Well-Architected review of the result. May be split in two when written (as Azure's was)."
+        }
+      ]
+    }
+  ],
+  "legacy": [
+    {
+      "n": 1,
+      "slug": "what-is-aws-and-cloud",
+      "title": "What Is AWS and Cloud Computing?",
+      "lessons": [
+        "cloud-computing",
+        "cloud-service-models",
+        "cloud-deployment-models",
+        "amazon-web-services"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "aws-global-infrastructure",
+      "title": "AWS Global Infrastructure",
+      "lessons": [
+        "regions",
+        "availability-zones",
+        "edge-locations"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "aws-accounts-and-free-tier",
+      "title": "AWS Accounts, Free Tier, and Billing",
+      "lessons": [
+        "aws-accounts",
+        "administrative-user",
+        "budgets-and-billing-alerts"
+      ]
+    },
+    {
+      "n": 4,
+      "slug": "shared-responsibility-model",
+      "title": "The Shared Responsibility Model",
+      "lessons": [
+        "shared-responsibility-model"
+      ]
+    },
+    {
+      "n": 5,
+      "slug": "iam-fundamentals",
+      "title": "IAM Fundamentals",
+      "lessons": [
+        "iam-users-and-groups",
+        "iam-policies",
+        "iam-roles",
+        "least-privilege"
+      ]
+    },
+    {
+      "n": 6,
+      "slug": "interacting-with-aws",
+      "title": "Interacting with AWS: Console, CLI, and SDKs",
+      "lessons": [
+        "aws-management-console",
+        "aws-cli",
+        "roles-for-ec2"
+      ]
+    },
+    {
+      "n": 7,
+      "slug": "ec2-fundamentals",
+      "title": "Amazon EC2 Fundamentals",
+      "lessons": [
+        "ec2-instances",
+        "instance-types-and-ebs-volumes"
+      ]
+    },
+    {
+      "n": 8,
+      "slug": "s3-fundamentals",
+      "title": "Amazon S3 Fundamentals",
+      "lessons": [
+        "s3-buckets-and-objects",
+        "s3-access"
+      ]
+    },
+    {
+      "n": 9,
+      "slug": "vpc-and-networking",
+      "title": "VPC and Networking Fundamentals",
+      "lessons": [
+        "vpcs-and-subnets",
+        "route-tables-and-gateways",
+        "security-groups-and-network-acls",
+        "traffic-that-doesnt-arrive",
+        "vpc-endpoints-and-connections"
+      ]
+    },
+    {
+      "n": 10,
+      "slug": "ec2-in-depth",
+      "title": "EC2 in Depth: Storage, Images, and Pricing",
+      "lessons": [
+        "instance-types-and-ebs-volumes",
+        "ec2-costs",
+        "roles-for-ec2"
+      ]
+    },
+    {
+      "n": 11,
+      "slug": "load-balancing-and-auto-scaling",
+      "title": "Load Balancing and Auto Scaling",
+      "lessons": [
+        "elastic-load-balancing",
+        "application-load-balancers",
+        "auto-scaling-groups"
+      ]
+    },
+    {
+      "n": 12,
+      "slug": "s3-in-depth",
+      "title": "S3 in Depth: Storage Classes, Versioning, and Security",
+      "lessons": [
+        "storage-classes-and-lifecycle",
+        "versioning-and-object-lock",
+        "s3-access"
+      ]
+    },
+    {
+      "n": 13,
+      "slug": "databases-on-aws",
+      "title": "Databases on AWS: RDS and DynamoDB",
+      "lessons": [
+        "databases-on-aws",
+        "amazon-rds-for-postgresql",
+        "rds-availability-and-backups",
+        "amazon-aurora",
+        "amazon-dynamodb"
+      ]
+    },
+    {
+      "n": 14,
+      "slug": "lambda-and-serverless",
+      "title": "AWS Lambda and Serverless",
+      "lessons": [
+        "aws-lambda",
+        "lambda-functions",
+        "lambda-triggers",
+        "memory-timeouts-and-concurrency"
+      ]
+    },
+    {
+      "n": 15,
+      "slug": "monitoring-with-cloudwatch",
+      "title": "Monitoring with CloudWatch and CloudTrail",
+      "lessons": [
+        "cloudwatch-metrics",
+        "cloudwatch-logs",
+        "cloudwatch-alarms",
+        "aws-cloudtrail"
+      ]
+    },
+    {
+      "n": 16,
+      "slug": "infrastructure-as-code",
+      "title": "Infrastructure as Code with CloudFormation",
+      "lessons": [
+        "infrastructure-as-code",
+        "cloudformation-templates",
+        "cloudformation-stacks"
+      ]
+    },
+    {
+      "n": 17,
+      "slug": "dns-and-content-delivery",
+      "title": "DNS and Content Delivery: Route 53 and CloudFront",
+      "lessons": [
+        "amazon-route-53",
+        "amazon-cloudfront"
+      ]
+    },
+    {
+      "n": 18,
+      "slug": "decoupling-with-messaging",
+      "title": "Decoupling with SQS, SNS, and EventBridge",
+      "lessons": [
+        "loose-coupling",
+        "amazon-sqs",
+        "amazon-sns",
+        "amazon-eventbridge"
+      ]
+    },
+    {
+      "n": 19,
+      "slug": "high-availability-and-dr",
+      "title": "High Availability, Fault Tolerance, and DR",
+      "lessons": [
+        "high-availability",
+        "backups-and-recovery-objectives",
+        "disaster-recovery-strategies"
+      ]
+    },
+    {
+      "n": 20,
+      "slug": "security-in-depth",
+      "title": "Security in Depth: KMS, Secrets, and Encryption",
+      "lessons": [
+        "defense-in-depth",
+        "encryption-and-aws-kms",
+        "threat-detection-and-protection",
+        "secrets-manager-and-parameter-store"
+      ]
+    },
+    {
+      "n": 21,
+      "slug": "well-architected-framework",
+      "title": "The AWS Well-Architected Framework",
+      "lessons": [
+        "aws-well-architected-framework"
+      ]
+    },
+    {
+      "n": 22,
+      "slug": "cost-optimization",
+      "title": "Cost Optimization on AWS",
+      "lessons": [
+        "cost-optimization",
+        "aws-pricing",
+        "budgets-and-billing-alerts"
+      ]
+    },
+    {
+      "n": 23,
+      "slug": "containers-on-aws",
+      "title": "Containers on AWS: ECS, EKS, and Fargate",
+      "lessons": [
+        "containers-on-aws",
+        "amazon-ecr",
+        "amazon-ecs-and-fargate",
+        "amazon-eks",
+        "compute-options"
+      ]
+    },
+    {
+      "n": 24,
+      "slug": "capstone-well-architected-web-app",
+      "title": "Capstone: Architecting a Well-Architected Web Application",
+      "lessons": [
+        "project-cafe-in-production",
+        "aws-well-architected-framework",
+        "tracing"
+      ]
+    }
+  ]
+}
