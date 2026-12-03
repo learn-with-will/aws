@@ -1,0 +1,507 @@
+[
+  {
+    "id": "ar-01",
+    "topic": "architecture",
+    "lesson": "aws-well-architected-framework",
+    "type": "multiple-choice",
+    "prompt": "Which are pillars of the AWS Well-Architected Framework? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sustainability"
+      },
+      {
+        "id": "b",
+        "text": "Performance efficiency"
+      },
+      {
+        "id": "c",
+        "text": "Scalability"
+      },
+      {
+        "id": "d",
+        "text": "Operational excellence"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "The six pillars: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability."
+  },
+  {
+    "id": "ar-02",
+    "topic": "architecture",
+    "lesson": "aws-well-architected-framework",
+    "type": "match-pair",
+    "prompt": "Match each pillar to the café's question.",
+    "pairs": [
+      {
+        "left": "Reliability",
+        "right": "Does it keep working, and recover when it doesn't?"
+      },
+      {
+        "left": "Cost optimization",
+        "right": "Does each order cost as little as it can?"
+      },
+      {
+        "left": "Operational excellence",
+        "right": "Can we deploy, watch and improve it safely?"
+      },
+      {
+        "left": "Sustainability",
+        "right": "Does it use no more resources than it needs?"
+      }
+    ],
+    "explanation": "Each pillar is a different lens on the same workload."
+  },
+  {
+    "id": "ar-03",
+    "topic": "architecture",
+    "lesson": "aws-well-architected-framework",
+    "type": "single-choice",
+    "prompt": "The café runs Multi-AZ in production but a single zone in development. What does the framework call this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A mistake to fix"
+      },
+      {
+        "id": "b",
+        "text": "A trade-off between pillars, made on purpose per environment"
+      },
+      {
+        "id": "c",
+        "text": "A security risk"
+      },
+      {
+        "id": "d",
+        "text": "A migration strategy"
+      }
+    ],
+    "answer": "b",
+    "explanation": "You can't maximize every pillar at once; write down why each trade is made."
+  },
+  {
+    "id": "ar-04",
+    "topic": "architecture",
+    "lesson": "aws-well-architected-framework",
+    "type": "single-choice",
+    "prompt": "Which is one of the reliability pillar's design principles?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Scale vertically"
+      },
+      {
+        "id": "b",
+        "text": "Automatically recover from failure"
+      },
+      {
+        "id": "c",
+        "text": "Avoid automation"
+      },
+      {
+        "id": "d",
+        "text": "Guess capacity early"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Others: test recovery procedures, scale horizontally, stop guessing capacity, manage change through automation."
+  },
+  {
+    "id": "ar-05",
+    "topic": "architecture",
+    "lesson": "aws-well-architected-framework",
+    "type": "ordering",
+    "prompt": "Order a review in the Well-Architected Tool.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Answer the questions pillar by pillar"
+      },
+      {
+        "id": "s4",
+        "text": "Save a milestone, fix, and review again"
+      },
+      {
+        "id": "s1",
+        "text": "Define the workload"
+      },
+      {
+        "id": "s3",
+        "text": "Read the risks and the improvement plan"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "A review is a snapshot: milestones let you compare it over time."
+  },
+  {
+    "id": "ar-06",
+    "topic": "architecture",
+    "lesson": "cloud-adoption-and-migration",
+    "type": "match-pair",
+    "prompt": "Match each of the café's old systems to the migration strategy the lesson chose.",
+    "pairs": [
+      {
+        "left": "The invoice file share",
+        "right": "Retire"
+      },
+      {
+        "left": "The till by the door",
+        "right": "Retain"
+      },
+      {
+        "left": "The back-office server",
+        "right": "Rehost"
+      },
+      {
+        "left": "The accounting program",
+        "right": "Repurchase"
+      },
+      {
+        "left": "The back-office database, onto RDS",
+        "right": "Replatform"
+      }
+    ],
+    "explanation": "Each application gets its own strategy; refactoring is reserved for strong business needs."
+  },
+  {
+    "id": "ar-07",
+    "topic": "architecture",
+    "lesson": "cloud-adoption-and-migration",
+    "type": "single-choice",
+    "prompt": "What does \"lift and shift\" mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rehost: move the application to AWS without changing it"
+      },
+      {
+        "id": "b",
+        "text": "Refactor it as serverless"
+      },
+      {
+        "id": "c",
+        "text": "Replace it with SaaS"
+      },
+      {
+        "id": "d",
+        "text": "Switch it off"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Replatform is \"lift, tinker and shift\"; repurchase is \"drop and shop\"."
+  },
+  {
+    "id": "ar-08",
+    "topic": "architecture",
+    "lesson": "cloud-adoption-and-migration",
+    "type": "multiple-choice",
+    "prompt": "Which are perspectives of the AWS Cloud Adoption Framework? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "People"
+      },
+      {
+        "id": "b",
+        "text": "Governance"
+      },
+      {
+        "id": "c",
+        "text": "Platform"
+      },
+      {
+        "id": "d",
+        "text": "Hardware"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "The six perspectives: business, people, governance, platform, security and operations."
+  },
+  {
+    "id": "ar-09",
+    "topic": "architecture",
+    "lesson": "cloud-adoption-and-migration",
+    "type": "ordering",
+    "prompt": "Order the phases of the CAF's cloud transformation journey.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Align"
+      },
+      {
+        "id": "s4",
+        "text": "Scale"
+      },
+      {
+        "id": "s1",
+        "text": "Envision"
+      },
+      {
+        "id": "s3",
+        "text": "Launch"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Envision the outcomes, align on the gaps, launch pilots, then scale them."
+  },
+  {
+    "id": "ar-10",
+    "topic": "architecture",
+    "lesson": "cloud-adoption-and-migration",
+    "type": "match-pair",
+    "prompt": "Match each AWS service to what it moves.",
+    "pairs": [
+      {
+        "left": "AWS Transform MGN",
+        "right": "Whole servers, by block-level replication"
+      },
+      {
+        "left": "AWS DMS",
+        "right": "Databases, once or continuously"
+      },
+      {
+        "left": "AWS DataSync",
+        "right": "Files and objects into S3 or EFS"
+      }
+    ],
+    "explanation": "AWS Transform MGN was called AWS Application Migration Service until June 2026."
+  },
+  {
+    "id": "ar-11",
+    "topic": "architecture",
+    "lesson": "project-production-infrastructure",
+    "type": "single-choice",
+    "prompt": "In cafe-prod, how does the App stack learn the database's address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's typed into app.yaml"
+      },
+      {
+        "id": "b",
+        "text": "The root stack passes the Data stack's output as a parameter"
+      },
+      {
+        "id": "c",
+        "text": "The instances look it up in the console"
+      },
+      {
+        "id": "d",
+        "text": "Through an Elastic IP"
+      }
+    ],
+    "answer": "b",
+    "explanation": "`!GetAtt Data.Outputs.DbHost` in the root stack wires one nested stack's output into the next."
+  },
+  {
+    "id": "ar-12",
+    "topic": "architecture",
+    "lesson": "project-production-infrastructure",
+    "type": "single-choice",
+    "prompt": "What does `aws cloudformation package` do in deploy.sh?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Builds the Node.js app"
+      },
+      {
+        "id": "b",
+        "text": "Uploads the local nested templates to S3 and rewrites TemplateURL to point at them"
+      },
+      {
+        "id": "c",
+        "text": "Deletes the old stack"
+      },
+      {
+        "id": "d",
+        "text": "Creates the release bucket"
+      }
+    ],
+    "answer": "b",
+    "explanation": "`deploy` then works from packaged.yaml, whose nested stacks point at S3."
+  },
+  {
+    "id": "ar-13",
+    "topic": "architecture",
+    "lesson": "project-production-infrastructure",
+    "type": "single-choice",
+    "prompt": "A new AppVersion is deployed. What replaces the API instances?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing: running instances update themselves"
+      },
+      {
+        "id": "b",
+        "text": "An instance refresh, started by the AutoScalingInstanceRefresh update policy because the launch template changed"
+      },
+      {
+        "id": "c",
+        "text": "The ALB"
+      },
+      {
+        "id": "d",
+        "text": "A manual terminate in the console"
+      }
+    ],
+    "answer": "b",
+    "explanation": "With a minimum healthy percentage of 100, new instances launch before old ones are terminated."
+  },
+  {
+    "id": "ar-14",
+    "topic": "architecture",
+    "lesson": "project-production-infrastructure",
+    "type": "single-choice",
+    "prompt": "`aws rds reboot-db-instance --force-failover` runs against cafe-db. What changes for the API?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It needs a new endpoint in its settings"
+      },
+      {
+        "id": "b",
+        "text": "Nothing in its settings: the endpoint stays, and after a short interruption orders work again"
+      },
+      {
+        "id": "c",
+        "text": "The database loses its data"
+      },
+      {
+        "id": "d",
+        "text": "The API stops until redeployed"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The standby becomes the primary behind the same DNS name."
+  },
+  {
+    "id": "ar-15",
+    "topic": "architecture",
+    "lesson": "project-cafe-in-production",
+    "type": "single-choice",
+    "prompt": "Why does cafe-deploy-role pass cafe-cfn-role to CloudFormation instead of holding every permission itself?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudFormation requires it"
+      },
+      {
+        "id": "b",
+        "text": "The pipeline's role stays small: it can deploy one stack and pass one role"
+      },
+      {
+        "id": "c",
+        "text": "Service roles are cheaper"
+      },
+      {
+        "id": "d",
+        "text": "GitHub can't assume roles"
+      }
+    ],
+    "answer": "b",
+    "explanation": "CloudFormation creates the resources with the service role; a service role also outlasts long instance refreshes."
+  },
+  {
+    "id": "ar-16",
+    "topic": "architecture",
+    "lesson": "project-cafe-in-production",
+    "type": "single-choice",
+    "prompt": "During clean-up, why must cafe-prod be deleted before cafe-github?",
+    "options": [
+      {
+        "id": "a",
+        "text": "cafe-github holds the photos"
+      },
+      {
+        "id": "b",
+        "text": "CloudFormation deletes cafe-prod with cafe-cfn-role, which cafe-github creates"
+      },
+      {
+        "id": "c",
+        "text": "Stacks must be deleted alphabetically"
+      },
+      {
+        "id": "d",
+        "text": "cafe-github depends on cafe-prod's outputs"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A stack with a service role uses that role for every operation, deletion included."
+  },
+  {
+    "id": "ar-17",
+    "topic": "architecture",
+    "lesson": "project-cafe-in-production",
+    "type": "multiple-choice",
+    "prompt": "Which resources outlive the cafe-prod stack and need their own clean-up? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The final DB snapshot from DeletionPolicy: Snapshot"
+      },
+      {
+        "id": "b",
+        "text": "The vault with DeletionPolicy: Retain"
+      },
+      {
+        "id": "c",
+        "text": "The vault in Frankfurt created by the CLI"
+      },
+      {
+        "id": "d",
+        "text": "The CloudWatch alarm"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "The alarm is deleted with the stack; retained and outside resources are not."
+  },
+  {
+    "id": "ar-18",
+    "topic": "architecture",
+    "lesson": "project-cafe-in-production",
+    "type": "single-choice",
+    "prompt": "How does CloudFront read the photos while the bucket stays private?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The bucket is made public"
+      },
+      {
+        "id": "b",
+        "text": "Origin access control signs CloudFront's requests, and the bucket policy allows only that distribution"
+      },
+      {
+        "id": "c",
+        "text": "Through the ALB"
+      },
+      {
+        "id": "d",
+        "text": "With an access key in the distribution"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The bucket's own address still answers 403."
+  }
+]

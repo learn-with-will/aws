@@ -1,0 +1,141 @@
+[
+  {
+    "term": "AWS Well-Architected Framework",
+    "aliases": [
+      "Well-Architected Framework"
+    ],
+    "definition": "AWS's set of best practices and questions for evaluating a workload, in six pillars.",
+    "definedIn": "aws-well-architected-framework"
+  },
+  {
+    "term": "pillar",
+    "aliases": [
+      "pillars"
+    ],
+    "definition": "One of the six areas of the Well-Architected Framework, such as reliability or cost optimization.",
+    "definedIn": "aws-well-architected-framework"
+  },
+  {
+    "term": "AWS Well-Architected Tool",
+    "aliases": [
+      "Well-Architected Tool",
+      "WA Tool"
+    ],
+    "definition": "A console service that reviews a workload against the framework and lists risks and an improvement plan.",
+    "definedIn": "aws-well-architected-framework"
+  },
+  {
+    "term": "lens",
+    "aliases": [
+      "lenses",
+      "custom lens"
+    ],
+    "definition": "A set of Well-Architected questions for a kind of workload, from the Lens Catalog or custom.",
+    "definedIn": "aws-well-architected-framework"
+  },
+  {
+    "term": "high risk issue",
+    "aliases": [
+      "HRI",
+      "HRIs",
+      "high risk issues"
+    ],
+    "definition": "A best practice missing from a workload that the Well-Architected Tool rates as high risk.",
+    "definedIn": "aws-well-architected-framework"
+  },
+  {
+    "term": "milestone",
+    "aliases": [
+      "milestones"
+    ],
+    "definition": "A saved snapshot of a Well-Architected review, to compare with later.",
+    "definedIn": "aws-well-architected-framework"
+  },
+  {
+    "term": "AWS Cloud Adoption Framework",
+    "aliases": [
+      "AWS CAF",
+      "CAF"
+    ],
+    "definition": "AWS's guidance for adopting the cloud, organized in six perspectives and four phases.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "7 Rs",
+    "aliases": [
+      "migration strategies"
+    ],
+    "definition": "The seven migration strategies: retire, retain, rehost, relocate, repurchase, replatform and refactor.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "rehost",
+    "aliases": [
+      "lift and shift"
+    ],
+    "definition": "A migration strategy that moves an application to AWS without changing it; lift and shift.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "replatform",
+    "aliases": [
+      "lift, tinker and shift"
+    ],
+    "definition": "A migration strategy that moves an application with some optimization, such as a managed database.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "refactor",
+    "aliases": [
+      "re-architect"
+    ],
+    "definition": "A migration strategy that changes the architecture to use cloud-native features.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "repurchase",
+    "aliases": [
+      "drop and shop"
+    ],
+    "definition": "A migration strategy that replaces an application with another product, often SaaS.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "AWS Transform MGN",
+    "aliases": [
+      "AWS Application Migration Service",
+      "MGN"
+    ],
+    "definition": "A service that rehosts servers on EC2 by continuous block-level replication; formerly AWS Application Migration Service.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "AWS Database Migration Service",
+    "aliases": [
+      "AWS DMS",
+      "DMS"
+    ],
+    "definition": "A service that migrates databases into AWS or between engines, once or continuously.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "AWS Transform",
+    "aliases": [],
+    "definition": "An AWS service that plans and runs migrations and modernization with AI agents.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "cutover",
+    "aliases": [],
+    "definition": "The final switch from the old system to the migrated one.",
+    "definedIn": "cloud-adoption-and-migration"
+  },
+  {
+    "term": "CloudFormation service role",
+    "aliases": [
+      "service role"
+    ],
+    "definition": "An IAM role that CloudFormation assumes to create, update and delete a stack's resources.",
+    "definedIn": "project-cafe-in-production"
+  }
+]
