@@ -1,0 +1,449 @@
+[
+  {
+    "id": "dy-01",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "match-pair",
+    "prompt": "Match each DynamoDB word to its nearest PostgreSQL word.",
+    "pairs": [
+      {
+        "left": "Table",
+        "right": "Table"
+      },
+      {
+        "left": "Item",
+        "right": "Row"
+      },
+      {
+        "left": "Attribute",
+        "right": "Column"
+      }
+    ],
+    "explanation": "Unlike a row, an item can have attributes other items don't: only the primary key is fixed."
+  },
+  {
+    "id": "dy-02",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "Which part of a DynamoDB table's design is fixed when you create it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every attribute and its type"
+      },
+      {
+        "id": "b",
+        "text": "Only the primary key (and the keys of any indexes)"
+      },
+      {
+        "id": "c",
+        "text": "Nothing at all"
+      },
+      {
+        "id": "d",
+        "text": "The number of items"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Apart from the primary key, a table is schemaless: items carry whatever other attributes they need."
+  },
+  {
+    "id": "dy-03",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "What does the partition key decide?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The order of items in a query"
+      },
+      {
+        "id": "b",
+        "text": "Which partition (slice of storage) holds the item"
+      },
+      {
+        "id": "c",
+        "text": "How long the item is kept"
+      },
+      {
+        "id": "d",
+        "text": "Who may read the item"
+      }
+    ],
+    "answer": "b",
+    "explanation": "DynamoDB hashes the partition key's value to choose the partition. The sort key orders items that share a partition key."
+  },
+  {
+    "id": "dy-04",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "The café needs \"all visits of c-1042, newest first\". Which operation reads only that customer's items?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A scan with a filter"
+      },
+      {
+        "id": "b",
+        "text": "A query on partition key c-1042"
+      },
+      {
+        "id": "c",
+        "text": "A get-item for every visit"
+      },
+      {
+        "id": "d",
+        "text": "A join"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A query names one partition key value. A scan reads the whole table and filters afterwards."
+  },
+  {
+    "id": "dy-05",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "How does DynamoDB's design guide say you should start a table design?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Normalize the data into entities first"
+      },
+      {
+        "id": "b",
+        "text": "List the app's access patterns (questions) first"
+      },
+      {
+        "id": "c",
+        "text": "Copy the relational schema"
+      },
+      {
+        "id": "d",
+        "text": "Create one table per attribute"
+      }
+    ],
+    "answer": "b",
+    "explanation": "DynamoDB has no joins, so data read together is stored together, shaped by the questions the app asks."
+  },
+  {
+    "id": "dy-06",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "The café must find a card by e-mail address, which isn't part of the primary key. What answers that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A scan on every request"
+      },
+      {
+        "id": "b",
+        "text": "A global secondary index keyed on email"
+      },
+      {
+        "id": "c",
+        "text": "A second table copied by hand"
+      },
+      {
+        "id": "d",
+        "text": "A sort key on email"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A GSI keeps a copy of chosen attributes under a different key, and DynamoDB maintains it for you."
+  },
+  {
+    "id": "dy-07",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "match-pair",
+    "prompt": "Match each capacity mode to how it charges.",
+    "pairs": [
+      {
+        "left": "On-demand",
+        "right": "Per read and write request"
+      },
+      {
+        "left": "Provisioned",
+        "right": "Per hour, for the capacity you reserve"
+      }
+    ],
+    "explanation": "AWS calls on-demand the default and recommended mode for most workloads; you can switch later."
+  },
+  {
+    "id": "dy-08",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "multiple-choice",
+    "prompt": "Which statements about DynamoDB reads are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reads are eventually consistent by default"
+      },
+      {
+        "id": "b",
+        "text": "Eventually consistent reads cost half as much"
+      },
+      {
+        "id": "c",
+        "text": "Global secondary indexes support strongly consistent reads"
+      },
+      {
+        "id": "d",
+        "text": "ConsistentRead returns the latest data from a table"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "GSIs support eventually consistent reads only."
+  },
+  {
+    "id": "dy-09",
+    "topic": "amazon-dynamodb",
+    "lesson": "amazon-dynamodb",
+    "type": "single-choice",
+    "prompt": "Which data should stay in PostgreSQL rather than move to DynamoDB?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Loyalty stamps, looked up by customer"
+      },
+      {
+        "id": "b",
+        "text": "Orders that the owner's reports join with items and days"
+      },
+      {
+        "id": "c",
+        "text": "Session tokens looked up by ID"
+      },
+      {
+        "id": "d",
+        "text": "A counter per customer"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Reports with joins and new questions every month suit a relational database; known lookups suit DynamoDB."
+  },
+  {
+    "id": "dy-10",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "single-choice",
+    "prompt": "Why does create-table declare only customerId, entry and email in --attribute-definitions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "DynamoDB can only store three attributes"
+      },
+      {
+        "id": "b",
+        "text": "Only attributes used in the table's or an index's keys are declared"
+      },
+      {
+        "id": "c",
+        "text": "The others are added by TTL"
+      },
+      {
+        "id": "d",
+        "text": "email is the sort key"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Attributes such as stamps and drink need no definition; items simply carry them."
+  },
+  {
+    "id": "dy-11",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "fill-blank",
+    "prompt": "In the key schema, the partition key has KeyType HASH and the sort key has KeyType ____.",
+    "answer": [
+      "RANGE"
+    ],
+    "explanation": "HASH and RANGE are the API's names for the partition key and the sort key."
+  },
+  {
+    "id": "dy-12",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "single-choice",
+    "prompt": "The till puts the card for c-1042 twice with the condition attribute_not_exists(customerId). What happens the second time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The card is overwritten"
+      },
+      {
+        "id": "b",
+        "text": "It fails with ConditionalCheckFailedException"
+      },
+      {
+        "id": "c",
+        "text": "A second card is created"
+      },
+      {
+        "id": "d",
+        "text": "DynamoDB merges the two"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The condition stops a write from replacing an existing item. The message is \"The conditional request failed\"."
+  },
+  {
+    "id": "dy-13",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "single-choice",
+    "prompt": "Why does the café add a stamp with \"ADD stamps :one\" instead of reading stamps, adding one and writing it back?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ADD is free"
+      },
+      {
+        "id": "b",
+        "text": "ADD changes the number in one request, so two tills at once can't lose a stamp"
+      },
+      {
+        "id": "c",
+        "text": "update-item can't use SET"
+      },
+      {
+        "id": "d",
+        "text": "Numbers can't be read"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Read, add, write back lets two tills overwrite each other. An update expression does it in one step."
+  },
+  {
+    "id": "dy-14",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "single-choice",
+    "prompt": "A card has 2 stamps. What does the redeem update with condition \"stamps >= :ten\" do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sets stamps to -8"
+      },
+      {
+        "id": "b",
+        "text": "Fails with \"The conditional request failed\" and leaves the card unchanged"
+      },
+      {
+        "id": "c",
+        "text": "Waits until there are ten stamps"
+      },
+      {
+        "id": "d",
+        "text": "Deletes the card"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The check and the change happen as one step, so no other request can slip in between."
+  },
+  {
+    "id": "dy-15",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "single-choice",
+    "prompt": "Which query option returns the visits newest first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "--scan-index-forward"
+      },
+      {
+        "id": "b",
+        "text": "--no-scan-index-forward"
+      },
+      {
+        "id": "c",
+        "text": "--consistent-read"
+      },
+      {
+        "id": "d",
+        "text": "--select ALL_ATTRIBUTES"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Items are stored sorted by the sort key; --no-scan-index-forward reads them in reverse."
+  },
+  {
+    "id": "dy-16",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "multiple-choice",
+    "prompt": "Which statements about the café's TTL setting are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "expiresAt must be a Number of seconds since 1970"
+      },
+      {
+        "id": "b",
+        "text": "Expired items are usually deleted within a few days, not at once"
+      },
+      {
+        "id": "c",
+        "text": "TTL deletions don't use write capacity"
+      },
+      {
+        "id": "d",
+        "text": "Cards are deleted too, after a year"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Cards have no expiresAt attribute, so TTL never deletes them."
+  },
+  {
+    "id": "dy-17",
+    "topic": "amazon-dynamodb",
+    "lesson": "dynamodb-tables",
+    "type": "ordering",
+    "prompt": "Order the steps of the lab against DynamoDB local.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Point AWS_ENDPOINT_URL_DYNAMODB at localhost:8000"
+      },
+      {
+        "id": "s4",
+        "text": "Put the card and record visits"
+      },
+      {
+        "id": "s1",
+        "text": "Start DynamoDB local"
+      },
+      {
+        "id": "s3",
+        "text": "Create the table and wait for it"
+      },
+      {
+        "id": "s5",
+        "text": "Delete the table"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "Without the endpoint variable, the commands go to your AWS account instead."
+  }
+]

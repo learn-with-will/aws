@@ -1,0 +1,167 @@
+[
+  {
+    "term": "Amazon DynamoDB",
+    "aliases": [
+      "DynamoDB"
+    ],
+    "definition": "A serverless NoSQL key-value and document database with single-digit millisecond responses at any scale.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "item",
+    "aliases": [
+      "items",
+      "DynamoDB item"
+    ],
+    "definition": "In DynamoDB, one record in a table, made of attributes; up to 400 KB.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "attribute",
+    "aliases": [
+      "attributes",
+      "DynamoDB attribute"
+    ],
+    "definition": "In DynamoDB, one named value of an item, such as stamps.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "primary key",
+    "aliases": [],
+    "definition": "The attribute or attributes that identify each item in a DynamoDB table: a partition key, optionally with a sort key.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "partition key",
+    "aliases": [
+      "hash key"
+    ],
+    "definition": "The part of a DynamoDB primary key whose hashed value picks the partition that stores the item.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "sort key",
+    "aliases": [
+      "range key"
+    ],
+    "definition": "The optional part of a DynamoDB primary key that orders items sharing a partition key.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "DynamoDB partition",
+    "aliases": [],
+    "definition": "A slice of a DynamoDB table's storage, chosen by the partition key.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "schemaless",
+    "aliases": [],
+    "definition": "Having no fixed set of columns: in DynamoDB, items can carry different attributes.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "query",
+    "aliases": [
+      "Query operation"
+    ],
+    "definition": "A DynamoDB read of the items with one partition key value, optionally narrowed by the sort key.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "scan",
+    "aliases": [
+      "Scan operation"
+    ],
+    "definition": "A DynamoDB read of every item in a table or index, filtered afterwards.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "access pattern",
+    "aliases": [
+      "access patterns"
+    ],
+    "definition": "A question the app asks its data, such as \"recent visits of a customer\".",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "global secondary index",
+    "aliases": [
+      "GSI",
+      "GSIs"
+    ],
+    "definition": "A DynamoDB index with a different key than the table, kept up to date for you, eventually consistent.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "on-demand capacity mode",
+    "aliases": [
+      "on-demand mode",
+      "PAY_PER_REQUEST"
+    ],
+    "definition": "DynamoDB billing per read and write request, scaling automatically; the default and recommended mode.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "provisioned capacity mode",
+    "aliases": [
+      "provisioned mode"
+    ],
+    "definition": "DynamoDB billing per hour for the reads and writes per second you reserve.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "eventually consistent read",
+    "aliases": [],
+    "definition": "A DynamoDB read that may miss a very recent write; the default, at half the cost.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "strongly consistent read",
+    "aliases": [
+      "ConsistentRead"
+    ],
+    "definition": "A DynamoDB read that returns all writes made before it, requested with ConsistentRead.",
+    "definedIn": "amazon-dynamodb"
+  },
+  {
+    "term": "condition expression",
+    "aliases": [
+      "conditional write",
+      "ConditionalCheckFailedException"
+    ],
+    "definition": "A test a DynamoDB write must pass, or it fails with ConditionalCheckFailedException.",
+    "definedIn": "dynamodb-tables"
+  },
+  {
+    "term": "update expression",
+    "aliases": [],
+    "definition": "Instructions such as SET or ADD that change attributes of a DynamoDB item in one request.",
+    "definedIn": "dynamodb-tables"
+  },
+  {
+    "term": "key condition expression",
+    "aliases": [],
+    "definition": "The part of a DynamoDB query that names the partition key value and, optionally, a sort key test.",
+    "definedIn": "dynamodb-tables"
+  },
+  {
+    "term": "sparse index",
+    "aliases": [],
+    "definition": "A secondary index that holds only the items that have its key attribute.",
+    "definedIn": "dynamodb-tables"
+  },
+  {
+    "term": "DynamoDB TTL",
+    "aliases": [
+      "DynamoDB time to live"
+    ],
+    "definition": "Time to Live: DynamoDB deletes items whose expiry attribute, in epoch seconds, has passed, usually within days.",
+    "definedIn": "dynamodb-tables"
+  },
+  {
+    "term": "DynamoDB local",
+    "aliases": [],
+    "definition": "A downloadable version of DynamoDB for development on your computer, on port 8000 by default.",
+    "definedIn": "dynamodb-tables"
+  }
+]
