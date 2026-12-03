@@ -1,0 +1,235 @@
+[
+  {
+    "term": "defense in depth",
+    "aliases": [],
+    "definition": "Security with several independent controls at every layer, so one failure doesn't expose everything.",
+    "definedIn": "defense-in-depth"
+  },
+  {
+    "term": "blast radius",
+    "aliases": [],
+    "definition": "How much an attacker or a failure can reach from where it starts.",
+    "definedIn": "defense-in-depth"
+  },
+  {
+    "term": "zero trust",
+    "aliases": [],
+    "definition": "A security model that grants access by verified identity and fine-grained authorization, not by network location.",
+    "definedIn": "defense-in-depth"
+  },
+  {
+    "term": "AWS Verified Access",
+    "aliases": [
+      "Verified Access"
+    ],
+    "definition": "A service that gives people access to internal apps without a VPN, checking identity and device on each request.",
+    "definedIn": "defense-in-depth"
+  },
+  {
+    "term": "encryption in transit",
+    "aliases": [],
+    "definition": "Protecting data while it moves between two points, usually with TLS.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "encryption at rest",
+    "aliases": [],
+    "definition": "Protecting stored data on disks, in buckets and in databases.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "TLS",
+    "aliases": [
+      "Transport Layer Security"
+    ],
+    "definition": "Transport Layer Security, the protocol behind HTTPS that encrypts data in transit.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "SSE-KMS",
+    "aliases": [],
+    "definition": "S3 server-side encryption with an AWS KMS key that you can control.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "EBS encryption by default",
+    "aliases": [],
+    "definition": "A per-Region setting that encrypts every new EBS volume.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "customer managed key",
+    "aliases": [
+      "customer managed keys"
+    ],
+    "definition": "A KMS key you create and control: its key policy, rotation and deletion.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "AWS managed key",
+    "aliases": [
+      "AWS managed keys"
+    ],
+    "definition": "A KMS key that an AWS service creates in your account and uses for you, such as aws/ebs.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "AWS owned key",
+    "aliases": [
+      "AWS owned keys"
+    ],
+    "definition": "A KMS key that an AWS service keeps in its own account to encrypt your data by default.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "key policy",
+    "aliases": [
+      "key policies"
+    ],
+    "definition": "The resource-based policy on a KMS key, the primary way to control who may use it.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "envelope encryption",
+    "aliases": [],
+    "definition": "Encrypting data with a data key and protecting that data key with a KMS key.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "data key",
+    "aliases": [
+      "data keys"
+    ],
+    "definition": "A key that KMS generates for encrypting data outside KMS, returned in plain and encrypted form.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "automatic key rotation",
+    "aliases": [
+      "key rotation"
+    ],
+    "definition": "KMS creating new key material for a key every rotation period, 365 days by default.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "S3 Bucket Key",
+    "aliases": [
+      "Bucket Key"
+    ],
+    "definition": "A short-lived bucket-level key that S3 uses for many objects, cutting requests to KMS.",
+    "definedIn": "encryption-and-aws-kms"
+  },
+  {
+    "term": "finding",
+    "aliases": [
+      "findings"
+    ],
+    "definition": "A report from a security service about a threat, vulnerability or weak setting.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "Amazon GuardDuty",
+    "aliases": [
+      "GuardDuty"
+    ],
+    "definition": "A threat detection service that analyzes CloudTrail events, VPC flow logs and DNS logs for malicious activity.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "Amazon Inspector",
+    "aliases": [
+      "Inspector"
+    ],
+    "definition": "A service that scans EC2 instances, ECR images and Lambda functions for vulnerabilities.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "Amazon Macie",
+    "aliases": [
+      "Macie"
+    ],
+    "definition": "A service that finds sensitive data in S3 and flags buckets that become exposed.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "Amazon Detective",
+    "aliases": [
+      "Detective"
+    ],
+    "definition": "A service that helps investigate findings with linked log data and history.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "AWS Security Hub",
+    "aliases": [
+      "Security Hub"
+    ],
+    "definition": "A service that correlates findings from GuardDuty, Inspector, Macie and Security Hub CSPM and ranks them by risk.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "AWS Security Hub CSPM",
+    "aliases": [
+      "Security Hub CSPM"
+    ],
+    "definition": "The original Security Hub: it checks account settings against security standards such as CIS and PCI DSS.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "AWS WAF",
+    "aliases": [
+      "WAF"
+    ],
+    "definition": "A web application firewall that checks HTTP requests against rules for CloudFront, ALBs and other resources.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "web ACL",
+    "aliases": [
+      "web ACLs",
+      "protection pack"
+    ],
+    "definition": "An AWS WAF set of rules with a default action, attached to resources; the console calls it a protection pack.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "managed rule group",
+    "aliases": [
+      "managed rule groups"
+    ],
+    "definition": "A set of AWS WAF rules maintained by AWS or a seller, such as the core rule set.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "rate-based rule",
+    "aliases": [
+      "rate-based rules"
+    ],
+    "definition": "An AWS WAF rule that blocks sources sending more requests than a limit in a time window.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "DDoS attack",
+    "aliases": [
+      "DDoS"
+    ],
+    "definition": "A distributed denial of service: a flood of traffic from many machines that keeps real users out.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "AWS Shield Standard",
+    "aliases": [
+      "Shield Standard"
+    ],
+    "definition": "Automatic, no-extra-charge protection for all AWS customers against common network and transport layer attacks.",
+    "definedIn": "threat-detection-and-protection"
+  },
+  {
+    "term": "AWS Shield Advanced",
+    "aliases": [
+      "Shield Advanced"
+    ],
+    "definition": "A paid subscription with more DDoS protection, application layer mitigation and the Shield Response Team.",
+    "definedIn": "threat-detection-and-protection"
+  }
+]
