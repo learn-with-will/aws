@@ -1,0 +1,179 @@
+[
+  {
+    "term": "AWS Region",
+    "aliases": [
+      "Region",
+      "Regions"
+    ],
+    "definition": "A physical location in the world where AWS has several Availability Zones; isolated from other Regions. Most resources belong to one Region.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "Region code",
+    "aliases": [],
+    "definition": "The short name of a Region used in commands and APIs, such as eu-west-1 for Europe (Ireland).",
+    "definedIn": "regions"
+  },
+  {
+    "term": "opt-in Region",
+    "aliases": [
+      "opt-in Regions"
+    ],
+    "definition": "A Region launched after 20 March 2019 that is disabled until you enable it for your account.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "global service",
+    "aliases": [
+      "global services"
+    ],
+    "definition": "An AWS service whose resources don't belong to one Region, such as IAM, CloudFront and Route 53.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "regional service",
+    "aliases": [
+      "regional services"
+    ],
+    "definition": "An AWS service whose resources belong to the Region where you create them, such as EC2, S3 and RDS.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "partition",
+    "aliases": [
+      "partitions"
+    ],
+    "definition": "A group of AWS Regions with its own IAM: aws, aws-cn (China), aws-us-gov (GovCloud) and the European Sovereign Cloud. An account belongs to one.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "latency",
+    "aliases": [],
+    "definition": "The time a request takes to reach a server and for the answer to come back; distance adds to it.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "AWS GovCloud (US)",
+    "aliases": [
+      "GovCloud"
+    ],
+    "definition": "Isolated AWS Regions for U.S. government agencies and customers with strict regulatory requirements, in their own partition.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "AWS European Sovereign Cloud",
+    "aliases": [
+      "European Sovereign Cloud"
+    ],
+    "definition": "A separate AWS cloud for the EU, in its own partition, generally available since January 2026.",
+    "definedIn": "regions"
+  },
+  {
+    "term": "data center",
+    "aliases": [
+      "data centers",
+      "datacenter"
+    ],
+    "definition": "A building full of servers with its own power, cooling and network.",
+    "definedIn": "availability-zones"
+  },
+  {
+    "term": "Availability Zone",
+    "aliases": [
+      "Availability Zones",
+      "AZ",
+      "AZs"
+    ],
+    "definition": "One or more data centers in a Region with independent power, cooling and networking, far enough from the other zones not to fail with them.",
+    "definedIn": "availability-zones"
+  },
+  {
+    "term": "AZ ID",
+    "aliases": [
+      "AZ IDs"
+    ],
+    "definition": "An identifier such as euw1-az1 that names the same physical Availability Zone in every account, unlike zone names such as eu-west-1a.",
+    "definedIn": "availability-zones"
+  },
+  {
+    "term": "single point of failure",
+    "aliases": [
+      "single points of failure"
+    ],
+    "definition": "One part whose failure stops the whole system, such as a single server or a single data center.",
+    "definedIn": "availability-zones"
+  },
+  {
+    "term": "zonal service",
+    "aliases": [],
+    "definition": "A service whose resources live in one Availability Zone, such as EC2 instances and EBS volumes.",
+    "definedIn": "availability-zones"
+  },
+  {
+    "term": "edge location",
+    "aliases": [
+      "edge locations"
+    ],
+    "definition": "A site near users where CloudFront keeps copies of content and Route 53 answers DNS questions; also called a point of presence.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "point of presence",
+    "aliases": [
+      "points of presence",
+      "POP",
+      "POPs"
+    ],
+    "definition": "Another name for a CloudFront edge location.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "regional edge cache",
+    "aliases": [
+      "regional edge caches"
+    ],
+    "definition": "A larger CloudFront cache between edge locations and the origin, for files not popular enough to stay at an edge location.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "origin",
+    "aliases": [],
+    "definition": "The place where CloudFront gets the real version of a file, such as an S3 bucket or a web server.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "content delivery network",
+    "aliases": [
+      "CDN"
+    ],
+    "definition": "A network of servers around the world that delivers copies of web content from near the user; CloudFront is AWS's.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "Local Zone",
+    "aliases": [
+      "Local Zones",
+      "AWS Local Zones"
+    ],
+    "definition": "An extension of an AWS Region placed near a large city, for apps that need very low latency.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "Wavelength Zone",
+    "aliases": [
+      "Wavelength Zones",
+      "AWS Wavelength"
+    ],
+    "definition": "An AWS zone inside a telecommunication carrier's 5G network, tied to a Region, for low latency to mobile devices.",
+    "definedIn": "edge-locations"
+  },
+  {
+    "term": "AWS Outposts",
+    "aliases": [
+      "Outposts",
+      "Outpost"
+    ],
+    "definition": "AWS compute and storage capacity installed at a customer's site and managed by AWS as part of a Region.",
+    "definedIn": "edge-locations"
+  }
+]

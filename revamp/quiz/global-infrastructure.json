@@ -1,0 +1,376 @@
+[
+  {
+    "id": "gi-01",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "single-choice",
+    "prompt": "You created an EC2 instance yesterday, but today the console's instance list is empty. What should you check first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whether someone deleted it"
+      },
+      {
+        "id": "b",
+        "text": "The Region selected in the console"
+      },
+      {
+        "id": "c",
+        "text": "Whether your free plan has ended"
+      },
+      {
+        "id": "d",
+        "text": "Your IAM password"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The console shows only the resources of the selected Region, because Regions are isolated and AWS doesn't copy resources between them."
+  },
+  {
+    "id": "gi-02",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "multiple-choice",
+    "prompt": "Which factors does AWS's guidance name for choosing a Region? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Where the data is allowed to live"
+      },
+      {
+        "id": "b",
+        "text": "How close the Region is to most users"
+      },
+      {
+        "id": "c",
+        "text": "Whether the services you need are offered there"
+      },
+      {
+        "id": "d",
+        "text": "The Region's alphabetical order"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Data rules, distance to users, services offered and price are the four factors. Prices differ by Region because of local costs such as land, electricity and taxes."
+  },
+  {
+    "id": "gi-03",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "match-pair",
+    "prompt": "Match each service to its scope.",
+    "pairs": [
+      {
+        "left": "IAM",
+        "right": "Global: the same users in every Region"
+      },
+      {
+        "left": "EC2 instance",
+        "right": "One zone of one Region"
+      },
+      {
+        "left": "S3 bucket",
+        "right": "One Region, data spread over its zones"
+      },
+      {
+        "left": "CloudFront",
+        "right": "Global: answered from edge locations"
+      }
+    ],
+    "explanation": "IAM, CloudFront and Route 53 are global. An EC2 instance runs in one zone of one Region; an S3 bucket is created in one Region."
+  },
+  {
+    "id": "gi-04",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "single-choice",
+    "prompt": "Which Regions must you enable before you can use them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "All Regions outside the United States"
+      },
+      {
+        "id": "b",
+        "text": "Regions launched after 20 March 2019"
+      },
+      {
+        "id": "c",
+        "text": "Only the European Sovereign Cloud"
+      },
+      {
+        "id": "d",
+        "text": "None; every Region is on by default"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Regions that existed before 20 March 2019, such as eu-west-1, are enabled by default. Newer ones are opt-in Regions."
+  },
+  {
+    "id": "gi-05",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "single-choice",
+    "prompt": "You disable an opt-in Region that still has a running instance. What happens to the instance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's deleted"
+      },
+      {
+        "id": "b",
+        "text": "It keeps running and keeps costing money, but you lose access to it"
+      },
+      {
+        "id": "c",
+        "text": "It moves to your default Region"
+      },
+      {
+        "id": "d",
+        "text": "It stops and stops being billed"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Disabling a Region removes IAM access to its resources but doesn't delete them; charges continue. Delete resources first."
+  },
+  {
+    "id": "gi-06",
+    "topic": "global-infrastructure",
+    "lesson": "regions",
+    "type": "fill-blank",
+    "prompt": "A group of Regions with its own IAM, such as aws, aws-cn or aws-us-gov, is called a ____.",
+    "answer": [
+      "partition",
+      "partitions"
+    ],
+    "explanation": "Every Region is in exactly one partition, and an account belongs to one partition. GovCloud (US), China and the European Sovereign Cloud are separate partitions."
+  },
+  {
+    "id": "gi-07",
+    "topic": "global-infrastructure",
+    "lesson": "availability-zones",
+    "type": "single-choice",
+    "prompt": "What is an Availability Zone?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A country where AWS offers services"
+      },
+      {
+        "id": "b",
+        "text": "One or more data centers with independent power, cooling and network inside a Region"
+      },
+      {
+        "id": "c",
+        "text": "A copy of your files near users"
+      },
+      {
+        "id": "d",
+        "text": "A group of Regions"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An Availability Zone is one or more discrete data centers with redundant power, networking and connectivity, in separate facilities from the other zones."
+  },
+  {
+    "id": "gi-08",
+    "topic": "global-infrastructure",
+    "lesson": "availability-zones",
+    "type": "single-choice",
+    "prompt": "Two accounts both created in 2024 want to put resources in the same physical zone in eu-west-1. What should they compare?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Zone names such as eu-west-1a"
+      },
+      {
+        "id": "b",
+        "text": "AZ IDs such as euw1-az1"
+      },
+      {
+        "id": "c",
+        "text": "Their account IDs"
+      },
+      {
+        "id": "d",
+        "text": "Their Region codes"
+      }
+    ],
+    "answer": "b",
+    "explanation": "In the oldest Regions, including Europe (Ireland), zone names map to physical zones per account for accounts created before November 2025. AZ IDs are the same everywhere."
+  },
+  {
+    "id": "gi-09",
+    "topic": "global-infrastructure",
+    "lesson": "availability-zones",
+    "type": "multiple-choice",
+    "prompt": "Which statements about Availability Zones are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every public Region has at least three"
+      },
+      {
+        "id": "b",
+        "text": "Zones in a Region can be up to about 100 km apart"
+      },
+      {
+        "id": "c",
+        "text": "An EC2 instance runs in several zones at once"
+      },
+      {
+        "id": "d",
+        "text": "Zones are linked by low-latency fiber"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "An instance runs in one zone. Running copies in two zones is how you survive a zone failure."
+  },
+  {
+    "id": "gi-10",
+    "topic": "global-infrastructure",
+    "lesson": "availability-zones",
+    "type": "ordering",
+    "prompt": "The café runs its API in two zones behind a load balancer, and zone a loses power. Put the events in order.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Zone a loses power"
+      },
+      {
+        "id": "s4",
+        "text": "Requests go only to the copy in zone b"
+      },
+      {
+        "id": "s1",
+        "text": "Requests go to the copy in zone a"
+      },
+      {
+        "id": "s3",
+        "text": "The load balancer's health check fails for zone a"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "The load balancer stops sending traffic to a copy that fails its health check, so customers keep getting the menu from zone b."
+  },
+  {
+    "id": "gi-11",
+    "topic": "global-infrastructure",
+    "lesson": "availability-zones",
+    "type": "single-choice",
+    "prompt": "What does AWS's cost reporting say about data transfer between Availability Zones in a Region?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's always free"
+      },
+      {
+        "id": "b",
+        "text": "It's metered for both the sending and the receiving resource"
+      },
+      {
+        "id": "c",
+        "text": "It's only charged across Regions"
+      },
+      {
+        "id": "d",
+        "text": "It's charged only for S3"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Data transfer between zones has its own usage type and is metered in both directions; some services don't charge for in-Region traffic, so check each pricing page."
+  },
+  {
+    "id": "gi-12",
+    "topic": "global-infrastructure",
+    "lesson": "edge-locations",
+    "type": "single-choice",
+    "prompt": "A customer opens the café's menu page through CloudFront, and the nearest edge location has no copy yet. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The customer gets an error"
+      },
+      {
+        "id": "b",
+        "text": "The edge location fetches the page from the origin, returns it and keeps a copy"
+      },
+      {
+        "id": "c",
+        "text": "CloudFront moves the café's server to the edge"
+      },
+      {
+        "id": "d",
+        "text": "Route 53 sends the customer to Ireland every time"
+      }
+    ],
+    "answer": "b",
+    "explanation": "On a miss, CloudFront fetches the file from the origin, such as an S3 bucket, and caches it at the edge for later requests."
+  },
+  {
+    "id": "gi-13",
+    "topic": "global-infrastructure",
+    "lesson": "edge-locations",
+    "type": "match-pair",
+    "prompt": "Match each option to what it does.",
+    "pairs": [
+      {
+        "left": "Edge location",
+        "right": "Serves cached copies near users"
+      },
+      {
+        "left": "Local Zone",
+        "right": "Extends a Region to a nearby city"
+      },
+      {
+        "left": "Wavelength Zone",
+        "right": "Runs AWS compute in a 5G carrier network"
+      },
+      {
+        "left": "AWS Outposts",
+        "right": "Puts AWS-managed capacity in your own building"
+      }
+    ],
+    "explanation": "The café needs only the edge locations, through CloudFront and Route 53 in chapter 20."
+  },
+  {
+    "id": "gi-14",
+    "topic": "global-infrastructure",
+    "lesson": "edge-locations",
+    "type": "single-choice",
+    "prompt": "Which of these can you NOT do at an edge location?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Serve cached copies of the menu page"
+      },
+      {
+        "id": "b",
+        "text": "Answer DNS questions with Route 53"
+      },
+      {
+        "id": "c",
+        "text": "Run the café's EC2 instance and database"
+      },
+      {
+        "id": "d",
+        "text": "Apply AWS WAF rules for CloudFront"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Edge locations serve copies and run the edge parts of a few services; EC2 instances and databases run in a Region (or a Local Zone or Outpost)."
+  }
+]
