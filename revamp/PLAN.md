@@ -8,8 +8,9 @@ account), and nothing invented.
 
 **Status: approved 2026-12-03 with every recommended decision in §7 (1b local lab, 2 IAM user +
 `aws login`, 3 EC2 + ALB + Auto Scaling and keep 8.5, 4 `eu-west-1`, 5 RDS for PostgreSQL, 6 85
-lessons, 7 CLF-C02 table, 8 Node.js + Bash, 9 Corner Café). Steps 0 and 1 done (see "Step 0
-results" below); waiting for your review of the outline (`revamp/OUTLINE.md`).** Work happens in
+lessons, 7 CLF-C02 table, 8 Node.js + Bash, 9 Corner Café). Steps 0–2 done (see "Step 0
+results" below); outline approved; the two sample lessons (4.3 `iam-policies`, 6.2
+`ec2-instances`) wait for your review.** Work happens in
 the worktree `aws-revamp` (branch `revamp/topics`); the live course and the local `aws/` checkout
 are untouched.
 

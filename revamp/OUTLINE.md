@@ -47,7 +47,7 @@ _Who looks after what, and how AWS decides who may do what: users, groups, polic
 |---|---|---|---|---|---|---|---|
 | 4.1 | **Shared responsibility model** | `shared-responsibility-model` | Concept | Security *of* the cloud vs. security *in* the cloud; how the line moves from EC2 to RDS to Lambda to S3; shared controls (patching, configuration, training); compliance reports in AWS Artifact. | `shared-responsibility-model`, `shared-responsibility-by-service`, `shared-controls-and-compliance` | L4 | ⬜ |
 | 4.2 | **IAM users and groups** | `iam-users-and-groups` | How-to | Principals; authentication vs. authorization; users, groups and the user from 2.3; a read-only group for the café's manager; why people should not get access keys; where IAM Identity Center fits. | `iam-identities` | L5 | ⬜ |
-| 4.3 | **IAM policies** | `iam-policies` | Concept | A policy as JSON (Version, Statement, Effect, Action, Resource, Condition); AWS managed vs. customer managed vs. inline; identity-based vs. resource-based; how AWS decides: denied unless allowed, an explicit deny always wins. | `iam-policies-and-json` | L5 | ⬜ |
+| 4.3 | **IAM policies** | `iam-policies` | Concept | A policy as JSON (Version, Statement, Effect, Action, Resource, Condition); AWS managed vs. customer managed vs. inline; identity-based vs. resource-based; how AWS decides: denied unless allowed, an explicit deny always wins. | `iam-policies-and-json` | L5 | ✅ |
 | 4.4 | **IAM roles** | `iam-roles` | Concept | Permissions without a person: a role, its trust policy and its permissions policy; temporary credentials from AWS STS; who assumes roles (EC2, Lambda, another account, GitHub); why roles replace stored keys. | `iam-roles-and-sts` | L5 | ⬜ |
 
 ### 5. Costs
@@ -71,7 +71,7 @@ _Virtual servers: launching one for the café, choosing its size and disks, and 
 | # | Lesson | Slug | Kind | Content | Old bites | Old lessons | Status |
 |---|---|---|---|---|---|---|---|
 | 6.1 | **Compute options** | `compute-options` | Concept | Where the café's API could run: EC2, Lambda (event and web functions), ECS and Fargate, EKS, Elastic Beanstalk, Lightsail (App Runner closed to new customers in 2026); a decision flow; the path this track takes. | `compute-decision-matrix` | L23 | ⬜ |
-| 6.2 | **EC2 instances** | `ec2-instances` | How-to | `aws ec2 run-instances` for the café API in the default VPC: the Amazon Linux 2023 image from its public SSM parameter (never a hard-coded AMI ID), a free-plan instance type that matches the image's architecture, a security group for port 80, user data that installs Node.js and starts the API; connecting with EC2 Instance Connect or SSH and a key pair (Session Manager in 12.2); terminate. | `ec2-virtual-servers`, `amis-and-bootstrapping`, `ec2-key-pairs-and-connecting` | L7 | ⬜ |
+| 6.2 | **EC2 instances** | `ec2-instances` | How-to | `aws ec2 run-instances` for the café API in the default VPC: the Amazon Linux 2023 image from its public SSM parameter (never a hard-coded AMI ID), a free-plan instance type that matches the image's architecture, a security group for port 80, user data that installs Node.js and starts the API; connecting with EC2 Instance Connect or SSH and a key pair (Session Manager in 12.2); terminate. | `ec2-virtual-servers`, `amis-and-bootstrapping`, `ec2-key-pairs-and-connecting` | L7 | ✅ |
 | 6.3 | **Instance types and EBS volumes** | `instance-types-and-ebs-volumes` | Concept | Reading `t4g.micro` (family, generation, processor, size); the families; burstable credits; Graviton (Arm) vs. x86; EBS volume types, root vs. data volumes, snapshots and your own AMIs; instance store and what it loses. | `ec2-instance-types`, `ebs-vs-instance-store`, `ebs-volume-types-and-snapshots` | L7, L10 | ⬜ |
 | 6.4 | **EC2 costs** | `ec2-costs` | Concept | On-Demand by the second; stopped vs. terminated (attached EBS volumes and Elastic IP addresses still cost money); public IPv4 addresses are charged by the hour; Spot Instances and the two-minute warning; Savings Plans and Reserved Instances in brief (22.2); Dedicated Hosts in one line. | `ec2-pricing-models` | L10 | ⬜ |
 
@@ -297,4 +297,4 @@ _The Well-Architected Framework, moving to the cloud, and the café in productio
 | L23 | `containers-on-aws` | containers-on-aws, amazon-ecr, amazon-ecs-and-fargate, amazon-eks, compute-options |
 | L24 | `capstone-well-architected-web-app` | project-cafe-in-production, aws-well-architected-framework, tracing |
 
-**24 chapters, 85 lessons**, 0 written.
+**24 chapters, 85 lessons**, 2 written.
