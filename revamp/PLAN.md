@@ -12,8 +12,12 @@ lessons, 7 CLF-C02 table, 8 Node.js + Bash, 9 Corner Café). Steps 0–3 done (s
 results" below): outline and samples approved, Track 1 (chapters 1–5, 18 lessons) checked in;
 Track 2 (chapters 6–13, 33 lessons) and Track 3 (chapters 14–24, 35 lessons) written: 86 lessons,
 403 questions; strict validation passes. The final project was split into 24.3 (infrastructure)
-and 24.4 (edge, operations, CI/CD and review), so the course has 86 lessons, not 85. Next: step 6
-(course.json home, README with the CLF-C02 table, authoring prompt), then step 7 checks.** Work happens in
+and 24.4 (edge, operations, CI/CD and review), so the course has 86 lessons, not 85. Step 6 done
+(home copy, README with every CLF-C02 task statement mapped, guided authoring prompt; gaps in 3.7,
+3.8, 4.1–4.3 filled in 2.1, 5.1, 6.4 and 22.2). Step 7: all 172 page checks (86 × light/dark) pass
+at 375 px; 88 alias URLs + 8 bites that kept their slug, 24 old React URLs and their /quiz URLs
+redirect (136 checks, 0 bad); bite and old React progress carry over. Waiting for approval to
+publish (step 8).** Work happens in
 the worktree `aws-revamp` (branch `revamp/topics`); the live course and the local `aws/` checkout
 are untouched.
 
