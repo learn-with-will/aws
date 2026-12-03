@@ -1,0 +1,464 @@
+[
+  {
+    "id": "aw-01",
+    "topic": "aws",
+    "lesson": "amazon-web-services",
+    "type": "single-choice",
+    "prompt": "The café's admin creates a bucket by clicking in the console. A developer creates another with the AWS CLI. What do both actually do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The console writes to a different system than the CLI"
+      },
+      {
+        "id": "b",
+        "text": "Both call the same AWS service API"
+      },
+      {
+        "id": "c",
+        "text": "Only the CLI is checked against permissions"
+      },
+      {
+        "id": "d",
+        "text": "Only the console is recorded"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The console, the CLI and the SDKs are different front doors to the same APIs, so requests are checked and recorded the same way."
+  },
+  {
+    "id": "aw-02",
+    "topic": "aws",
+    "lesson": "amazon-web-services",
+    "type": "multiple-choice",
+    "prompt": "Which are among the six advantages of cloud computing in AWS's overview whitepaper? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stop guessing capacity"
+      },
+      {
+        "id": "b",
+        "text": "Go global in minutes"
+      },
+      {
+        "id": "c",
+        "text": "Everything is free for the first year"
+      },
+      {
+        "id": "d",
+        "text": "Trade fixed expense for variable expense"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "The six are: trade fixed for variable expense, economies of scale, stop guessing capacity, speed and agility, stop running data centers, go global in minutes."
+  },
+  {
+    "id": "aw-03",
+    "topic": "aws",
+    "lesson": "amazon-web-services",
+    "type": "match-pair",
+    "prompt": "Match each service to its group.",
+    "pairs": [
+      {
+        "left": "Amazon EC2",
+        "right": "Compute"
+      },
+      {
+        "left": "Amazon S3",
+        "right": "Storage"
+      },
+      {
+        "left": "Amazon RDS",
+        "right": "Databases"
+      },
+      {
+        "left": "AWS Budgets",
+        "right": "Cloud Financial Management"
+      }
+    ],
+    "explanation": "AWS groups its services by job; the café needs a few services from a few groups."
+  },
+  {
+    "id": "aw-04",
+    "topic": "aws",
+    "lesson": "aws-accounts",
+    "type": "single-choice",
+    "prompt": "Which sign-up path does this course use, and why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sign up for AWS (new), because it has no root user"
+      },
+      {
+        "id": "b",
+        "text": "Sign up for AWS (advanced), because the course needs eu-west-1 and IAM users who sign in to the console"
+      },
+      {
+        "id": "c",
+        "text": "Either, they are identical"
+      },
+      {
+        "id": "d",
+        "text": "Neither; you need AWS Organizations first"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The new sign-up picks the Region from your contact address and doesn't allow IAM users with console access. The advanced sign-up gives complete control."
+  },
+  {
+    "id": "aw-05",
+    "topic": "aws",
+    "lesson": "aws-accounts",
+    "type": "multiple-choice",
+    "prompt": "Which are AWS's best practices for the root user? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn on MFA"
+      },
+      {
+        "id": "b",
+        "text": "Create access keys so scripts can use it"
+      },
+      {
+        "id": "c",
+        "text": "Use it only for tasks that require it"
+      },
+      {
+        "id": "d",
+        "text": "Use an email address the business controls"
+      }
+    ],
+    "answer": [
+      "a",
+      "c",
+      "d"
+    ],
+    "explanation": "AWS strongly recommends no access keys for the root user, MFA, an email the business controls, and using root only for root-only tasks."
+  },
+  {
+    "id": "aw-06",
+    "topic": "aws",
+    "lesson": "aws-accounts",
+    "type": "single-choice",
+    "prompt": "The café is on the free plan. Six months pass. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS starts charging the card for everything"
+      },
+      {
+        "id": "b",
+        "text": "The account closes; AWS keeps the content for 90 days, and upgrading within that time keeps it"
+      },
+      {
+        "id": "c",
+        "text": "Nothing; the free plan has no end"
+      },
+      {
+        "id": "d",
+        "text": "All resources are deleted the same day"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The free plan ends after six months or when the credits run out. The account then closes, and you can upgrade to the paid plan within 90 days."
+  },
+  {
+    "id": "aw-07",
+    "topic": "aws",
+    "lesson": "aws-accounts",
+    "type": "single-choice",
+    "prompt": "What does an AWS account ID look like?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An email address"
+      },
+      {
+        "id": "b",
+        "text": "A 12-digit number"
+      },
+      {
+        "id": "c",
+        "text": "The account name you typed at sign-up"
+      },
+      {
+        "id": "d",
+        "text": "A random word chosen by AWS"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Every account has a unique 12-digit ID, used in ARNs and in the IAM users' sign-in URL."
+  },
+  {
+    "id": "aw-08",
+    "topic": "aws",
+    "lesson": "administrative-user",
+    "type": "single-choice",
+    "prompt": "Why does the café's administrator get AdministratorAccess through an `admins` group, not attached to the user?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Policies can't be attached to users"
+      },
+      {
+        "id": "b",
+        "text": "So permissions live in one place, and the next administrator just joins the group"
+      },
+      {
+        "id": "c",
+        "text": "Groups are free and users are not"
+      },
+      {
+        "id": "d",
+        "text": "Groups can sign in"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS recommends managing people's permissions through groups. Groups can't sign in; users do."
+  },
+  {
+    "id": "aw-09",
+    "topic": "aws",
+    "lesson": "administrative-user",
+    "type": "single-choice",
+    "prompt": "Why doesn't this course start with IAM Identity Center?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It doesn't support MFA"
+      },
+      {
+        "id": "b",
+        "text": "Its recommended setup needs AWS Organizations, which upgrades a free-plan account to paid and ends the credits"
+      },
+      {
+        "id": "c",
+        "text": "It only works with the CLI"
+      },
+      {
+        "id": "d",
+        "text": "It is retired"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Creating an organization upgrades a free-plan account to the paid plan and the free credits expire immediately. Identity Center comes in lesson 22.1."
+  },
+  {
+    "id": "aw-10",
+    "topic": "aws",
+    "lesson": "administrative-user",
+    "type": "single-choice",
+    "prompt": "`cafe-admin` has AdministratorAccess but can't open the Billing and Cost Management console. What was missed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MFA on the root user"
+      },
+      {
+        "id": "b",
+        "text": "The root user activating IAM access to billing information"
+      },
+      {
+        "id": "c",
+        "text": "An account alias"
+      },
+      {
+        "id": "d",
+        "text": "The default Region"
+      }
+    ],
+    "answer": "b",
+    "explanation": "IAM users and roles can't use the billing console until the root user activates IAM access, even with permissions."
+  },
+  {
+    "id": "aw-11",
+    "topic": "aws",
+    "lesson": "administrative-user",
+    "type": "fill-blank",
+    "prompt": "IAM users sign in at a URL like https://____.signin.aws.amazon.com/console, using the account ID or an alias.",
+    "answer": [
+      "123456789012",
+      "account ID",
+      "account-id",
+      "alias"
+    ],
+    "explanation": "Each account has its own sign-in URL containing its ID, or an alias if you create one."
+  },
+  {
+    "id": "aw-12",
+    "topic": "aws",
+    "lesson": "aws-management-console",
+    "type": "single-choice",
+    "prompt": "You launched an instance yesterday and today the EC2 console shows none. What should you check first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whether AWS deleted it"
+      },
+      {
+        "id": "b",
+        "text": "The Region selector"
+      },
+      {
+        "id": "c",
+        "text": "Your MFA device"
+      },
+      {
+        "id": "d",
+        "text": "The CLI version"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Most consoles show resources from one Region at a time; the instance is probably in another Region."
+  },
+  {
+    "id": "aw-13",
+    "topic": "aws",
+    "lesson": "aws-management-console",
+    "type": "multiple-choice",
+    "prompt": "Which are true of AWS CloudShell? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "It's already signed in as the console user"
+      },
+      {
+        "id": "b",
+        "text": "It has AWS CLI version 2 installed"
+      },
+      {
+        "id": "c",
+        "text": "Your $HOME keeps 1 GB per Region between sessions"
+      },
+      {
+        "id": "d",
+        "text": "Sessions run for days without input"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "CloudShell is pre-authenticated, has the CLI, and keeps $HOME per Region. Sessions end after 20–30 minutes without input."
+  },
+  {
+    "id": "aw-14",
+    "topic": "aws",
+    "lesson": "aws-cli",
+    "type": "ordering",
+    "prompt": "Put the parts of an AWS CLI command in order.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "ec2 (the service)"
+      },
+      {
+        "id": "s4",
+        "text": "--output table (options)"
+      },
+      {
+        "id": "s1",
+        "text": "aws"
+      },
+      {
+        "id": "s3",
+        "text": "describe-regions (the operation)"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "The CLI expects aws, the command, the subcommand, then options in any order."
+  },
+  {
+    "id": "aw-15",
+    "topic": "aws",
+    "lesson": "aws-cli",
+    "type": "single-choice",
+    "prompt": "Which way of signing in the CLI does this course use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "aws configure with an access key"
+      },
+      {
+        "id": "b",
+        "text": "aws login with your console sign-in, giving temporary credentials"
+      },
+      {
+        "id": "c",
+        "text": "Root access keys"
+      },
+      {
+        "id": "d",
+        "text": "Copying the console password into a file"
+      }
+    ],
+    "answer": "b",
+    "explanation": "aws login (CLI 2.32.0 or later) gets temporary credentials through the browser and stores no long-term keys."
+  },
+  {
+    "id": "aw-16",
+    "topic": "aws",
+    "lesson": "aws-cli",
+    "type": "single-choice",
+    "prompt": "The profile says region = us-east-1, AWS_REGION is eu-west-1, and the command has no --region. Where does it go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "us-east-1"
+      },
+      {
+        "id": "b",
+        "text": "eu-west-1"
+      },
+      {
+        "id": "c",
+        "text": "Both Regions"
+      },
+      {
+        "id": "d",
+        "text": "It fails"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS_REGION overrides the profile's region; --region on the command would override both."
+  },
+  {
+    "id": "aw-17",
+    "topic": "aws",
+    "lesson": "aws-cli",
+    "type": "single-choice",
+    "prompt": "A command copied from this course fails in PowerShell right after its first line. What's the likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "PowerShell can't run aws"
+      },
+      {
+        "id": "b",
+        "text": "The Bash line break \\ must be a backtick in PowerShell"
+      },
+      {
+        "id": "c",
+        "text": "The Region is wrong"
+      },
+      {
+        "id": "d",
+        "text": "You need root"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Bash continues lines with a backslash; PowerShell uses a backtick."
+  }
+]

@@ -1,0 +1,208 @@
+[
+  {
+    "term": "Amazon Web Services",
+    "aliases": [
+      "AWS"
+    ],
+    "definition": "Amazon's public cloud: many separate services for compute, storage, databases and more, rented on demand and paid for as you use them.",
+    "definedIn": "amazon-web-services"
+  },
+  {
+    "term": "AWS service",
+    "aliases": [
+      "service"
+    ],
+    "definition": "One AWS product with its own name, console page and API, such as Amazon EC2 or Amazon S3.",
+    "definedIn": "amazon-web-services"
+  },
+  {
+    "term": "API",
+    "aliases": [
+      "APIs"
+    ],
+    "definition": "Application programming interface: the operations a program can call. Every AWS service has one, and the console, CLI and SDKs all use it.",
+    "definedIn": "amazon-web-services"
+  },
+  {
+    "term": "AWS SDK",
+    "aliases": [
+      "SDK",
+      "SDKs",
+      "AWS SDKs"
+    ],
+    "definition": "A library that lets code in a programming language, such as JavaScript, call AWS APIs.",
+    "definedIn": "amazon-web-services"
+  },
+  {
+    "term": "AWS account",
+    "aliases": [
+      "account",
+      "accounts"
+    ],
+    "definition": "A container for AWS resources and their bill, and a security boundary around them. Each has a 12-digit account ID.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "account ID",
+    "aliases": [
+      "AWS account ID"
+    ],
+    "definition": "The 12-digit number that uniquely identifies an AWS account, as in 123456789012.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "root user",
+    "aliases": [
+      "root",
+      "AWS account root user"
+    ],
+    "definition": "The identity created with an AWS account, signed in with its email and password, with complete access to everything in the account.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "multi-factor authentication",
+    "aliases": [
+      "MFA"
+    ],
+    "definition": "Signing in with a password plus a second proof, such as an authenticator app code, a passkey or a security key.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "access key",
+    "aliases": [
+      "access keys"
+    ],
+    "definition": "A long-term credential, a key ID plus a secret, for the CLI and SDKs. This course never creates one for a person.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "free plan",
+    "aliases": [
+      "free account plan"
+    ],
+    "definition": "The AWS account plan with no charges: it ends after six months or when the credits run out, and offers a selection of services.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "paid plan",
+    "aliases": [
+      "paid account plan"
+    ],
+    "definition": "The AWS account plan with all services; credits are used first and anything beyond them is billed.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "AWS credits",
+    "aliases": [
+      "credits"
+    ],
+    "definition": "An amount AWS applies to your bill; new accounts receive USD 100 at sign-up and can earn up to USD 100 more.",
+    "definedIn": "aws-accounts"
+  },
+  {
+    "term": "IAM",
+    "aliases": [
+      "AWS Identity and Access Management"
+    ],
+    "definition": "AWS Identity and Access Management: the service that controls who can sign in to an AWS account and what they may do.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "IAM user",
+    "aliases": [
+      "IAM users"
+    ],
+    "definition": "An identity in one AWS account with its own name and long-term credentials, such as a console password.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "AdministratorAccess",
+    "aliases": [],
+    "definition": "An AWS managed policy that allows every action on every resource.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "sign-in URL",
+    "aliases": [
+      "account sign-in URL"
+    ],
+    "definition": "The account's own console address for IAM users, with the account ID or an alias in it.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "account alias",
+    "aliases": [],
+    "definition": "A name that replaces the account ID in the IAM users' sign-in URL. It is public, not secret.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "IAM Identity Center",
+    "aliases": [
+      "Identity Center"
+    ],
+    "definition": "AWS's recommended service for people's access to one or many accounts with temporary credentials; its recommended setup needs AWS Organizations.",
+    "definedIn": "administrative-user"
+  },
+  {
+    "term": "AWS Management Console",
+    "aliases": [
+      "console",
+      "the console"
+    ],
+    "definition": "AWS's website for using AWS services by clicking.",
+    "definedIn": "aws-management-console"
+  },
+  {
+    "term": "Unified Settings",
+    "aliases": [],
+    "definition": "The console page for your settings, such as display, language and default Region.",
+    "definedIn": "aws-management-console"
+  },
+  {
+    "term": "AWS CloudShell",
+    "aliases": [
+      "CloudShell"
+    ],
+    "definition": "A browser-based terminal opened from the console, already signed in, with the AWS CLI installed and 1 GB of persistent home directory per Region.",
+    "definedIn": "aws-management-console"
+  },
+  {
+    "term": "AWS CLI",
+    "aliases": [
+      "AWS Command Line Interface",
+      "CLI"
+    ],
+    "definition": "AWS's open-source command-line tool, run as aws, that calls the same APIs as the console.",
+    "definedIn": "aws-cli"
+  },
+  {
+    "term": "aws login",
+    "aliases": [],
+    "definition": "The AWS CLI command (version 2.32.0 or later) that signs the CLI in through your browser with temporary credentials, no access keys.",
+    "definedIn": "aws-cli"
+  },
+  {
+    "term": "profile",
+    "aliases": [
+      "profiles",
+      "CLI profile"
+    ],
+    "definition": "A named set of AWS CLI settings, such as the sign-in session and Region, stored in ~/.aws/config.",
+    "definedIn": "aws-cli"
+  },
+  {
+    "term": "JMESPath",
+    "aliases": [],
+    "definition": "The query language for JSON used by the AWS CLI's --query option.",
+    "definedIn": "aws-cli"
+  },
+  {
+    "term": "AWS Billing and Cost Management",
+    "aliases": [
+      "Billing console",
+      "Billing and Cost Management"
+    ],
+    "definition": "The console area for bills, payments, credits, budgets, Cost Explorer and cost allocation tags.",
+    "definedIn": "aws-management-console"
+  }
+]
