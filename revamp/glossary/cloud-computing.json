@@ -1,0 +1,190 @@
+[
+  {
+    "term": "cloud computing",
+    "aliases": [
+      "the cloud",
+      "cloud"
+    ],
+    "definition": "The on-demand delivery of IT resources, such as computing power, storage and databases, over the internet with pay-as-you-go pricing.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "cloud provider",
+    "aliases": [
+      "cloud service provider",
+      "CSP"
+    ],
+    "definition": "A company that owns and runs data centers and rents their resources as services, such as Amazon Web Services.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "on-premises",
+    "aliases": [
+      "on-prem",
+      "on premises"
+    ],
+    "definition": "Running your own servers in your own building, instead of in a cloud provider's data centers.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "pay-as-you-go",
+    "aliases": [
+      "pay as you go"
+    ],
+    "definition": "Paying for the time and amount of resources you use, with nothing up front and nothing after you stop.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "capital expenditure",
+    "aliases": [
+      "CapEx"
+    ],
+    "definition": "Money spent up front on things you own, such as servers.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "operational expenditure",
+    "aliases": [
+      "OpEx"
+    ],
+    "definition": "Money spent over time on services you use, such as cloud resources.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "scalability",
+    "aliases": [
+      "scalable"
+    ],
+    "definition": "A system's ability to grow to handle more demand.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "vertical scaling",
+    "aliases": [
+      "scaling up"
+    ],
+    "definition": "Adding capacity by making one computer bigger.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "horizontal scaling",
+    "aliases": [
+      "scaling out"
+    ],
+    "definition": "Adding capacity by adding more computers that share the work.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "elasticity",
+    "aliases": [
+      "elastic"
+    ],
+    "definition": "Acquiring resources when you need them and releasing them when you don't; in the cloud this can happen automatically.",
+    "definedIn": "cloud-computing"
+  },
+  {
+    "term": "service model",
+    "aliases": [
+      "service models"
+    ],
+    "definition": "A way of using the cloud that decides which layers the provider manages: IaaS, PaaS or SaaS.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "infrastructure as a service",
+    "aliases": [
+      "IaaS"
+    ],
+    "definition": "A cloud service model that rents the basic building blocks (computers, storage and networks); you manage the operating system and up.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "platform as a service",
+    "aliases": [
+      "PaaS"
+    ],
+    "definition": "A cloud service model where the provider also runs the operating system and runtime; you deploy and manage your app and data.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "software as a service",
+    "aliases": [
+      "SaaS"
+    ],
+    "definition": "A cloud service model where the provider runs a complete app; you only set it up and use it.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "serverless",
+    "aliases": [],
+    "definition": "Running code or storing data without managing any servers, with automatic scaling and paying only while it runs.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "virtual server",
+    "aliases": [
+      "virtual machine",
+      "VM"
+    ],
+    "definition": "A computer that runs as software on a provider's physical hardware.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "operating system",
+    "aliases": [
+      "OS"
+    ],
+    "definition": "The software that runs a computer, such as Linux or Windows.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "runtime",
+    "aliases": [],
+    "definition": "The software an app needs in order to run, such as Node.js.",
+    "definedIn": "cloud-service-models"
+  },
+  {
+    "term": "deployment model",
+    "aliases": [
+      "deployment models"
+    ],
+    "definition": "Where a cloud runs and who owns it: public, private, hybrid or multicloud.",
+    "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "public cloud",
+    "aliases": [],
+    "definition": "Computing resources owned and run by a cloud provider and shared by many customers.",
+    "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "private cloud",
+    "aliases": [
+      "corporate cloud"
+    ],
+    "definition": "Cloud-style infrastructure dedicated to one organization, on its own premises or run by a third party.",
+    "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "hybrid cloud",
+    "aliases": [
+      "hybrid deployment"
+    ],
+    "definition": "Your own on-premises systems connected to a public cloud and used together.",
+    "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "multicloud",
+    "aliases": [
+      "multi-cloud"
+    ],
+    "definition": "Using services from two or more cloud providers at the same time.",
+    "definedIn": "cloud-deployment-models"
+  },
+  {
+    "term": "virtualization",
+    "aliases": [],
+    "definition": "Software that splits one physical computer into several virtual ones.",
+    "definedIn": "cloud-deployment-models"
+  }
+]

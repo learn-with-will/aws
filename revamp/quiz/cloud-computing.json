@@ -1,0 +1,350 @@
+[
+  {
+    "id": "cc-01",
+    "topic": "cloud-computing",
+    "lesson": "cloud-computing",
+    "type": "single-choice",
+    "prompt": "Which sentence best describes cloud computing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Buying faster servers for your own office"
+      },
+      {
+        "id": "b",
+        "text": "The on-demand delivery of IT resources over the internet with pay-as-you-go pricing"
+      },
+      {
+        "id": "c",
+        "text": "Storing files on a USB stick"
+      },
+      {
+        "id": "d",
+        "text": "Any website that uses a database"
+      }
+    ],
+    "answer": "b",
+    "explanation": "That is AWS's own definition: you use computing power, storage and databases when you need them, instead of buying and running data centers."
+  },
+  {
+    "id": "cc-02",
+    "topic": "cloud-computing",
+    "lesson": "cloud-computing",
+    "type": "match-pair",
+    "prompt": "Match each term to its meaning.",
+    "pairs": [
+      {
+        "left": "CapEx",
+        "right": "Money spent up front on things you own"
+      },
+      {
+        "left": "OpEx",
+        "right": "Money spent over time on services you use"
+      },
+      {
+        "left": "Scalability",
+        "right": "The ability to grow to handle more demand"
+      },
+      {
+        "left": "Elasticity",
+        "right": "Adding resources when needed and releasing them after"
+      }
+    ],
+    "explanation": "The cloud trades CapEx for OpEx. Scalability is about growing; elasticity is growing and shrinking with demand."
+  },
+  {
+    "id": "cc-03",
+    "topic": "cloud-computing",
+    "lesson": "cloud-computing",
+    "type": "multiple-choice",
+    "prompt": "Which of these are among the six advantages of cloud computing in AWS's overview? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trade fixed expense for variable expense"
+      },
+      {
+        "id": "b",
+        "text": "Stop guessing capacity"
+      },
+      {
+        "id": "c",
+        "text": "Never pay for idle servers, whatever you do"
+      },
+      {
+        "id": "d",
+        "text": "Go global in minutes"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "The six are: trade fixed for variable expense, economies of scale, stop guessing capacity, speed and agility, stop running data centers, go global in minutes. Idle servers still cost money."
+  },
+  {
+    "id": "cc-04",
+    "topic": "cloud-computing",
+    "lesson": "cloud-computing",
+    "type": "single-choice",
+    "prompt": "The café copies its server to AWS and leaves it running all day and night, sized for the holiday rush. What happens to its IT costs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They fall automatically, because the cloud is always cheaper"
+      },
+      {
+        "id": "b",
+        "text": "They may stay the same or grow: it pays for every hour the server runs"
+      },
+      {
+        "id": "c",
+        "text": "They drop to zero after the first month"
+      },
+      {
+        "id": "d",
+        "text": "AWS turns idle servers off for free"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Pay-as-you-go charges for what runs, not what's busy. Savings come from turning off and resizing what isn't needed."
+  },
+  {
+    "id": "cc-05",
+    "topic": "cloud-computing",
+    "lesson": "cloud-computing",
+    "type": "fill-blank",
+    "prompt": "Running your own servers in your own building is called ____.",
+    "answer": [
+      "on-premises",
+      "on premises",
+      "on-prem",
+      "on prem"
+    ],
+    "explanation": "On-premises means you own and run the hardware yourself, as the café does today."
+  },
+  {
+    "id": "cc-06",
+    "topic": "cloud-computing",
+    "lesson": "cloud-service-models",
+    "type": "ordering",
+    "prompt": "Order these from the MOST layers you look after yourself to the LEAST.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "IaaS"
+      },
+      {
+        "id": "s4",
+        "text": "SaaS"
+      },
+      {
+        "id": "s1",
+        "text": "On-premises"
+      },
+      {
+        "id": "s3",
+        "text": "PaaS"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "On-premises you run everything; IaaS hands over the hardware; PaaS also the OS and runtime; SaaS is a finished app you only set up and use."
+  },
+  {
+    "id": "cc-07",
+    "topic": "cloud-computing",
+    "lesson": "cloud-service-models",
+    "type": "match-pair",
+    "prompt": "Match each AWS service or product to its service model.",
+    "pairs": [
+      {
+        "left": "Amazon EC2",
+        "right": "IaaS"
+      },
+      {
+        "left": "AWS Elastic Beanstalk",
+        "right": "PaaS"
+      },
+      {
+        "left": "Web-based email",
+        "right": "SaaS"
+      },
+      {
+        "left": "AWS Lambda",
+        "right": "Serverless"
+      }
+    ],
+    "explanation": "EC2 rents virtual servers; Elastic Beanstalk runs your uploaded app; web-based email is a finished app; Lambda runs code without servers to manage."
+  },
+  {
+    "id": "cc-08",
+    "topic": "cloud-computing",
+    "lesson": "cloud-service-models",
+    "type": "single-choice",
+    "prompt": "With IaaS, who updates the operating system of the virtual server?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS"
+      },
+      {
+        "id": "b",
+        "text": "You"
+      },
+      {
+        "id": "c",
+        "text": "Nobody: it never needs updates"
+      },
+      {
+        "id": "d",
+        "text": "The software vendor"
+      }
+    ],
+    "answer": "b",
+    "explanation": "IaaS gives you the building blocks; you manage the OS, runtime, app and data on top of them."
+  },
+  {
+    "id": "cc-09",
+    "topic": "cloud-computing",
+    "lesson": "cloud-service-models",
+    "type": "single-choice",
+    "prompt": "What does \"serverless\" mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "There are no servers anywhere"
+      },
+      {
+        "id": "b",
+        "text": "AWS manages the servers, scaling and patching; you provide code and pay while it runs"
+      },
+      {
+        "id": "c",
+        "text": "The code runs on your own laptop"
+      },
+      {
+        "id": "d",
+        "text": "A server that is switched off"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The servers still exist. With Lambda, AWS handles server maintenance, capacity, scaling and patching."
+  },
+  {
+    "id": "cc-10",
+    "topic": "cloud-computing",
+    "lesson": "cloud-deployment-models",
+    "type": "match-pair",
+    "prompt": "Match each deployment model to its description.",
+    "pairs": [
+      {
+        "left": "Public cloud",
+        "right": "A provider's hardware, shared by many customers"
+      },
+      {
+        "left": "Private cloud",
+        "right": "Cloud-style infrastructure for one organization only"
+      },
+      {
+        "left": "Hybrid cloud",
+        "right": "Your own on-premises systems connected to a public cloud"
+      },
+      {
+        "left": "Multicloud",
+        "right": "Services from two or more cloud providers"
+      }
+    ],
+    "explanation": "Hybrid includes your own data center; multicloud means several providers."
+  },
+  {
+    "id": "cc-11",
+    "topic": "cloud-computing",
+    "lesson": "cloud-deployment-models",
+    "type": "single-choice",
+    "prompt": "The café keeps its back-office server taking orders while it tests the new version on AWS. Which model is that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Private cloud"
+      },
+      {
+        "id": "b",
+        "text": "Hybrid cloud"
+      },
+      {
+        "id": "c",
+        "text": "Multicloud"
+      },
+      {
+        "id": "d",
+        "text": "SaaS"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Connecting on-premises systems with a public cloud is hybrid. AWS lists moving in steps as a common reason for it."
+  },
+  {
+    "id": "cc-12",
+    "topic": "cloud-computing",
+    "lesson": "cloud-deployment-models",
+    "type": "multiple-choice",
+    "prompt": "Which are challenges of a multicloud setup, according to AWS? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Different tools, dashboards and APIs for each provider"
+      },
+      {
+        "id": "b",
+        "text": "Harder to keep security consistent"
+      },
+      {
+        "id": "c",
+        "text": "You can't use virtual servers"
+      },
+      {
+        "id": "d",
+        "text": "Harder to connect services across providers"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Each provider has its own tools and security controls, so management, security and connecting systems all get harder."
+  },
+  {
+    "id": "cc-13",
+    "topic": "cloud-computing",
+    "lesson": "cloud-deployment-models",
+    "type": "single-choice",
+    "prompt": "Which statement about an on-premises private cloud is true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It gives all the benefits of the public cloud"
+      },
+      {
+        "id": "b",
+        "text": "You still buy the hardware up front and keep it running"
+      },
+      {
+        "id": "c",
+        "text": "It is always required for sensitive data"
+      },
+      {
+        "id": "d",
+        "text": "It is run by AWS in its Regions"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS's whitepaper says on-premises deployment doesn't provide many of the benefits of cloud computing; you still own, run and plan the hardware."
+  }
+]
