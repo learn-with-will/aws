@@ -1,0 +1,412 @@
+[
+  {
+    "id": "co-01",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "multiple-choice",
+    "prompt": "Which three does AWS name as the basic drivers of cost? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compute"
+      },
+      {
+        "id": "b",
+        "text": "Storage"
+      },
+      {
+        "id": "c",
+        "text": "Outbound data transfer"
+      },
+      {
+        "id": "d",
+        "text": "The number of IAM users"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "AWS's pricing guide names compute, storage and outbound data transfer. IAM users don't cost anything."
+  },
+  {
+    "id": "co-02",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "single-choice",
+    "prompt": "The café's menu page is sent to thousands of phones. Which kind of charge grows with that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inbound data transfer"
+      },
+      {
+        "id": "b",
+        "text": "Outbound data transfer"
+      },
+      {
+        "id": "c",
+        "text": "The Region's opt-in fee"
+      },
+      {
+        "id": "d",
+        "text": "Basic Support"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Data leaving AWS for the internet is charged. AWS's guide says that in most cases data coming in isn't."
+  },
+  {
+    "id": "co-03",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "single-choice",
+    "prompt": "Nothing in the account is running, but the bill isn't zero. What is the most likely reason?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AWS charges a monthly account fee"
+      },
+      {
+        "id": "b",
+        "text": "Resources that exist still cost money, such as stored data or a kept IP address"
+      },
+      {
+        "id": "c",
+        "text": "Budgets cost money"
+      },
+      {
+        "id": "d",
+        "text": "Cost Explorer's console is charged"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Storage, kept IP addresses and many other resources are paid for while they exist, even when nothing runs."
+  },
+  {
+    "id": "co-04",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "match-pair",
+    "prompt": "Match each term to its meaning.",
+    "pairs": [
+      {
+        "left": "Pay-as-you-go",
+        "right": "No contract; pay for what you use"
+      },
+      {
+        "left": "Credits",
+        "right": "Pay for usage first, before anything is charged"
+      },
+      {
+        "left": "Always free",
+        "right": "A monthly amount that costs nothing on either plan"
+      },
+      {
+        "left": "Pricing Calculator",
+        "right": "An estimate before you build"
+      }
+    ],
+    "explanation": "Credits pay first; always-free amounts don't use credits; the calculator only estimates."
+  },
+  {
+    "id": "co-05",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "single-choice",
+    "prompt": "What does AWS's documentation say the Pricing Calculator's estimate leaves out?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Data transfer"
+      },
+      {
+        "id": "b",
+        "text": "Taxes"
+      },
+      {
+        "id": "c",
+        "text": "EC2"
+      },
+      {
+        "id": "d",
+        "text": "Storage"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The calculator estimates fees and charges for what you enter, but not taxes. Anything you forget is missing too."
+  },
+  {
+    "id": "co-06",
+    "topic": "costs",
+    "lesson": "aws-pricing",
+    "type": "single-choice",
+    "prompt": "Which Support plans end on 1 January 2027?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Basic and Business Support+"
+      },
+      {
+        "id": "b",
+        "text": "Developer and Business Support"
+      },
+      {
+        "id": "c",
+        "text": "Enterprise and Unified Operations"
+      },
+      {
+        "id": "d",
+        "text": "All paid plans"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Developer and Business Support (and Enterprise On-Ramp) end on 1 January 2027; Business Support+ is the replacement. Basic stays free for everyone."
+  },
+  {
+    "id": "co-07",
+    "topic": "costs",
+    "lesson": "budgets-and-billing-alerts",
+    "type": "single-choice",
+    "prompt": "Your administrative IAM user has AdministratorAccess but gets an error opening the Billing console. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "IAM users can never see billing"
+      },
+      {
+        "id": "b",
+        "text": "The root user hasn't activated IAM access to billing yet"
+      },
+      {
+        "id": "c",
+        "text": "Billing needs a paid Support plan"
+      },
+      {
+        "id": "d",
+        "text": "The CLI must be used instead of the console"
+      }
+    ],
+    "answer": "b",
+    "explanation": "By default IAM users and roles can't open the Billing and Cost Management console. The root user turns on Activate IAM Access once."
+  },
+  {
+    "id": "co-08",
+    "topic": "costs",
+    "lesson": "budgets-and-billing-alerts",
+    "type": "single-choice",
+    "prompt": "The café's cost budget reaches 100 percent. What does AWS do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stops all resources"
+      },
+      {
+        "id": "b",
+        "text": "Deletes the newest resources"
+      },
+      {
+        "id": "c",
+        "text": "Sends the alerts you configured"
+      },
+      {
+        "id": "d",
+        "text": "Upgrades the Support plan"
+      }
+    ],
+    "answer": "c",
+    "explanation": "A budget warns; it doesn't stop spending. Only a budget action, configured separately, can apply a policy or stop chosen instances."
+  },
+  {
+    "id": "co-09",
+    "topic": "costs",
+    "lesson": "budgets-and-billing-alerts",
+    "type": "single-choice",
+    "prompt": "On an account that uses credits, why set IncludeCredit to false in a cost budget?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To get alerts faster"
+      },
+      {
+        "id": "b",
+        "text": "So the budget sees what usage is worth before credits are subtracted"
+      },
+      {
+        "id": "c",
+        "text": "Because budgets can't be created otherwise"
+      },
+      {
+        "id": "d",
+        "text": "To stop credits from being used"
+      }
+    ],
+    "answer": "b",
+    "explanation": "By default a budget includes credits, so costs paid by credits are subtracted. With IncludeCredit false it also warns while credits are used up."
+  },
+  {
+    "id": "co-10",
+    "topic": "costs",
+    "lesson": "budgets-and-billing-alerts",
+    "type": "multiple-choice",
+    "prompt": "Which can a budget action do? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Apply an IAM policy that denies creating resources"
+      },
+      {
+        "id": "b",
+        "text": "Stop chosen EC2 or RDS instances"
+      },
+      {
+        "id": "c",
+        "text": "Delete your S3 buckets"
+      },
+      {
+        "id": "d",
+        "text": "Apply a service control policy"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Budget actions can apply an IAM policy or an SCP, or target specific EC2 or RDS instances, automatically or after approval."
+  },
+  {
+    "id": "co-11",
+    "topic": "costs",
+    "lesson": "budgets-and-billing-alerts",
+    "type": "fill-blank",
+    "prompt": "Before the Project tag can appear in Cost Explorer, you must activate it as a cost ____ tag.",
+    "answer": [
+      "allocation"
+    ],
+    "explanation": "User-defined tags show up in billing reports only after you activate them as cost allocation tags."
+  },
+  {
+    "id": "co-12",
+    "topic": "costs",
+    "lesson": "project-menu-page",
+    "type": "single-choice",
+    "prompt": "Why does `create-bucket` need --create-bucket-configuration LocationConstraint=eu-west-1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every bucket needs it"
+      },
+      {
+        "id": "b",
+        "text": "Buckets outside us-east-1 need the Region as a location constraint"
+      },
+      {
+        "id": "c",
+        "text": "It makes the bucket public"
+      },
+      {
+        "id": "d",
+        "text": "It turns on website hosting"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Outside us-east-1, the create-bucket request must name the Region in its location constraint."
+  },
+  {
+    "id": "co-13",
+    "topic": "costs",
+    "lesson": "project-menu-page",
+    "type": "ordering",
+    "prompt": "Put the project's main steps in order.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Turn on static website hosting"
+      },
+      {
+        "id": "s4",
+        "text": "Add the bucket policy"
+      },
+      {
+        "id": "s1",
+        "text": "Create and tag the bucket"
+      },
+      {
+        "id": "s3",
+        "text": "Allow a public policy on this bucket"
+      },
+      {
+        "id": "s5",
+        "text": "Upload the pages"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "explanation": "The policy can only be added once Block Public Access allows it, and the pages go in last."
+  },
+  {
+    "id": "co-14",
+    "topic": "costs",
+    "lesson": "project-menu-page",
+    "type": "multiple-choice",
+    "prompt": "Which statements about the menu page's bucket policy are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"Principal\": \"*\" means everyone"
+      },
+      {
+        "id": "b",
+        "text": "s3:GetObject lets visitors read files"
+      },
+      {
+        "id": "c",
+        "text": "It lets visitors list the bucket"
+      },
+      {
+        "id": "d",
+        "text": "It is a resource-based policy"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "It's attached to the bucket and names a Principal, so it is resource-based. It allows reading objects only, not listing or changing them."
+  },
+  {
+    "id": "co-15",
+    "topic": "costs",
+    "lesson": "project-menu-page",
+    "type": "single-choice",
+    "prompt": "Which address serves the menu page in eu-west-1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "https://BUCKET.s3-website-eu-west-1.amazonaws.com"
+      },
+      {
+        "id": "b",
+        "text": "http://BUCKET.s3-website-eu-west-1.amazonaws.com"
+      },
+      {
+        "id": "c",
+        "text": "https://eu-west-1.console.aws.amazon.com/BUCKET"
+      },
+      {
+        "id": "d",
+        "text": "http://BUCKET.cloudfront.net"
+      }
+    ],
+    "answer": "b",
+    "explanation": "S3 website endpoints use http only; eu-west-1 uses the dash form s3-website-eu-west-1. CloudFront adds HTTPS in chapter 20."
+  }
+]

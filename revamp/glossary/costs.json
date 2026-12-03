@@ -1,0 +1,159 @@
+[
+  {
+    "term": "outbound data transfer",
+    "aliases": [
+      "data transfer out"
+    ],
+    "definition": "Data sent from AWS to the internet, such as pages sent to visitors. It's charged; data coming in usually isn't.",
+    "definedIn": "aws-pricing"
+  },
+  {
+    "term": "AWS Pricing Calculator",
+    "aliases": [
+      "Pricing Calculator"
+    ],
+    "definition": "A free AWS website, calculator.aws, that estimates the monthly cost of services before you use them. Estimates exclude taxes.",
+    "definedIn": "aws-pricing"
+  },
+  {
+    "term": "AWS Support plan",
+    "aliases": [
+      "Support plan",
+      "Basic Support",
+      "Business Support+"
+    ],
+    "definition": "A level of help from AWS. Basic is free for everyone; Business Support+, Enterprise Support and Unified Operations are paid monthly.",
+    "definedIn": "aws-pricing"
+  },
+  {
+    "term": "AWS Billing and Cost Management",
+    "aliases": [
+      "Billing console",
+      "Billing and Cost Management"
+    ],
+    "definition": "The console area for bills, payments, credits, budgets, Cost Explorer and cost allocation tags.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "AWS Budgets",
+    "aliases": [],
+    "definition": "The service that tracks costs or usage against amounts you set and sends alerts by email or Amazon SNS.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "cost budget",
+    "aliases": [
+      "cost budgets"
+    ],
+    "definition": "A budget that compares actual or forecasted costs with an amount for a period, such as a month.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "zero spend budget",
+    "aliases": [],
+    "definition": "A budget template that alerts you once spending goes beyond the free tier.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "budget action",
+    "aliases": [
+      "budget actions"
+    ],
+    "definition": "Something AWS Budgets does when a threshold is reached: apply an IAM policy or SCP, or stop chosen EC2 or RDS instances.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "free tier usage alert",
+    "aliases": [
+      "free tier usage alerts"
+    ],
+    "definition": "An automatic email AWS sends when you pass 85 percent of a service's free tier limit.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "AWS Cost Explorer",
+    "aliases": [
+      "Cost Explorer"
+    ],
+    "definition": "A tool for viewing and analysing costs and usage by service, time or tag. The console is free; API requests are charged.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "tag",
+    "aliases": [
+      "tags"
+    ],
+    "definition": "A key and value label, such as Project=cafe, attached to an AWS resource to organize it and track its cost.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "cost allocation tag",
+    "aliases": [
+      "cost allocation tags"
+    ],
+    "definition": "A tag key activated in Billing and Cost Management so that it appears in Cost Explorer and cost reports.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "spend limit",
+    "aliases": [],
+    "definition": "A monthly cap for a project in AWS's newer sign-up experience; reaching it pauses the project. Not available to advanced sign-up accounts.",
+    "definedIn": "budgets-and-billing-alerts"
+  },
+  {
+    "term": "bucket",
+    "aliases": [
+      "buckets",
+      "S3 bucket"
+    ],
+    "definition": "A container for objects in Amazon S3. Its name must be unique across the partition by default.",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "object",
+    "aliases": [
+      "objects",
+      "S3 object"
+    ],
+    "definition": "A file stored in an S3 bucket, with its data and metadata, found by its key (name).",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "static website hosting",
+    "aliases": [
+      "static website"
+    ],
+    "definition": "An S3 bucket setting that serves the bucket's objects as web pages over HTTP, with an index and an error document.",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "website endpoint",
+    "aliases": [],
+    "definition": "The HTTP address of an S3 static website, such as BUCKET.s3-website-eu-west-1.amazonaws.com.",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "Block Public Access",
+    "aliases": [
+      "S3 Block Public Access"
+    ],
+    "definition": "Four S3 settings, for buckets and accounts, that block or limit public access through ACLs and bucket policies. On by default.",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "bucket policy",
+    "aliases": [
+      "bucket policies"
+    ],
+    "definition": "A resource-based policy attached to an S3 bucket that says who may do what with it and its objects.",
+    "definedIn": "project-menu-page"
+  },
+  {
+    "term": "location constraint",
+    "aliases": [
+      "LocationConstraint"
+    ],
+    "definition": "The Region named when creating an S3 bucket; required outside us-east-1.",
+    "definedIn": "project-menu-page"
+  }
+]
