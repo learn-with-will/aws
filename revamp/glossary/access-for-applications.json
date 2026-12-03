@@ -1,0 +1,114 @@
+[
+  {
+    "term": "least privilege",
+    "aliases": [
+      "least-privilege permissions"
+    ],
+    "definition": "Granting only the permissions a task requires: specific actions on specific resources under specific conditions.",
+    "definedIn": "least-privilege"
+  },
+  {
+    "term": "condition key",
+    "aliases": [
+      "condition keys"
+    ],
+    "definition": "A fact about a request, such as aws:RequestedRegion or a resource's tag, that a policy's Condition element can test.",
+    "definedIn": "least-privilege"
+  },
+  {
+    "term": "permissions boundary",
+    "aliases": [
+      "permissions boundaries"
+    ],
+    "definition": "A managed policy set on a user or role as the maximum its identity-based policies can grant; it grants nothing itself.",
+    "definedIn": "least-privilege"
+  },
+  {
+    "term": "session policy",
+    "aliases": [
+      "session policies"
+    ],
+    "definition": "A policy passed when a role session is created, which limits that session's permissions.",
+    "definedIn": "least-privilege"
+  },
+  {
+    "term": "IAM Access Analyzer",
+    "aliases": [
+      "Access Analyzer"
+    ],
+    "definition": "An IAM feature that validates policies, finds external and unused access, and generates policies from activity.",
+    "definedIn": "least-privilege"
+  },
+  {
+    "term": "last-accessed information",
+    "aliases": [],
+    "definition": "IAM's record of when a user, group, role or policy last used each service.",
+    "definedIn": "least-privilege"
+  },
+  {
+    "term": "instance profile",
+    "aliases": [
+      "instance profiles"
+    ],
+    "definition": "A container that holds one IAM role and passes it to an EC2 instance.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "instance metadata service",
+    "aliases": [
+      "IMDS"
+    ],
+    "definition": "A service at 169.254.169.254 that answers only from inside an instance, with its details and its role's credentials.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "IMDSv2",
+    "aliases": [],
+    "definition": "The token-based version of the instance metadata service: a PUT request returns a session token that every GET must carry.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "hop limit",
+    "aliases": [],
+    "definition": "How many network hops the metadata service's token response may travel; 2 lets containers on the instance reach it.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "credential provider chain",
+    "aliases": [],
+    "definition": "The ordered list of places an AWS SDK looks for credentials, from environment variables to instance metadata.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "Session Manager",
+    "aliases": [],
+    "definition": "A capability of AWS Systems Manager that opens a shell on an instance without SSH keys or open inbound ports.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "SSM Agent",
+    "aliases": [],
+    "definition": "The Systems Manager agent on an instance, preinstalled on Amazon Linux 2023, that Session Manager connects through.",
+    "definedIn": "roles-for-ec2"
+  },
+  {
+    "term": "AccessDenied",
+    "aliases": [
+      "Access Denied"
+    ],
+    "definition": "The error code many services, including S3, return when authorization refuses a request.",
+    "definedIn": "access-denied"
+  },
+  {
+    "term": "UnauthorizedOperation",
+    "aliases": [],
+    "definition": "The error code EC2 returns when a principal may not perform an action; its message can be encoded.",
+    "definedIn": "access-denied"
+  },
+  {
+    "term": "encoded authorization message",
+    "aliases": [],
+    "definition": "EC2's encrypted details of a refused request, readable with aws sts decode-authorization-message.",
+    "definedIn": "access-denied"
+  }
+]

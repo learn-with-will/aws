@@ -1,0 +1,412 @@
+[
+  {
+    "id": "ap-01",
+    "topic": "access-for-applications",
+    "lesson": "least-privilege",
+    "type": "single-choice",
+    "prompt": "Which statement best describes least privilege?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give everyone ReadOnlyAccess first"
+      },
+      {
+        "id": "b",
+        "text": "Grant only the actions, resources and conditions a task needs"
+      },
+      {
+        "id": "c",
+        "text": "Use only AWS managed policies"
+      },
+      {
+        "id": "d",
+        "text": "Deny everything with an explicit Deny"
+      }
+    ],
+    "answer": "b",
+    "explanation": "AWS defines least-privilege permissions as granting only what a task requires: specific actions on specific resources under specific conditions."
+  },
+  {
+    "id": "ap-02",
+    "topic": "access-for-applications",
+    "lesson": "least-privilege",
+    "type": "single-choice",
+    "prompt": "A developer policy allows ec2:StopInstances only when aws:ResourceTag/Project is cafe. A developer tries to stop an instance with no Project tag. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It stops, because the action is allowed"
+      },
+      {
+        "id": "b",
+        "text": "It's denied: the condition doesn't match, so nothing allows it"
+      },
+      {
+        "id": "c",
+        "text": "AWS adds the tag automatically"
+      },
+      {
+        "id": "d",
+        "text": "It's denied by an explicit deny"
+      }
+    ],
+    "answer": "b",
+    "explanation": "A condition that doesn't match means the Allow statement doesn't apply. With no other Allow, the result is an implicit deny."
+  },
+  {
+    "id": "ap-03",
+    "topic": "access-for-applications",
+    "lesson": "least-privilege",
+    "type": "ordering",
+    "prompt": "Order these steps as AWS evaluates a request in one account.",
+    "items": [
+      {
+        "id": "s2",
+        "text": "Check SCPs and RCPs from AWS Organizations"
+      },
+      {
+        "id": "s4",
+        "text": "Check identity-based policies"
+      },
+      {
+        "id": "s6",
+        "text": "Check session policies"
+      },
+      {
+        "id": "s1",
+        "text": "Look for an explicit Deny in any policy"
+      },
+      {
+        "id": "s3",
+        "text": "Check resource-based policies"
+      },
+      {
+        "id": "s5",
+        "text": "Check permissions boundaries"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "explanation": "An explicit deny ends it first; then Organizations policies, resource-based, identity-based, boundaries and session policies."
+  },
+  {
+    "id": "ap-04",
+    "topic": "access-for-applications",
+    "lesson": "least-privilege",
+    "type": "multiple-choice",
+    "prompt": "Which statements about permissions boundaries are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "A boundary sets the maximum permissions of a user or role"
+      },
+      {
+        "id": "b",
+        "text": "A boundary grants permissions by itself"
+      },
+      {
+        "id": "c",
+        "text": "An action must be allowed by both the policies and the boundary"
+      },
+      {
+        "id": "d",
+        "text": "Boundaries are set on IAM groups"
+      }
+    ],
+    "answer": [
+      "a",
+      "c"
+    ],
+    "explanation": "A boundary is a managed policy on a user or role that limits what its identity-based policies can grant. It never grants anything, and it applies to users and roles, not groups."
+  },
+  {
+    "id": "ap-05",
+    "topic": "access-for-applications",
+    "lesson": "least-privilege",
+    "type": "match-pair",
+    "prompt": "Match each tool to what it does.",
+    "pairs": [
+      {
+        "left": "Policy validation",
+        "right": "Checks a policy's grammar and best practices"
+      },
+      {
+        "left": "External access analyzer",
+        "right": "Finds resources reachable from outside the account"
+      },
+      {
+        "left": "Unused access analyzer",
+        "right": "Finds roles, keys and permissions nobody uses"
+      },
+      {
+        "left": "Last-accessed information",
+        "right": "Shows when each service was last used"
+      }
+    ],
+    "explanation": "IAM Access Analyzer validates policies and finds external and unused access; IAM's last-accessed information shows service use over at least 400 days."
+  },
+  {
+    "id": "ap-06",
+    "topic": "access-for-applications",
+    "lesson": "roles-for-ec2",
+    "type": "single-choice",
+    "prompt": "What does EC2 use to carry an IAM role onto an instance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A key pair"
+      },
+      {
+        "id": "b",
+        "text": "An instance profile"
+      },
+      {
+        "id": "c",
+        "text": "A security group"
+      },
+      {
+        "id": "d",
+        "text": "User data"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An instance profile is a container for one IAM role. The CLI's --iam-instance-profile option takes the profile's name."
+  },
+  {
+    "id": "ap-07",
+    "topic": "access-for-applications",
+    "lesson": "roles-for-ec2",
+    "type": "single-choice",
+    "prompt": "Where does code on an EC2 instance get the role's temporary credentials?",
+    "options": [
+      {
+        "id": "a",
+        "text": "From a file AWS copies to /etc/aws"
+      },
+      {
+        "id": "b",
+        "text": "From the instance metadata service at 169.254.169.254"
+      },
+      {
+        "id": "c",
+        "text": "From the user data script"
+      },
+      {
+        "id": "d",
+        "text": "From the instance's key pair"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The instance metadata service serves the role's credentials, which AWS rotates automatically."
+  },
+  {
+    "id": "ap-08",
+    "topic": "access-for-applications",
+    "lesson": "roles-for-ec2",
+    "type": "multiple-choice",
+    "prompt": "Which are true for instances launched from the Amazon Linux 2023 image? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "IMDSv2 is required by default"
+      },
+      {
+        "id": "b",
+        "text": "The metadata hop limit is 2"
+      },
+      {
+        "id": "c",
+        "text": "IMDSv1 is on by default"
+      },
+      {
+        "id": "d",
+        "text": "The SSM Agent is preinstalled"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "AL2023 AMIs set ImdsSupport to v2.0: IMDSv2 only, hop limit 2. The SSM Agent comes preinstalled."
+  },
+  {
+    "id": "ap-09",
+    "topic": "access-for-applications",
+    "lesson": "roles-for-ec2",
+    "type": "single-choice",
+    "prompt": "An instance has a role, and someone also sets AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY in the API's environment. Which credentials does the AWS SDK for JavaScript use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The role's, because roles always win"
+      },
+      {
+        "id": "b",
+        "text": "The access key from the environment, because environment variables come first"
+      },
+      {
+        "id": "c",
+        "text": "Neither: the SDK fails"
+      },
+      {
+        "id": "d",
+        "text": "It alternates between them"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The default credential provider chain checks environment variables first and instance metadata last."
+  },
+  {
+    "id": "ap-10",
+    "topic": "access-for-applications",
+    "lesson": "roles-for-ec2",
+    "type": "fill-blank",
+    "prompt": "To open a shell with Session Manager, the instance's role needs the AWS managed policy ____.",
+    "answer": [
+      "AmazonSSMManagedInstanceCore"
+    ],
+    "explanation": "AmazonSSMManagedInstanceCore gives the SSM Agent the permissions Session Manager needs; your computer also needs the Session Manager plugin."
+  },
+  {
+    "id": "ap-11",
+    "topic": "access-for-applications",
+    "lesson": "access-denied",
+    "type": "single-choice",
+    "prompt": "An error ends with \"because no identity-based policy allows the s3:GetObject action\". What does that tell you?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An explicit Deny matched"
+      },
+      {
+        "id": "b",
+        "text": "Nothing in the caller's user or role policies allows the action"
+      },
+      {
+        "id": "c",
+        "text": "The bucket doesn't exist"
+      },
+      {
+        "id": "d",
+        "text": "The credentials expired"
+      }
+    ],
+    "answer": "b",
+    "explanation": "\"No ... policy allows\" means an implicit deny in that policy type. An explicit deny reads \"with an explicit deny in a ... policy\"."
+  },
+  {
+    "id": "ap-12",
+    "topic": "access-for-applications",
+    "lesson": "access-denied",
+    "type": "single-choice",
+    "prompt": "A role may read menu/* but has no s3:ListBucket. It asks for menu/flat-white.jpg, which doesn't exist. What does S3 return?",
+    "options": [
+      {
+        "id": "a",
+        "text": "404 Not Found"
+      },
+      {
+        "id": "b",
+        "text": "403 Access Denied"
+      },
+      {
+        "id": "c",
+        "text": "200 with an empty body"
+      },
+      {
+        "id": "d",
+        "text": "500 Internal Error"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Without s3:ListBucket, S3 returns 403 for a missing key, so callers can't probe which names exist."
+  },
+  {
+    "id": "ap-13",
+    "topic": "access-for-applications",
+    "lesson": "access-denied",
+    "type": "single-choice",
+    "prompt": "Which command shows which identity your credentials belong to, and needs no permissions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "aws iam get-user"
+      },
+      {
+        "id": "b",
+        "text": "aws sts get-caller-identity"
+      },
+      {
+        "id": "c",
+        "text": "aws configure list"
+      },
+      {
+        "id": "d",
+        "text": "aws iam list-roles"
+      }
+    ],
+    "answer": "b",
+    "explanation": "GetCallerIdentity returns the account, user ID and ARN of the caller; it works whatever the caller's policies say."
+  },
+  {
+    "id": "ap-14",
+    "topic": "access-for-applications",
+    "lesson": "access-denied",
+    "type": "single-choice",
+    "prompt": "EC2 returns UnauthorizedOperation with an encoded authorization failure message. How do you read it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Base64-decode it"
+      },
+      {
+        "id": "b",
+        "text": "aws sts decode-authorization-message, with permission to call it"
+      },
+      {
+        "id": "c",
+        "text": "Open a support case"
+      },
+      {
+        "id": "d",
+        "text": "It can't be read"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The message is encoded because it can contain privileged details; a principal allowed sts:DecodeAuthorizationMessage decodes it."
+  },
+  {
+    "id": "ap-15",
+    "topic": "access-for-applications",
+    "lesson": "access-denied",
+    "type": "single-choice",
+    "prompt": "The message says \"with an explicit deny in a resource-based policy\". What fixes it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add an Allow to the caller's identity policy"
+      },
+      {
+        "id": "b",
+        "text": "Change or remove the Deny in the resource's policy"
+      },
+      {
+        "id": "c",
+        "text": "Attach AdministratorAccess"
+      },
+      {
+        "id": "d",
+        "text": "Wait a few minutes"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An explicit Deny overrides every Allow, so only changing the Deny helps."
+  }
+]
